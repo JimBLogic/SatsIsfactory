@@ -17,9 +17,22 @@ Open research laboratory for Bitcoin Core, Lightning and signed Nostr-style cont
 
 ## Rust policy core — experimental
 
-The Rust core includes exact monetary policy and independent verification of signed synthetic jury reports. Python remains the reference and fixture generator, not the trusted verifier for the new Rust path. No funds, network transactions or settlement authority. [Phase 2, tests and Windows launcher](docs/rust-phase2.md) · [Historical phase 1](docs/rust-migration.md).
+The Rust core verifies signed synthetic jury reports and dual-key binding, builds P2WSH scripts and BIP143 transaction signatures, and serializes the final spend. Bitcoin Core independently validates and confirms the Regtest transactions. Python remains the fixture generator, independent test reference and local RPC driver. No real funds or production settlement authority. [Phase 3: actual Regtest reproduction](docs/rust-phase3.md) · [Phase 2](docs/rust-phase2.md) · [Phase 1](docs/rust-migration.md).
 
-## Reproduce the lab
+## Reproduce the Rust-backed Regtest lab
+
+Start Docker Desktop (no containers need to be started manually), then from
+CMD in the repository root:
+
+```cmd
+Run-SatsIsfactory-Rust-Regtest.cmd --regtest --rewards
+```
+
+This runs the offline gate, starts the existing isolated Regtest containers,
+checks nine escrow settlements, and optionally tests one seven-invoice LND
+reward group. Never real funds. See the [phase 3 guide](docs/rust-phase3.md).
+
+## Reproduce the original Python lab
 
 From the repository root on Windows with Python 3.12:
 

@@ -104,6 +104,8 @@ def source_fingerprints():
         ROOT / "scripts" / "run_rust_parity.py", ROOT / "scripts" / "jury_v2.py",
         ROOT / "scripts" / "escrow_v2.py", ROOT / "scripts" / "economics_v2.py",
         ROOT / "requirements-commerce.txt", ROOT / "Run-SatsIsfactory-Rust.cmd",
+        ROOT / "Run-SatsIsfactory-Rust-Regtest.cmd", ROOT / "scripts" / "rust_regtest.py",
+        ROOT / "scripts" / "lab.py", ROOT / "scripts" / "rewards_v2.py", ROOT / "compose.yaml",
     ]
     return {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths if p.is_file()}
 

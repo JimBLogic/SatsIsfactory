@@ -214,6 +214,12 @@ def valid_params(amount, fee, jury_size, delay):
 
 
 class Contract:
+    spend_type = Spend
+    build_script_impl = staticmethod(build_script)
+
+    def signature(self, key, tx):
+        return sign(key, tx.digest(self.funded, self.script))
+
     def __init__(self, amount, fee, size, delay, buyer_spk, seller_spk, adversary_spk, panel_linker=None):
         valid_params(amount, fee, size, delay)
         self.amount, self.fee, self.delay, self.m = amount, fee, delay, QUORUMS[size]
@@ -250,7 +256,7 @@ class Contract:
             self.manifest["jury_link_hash"] = sha256(canonical(self.linked_jury["prefunding_bundle"])).hex()
             self.manifest["jury_link_status"] = "SYNTHETIC_DUAL_KEY_POSSESSION"
         self.commitment = sha256(canonical(self.manifest))
-        self.script = build_script(self.commitment, *([pubkey(k) for k in group]
+        self.script = self.build_script_impl(self.commitment, *([pubkey(k) for k in group]
             for group in (self.coop, self.templates, self.recovery, self.jury)), self.m, delay)
         self.spk = b"\x00\x20" + sha256(self.script)
         self.signed_templates = {}
@@ -262,10 +268,10 @@ class Contract:
     def reserve_templates(self, txid, vout):
         check(not self.signed_templates, "templates have already been authorized")
         for outcome, outputs in self.outcomes.items():
-            tx = Spend(txid, vout, self.delay if outcome == "recovery" else IMMEDIATE, outputs)
+            tx = self.spend_type(txid, vout, self.delay if outcome == "recovery" else IMMEDIATE, outputs)
             keys = self.recovery if outcome == "recovery" else self.templates
             digest = tx.digest(self.funded, self.script)
-            signatures = [sign(k, digest) for k in keys]
+            signatures = [self.signature(k, tx) for k in keys]
             check(all(verify(pubkey(k), sig, digest) for k, sig in zip(keys, signatures)),
                   "pre-signed outcome failed independent local verification")
             self.signed_templates[outcome] = (tx, signatures)
@@ -284,7 +290,7 @@ class Contract:
                   indices == sorted(set(indices)), "invalid ordered jury signer index set")
             selected = [self.jury[i] for i in indices]
         digest = tx.digest(self.funded, self.script)
-        sigs = [sign(k, digest) for k in selected]
+        sigs = [self.signature(k, tx) for k in selected]
         check(all(verify(pubkey(k), sig, digest) for k, sig in zip(selected, sigs)), "jury signature failed")
         return sigs
 
@@ -300,7 +306,7 @@ class Contract:
     def cooperative(self, full=True):
         tx, _ = self.signed_templates["seller"]
         digest = tx.digest(self.funded, self.script)
-        sigs = [sign(k, digest) for k in self.coop[:2 if full else 1]]
+        sigs = [self.signature(k, tx) for k in self.coop[:2 if full else 1]]
         check(all(verify(pubkey(k), sig, digest) for k, sig in zip(self.coop, sigs)), "coop signature failed")
         return tx, tx.wire([b"", *sigs, *([b""] * (2 - len(sigs))), b"\x01"], self.script)
 
@@ -312,7 +318,7 @@ class Contract:
         original, paired = self.signed_templates["seller"]
         # Malicious jury knows all its own keys and can sign a different output,
         # but cannot obtain valid template signatures for it.
-        changed = Spend(original.txid, original.vout, original.sequence,
+        changed = self.spend_type(original.txid, original.vout, original.sequence,
                         ((self.amount, self.dest["adversary"]),))
         votes = self.jury_sigs(changed)
         check(not any(verify(pubkey(k), sig, changed.digest(self.funded, self.script))
@@ -602,8 +608,8 @@ def scenario_outcome(scenario):
             "timeout": "recovery"}[scenario]
 
 
-def offline(args, report):
-    c = Contract(args.amount_sat, args.fee_sat, args.jury, args.delay_blocks,
+def offline(args, report, contract_factory=Contract):
+    c = contract_factory(args.amount_sat, args.fee_sat, args.jury, args.delay_blocks,
                  b"\x00\x14" + bytes([1])*20, b"\x00\x14" + bytes([2])*20,
                  b"\x00\x14" + bytes([3])*20, panel_linker=make_linker(args)).reserve_templates("ab"*32, 0)
     # Exercise all branches, including rejected-by-local-signature checks.
@@ -634,7 +640,7 @@ def offline(args, report):
     return report
 
 
-def regtest(args, report, path):
+def regtest(args, report, path, contract_factory=Contract):
     if __package__:
         from . import lab
     else:
@@ -652,7 +658,7 @@ def regtest(args, report, path):
         check(decoded.get("isvalid"), "invalid local address")
         return bytes.fromhex(decoded["scriptPubKey"])
 
-    c = Contract(args.amount_sat, args.fee_sat, args.jury, args.delay_blocks,
+    c = contract_factory(args.amount_sat, args.fee_sat, args.jury, args.delay_blocks,
                  local_dest(), local_dest(), local_dest(), panel_linker=make_linker(args))
     script_dec = lab.data(lab.btc("decodescript", c.script.hex()))
     addr = script_dec.get("segwit", {}).get("address", "")
