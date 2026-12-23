@@ -1,1 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="384" viewBox="0 0 1600 384" role="img" aria-labelledby="title desc"><title id="title">SatsIsfactory — Fair trade. Verified in sats.</title><desc id="desc">Bitcoin-native open research · Regtest only · MIT</desc><defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#252E37" stroke-width="1"/></pattern></defs><rect width="1600" height="384" fill="#15191E"/><rect x="1130" width="470" height="384" fill="url(#grid)" opacity=".55"/><rect x="0" width="12" height="384" fill="#F7931A"/><path d="M1330 20L1271 123H1324L1300 213L1405 92H1353Z" fill="#F7931A" opacity=".06"/><rect x="505" y="46" width="44" height="4" rx="2" fill="#F7931A"/><text x="505" y="88" font-family="DejaVu Sans Mono,monospace" font-size="19" letter-spacing="1.7" fill="#F7931A">BITCOIN-NATIVE OPEN RESEARCH</text><text x="500" y="166" font-family="DejaVu Sans,sans-serif" font-size="70" font-weight="700" letter-spacing="-2.6" fill="#F6F4EF">Sats<tspan fill="#F7931A">Is</tspan>factory</text><text x="505" y="220" font-family="DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#F6F4EF">Fair trade. Verified in sats.</text><text x="505" y="273" font-family="DejaVu Sans Mono,monospace" font-size="18" fill="#B0BAC3">REGTEST ONLY · MIT · NO REAL FUNDS</text><path d="M505 305H1076" stroke="#34404A" stroke-width="1"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="384" viewBox="0 0 1600 384" role="img" aria-labelledby="title desc">
+<title id="title">SatsIsfactory — Fair trade. Verified in sats.</title>
+<desc id="desc">Bitcoin-native open research · Regtest only · MIT</desc>
+<defs>
+<linearGradient id="background" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#14191e"/><stop offset=".52" stop-color="#1b2229"/><stop offset="1" stop-color="#14191e"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#f7931a" stop-opacity=".12"/><stop offset="1" stop-color="#f7931a" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#71808b" stroke-opacity=".07"/></pattern>
+</defs>
+<rect width="1600" height="384" fill="url(#background)"/>
+<rect width="1600" height="384" fill="url(#grid)"/>
+<ellipse cx="1450" cy="140" rx="310" ry="265" fill="url(#glow)"/>
+<ellipse cx="70" cy="100" rx="285" ry="240" fill="url(#glow)"/>
+<rect x="0" y="0" width="7" height="384" fill="#f7931a"/>
+<g opacity=".67" fill="none" stroke="#59646c" stroke-width="2">
+<path d="M0 49H90L151 109H294L333 70H390 M0 190H117L156 150H267L309 192H355 M0 274H76L143 207"/>
+<path d="M1211 71H1280L1345 132H1457L1507 81H1600 M1232 257H1310L1366 201H1476L1530 255H1600 M1381 384V310L1460 231 M1460 132V92"/>
+</g>
+<g fill="#f7931a" opacity=".8"><circle cx="151" cy="109" r="5"/><circle cx="117" cy="190" r="5"/><circle cx="294" cy="109" r="4"/><circle cx="1345" cy="132" r="5"/><circle cx="1457" cy="132" r="5"/><circle cx="1366" cy="201" r="5"/><circle cx="1530" cy="255" r="4"/></g>
+<g text-anchor="middle" font-family="DejaVu Sans,sans-serif">
+<text x="800" y="163" font-size="110" font-weight="700" letter-spacing="-2.4" fill="#f6f4ef">Sats<tspan fill="#f7931a">Is</tspan>factory</text>
+<text x="800" y="226" font-size="44" font-weight="700" fill="#f6f4ef">Fair trade. Verified in sats.</text>
+<text x="800" y="272" font-size="26" fill="#b9c3ca">Bitcoin-native open research</text>
+<text x="800" y="322" font-size="20" font-family="DejaVu Sans Mono,monospace" letter-spacing="1.5" fill="#f7931a">REGTEST ONLY · MIT · NO REAL FUNDS</text>
+</g>
+</svg>
