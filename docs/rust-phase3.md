@@ -46,7 +46,7 @@ The launcher first runs the 1,623 labeled offline parity checks, then tests
 they pass, it starts the original five-container internal Regtest network
 (Bitcoin Core 32.1 and four LND v0.21.8-beta nodes). Existing Regtest volumes
 are kept; the script never resets the chain or deletes previous channels.
-The nine on-chain settlements use the same seven 5/7 and two 7/10 scenarios
+The nine on-chain settlements run before Lightning channel setup, so a failed route cannot erase successful Bitcoin verification. They use the same seven 5/7 and two 7/10 scenarios
 as the original lab. With `--rewards`, one 5/7 seller-win settlement triggers
 seven 10,000-sat fictitious rewards after LND preflight and liquidity checks.
 Use `--regtest` without `--rewards` to test only on-chain settlement.
@@ -57,7 +57,9 @@ scenario's `report.json`. Summary includes actual Rust calls, source hashes and
 confirmed transaction IDs. Inspect each case on failure; no automatic retry
 or second payout. A local run lock is retained after an uncertain failure.
 Only remove the lock after reviewing the preceding run and checking that no
-test process remains. No real funds ever. Do not copy raw reports publicly;
+test process remains. The updated launcher releases its own lock on failure
+before the first attempted escrow settlement; once a settlement is attempted,
+an uncertain outcome retains the lock. No real funds ever. Do not copy raw reports publicly;
 share aggregate results instead.
 
 ## Verification so far (23 December 2026)
@@ -97,6 +99,28 @@ The no-quorum 50/50 fallback is a lab agreement, not a proof of justice.
 Network isolation in the laboratory does not make the protocol trustless;
 meaningful disputes, independent jurors, timestamping, evidence privacy,
 retries, key custody and availability require separate verification.
+
+## Windows diagnostic hotfix
+
+The first Windows phase 3 attempt reproduced the 1,623 offline passes,
+14 signed scenarios and 70 negative key-link checks, but stopped with
+`LabError` before the first escrow transaction. The original report did not
+identify the failing setup operation. The subsequent read-only status showed both existing channels inactive after Docker restart, with adequate local balances and all four nodes present. The old setup skipped existing channels without reconnecting them. **Windows Regtest and Lightning were not tested in that run.** The updated setup reconnects only the two expected local peers by Compose service name, never closes or reopens funded channels, and avoids extra mining when both already exist. The updated runner records the active stage and a
+redacted diagnostic instead of only the exception class. It separates
+Bitcoin settlement from the subsequent Lightning setup and reward tests.
+
+Existing containers, volumes and the proven Rust core are unchanged.
+Read-only local diagnostic from the repository root (requires existing
+Python environment; does not launch Docker, create wallets or pay invoices):
+
+```cmd
+.venv\Scripts\python.exe scripts\rust_regtest.py --doctor
+```
+
+Ten mocked orchestration tests pass: safe local peer reconnection, active-channel idempotence, refusal of unexpected peers, no new funding/mining for existing channels, read-only diagnosis, redaction,
+preflight lock release, confirmed Bitcoin preserved when Lightning setup
+fails, on-chain-only success, and uncertain settlement lock retention.
+Full Python offline regression after the reconnect fix: 305 PASS, 0 FAIL, 0 SKIP, 14 Regtest NOT TESTED. These are control-flow tests, not a second actual Windows Regtest run.
 
 ## Next steps
 
