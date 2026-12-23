@@ -1,15 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
-  <title id="title">SatsIsfactory emblem</title>
-  <desc id="desc">An orange angular shield containing a geometric interlocking check mark, on deep charcoal.</desc>
+  <title id="title">SatsIsfactory lightbulb emblem</title>
+  <desc id="desc">A Bitcoin-orange lightbulb with a softly double-lobed Bitcoin-inspired contour, an angular lightning filament, and a compact screw base on charcoal.</desc>
   <rect width="1024" height="1024" fill="#15191E"/>
   <circle cx="512" cy="512" r="418" fill="none" stroke="#262C32" stroke-width="2"/>
-  <path d="M512 180 779 282 779 499C779 659 673 765 512 844 351 765 245 659 245 499L245 282Z"
-    fill="#F7931A"/>
-  <path d="M512 234 726 316 726 497C726 624 646 716 512 787 378 716 298 624 298 497L298 316Z"
-    fill="#15191E"/>
-  <!-- One continuous stroke: from the lower left into a clearly visible verification check. -->
-  <path d="M376 495 469 588 647 410" fill="none" stroke="#F7931A" stroke-width="65" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Two parallel links complete the distinctive satoshi-inspired mark. -->
-  <path d="M542 354H614" stroke="#F7931A" stroke-width="33" stroke-linecap="round"/>
-  <path d="M585 650H512" stroke="#F7931A" stroke-width="33" stroke-linecap="round"/>
+  <!-- Asymmetric double-lobed outline: a lightbulb first, with a quiet B-shaped cue. -->
+  <path d="M512 194
+    C378 194 268 285 268 421
+    C268 523 323 576 369 630
+    C400 667 417 704 417 740
+    H607
+    C607 693 628 666 664 628
+    C722 571 755 528 755 464
+    C755 421 731 393 690 374
+    C735 346 748 304 722 265
+    C685 217 607 194 512 194Z"
+    fill="#1C2329" stroke="#F7931A" stroke-width="45" stroke-linejoin="round"/>
+  <!-- The pair of light rays doubles as a subtle Bitcoin typographic cue. -->
+  <path d="M475 119V144 M548 119V144" stroke="#F7931A" stroke-width="24" stroke-linecap="round"/>
+  <path d="M195 272L221 292 M803 272L779 292" stroke="#F7931A" stroke-width="23" stroke-linecap="round"/>
+  <!-- Lightning is the filament, not an added badge. -->
+  <path d="M548 301L399 500H493L466 625L625 421H531Z"
+    fill="#FFC46A" stroke="#FFC46A" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Isolated short screw-base strokes remain distinct even at favicon scale. -->
+  <path d="M426 797H598 M448 855H576" fill="none" stroke="#F7931A" stroke-width="39" stroke-linecap="round"/>
+  <path d="M479 905H545" fill="none" stroke="#FFC46A" stroke-width="24" stroke-linecap="round"/>
 </svg>
