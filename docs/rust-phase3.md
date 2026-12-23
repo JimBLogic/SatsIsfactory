@@ -89,10 +89,21 @@ share aggregate results instead.
   loopback-only TLS certificates; this is a native transport adapter, not
   execution of the Docker launcher. Earlier environment-specific startup
   attempts stopped before payments.
-- Docker/Windows phase 3 not yet executed in this environment. The actual
-  Core/LND native evidence is not a Docker integration test. The user-facing
-  launcher retains the original local Docker and ZMQ configuration, with the
-  same versioned protocols. Windows execution is the next independent check.
+- **Windows 11 + Docker Desktop: PASS (23 December 2026).** The patched
+  runner completed the 14 signed offline scenarios and 70 negative key-link
+  checks, nine confirmed Regtest settlements (nine distinct funding and
+  payout transaction IDs), 45 rejected and 41 accepted mempool checks,
+  and seven settled Lightning payments. The Markdown summary, JSON summary
+  and detailed reward report agree. The reward report confirms seven distinct
+  payment hashes, sender SUCCEEDED and receiver SETTLED, all over
+  buyer→router→seller. Channel IDs were preserved; the buyer's local balance
+  fell by 70,007 sats and the seller's rose by 70,000 sats. The linked escrow
+  payout had 39 confirmations when rewards began. The reported aggregate
+  fee was 7 sats. The run lock was released and no real funds were used.
+  The two patched source hashes and the previously recorded Windows Rust
+  binary hash match. This supplements, but does not replace, the independent
+  native Linux evidence above. All seven invoices still terminate at one
+  lab receiver, not seven independently operated juror nodes.
 
 The code deliberately exercises a test-only signer and preauthorized templates.
 The no-quorum 50/50 fallback is a lab agreement, not a proof of justice.
@@ -120,7 +131,7 @@ Python environment; does not launch Docker, create wallets or pay invoices):
 Ten mocked orchestration tests pass: safe local peer reconnection, active-channel idempotence, refusal of unexpected peers, no new funding/mining for existing channels, read-only diagnosis, redaction,
 preflight lock release, confirmed Bitcoin preserved when Lightning setup
 fails, on-chain-only success, and uncertain settlement lock retention.
-Full Python offline regression after the reconnect fix: 305 PASS, 0 FAIL, 0 SKIP, 14 Regtest NOT TESTED. These are control-flow tests, not a second actual Windows Regtest run.
+Full Python offline regression after the reconnect fix: 305 PASS, 0 FAIL, 0 SKIP, 14 Regtest NOT TESTED. These are control-flow tests, distinct from the subsequent successful Windows Docker run documented above.
 
 ## Next steps
 
