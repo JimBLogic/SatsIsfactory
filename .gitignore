@@ -1,0 +1,23 @@
+# All experiments local only; never commit secrets, media or wallets
+.env
+.env.*
+!.env.example
+*.macaroon
+*.key
+*.pem
+*.nsec
+wallet.dat
+wallets/
+data/
+.polar/
+__pycache__/
+.venv/
+.deps/
+.native/
+.pytest_cache/
+.writecheck
+*.log
+*.zip
+*.pcap
+*.sqlite*
+results/
