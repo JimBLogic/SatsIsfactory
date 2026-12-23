@@ -88,7 +88,7 @@ to this research command.
   28 locked registry packages, 0 matching security advisories and 0 warnings.
   This is a known-advisory check, not a dependency or cryptographic audit.
 - Windows 11 phase 1 has already been reproduced by Jim (1,540 PASS, 0 FAIL).
-  Phase 2 Windows execution and new Regtest integration are **not yet tested**.
+  Phase 2 was subsequently reproduced on Windows 11 AMD64: **1,623 PASS, 0 FAIL**, Rust/Cargo 1.100.1, with all 17 reported source SHA-256 values matching the published revision and exact agreement between the JSON and Markdown case lists. No Docker or funds were used. New Rust Regtest integration remains **NOT TESTED**.
   Do not combine counts from different runs into a claim of unique tests.
 
 ## Next release gates
