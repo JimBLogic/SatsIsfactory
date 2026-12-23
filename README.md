@@ -17,7 +17,7 @@ Open research laboratory for Bitcoin Core, Lightning and signed Nostr-style cont
 
 ## Rust policy core — experimental
 
-The phase-1 Rust core is included alongside the Python reference as an offline parity experiment. It does not sign, move funds, or replace Bitcoin Core/LND. [Migration scope, tests and Windows launcher](docs/rust-migration.md).
+The Rust core includes exact monetary policy and independent verification of signed synthetic jury reports. Python remains the reference and fixture generator, not the trusted verifier for the new Rust path. No funds, network transactions or settlement authority. [Phase 2, tests and Windows launcher](docs/rust-phase2.md) · [Historical phase 1](docs/rust-migration.md).
 
 ## Reproduce the lab
 

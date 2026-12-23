@@ -1,11 +1,11 @@
 [package]
 name = "satsisfactory-core"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT"
 publish = false
-description = "Regtest-only research: exact monetary policy and deterministic jury tally"
+description = "Offline research: exact monetary policy and verified synthetic jury transcripts"
 
 [profile.release]
 overflow-checks = true
@@ -18,3 +18,5 @@ unwrap_used = "deny"
 expect_used = "deny"
 
 [dependencies]
+bitcoin = { version = "=0.32.103", default-features = false, features = ["std"] }
+serde_json = "=1.0.157"
