@@ -2,16 +2,19 @@
 """Regtest-only research: run Rust checks and compare with Python v2 oracles.
 
 No Docker, network services, signing of real transactions, or payment calls.
-The only signatures are local ephemeral jury fixtures verified by Python.
+The only signatures are local ephemeral jury fixtures independently verified by Rust and Python.
 Reports contain aggregate outcomes and case labels, never keys or transcripts.
 """
 from __future__ import annotations
 
+import copy
 import datetime as dt
 from fractions import Fraction
+import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import random
 import shutil
 import subprocess
@@ -47,10 +50,10 @@ def cargo(label, *args):
     return p.returncode == 0
 
 
-def rust(*args):
+def rust(*args, input_text=None):
     binary = CRATE / "target" / "release" / ("satsisfactory-core.exe" if os.name == "nt" else "satsisfactory-core")
     return subprocess.run([str(binary), *map(str, args)], cwd=CRATE, env=ENV,
-                          capture_output=True, text=True, timeout=10, check=False)
+                          capture_output=True, text=True, input=input_text, timeout=10, check=False)
 
 
 def equal(label, expected, *args):
@@ -63,16 +66,61 @@ def rejected(label, *args):
     record(label, p.returncode != 0 and not p.stdout.strip())
 
 
+def verified_report(label, report, expected):
+    p = rust("verify-synthetic-report", input_text=jury.canonical(report))
+    try:
+        actual = json.loads(p.stdout)
+    except ValueError:
+        actual = None
+    record(label, p.returncode == 0 and actual == expected)
+
+
+def rejected_report(label, value, *, raw=False):
+    p = rust("verify-synthetic-report", input_text=value if raw else jury.canonical(value))
+    record(label, p.returncode != 0 and not p.stdout.strip())
+
+
+def available_dependencies():
+    # Download the exact locked public crates only if they are missing.
+    # No external relay, wallet or RPC is contacted.
+    print("Checking locked Rust dependencies...", flush=True)
+    p = subprocess.run(["cargo", "fetch", "--locked", "--offline"], cwd=CRATE, env=ENV,
+                       capture_output=True, text=True, timeout=120, check=False)
+    if p.returncode:
+        network_env = {**ENV, "CARGO_NET_OFFLINE": "false"}
+        p = subprocess.run(["cargo", "fetch", "--locked"], cwd=CRATE, env=network_env,
+                           capture_output=True, text=True, timeout=300, check=False)
+    record("rust-locked-dependencies", p.returncode == 0)
+    if p.returncode:
+        print(p.stderr, file=sys.stderr)
+        raise RuntimeError("Locked dependency fetch failed")
+
+
+def source_fingerprints():
+    paths = [
+        CRATE / "Cargo.toml", CRATE / "Cargo.lock", CRATE / "rust-toolchain.toml",
+        *sorted((CRATE / "src").glob("*.rs")), *sorted((CRATE / "tests").glob("*.rs")),
+        *sorted((CRATE / "tests" / "fixtures").glob("*")),
+        ROOT / "scripts" / "run_rust_parity.py", ROOT / "scripts" / "jury_v2.py",
+        ROOT / "scripts" / "escrow_v2.py", ROOT / "scripts" / "economics_v2.py",
+        ROOT / "requirements-commerce.txt", ROOT / "Run-SatsIsfactory-Rust.cmd",
+    ]
+    return {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths if p.is_file()}
+
+
 def main():
     report_dir = ROOT / "results" / ("rust-parity-" + dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8])
     report_dir.mkdir(parents=True, exist_ok=False)
     versions = {}
+    fingerprints = {}
     try:
         if not shutil.which("cargo") or not shutil.which("rustc"):
             raise RuntimeError("Rust toolchain unavailable; install Rust from https://rustup.rs/")
         for name in ("cargo", "rustc"):
             versions[name] = subprocess.check_output([name, "--version"], cwd=CRATE,
                                                       env=ENV, text=True, timeout=10).strip()
+        fingerprints = source_fingerprints()
+        available_dependencies()
         good = [
             cargo("rustfmt", "fmt", "--check"),
             cargo("rust-debug-tests", "test", "--locked", "--offline"),
@@ -126,6 +174,7 @@ def main():
             for scenario in ("seller","buyer","partial","no-quorum","split","equivocation"):
                 report = jury.demo(scenario, amount)
                 verified = jury.verify_report(report)
+                verified_report(f"rust-verified-report-{amount}-{scenario}", report, verified)
                 policy = report["policy"]
                 selected = report["panel"]["selected"]
                 args = [f"{selected.index(v['event']['pubkey'])}:{jury.payload_of(v['event'])['outcome']}:{v['event']['created_at']}:{v['observed_at']}"
@@ -137,6 +186,62 @@ def main():
                 equal(f"signed-jury-{amount}-{scenario}",expected,"tally-fixture",amount,
                       policy["fee_per_completed_sat_modelled"],policy["vote_open"],policy["vote_deadline"],
                       report["finalized_at"],*args)
+        print("Checking tampered, replayed and malformed signed reports...", flush=True)
+        for amount in (50_000_003, THRESHOLD):
+            original = jury.demo("seller", amount)
+            other = jury.demo("seller", amount)
+            for name, mutate in (
+                ("vote-signature", lambda r: r["votes"][0]["event"].update(sig="00"*64)),
+                ("vote-id", lambda r: r["votes"][0]["event"].update(id="00"*32)),
+                ("vote-key", lambda r: r["votes"][0]["event"].update(pubkey=r["policy"]["buyer"])),
+                ("vote-timestamp", lambda r: r["votes"][0]["event"].update(created_at=1060)),
+                ("vote-observed-late", lambda r: r["votes"][0].update(observed_at=1060)),
+                ("vote-observed-regression", lambda r: r["votes"][1].update(observed_at=1040)),
+                ("vote-cross-case", lambda r: r["votes"].__setitem__(0, other["votes"][0])),
+                ("vote-action", lambda r: r["votes"][0]["event"]["tags"][2].__setitem__(1,"AGREED")),
+                ("vote-payload", lambda r: r["votes"][0]["event"].update(content='{"outcome":"buyer_100"}')),
+                ("offer-signature", lambda r: r["offers"][0].update(sig="00"*64)),
+                ("duplicate-offer", lambda r: r["offers"].append(r["offers"][0])),
+                ("freeze-signature", lambda r: r["freeze"].update(sig="00"*64)),
+                ("checkin-signature", lambda r: r["checkins"][0]["event"].update(sig="00"*64)),
+                ("agreement-signature", lambda r: r["agreements"][0].update(sig="00"*64)),
+                ("snapshot-signature", lambda r: r["evidence_snapshot"].update(sig="00"*64)),
+                ("evidence-substitute", lambda r: r["terms"].update(evidence_hash="00"*32)),
+                ("seed-substitute", lambda r: r.update(seed="00"*32)),
+                ("panel-reorder", lambda r: r["panel"]["selected"].reverse()),
+                ("policy-quorum", lambda r: r["policy"].update(quorum=1)),
+                ("policy-amount", lambda r: r["policy"].update(amount_sat=1)),
+                ("claimed-verdict", lambda r: r["result"].update(verdict="buyer_100")),
+                ("claimed-pay", lambda r: r["result"].update(total_compensation_sat_modelled=0)),
+                ("claimed-funds", lambda r: r["result"].update(funds_moved=True)),
+                ("early-finalization", lambda r: r.update(finalized_at=1059)),
+                ("non-synthetic", lambda r: r.update(network="MAINNET")),
+                ("unexpected-field", lambda r: r["votes"][0]["event"].update(extra="x")),
+                ("floating-amount", lambda r: r["policy"].update(amount_sat=float(amount))),
+                ("boolean-time", lambda r: r["votes"][0].update(observed_at=True)),
+            ):
+                candidate = copy.deepcopy(original)
+                mutate(candidate)
+                rejected_report(f"rust-reject-report-{amount}-{name}", candidate)
+            # Signed valid duplicate votes must not increase compensation or the tally.
+            duplicate = copy.deepcopy(original)
+            duplicate["votes"].insert(1, copy.deepcopy(duplicate["votes"][0]))
+            duplicate["result"] = jury.verify_report(duplicate)
+            verified_report(f"rust-duplicate-report-{amount}", duplicate, duplicate["result"])
+            # Adversarial event with modified content and a recomputed event ID still
+            # has the old signature, and must fail even though its hash now matches.
+            forged = copy.deepcopy(original)
+            event = forged["votes"][0]["event"]
+            payload = jury.payload_of(event)
+            payload["outcome"] = "buyer_100"
+            event["content"] = jury.canonical(payload)
+            event["id"] = jury.event_id(event)
+            rejected_report(f"rust-rehashed-forgery-{amount}", forged)
+        raw = jury.canonical(original)
+        rejected_report("rust-reject-duplicate-json-field", '{"network":"OFFLINE_SYNTHETIC",'+raw[1:], raw=True)
+        rejected_report("rust-reject-trailing-json", raw+"\n", raw=True)
+        rejected_report("rust-reject-malformed-json", "{", raw=True)
+        rejected_report("rust-reject-size-limit", " "*((2*1024*1024)+1), raw=True)
         for i, args in enumerate(((100, 1, 10, 20, 19), (100, 1, 10, 20, 20,"7:seller_100:10:10"),
                                    (100, 1, 10, 20, 20,"0:seller_100:9:10"),
                                    (100, 1, 10, 20, 20,"0:seller_100:12:11"),
@@ -153,13 +258,15 @@ def main():
     passed = sum(c["status"] == "PASS" for c in checks)
     failed = sum(c["status"] == "FAIL" for c in checks)
     result = {"network":"OFFLINE_SYNTHETIC","toolchain":versions,
+              "platform":{"system":platform.system(),"architecture":platform.machine()},
+              "source_sha256":fingerprints,
               "pass":passed,"fail":failed,"checks":checks,"regtest":"NOT_TESTED",
-              "rust_signatures":"NOT_IMPLEMENTED","funds_moved":False}
+              "rust_signatures":"SYNTHETIC_TRANSCRIPT_VERIFIED" if failed == 0 else "NOT_CERTIFIED","funds_moved":False}
     (report_dir / "summary.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
     (report_dir / "report.md").write_text(
         f"# Rust parity candidate\n\nPASS {passed} · FAIL {failed}\n\n"
-        "Offline only. Rust does not independently verify signatures, scripts, on-chain settlement or Lightning.\n"
-        "Existing Python reference signs/verifies synthetic jury transcripts.\n"
+        "Offline only. Rust independently verifies synthetic jury event signatures and context; no scripts, on-chain settlement or Lightning.\n"
+        "Existing Python reference generates and independently verifies synthetic jury transcripts.\n"
         + "\n".join(f"- {c['status']} {c['case']}" for c in checks)+"\n", encoding="utf-8")
     print(f"PASS {passed} | FAIL {failed}\nReport: {report_dir.relative_to(ROOT)}", flush=True)
     return int(failed != 0)

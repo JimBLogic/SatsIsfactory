@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 use std::fmt;
+pub mod signed;
 
 pub const MAX_MONEY: u64 = 21_000_000 * 100_000_000;
 pub const LARGE_TRADE: u64 = 100_000_000;

@@ -1,4 +1,6 @@
-# Rust migration · Phase 1 (shadow policy core)
+# Rust migration · Phase 1 (historical shadow policy baseline)
+
+The current incremental phase is documented in [Rust phase 2](rust-phase2.md). The following describes the earlier published baseline, not the new verifier.
 
 **Experimental, offline / Regtest only. Never use real funds.**
 This is an experimental additive module released alongside the existing Python lab, not a rewrite or production certification. The `rust-core` branch preserves development history.

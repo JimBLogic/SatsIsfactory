@@ -10,6 +10,18 @@ Runtime dependencies, obtained separately:
 - qrcode 8.2: [BSD-style license](https://github.com/lincolnloop/python-qrcode/tree/v8.2).
 - colorama 0.4.6 (Windows only): [BSD-style license](https://github.com/tartley/colorama/tree/0.4.6).
 
+Rust phase 2 uses separately fetched, checksum-locked Cargo dependencies:
+- [rust-bitcoin 0.32.103](https://crates.io/crates/bitcoin/0.32.103), CC0-1.0; its
+  secp256k1 bindings and native library retain their own upstream licenses.
+- [serde_json 1.0.157](https://crates.io/crates/serde_json/1.0.157), MIT OR Apache-2.0.
+- The public 32-byte-message BIP340 verification vector subset is derived from
+  [bitcoin/bips/bip-0340/test-vectors.csv](https://github.com/bitcoin/bips/blob/master/bip-0340/test-vectors.csv);
+  BIP340 credits Pieter Wuille, Jonas Nick and Tim Ruffing, and offers its code
+  under BSD-2-Clause OR MIT OR CC0-1.0. We use the public vectors under CC0-1.0,
+  excluding all secret keys and auxiliary randomness.
+- Other synthetic transcript fixtures were generated locally for this laboratory;
+  they contain no private keys, real funds, personal data or public relay content.
+
 References are not vendored, bundled, or execution dependencies: Polar (MIT),
 [Nostr NIPs](https://github.com/nostr-protocol/nips) (repository README states
 public domain), DLC specifications (CC-BY-4.0), RoboSats (AGPL-3.0).

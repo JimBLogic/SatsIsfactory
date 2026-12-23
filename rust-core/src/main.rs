@@ -3,6 +3,7 @@
 
 use satsisfactory_core::{EscrowTerms, Outcome, Panel, Sats, Shares, Tally};
 use std::error::Error;
+use std::io::Read;
 use std::str::FromStr;
 
 fn read<T: FromStr>(s: &str) -> Result<T, Box<dyn Error>>
@@ -31,6 +32,13 @@ fn name(o: Outcome) -> &'static str {
 }
 fn run(a: &[String]) -> Result<(), Box<dyn Error>> {
     match a {
+        [cmd] if cmd == "verify-synthetic-report" => {
+            use satsisfactory_core::signed::{MAX_REPORT_BYTES, verify_synthetic_report};
+            let mut input = String::new();
+            std::io::stdin().take((MAX_REPORT_BYTES + 1) as u64).read_to_string(&mut input)?;
+            let result = verify_synthetic_report(&input)?;
+            println!("{}", serde_json::to_string(&result)?);
+        }
         [cmd, amount] if cmd == "policy" => {
             let p = Panel::for_amount(sats(amount)?)?;
             println!("{}\t{}\t{}", p.quorum(), p.size(), p.reserves());
@@ -61,7 +69,7 @@ fn run(a: &[String]) -> Result<(), Box<dyn Error>> {
             println!("{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}", r.verdict.map_or("none", name),
                 r.counts[0], r.counts[1], r.counts[2], r.completed, r.equivocated, r.missing, r.compensation.get());
         }
-        _ => return Err("usage: policy AMOUNT | shares AMOUNT OUTCOME | escrow AMOUNT FEE SIZE DELAY | fee AMOUNT NUM DEN | tally-fixture AMOUNT PAY OPEN DEADLINE NOW [SLOT:OUTCOME:SIGNED:OBSERVED ...]".into()),
+        _ => return Err("usage: verify-synthetic-report (canonical JSON on stdin) | policy AMOUNT | shares AMOUNT OUTCOME | escrow AMOUNT FEE SIZE DELAY | fee AMOUNT NUM DEN | tally-fixture AMOUNT PAY OPEN DEADLINE NOW [SLOT:OUTCOME:SIGNED:OBSERVED ...]".into()),
     }
     Ok(())
 }
