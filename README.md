@@ -15,6 +15,10 @@ Open research laboratory for Bitcoin Core, Lightning and signed Nostr-style cont
 - Modelled opt-in Lightning remuneration for jurors, independent of the vote.
 - Minimized evidence dossiers and a deterministic analytical economic matrix (216 synthetic scenarios).
 
+## Rust policy core — experimental
+
+The phase-1 Rust core is included alongside the Python reference as an offline parity experiment. It does not sign, move funds, or replace Bitcoin Core/LND. [Migration scope, tests and Windows launcher](docs/rust-migration.md).
+
 ## Reproduce the lab
 
 From the repository root on Windows with Python 3.12:
