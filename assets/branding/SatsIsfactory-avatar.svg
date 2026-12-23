@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">SatsIsfactory emblem</title>
+  <desc id="desc">An orange angular shield containing a geometric interlocking check mark, on deep charcoal.</desc>
+  <rect width="1024" height="1024" fill="#15191E"/>
+  <circle cx="512" cy="512" r="418" fill="none" stroke="#262C32" stroke-width="2"/>
+  <path d="M512 180 779 282 779 499C779 659 673 765 512 844 351 765 245 659 245 499L245 282Z"
+    fill="#F7931A"/>
+  <path d="M512 234 726 316 726 497C726 624 646 716 512 787 378 716 298 624 298 497L298 316Z"
+    fill="#15191E"/>
+  <!-- One continuous stroke: from the lower left into a clearly visible verification check. -->
+  <path d="M376 495 469 588 647 410" fill="none" stroke="#F7931A" stroke-width="65" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Two parallel links complete the distinctive satoshi-inspired mark. -->
+  <path d="M542 354H614" stroke="#F7931A" stroke-width="33" stroke-linecap="round"/>
+  <path d="M585 650H512" stroke="#F7931A" stroke-width="33" stroke-linecap="round"/>
+</svg>

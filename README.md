@@ -1,5 +1,7 @@
 # SatsIsfactory — Bitcoin-native commercial agreement research
 
+![SatsIsfactory research banner](assets/branding/SatsIsfactory-banner.png)
+
 **Fair trade. Verified in sats.**  
 Open research laboratory for Bitcoin Core, Lightning and signed Nostr-style contracts, with competitive coordination and independently chosen arbitration.
 
