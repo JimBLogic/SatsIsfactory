@@ -12,6 +12,7 @@ from functools import lru_cache
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -178,24 +179,84 @@ def run_case(parent, size, amount, scenario, mode):
         raise
 
 
-def ready_for_regtest(with_rewards):
+def lab_error_detail(exc):
+    """Useful local diagnostic without copying raw credentials, tx IDs or invoices."""
+    value = str(exc)
+    value = re.sub(r"(?i)(rpcpassword|rpcpass|macaroon|authorization|token|password|secret|private_key)(?:[=:]\s*|\s+)[^\s,;]+", r"\1=<redacted>", value)
+    value = re.sub(r"(?i)\b(?:lnbcrt|lnbc|lntb|nsec1)[a-z0-9]+", "<redacted-invoice-or-key>", value)
+    value = re.sub(r"(?i)\b[a-f0-9]{32,}\b", "<redacted-hex>", value)
+    value = " ".join(value.split())
+    return value[:400]
+
+
+def ready_for_regtest(mark_stage):
+    mark_stage("docker_start")
     lab.up()
+    mark_stage("docker_network_check")
     lab.preflight()
     lab.verify_runtime_network()
+    mark_stage("bitcoin_chain_check")
     lab.chain_info()
     lab.miner_wallet()
     blocks = lab.chain_info()["blocks"]
     if blocks < 105:
+        mark_stage("bitcoin_maturity")
         lab.mine(105 - blocks)
-    if with_rewards:
-        lab.setup()
+
+
+def doctor():
+    """Read-only; never starts services, opens wallets/channels or pays invoices."""
+    result = {"network": "UNKNOWN", "status": "IN_PROGRESS", "nodes": {}}
+    stage = "docker_config"
+    try:
+        lab.preflight()
+        stage = "docker_network"
+        net = lab.verify_runtime_network()
+        result["internal_network"] = net.get("Internal") is True
+        stage = "bitcoin_chain"
+        chain = lab.chain_info()
+        result.update(network=chain["chain"], blocks=chain["blocks"])
+        for node in lab.NODES:
+            stage = "lnd_info_" + node
+            info = lab.node_info(node)
+            channels = lab.channels(node)
+            result["nodes"][node] = {
+                "version": info.get("version"), "synced": info.get("synced_to_chain"),
+                "channels": len(channels), "active_channels": sum(bool(c.get("active")) for c in channels),
+                "outbound_sats": sum(int(c.get("local_balance", 0)) for c in channels if c.get("active")),
+            }
+        stage = "lnd_topology"
+        keys = lab.topology()
+        result["expected_channels_active"] = (
+            lab.active("buyer",keys["router"]) and lab.active("router",keys["seller"]))
+        if result["expected_channels_active"]:
+            stage = "lnd_route_probe"
+            try:
+                result["route_available"] = bool(lab.lnj("buyer","queryroutes",keys["seller"],lab.AMOUNT).get("routes"))
+            except lab.LabError as exc:
+                result["route_available"] = False
+                result["route_detail"] = lab_error_detail(exc)
+        else:
+            result["route_available"] = False
+        result["status"] = "PASS" if result["route_available"] and all(n["synced"] for n in result["nodes"].values()) else "DEGRADED"
+    except Exception as exc:
+        result.update(status="FAIL", stage=stage, error_class=type(exc).__name__)
+        if isinstance(exc, lab.LabError):
+            result["failure_reason"] = lab_error_detail(exc)
+    print(json.dumps(result, indent=2))
+    return int(result["status"] != "PASS")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--doctor", action="store_true", help="read-only local Docker/Bitcoin/LND diagnostic; no mutations")
     parser.add_argument("--regtest", action="store_true", help="explicit local Docker Regtest chain changes")
     parser.add_argument("--rewards", action="store_true", help="one real Regtest LND reward group after the first confirmed 5/7 seller outcome")
     args = parser.parse_args()
+    if args.doctor:
+        if args.regtest or args.rewards:
+            parser.error("--doctor cannot be combined with a mutating run")
+        return doctor()
     if args.rewards and not args.regtest:
         parser.error("--rewards requires --regtest")
     if not BINARY.is_file():
@@ -211,7 +272,7 @@ def main():
     paths += [ROOT / "compose.yaml", ROOT / "Run-SatsIsfactory-Rust-Regtest.cmd", CRATE / "Cargo.toml", CRATE / "Cargo.lock", *sorted((CRATE / "src").glob("*.rs"))]
     fingerprints = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths if p.is_file()}
     summary = {"source_sha256": fingerprints, "network": "OFFLINE_SYNTHETIC", "status": "IN_PROGRESS", "regtest": "NOT_TESTED",
-               "lightning": "NOT_TESTED", "rust_binary_sha256": hashlib.sha256(BINARY.read_bytes()).hexdigest(),
+               "lightning": "NOT_TESTED", "stage": "offline_gate", "rust_binary_sha256": hashlib.sha256(BINARY.read_bytes()).hexdigest(),
                "real_funds": False, "cases": cases}
     def save():
         mempool_checks = [v for c in cases for v in c.get("core_checks", {}).values() if isinstance(v, dict)]
@@ -227,14 +288,20 @@ def main():
         (out / "report.md").write_text(
             "# Rust Regtest fixture\n\n"
             f"Status: {summary['status']} | Regtest: {summary['regtest']} | Lightning: {summary['lightning']}\n"
+            f"Stage: {summary['stage']} | {summary.get('error_class', '')} {summary.get('failure_reason', '')}\n\n"
             "Rust builds witness scripts, transactions, BIP143 digests, signatures and witnesses. Python remains the fixture generator/reference and RPC driver. No real funds.\n\n"
             + "\n".join(f"- {k}: {v}" for k,v in summary["counts"].items())+"\n\n"
             + "\n".join(f"- {c['name']}: {c['status']}" for c in cases)+"\n", encoding="utf-8")
+    def mark_stage(stage):
+        summary["stage"] = stage
+        print(f"Stage: {stage}", flush=True)
+        save()
     save()
     # Protect against accidentally running two copies in this checkout. On
     # uncertain failure retain the directory; the user must inspect the run.
     lock = ROOT / "results" / ".rust-regtest-running"
     owns_lock = False
+    settlement_attempted = False
     try:
         if args.regtest:
             lock.mkdir(exist_ok=False)
@@ -247,12 +314,14 @@ def main():
             save()
         if args.regtest:
             print("Starting the isolated Bitcoin Core and LND containers...", flush=True)
-            ready_for_regtest(args.rewards)
+            ready_for_regtest(mark_stage)
             summary["network"] = "regtest"
             summary["regtest"] = "IN_PROGRESS"
             save()
             reward_source = None
             for size, amount, scenario in CASES:
+                mark_stage(f"bitcoin_settlement_{size}_{scenario}")
+                settlement_attempted = True
                 path, report = run_case(out, size, amount, scenario, "regtest")
                 cases.append({"name": path.parent.name, "status": report["status"],
                               "funding_txid": report["funding_txid"], "payout_txid": report["payout_txid"],
@@ -262,7 +331,12 @@ def main():
                 if size == 7 and scenario == "seller-win":
                     reward_source = report
             summary["regtest"] = "PASS"
+            mark_stage("bitcoin_settlements_complete")
             if args.rewards:
+                summary["lightning"] = "IN_PROGRESS"
+                mark_stage("lightning_setup")
+                lab.setup()
+                mark_stage("lightning_reward_validation")
                 escrow.check(reward_source is not None, "no confirmed eligible reward source")
                 # The existing LND path independently re-verifies the same actual
                 # payout, key binding, invoice hashes and confirmed two-hop payments.
@@ -274,28 +348,32 @@ def main():
                 rr = {"schema":"cypherlab-rewards-v2","mode":"regtest","status":"NOT_TESTED","plan":plan,
                       "synthetic_only":True,"production_ready":False}
                 rewards.write_report(reward_out, rr)
-                summary["lightning"] = "IN_PROGRESS"
-                save()
+                mark_stage("lightning_reward_payment")
                 rewards.pay_regtest(reward_source, plan, reward_out, rr)
                 escrow.check(rr["status"] == "PASS_REGTEST_FIXTURE_PAYMENTS", "reward run unconfirmed")
                 summary["lightning"] = "PASS"
                 cases.append({"name":"rewards","status":rr["status"],"payment_count":len(rr["payments"])})
         summary["status"] = "PASS"
+        summary["stage"] = "complete"
     except Exception as exc:
         summary["status"] = "STOP_NO_RETRY"
         summary["error_class"] = type(exc).__name__
-        if isinstance(exc, rewards.RewardError):
-            summary["failure_reason"] = str(exc)[:200]
+        if isinstance(exc, (lab.LabError, rewards.RewardError, escrow.EscrowError)):
+            summary["failure_reason"] = lab_error_detail(exc)
         elif isinstance(exc, FileExistsError) and args.regtest and not owns_lock:
             summary["failure_reason"] = "Existing run lock. Inspect the prior report before removing it."
         if summary["regtest"] == "IN_PROGRESS":
             summary["regtest"] = "FAILED_OR_UNCERTAIN"
         if summary["lightning"] == "IN_PROGRESS":
             summary["lightning"] = "FAILED_OR_UNCERTAIN"
-        print(f"STOP: {type(exc).__name__}. Inspect the individual case report; never auto-retry.", file=sys.stderr)
+        print(f"STOP at {summary['stage']}: {type(exc).__name__}: {summary.get('failure_reason', 'inspect report')}. Never auto-retry settlements.", file=sys.stderr)
     finally:
-        if owns_lock and summary["status"] == "PASS":
+        # Before the first escrow case (and hence any settlement or reward),
+        # failure can safely release this launcher's own lock; no funds moved.
+        # After any attempted settlement, keep a failed-run lock for review.
+        if owns_lock and (summary["status"] == "PASS" or not settlement_attempted):
             lock.rmdir()
+        summary["lock_retained"] = owns_lock and lock.exists()
         save()
         print(f"Report: {out.relative_to(ROOT)}", flush=True)
     return int(summary["status"] != "PASS")

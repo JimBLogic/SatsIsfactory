@@ -217,6 +217,33 @@ def active(node, peer):
                for c in channels(node))
 
 
+def peer_connected(node, peer):
+    return any(p.get("pub_key") == peer for p in lnj(node, "listpeers").get("peers", []))
+
+
+def reconnect_existing(sender, receiver, keys):
+    """Reconnect only the known local topology by Compose DNS after restart.
+    No new channels, remote endpoints, forced close, or automatic payment.
+    """
+    if (sender, receiver) not in (("buyer", "router"), ("router", "seller")):
+        raise LabError("Unexpected peer pair")
+    peer = keys[receiver]
+    if not re.fullmatch(r"0[23][a-f0-9]{64}", peer):
+        raise LabError("Invalid local LND identity")
+    if active(sender, peer) or peer_connected(sender, peer):
+        return
+    try:
+        # Docker may assign a different container IP after restart. Resolve
+        # the same trusted local service name, never a cached or public IP.
+        ln(sender, "connect", "--perm", "--timeout=15s", f"{peer}@{receiver}:9735")
+    except LabError:
+        # A concurrent LND reconnect can race the RPC; accept only if observed.
+        if not peer_connected(sender, peer):
+            raise
+    wait_for(f"{sender} -> {receiver} peer", lambda: peer_connected(sender, peer), timeout=30)
+    print(f"Reconnected existing {sender} -> {receiver} peer.", flush=True)
+
+
 def topology():
     keys = {n: node_info(n)["identity_pubkey"] for n in NODES}
     # Refuse alternate routes in the baseline experiment.
@@ -249,6 +276,21 @@ def setup():
         wait_for(f"{node} chain sync", lambda n=node: node_info(n).get("synced_to_chain"))
     keys = topology()
     pairs = [("buyer", "router"), ("router", "seller")]
+    # Existing funded channels persist across Docker stop/start, but their
+    # peer links may be inactive. Reconnect before any funding or mining.
+    all_linked = all(linked(sender, keys[receiver]) for sender, receiver in pairs)
+    for sender, receiver in pairs:
+        peer = keys[receiver]
+        if linked(sender, peer) or pending(sender, peer):
+            reconnect_existing(sender, receiver, keys)
+    if all_linked:
+        for sender, receiver in pairs:
+            wait_for(f"{sender} -> {receiver} active existing channel",
+                     lambda s=sender, r=receiver: active(s, keys[r]))
+        topology()
+        wait_for("two-hop route", lambda: lnj("buyer", "queryroutes", keys["seller"], AMOUNT).get("routes"))
+        print("LN-01 existing channels restored. No new funding or payment.", flush=True)
+        return
     for sender, receiver in pairs:
         peer = keys[receiver]
         if linked(sender, peer) or pending(sender, peer):
