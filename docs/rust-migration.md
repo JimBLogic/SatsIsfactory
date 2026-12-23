@@ -1,7 +1,7 @@
 # Rust migration · Phase 1 (shadow policy core)
 
 **Experimental, offline / Regtest only. Never use real funds.**
-This is a candidate on a separate branch, not a rewrite or production certification.
+This is an experimental additive module released alongside the existing Python lab, not a rewrite or production certification. The `rust-core` branch preserves development history.
 The Python reference, Bitcoin Core and LND remain the operational research baseline.
 
 ## Scope of the first increment
@@ -36,7 +36,7 @@ Install the official stable toolchain from [rustup.rs](https://rustup.rs/)
 (once, no paid services); pinned to Rust 1.100.1 in the crate.
 Python 3.12 and the existing pinned dependencies remain required.
 
-From this branch in PowerShell:
+From the repository root in PowerShell:
 
 ~~~powershell
 .\Run-SatsIsfactory-Rust.cmd
@@ -73,6 +73,10 @@ The Windows launcher is provided but not executed in the Linux validation.
   Regtest tests were not run in this increment. The historical Windows
   Regtest run remains evidence of the original implementation, not Rust.
 
+### Promotion check (same day)
+
+Before promoting this additive module, all 11 candidate files (including documentation) matched the already tested commit `36746abaa6cd6dfbb9d826de07a76e52ce6775c4` byte-for-byte; the only intervening branch changes were branding assets. The existing Python source, tests and Compose configuration were unchanged. A fresh Rust toolchain download timed out, so the 1,540 + 295 PASS figures are the earlier observed execution on the identical code, not a second run. Only documentation changed after this comparison. Rust is still not wired into real settlement, signatures, or payments. No CI or deployment was triggered.
+
 ## Next stages and release gates
 
 1. Port the signed canonical contract and event verification using pinned,
@@ -88,8 +92,8 @@ The Windows launcher is provided but not executed in the Linux validation.
    witnesses, non-quorum and evidence linkage. No new mainnet capability.
 4. Compare the complete prior Regtest suite before promoting a new default.
    Preserve existing results and keep rollback to the Python reference.
-   No merges based solely on matching pure dollar-free arithmetic or offline
-   fixture results. Independent security review before considering anything
+   Do not replace the default settlement or signature paths based solely on
+   matching pure arithmetic or offline fixture results. Independent security review before considering anything
    beyond research; no production readiness claimed.
 
 See [validation](v2-validation.md) and [threat model](v2-review.md).
