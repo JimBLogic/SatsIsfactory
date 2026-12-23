@@ -1,5 +1,7 @@
 # Rust migration · Phase 2 (signed synthetic transcript verifier)
 
+For the subsequent Rust-backed transaction implementation and real local Regtest evidence see [Phase 3](rust-phase3.md).
+
 **Experimental, offline only. Never use real funds.** Rust is now the chosen
 implementation language for the application; there will be no parallel C++
 application. Bitcoin Core and LND remain the independent protocol implementations.

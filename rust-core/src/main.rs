@@ -32,6 +32,19 @@ fn name(o: Outcome) -> &'static str {
 }
 fn run(a: &[String]) -> Result<(), Box<dyn Error>> {
     match a {
+        [cmd] if cmd == "regtest-fixture" => {
+            use satsisfactory_core::settlement::{MAX_REQUEST_BYTES, execute};
+            let mut input = String::new();
+            std::io::stdin().take((MAX_REQUEST_BYTES + 1) as u64).read_to_string(&mut input)?;
+            let result = execute(&input)?;
+            println!("{}", serde_json::to_string(&result)?);
+        }
+        [cmd] if cmd == "verify-synthetic-links" => {
+            use satsisfactory_core::signed::{MAX_REPORT_BYTES, verify_synthetic_links};
+            let mut input = String::new();
+            std::io::stdin().take((MAX_REPORT_BYTES + 1) as u64).read_to_string(&mut input)?;
+            println!("{}", serde_json::to_string(&verify_synthetic_links(&input)?)?);
+        }
         [cmd] if cmd == "verify-synthetic-report" => {
             use satsisfactory_core::signed::{MAX_REPORT_BYTES, verify_synthetic_report};
             let mut input = String::new();
@@ -69,7 +82,7 @@ fn run(a: &[String]) -> Result<(), Box<dyn Error>> {
             println!("{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}", r.verdict.map_or("none", name),
                 r.counts[0], r.counts[1], r.counts[2], r.completed, r.equivocated, r.missing, r.compensation.get());
         }
-        _ => return Err("usage: verify-synthetic-report (canonical JSON on stdin) | policy AMOUNT | shares AMOUNT OUTCOME | escrow AMOUNT FEE SIZE DELAY | fee AMOUNT NUM DEN | tally-fixture AMOUNT PAY OPEN DEADLINE NOW [SLOT:OUTCOME:SIGNED:OBSERVED ...]".into()),
+        _ => return Err("usage: regtest-fixture (canonical synthetic JSON on stdin) | verify-synthetic-report (canonical JSON on stdin) | policy AMOUNT | shares AMOUNT OUTCOME | escrow AMOUNT FEE SIZE DELAY | fee AMOUNT NUM DEN | tally-fixture AMOUNT PAY OPEN DEADLINE NOW [SLOT:OUTCOME:SIGNED:OBSERVED ...]".into()),
     }
     Ok(())
 }

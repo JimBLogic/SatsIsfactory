@@ -1,11 +1,11 @@
 [package]
 name = "satsisfactory-core"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT"
 publish = false
-description = "Offline research: exact monetary policy and verified synthetic jury transcripts"
+description = "Regtest research: signed jury and transaction fixtures"
 
 [profile.release]
 overflow-checks = true

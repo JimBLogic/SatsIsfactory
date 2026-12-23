@@ -391,3 +391,79 @@ pub fn verify_synthetic_report(input: &str) -> Result<Value> {
     ensure(r["result"] == result, "result mismatch")?;
     Ok(result)
 }
+
+/// Verify synthetic Nostr↔settlement dual-key proofs independently before
+/// the fixed jury keys are put into the escrow witness script.
+pub fn verify_synthetic_links(input: &str) -> Result<Value> {
+    use bitcoin::secp256k1::{PublicKey, ecdsa::Signature as EcdsaSignature};
+    ensure(input.len() <= MAX_REPORT_BYTES, "link report limit")?;
+    let envelope: Value = serde_json::from_str(input).map_err(|_| "invalid JSON")?;
+    ensure(canonical(&envelope)? == input, "noncanonical JSON")?;
+    shape(&envelope, &["report", "links"])?;
+    let report = &envelope["report"];
+    let result = verify_synthetic_report(&canonical(report)?)?;
+    let policy = &report["policy"];
+    let panel = &report["panel"];
+    let selected = array(&panel["selected"], 10)?;
+    let links = array(&envelope["links"], 10)?;
+    ensure(links.len() == selected.len(), "incomplete key links")?;
+    let policy_hash = hash(policy)?;
+    let panel_hash = hash(panel)?;
+    let order = hex(&policy["order"], 64)?;
+    let at = number(&policy["ready_deadline"])?;
+    let mut keys = BTreeSet::new();
+    let mut chain_keys = Vec::new();
+    for (link, juror) in links.iter().zip(selected) {
+        shape(link, &["event", "onchain_pub", "ecdsa_sig_hex"])?;
+        let signer = key(juror)?;
+        let chain = hex(&link["onchain_pub"], 66)?;
+        ensure(
+            chain.starts_with("02") || chain.starts_with("03"),
+            "compressed chain key",
+        )?;
+        let chain_pub = chain
+            .parse::<PublicKey>()
+            .map_err(|_| "invalid chain key")?;
+        let xonly = chain_pub.x_only_public_key().0.to_string();
+        ensure(
+            !selected.iter().any(|k| k == &xonly) && keys.insert(xonly),
+            "duplicate or reused communication key",
+        )?;
+        let e = &link["event"];
+        verify_event(
+            e,
+            signer,
+            order,
+            "KEY_LINK",
+            &json!({"policy_hash":policy_hash,"panel_hash":panel_hash,"onchain_pub":chain}),
+            (at, at),
+        )?;
+        let sig_hex = string(&link["ecdsa_sig_hex"])?;
+        ensure(
+            (16..=144).contains(&sig_hex.len())
+                && sig_hex.len() % 2 == 0
+                && sig_hex
+                    .bytes()
+                    .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)),
+            "ECDSA proof encoding",
+        )?;
+        let sig = sig_hex
+            .parse::<EcdsaSignature>()
+            .map_err(|_| "invalid ECDSA DER")?;
+        let mut normalized = sig;
+        normalized.normalize_s();
+        ensure(normalized == sig, "high-S proof")?;
+        let hash = hex(&e["id"], 64)?
+            .parse::<sha256::Hash>()
+            .map_err(|_| "event id")?;
+        Secp256k1::verification_only()
+            .verify_ecdsa(
+                &Message::from_digest(hash.to_byte_array()),
+                &sig,
+                &chain_pub,
+            )
+            .map_err(|_| "ECDSA proof mismatch")?;
+        chain_keys.push(chain);
+    }
+    Ok(json!({"chain_keys":chain_keys,"result":result}))
+}

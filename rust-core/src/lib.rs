@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 use std::fmt;
+pub mod settlement;
 pub mod signed;
 
 pub const MAX_MONEY: u64 = 21_000_000 * 100_000_000;
