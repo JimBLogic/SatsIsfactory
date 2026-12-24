@@ -1,148 +1,154 @@
-# SatsIsfactory — Bitcoin-native commercial agreement research
+# SatsIsfactory
 
-![SatsIsfactory research banner](assets/branding/SatsIsfactory-banner.png)
+**Bitcoin-native commercial agreement research.** An MIT-licensed laboratory
+exploring how two strangers can agree a price in satoshis, retain control of the
+principal and resolve disputes without depending on a single intermediary.
 
-**Fair trade. Verified in sats.**  
-Open research laboratory for Bitcoin Core, Lightning and signed Nostr-style contracts, with competitive coordination and independently chosen arbitration.
+> [!WARNING]
+> **Experimental software. Bitcoin Regtest only.** Synthetic identities, evidence
+> and funds. This is not a wallet, exchange, production escrow or financial service.
 
-> ⚠️ Experimental software. Bitcoin Regtest only. Synthetic identities and funds. Not an exchange, wallet, production escrow or financial service. No real money. No claim of production security.
+[![SatsIsfactory research presentation – click to open the 14-slide overview](docs/presentation/SatsIsfactory-research-cover.png)](docs/presentation/SatsIsfactory-research-M14-preview.pdf)
 
-## Research history and verification status
+**[Open the presentation (PDF)](docs/presentation/SatsIsfactory-research-M14-preview.pdf)** ·
+**[Download the editable PowerPoint](docs/presentation/SatsIsfactory-research-M14.pptx)** ·
+**[Follow the research history](docs/history/README.md)**
 
-[Chronological milestone index](docs/history/README.md) tracks each published
-increment, what changed, actual versus modeled results, failures, fixes and
-the next verification gates. [23 December](docs/history/2026-12-23.md) ·
-[24 December](docs/history/2026-12-24.md). This is an evidence index, not a
-claim that every milestone is one integrated end-to-end result.
+## Start here
 
-## Follow the sats: what we actually tested
+| I want to… | Go to |
+|---|---|
+| Understand the idea and its limits | [Research brief](docs/research-brief.md) · [Presentation](docs/presentation/README.md) |
+| See the actual experiments | [Verified settlement and reward walkthrough](docs/visual-walkthrough.md) · [Historical stress tests](docs/visual-walkthrough-legacy.md) |
+| Follow each milestone, fix and next gate | [Chronological M00–M14 evidence history](docs/history/README.md) |
+| Reproduce the laboratory | [Cross-platform verification queue](docs/verification-queue.md) · [Local lab guide](docs/v2-lab-guide.md) |
+| Help improve the research | [Contributing](CONTRIBUTING.md) · [Current frontier](docs/history/README.md#current-frontier) · [Security scope](SECURITY.md) |
 
-Four actual Regtest experiments followed **50 million and 100 million sats**
-through signed synthetic juror votes, confirmed Bitcoin escrow settlement, and
-separate Lightning remuneration capped at 0.1% of the principal.
+## The research question
 
-![50 million test sats, 5-of-7 verdict, 49,994 sats paid to seven distinct Lightning nodes under the 0.1% budget](assets/diagrams/budget-50m-seller-win.svg)
+Can strangers trade in sats with a credible, inexpensive path for disputes?
 
-**[See all four visual experiments, including the 1 BTC 7-of-10 panel](docs/visual-walkthrough.md).**
-Compare the full budget with the amount actually paid, and the two no-quorum
-recoveries. [Five fee-rate scenarios](docs/percentage-rewards.md) ·
-[Historical stress-test walkthrough](docs/visual-walkthrough-legacy.md) ·
-[Diagram sources](assets/diagrams/README.md).
+- **Bitcoin Core**: P2WSH principal escrow and pre-agreed recovery, with
+  experimental 5/7 and 7/10 jury thresholds.
+- **Lightning**: bounded remuneration for eligible reviewers and independently
+  checked local payment receipts.
+- **Nostr-style signed events**: case, roster, evidence-reference and ballot
+  commitments. Signature validity is not proof of human identity, evidence
+  truth or Bitcoin spend authority.
+- **Economics and governance**: explicitly modeled costs, selection,
+  availability, finite balances, meaningful review, privacy and appeal.
+  No separate token; no real-world fraud-rate claims.
 
-## What this explores
+[Architecture and assumptions](docs/arbitration-research.md) ·
+[Exact economic model](docs/economics-v2.md) · [Privacy design](docs/privacy-v2.md).
 
-- Agreements priced in satoshis, with two participants retaining control.
-- On-chain P2WSH escrow with cooperative settlement, jointly preauthorised 5-of-7 / 7-of-10 jury outcomes and timelocked recovery.
-- Local BIP340-signed participant and operator events, linked to ECDSA witness keys.
-- Modelled opt-in Lightning remuneration for jurors, independent of the vote.
-- Minimized evidence dossiers and a deterministic analytical economic matrix (216 synthetic scenarios).
+## Current evidence and limitations
 
-## Rust policy core — experimental
+Snapshot through **24 December 2026, M14**. These are distinct experiments;
+do not add counts or combine them into a single claimed end-to-end result.
 
-The Rust 0.4 core verifies signed synthetic jury reports and dual-key binding, builds P2WSH scripts and BIP143 transaction signatures, and serializes the final spend. Bitcoin Core independently validates and confirms the Regtest transactions. Rust now also includes a read-only local Core diagnostic, offline report consistency audit and combined synthetic Nostr + LND key proof verifier. Python remains the fixture generator, independent test reference and local mutating RPC driver. No real funds or production settlement authority. [Phase 4: local diagnostics and report verification](docs/rust-phase4.md) · [Phase 3: actual Regtest reproduction](docs/rust-phase3.md) · [Phase 2](docs/rust-phase2.md) · [Phase 1](docs/rust-migration.md).
+| Verified layer | What the evidence supports |
+|---|---|
+| Actual Core escrow | Nine Rust-built confirmed Regtest settlements, 45 invalid candidates rejected and 41 valid alternatives accepted; Windows 11 Phase 3 reproduced after reconnect fix. [Phase 3](docs/rust-phase3.md) |
+| Actual Lightning and linked historical cases | Distinct receiver nodes and real confirmed local payments. Four native 50m/100m principal cases with a 0.1% total jury budget and 27 eligible receivers, including two pre-agreed recovery cases. [Phase 5](docs/phase5-ladder.md) · [Percentage rewards](docs/percentage-rewards.md) |
+| Private coordination and scale | 200 local participant Nostr keys; native transport with 20 and 30 actors/channels, separately 500 mature distinct Core coinbases in one controlled wallet. [Private lab](docs/satsisquorum-lab.md) · [500 allocations](docs/satsisquorum-500.md) |
+| Offline incentive and lifecycle research | 250 lottery cases plus different finite-balance, policy, appeal and common-outage experiments. [Comparisons](docs/satsisquorum-policy-comparison.md) · [Review gates](docs/satsisquorum-review-gates.md) |
+| Latest integration boundary | Signed case and independent finite accounting agree on three exact reward fixtures. A fresh two-actor Lightning transport run passed separately. [M14](docs/satsisquorum-case-integration.md) |
 
-## Reproduce the Rust-backed Regtest lab
+**Not yet demonstrated:** one actual settlement using the newest signed case
+and closed review policy, 500 simultaneous actual LND nodes/channels,
+independent human jurors, authentic physical evidence, real economic
+viability or mainnet security. New Windows/Docker execution remains pending
+where marked. [Next verification gate](docs/history/README.md#current-frontier).
 
-Start Docker Desktop (no containers need to be started manually), then from
-CMD in the repository root:
+## Reproduce the research
+
+Use a fresh private test directory, Rust toolchain as pinned in each crate
+and Python 3.12 for the historical orchestration scripts. No real wallet,
+seeds, funds or public network endpoints. Preserve original test journals.
+Do not rerun an uncertain payout.
+
+### 1. Offline first (Windows and Linux)
+
+On Windows, the established launchers are:
+
+```cmd
+Run-SatsIsfactory-Rust.cmd
+Run-SatsIsquorum.cmd
+```
+
+On Linux/WSL2, equivalent crate-level offline entry points are:
+
+```sh
+cargo test --manifest-path rust-core/Cargo.toml --locked --offline
+cargo test --manifest-path experiments/satsisquorum/Cargo.toml --locked --offline
+cargo run --manifest-path experiments/satsisquorum/Cargo.toml --locked --offline --quiet
+```
+
+A first-time toolchain and dependency preparation is required before offline
+execution. See [Rust setup and parity](docs/rust-phase2.md) and
+[local SatsIsquorum experiments](docs/satsisquorum-lab.md).
+For the newer policy, lifecycle, outage and settlement boundary fixtures,
+use the reproduction instructions linked in [the history](docs/history/README.md).
+
+### 2. Isolated Regtest (only after the offline gate)
+
+The historical Windows Docker entry point, with Docker Desktop already
+running:
 
 ```cmd
 Run-SatsIsfactory-Rust-Regtest.cmd --regtest --rewards
 ```
 
-This runs the offline gate, starts the existing isolated Regtest containers,
-checks nine escrow settlements, and optionally tests one seven-invoice LND
-reward group. Never real funds. See the [phase 3 guide](docs/rust-phase3.md).
+Follow [Phase 3](docs/rust-phase3.md), then the
+[chronological cross-platform verification queue](docs/verification-queue.md).
+For native Linux/WSL2 benchmark transport, follow the
+[checksum-pinned native harness](experiments/satsisquorum-native/README.md).
+The [native2 case](docs/satsisquorum-case-integration.md#3-fresh-actual-native-transport--verified)
+and earlier 20/30 profiles are transport tests, not the latest integrated
+commercial case. On Windows or Linux Docker, do not claim a profile is
+verified unless its actual run has been recorded.
 
-## Phase 5: linked escrow and beneficiary experiments
+### 3. Inspect and preserve evidence
 
-[Progressive verification ladder](docs/phase5-ladder.md) connects actual Rust-backed escrow, signed eligible jurors and distinct Lightning receiver nodes. Research only; verify one scenario at a time.
+Every run writes its own local result or offline report. Never commit raw
+wallets, secrets, payment preimages, invoices or private journals. Publish
+sanitized aggregates, exact version/commit, verification scripts and report
+hashes, and record a new dated entry using the [milestone template](docs/history/template.md).
+The [evidence index](docs/history/README.md) links to the original reports.
 
-[Detailed milestone diagram](assets/diagrams/phase5-ladder.svg).
+## Where the code lives
 
-## SatsIsquorum — 200 / 500 participant laboratory
+| Path | Purpose |
+|---|---|
+| [`rust-core/`](rust-core/) | Rust policy, signed reports, actual fixture transaction builder, read-only diagnosis |
+| [`scripts/`](scripts/) and [`tests/`](tests/) | Historic Python reference, local RPC/test orchestration and regression suite |
+| [`experiments/satsisquorum/`](experiments/satsisquorum/) and [wire](experiments/satsisquorum-wire/) | Private coordination, signed receipts/intents, offline economic and selection models |
+| [`experiments/`](experiments/) | Isolated native transport, Docker candidates, finite ledger, fairness, lifecycle, outage and accounting boundary |
+| [`docs/history/`](docs/history/) | Chronological record of hypotheses, checks, defects and pending work |
+| [`docs/evidence/`](docs/evidence/) | Sanitized machine-readable results; no raw private artifacts |
 
-Private local Nostr transport, receipt-to-evidence state transition, 24-hour
-logical jury model, actual 20- and 30-actor Lightning transport, and an isolated
-500-coinbase Regtest economy. [Coordination experiments](docs/satsisquorum-lab.md)
-· [500 mined allocations / peer model](docs/satsisquorum-500.md) ·
-[250-case lottery and stake analysis](docs/satsisquorum-lottery250.md) ·
-[Independent roundtable](docs/satsisquorum-roundtable.md) ·
-[Fairness, finite balances and 500-node scale decision](docs/satsisquorum-policy-comparison.md) ·
-[Review gates, signed receipts and outage comparison](docs/satsisquorum-review-gates.md) ·
-[Signed case and finite accounting integration boundary](docs/satsisquorum-case-integration.md) ·
-[Windows/Docker continuity and limits](docs/satsisquorum-lab.md#windows-11-reproduction-queue).
-No public accounts, artificial followers, live 500-node network or real funds.
+## Contribute
 
-## Percentage-based reward budget — four actual Regtest cases
+We welcome reproducible negative results and critical reviews, particularly:
 
-[50 million and 100 million sats research profiles](docs/percentage-rewards.md) use a maximum total budget of 0.1% rather than the historical fixed test rewards. The 1 BTC profile preserves the signed 7-of-10 rule. All four native Linux scenarios passed, including no-quorum recovery with unpaid absent seats. [See the measured costs and five fee-rate scenarios](docs/percentage-rewards.md).
+1. Link the latest signed case and explicit closed review snapshot to one new actual isolated Core escrow and independently verified LND rewards.
+2. Compare no-quorum, inconclusive, refund and appeal behavior without asserting a decision where evidence is insufficient.
+3. Reproduce the verified native milestones on Windows/Docker and keep platform-specific differences explicit.
+4. Evaluate the resource-bounded LDK alternative with independent keys/state, starting small before the 500-channel target.
+5. Study consented reviewer fairness, privacy and economic incentives independently of cryptographic validity.
 
-## Independent Lightning receiver experiment
+Open a scoped issue or PR with a hypothesis, exact steps, expected and observed
+output, platform/version, test scope and limitations. Preserve historical
+failures and existing reports. Use English documentation and code comments.
+See [contribution requirements](CONTRIBUTING.md),
+[security reporting](SECURITY.md), [upstream references](docs/upstreams.md)
+and [verification frontier](docs/history/README.md#current-frontier).
 
-Seven actual distinct receiver processes were verified in a separate native
-Regtest run; the new isolated Docker topology is available for local
-reproduction, not yet Windows-tested. It is not linked to a prior escrow.
-[Read the experiment and limits](docs/independent-jurors.md).
+## License and attribution
 
-## Reproduce the original Python lab
+[MIT](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md).
 
-From the repository root on Windows with Python 3.12:
-
-```powershell
-.\Run-CypherLab.cmd --include-synthetic-fixtures
-```
-
-With **local** Docker Desktop running (no real funds, no published RPC ports):
-
-```powershell
-.\Run-CypherLab.cmd --include-synthetic-fixtures --regtest --escrow-regtest --rewards-regtest
-```
-
-The runner only proceeds after its guards and offline checks. The first run may
-install pinned Python packages and pull the fixed Regtest test images.
-To stop without removing data, use Docker Desktop Stop or `scripts/lab.py stop`.
-Do not rerun an ambiguous payment. Each run produces a Markdown report and
-structured JSON under the ignored `results/` directory.
-
-The next lab increment adds separate local Python actor processes, with independent ephemeral keys, signed evidence review and deliberate no-shows/disputes. See [process-level actors](docs/actors-v3.md). They remain local, synthetic, and not independent humans or network nodes.
-
-[Complete lab guide](docs/v2-lab-guide.md) · [Threat model](docs/v2-review.md) · [Validation](docs/v2-validation.md)
-
-## Verified and unproven
-
-**24 December 2026:** Real local Core/LND Regtest tests on native Linux
-confirmed the nine-escrow + seven-reward flows through the new durable guard
-in both Rust-backed and reference paths, and an independent 9-LND topology
-paid seven distinct receiver nodes. The Phase 3 Windows Docker run had
-already passed on 23 December. Phase 4 Windows/Docker execution has not yet
-been verified. [Phase 4 evidence and limits](docs/rust-phase4.md).
-
-The first Windows Regtest experiment finished with **288 PASS**, zero
-failures, skips or untested cases in the selected suite. It included nine
-confirmed escrow payouts, five negative checks per escrow, and eight
-Lightning payments of 10,000 fictional sats. The seven juror reward invoices
-used one test receiving node. A separate offline run independently decoded 26
-candidates using official Bitcoin Core tools. The tests do not establish
-independent human jurors, real economic viability, authentic external evidence,
-or mainnet safety. Nostr-style synthetic signed transcripts are not a live
-federated relay service. Keys and actors are test fixtures and not commercial
-participants.
-
-## Design documentation
-
-Earlier research notes retain their original dates and status. CypherLab is the historical name of this laboratory; some reproducibility commands and protocol identifiers intentionally retain it.
-
-[Economics](docs/economics-v2.md) · [Gateway and portable state](docs/gateway-v2.md) ·
-[Jury](docs/jury-v2.md) · [Escrow](docs/escrow-v2.md) · [Privacy](docs/privacy-v2.md) ·
-[Run suite and reports](docs/run-suite-v2.md) · [Research references](docs/upstreams.md).
-
-The internal lab command, schema and Compose names retain their original
-`cypherlab` identifier for reproducibility. This is not a fork of the Bitcoin
-or Lightning protocols.
-
-## Contributions and license
-
-[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) ·
-[Third-party notices](THIRD_PARTY_NOTICES.md) · [MIT](LICENSE).
-Open research, skeptical review and verifiable negative results are welcome.
+CypherLab is the historical name. Some local schema, command and Compose
+identifiers intentionally retain it for reproducibility. This project uses
+existing Bitcoin and Lightning implementations and is not their protocol fork.
