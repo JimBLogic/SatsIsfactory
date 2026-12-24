@@ -108,3 +108,5 @@ Primary references: [Core v32.1 chain parameters](https://github.com/bitcoin/bit
 [coinbase maturity constant](https://github.com/bitcoin/bitcoin/blob/v32.1/src/consensus/consensus.h),
 [BOLT 2 channel opening and large-channel feature](https://github.com/lightning/bolts/blob/master/02-peer-protocol.md),
 [NIP-01 signed events](https://github.com/nostr-protocol/nips/blob/master/01.md).
+
+The [500-node resource gate and LDK staged plan](satsisquorum-policy-comparison.md#d-actual-500-participant-channel-target) keep the target explicit without claiming it was reached.

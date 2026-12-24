@@ -63,3 +63,5 @@ or use the experiment to justify punishing real CAPTCHA errors.
 Evidence: [250-case report](satsisquorum-lottery250.md) ·
 [case CSV](evidence/satsisquorum-lottery250-cases.csv) ·
 [private lab scope](satsisquorum-lab.md).
+
+See the [policy comparisons and scale preflight](satsisquorum-policy-comparison.md) for the next experiments.

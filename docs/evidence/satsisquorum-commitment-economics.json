@@ -1,0 +1,323 @@
+{
+  "mode": "OFFLINE_HYPOTHETICAL_COMMITMENT_ECONOMICS",
+  "row_count": 1152,
+  "reward": "floor(floor(principal_sats/1000)/primary_jury_size), separate from other fees",
+  "stake_policies_bps_of_individual_reward": [
+    0,
+    1000,
+    10000
+  ],
+  "maximum_hypothetical_forfeit": "reserved stake only; limited to proven missed commitment after grace and appeal",
+  "precommitment_policy": "no stake, free withdrawal and second opportunity, no penalty",
+  "workflow_definition": "pre-agreed, observable receipt of assigned case/dossier; completion of documented review steps and an authenticated/vetted submission in review window. These are requirements, not implemented cryptographic verification.",
+  "subjective_verdict_not_scored": true,
+  "assumptions": [
+    "Reward and penalty occurrence hypothetical; incomplete unproven work earns no reward but loses no stake.",
+    "Time cost is expected opportunity cost per committed attempt; excludes unmeasured onboarding, liquidity and transaction fees.",
+    "All expected values are exact numerators over 100,000,000; no binary floating point.",
+    "Probability grid is sensitivity only, not a measured distribution or safety guarantee.",
+    "No penalty distribution, no real escrow, no CAPTCHA or signature verification."
+  ],
+  "settlement_fixtures_50m_sats": {
+    "individual_reward_sat": 7142,
+    "scenarios": [
+      {
+        "actual_payment": false,
+        "explicit_commitment": false,
+        "reward_paid_sat": 0,
+        "stake_forfeited_sat": 0,
+        "stake_locked_sat": 0,
+        "stake_model_reserved_sat": 0,
+        "stake_returned_sat": 0,
+        "status": "BEFORE_COMMITMENT"
+      },
+      {
+        "actual_payment": false,
+        "explicit_commitment": false,
+        "reward_paid_sat": 0,
+        "stake_forfeited_sat": 0,
+        "stake_locked_sat": 0,
+        "stake_model_reserved_sat": 0,
+        "stake_returned_sat": 0,
+        "status": "FREE_WITHDRAWAL"
+      },
+      {
+        "actual_payment": false,
+        "explicit_commitment": false,
+        "reward_paid_sat": 0,
+        "stake_forfeited_sat": 0,
+        "stake_locked_sat": 0,
+        "stake_model_reserved_sat": 0,
+        "stake_returned_sat": 0,
+        "status": "SECOND_OPPORTUNITY_WITHOUT_STAKE"
+      },
+      {
+        "actual_payment": false,
+        "explicit_commitment": true,
+        "reward_paid_sat": 7142,
+        "stake_forfeited_sat": 0,
+        "stake_locked_sat": 0,
+        "stake_model_reserved_sat": 714,
+        "stake_returned_sat": 714,
+        "status": "WORK_COMPLETED"
+      },
+      {
+        "actual_payment": false,
+        "explicit_commitment": true,
+        "reward_paid_sat": 0,
+        "stake_forfeited_sat": 0,
+        "stake_locked_sat": 0,
+        "stake_model_reserved_sat": 714,
+        "stake_returned_sat": 714,
+        "status": "MISSING_UNPROVEN"
+      },
+      {
+        "actual_payment": false,
+        "explicit_commitment": true,
+        "reward_paid_sat": 0,
+        "stake_forfeited_sat": 0,
+        "stake_locked_sat": 714,
+        "stake_model_reserved_sat": 714,
+        "stake_returned_sat": 0,
+        "status": "GRACE_PENDING"
+      },
+      {
+        "actual_payment": false,
+        "explicit_commitment": true,
+        "reward_paid_sat": 0,
+        "stake_forfeited_sat": 0,
+        "stake_locked_sat": 714,
+        "stake_model_reserved_sat": 714,
+        "stake_returned_sat": 0,
+        "status": "APPEAL_PENDING"
+      },
+      {
+        "actual_payment": false,
+        "explicit_commitment": true,
+        "reward_paid_sat": 0,
+        "stake_forfeited_sat": 0,
+        "stake_locked_sat": 0,
+        "stake_model_reserved_sat": 714,
+        "stake_returned_sat": 714,
+        "status": "APPEAL_ACCEPTED"
+      },
+      {
+        "actual_payment": false,
+        "explicit_commitment": true,
+        "reward_paid_sat": 0,
+        "stake_forfeited_sat": 714,
+        "stake_locked_sat": 0,
+        "stake_model_reserved_sat": 714,
+        "stake_returned_sat": 0,
+        "status": "PROVEN_MISS_AFTER_GRACE_AND_APPEAL"
+      }
+    ],
+    "stake_sat": 714
+  },
+  "full_report_sha256": "06c620ac08c74d2a86338cb7055809f272c2a030d54f3306514a7e9461821f92",
+  "full_report_bytes": 917678,
+  "representative_rows": [
+    {
+      "actual_payment_or_subjective_truth": false,
+      "completion_probability_bps_hypothetical": 2500,
+      "conditional_objective_miss_probability_bps_hypothetical": 5000,
+      "exact_expected": {
+        "cost_numerator": "200000000000",
+        "denominator": 100000000,
+        "net_numerator": "-21450000000",
+        "net_sat_decimal_exact": "-214.50000000",
+        "penalty_numerator": "0",
+        "reward_numerator": "178550000000"
+      },
+      "individual_reward_sat": 7142,
+      "minimum_completion_bps_for_nonnegative_expected_net": 2801,
+      "modeled_nonnegative_net": false,
+      "primary_jury_size": 7,
+      "principal_sat": 50000000,
+      "stake_policy": "NO_STAKE",
+      "stake_sat": 0,
+      "time_cost_sat_per_attempt_assumed": 2000
+    },
+    {
+      "actual_payment_or_subjective_truth": false,
+      "completion_probability_bps_hypothetical": 7500,
+      "conditional_objective_miss_probability_bps_hypothetical": 5000,
+      "exact_expected": {
+        "cost_numerator": "200000000000",
+        "denominator": 100000000,
+        "net_numerator": "335650000000",
+        "net_sat_decimal_exact": "3356.50000000",
+        "penalty_numerator": "0",
+        "reward_numerator": "535650000000"
+      },
+      "individual_reward_sat": 7142,
+      "minimum_completion_bps_for_nonnegative_expected_net": 2801,
+      "modeled_nonnegative_net": true,
+      "primary_jury_size": 7,
+      "principal_sat": 50000000,
+      "stake_policy": "NO_STAKE",
+      "stake_sat": 0,
+      "time_cost_sat_per_attempt_assumed": 2000
+    },
+    {
+      "actual_payment_or_subjective_truth": false,
+      "completion_probability_bps_hypothetical": 9500,
+      "conditional_objective_miss_probability_bps_hypothetical": 5000,
+      "exact_expected": {
+        "cost_numerator": "200000000000",
+        "denominator": 100000000,
+        "net_numerator": "478490000000",
+        "net_sat_decimal_exact": "4784.90000000",
+        "penalty_numerator": "0",
+        "reward_numerator": "678490000000"
+      },
+      "individual_reward_sat": 7142,
+      "minimum_completion_bps_for_nonnegative_expected_net": 2801,
+      "modeled_nonnegative_net": true,
+      "primary_jury_size": 7,
+      "principal_sat": 50000000,
+      "stake_policy": "NO_STAKE",
+      "stake_sat": 0,
+      "time_cost_sat_per_attempt_assumed": 2000
+    },
+    {
+      "actual_payment_or_subjective_truth": false,
+      "completion_probability_bps_hypothetical": 2500,
+      "conditional_objective_miss_probability_bps_hypothetical": 5000,
+      "exact_expected": {
+        "cost_numerator": "200000000000",
+        "denominator": 100000000,
+        "net_numerator": "-48225000000",
+        "net_sat_decimal_exact": "-482.25000000",
+        "penalty_numerator": "26775000000",
+        "reward_numerator": "178550000000"
+      },
+      "individual_reward_sat": 7142,
+      "minimum_completion_bps_for_nonnegative_expected_net": 3144,
+      "modeled_nonnegative_net": false,
+      "primary_jury_size": 7,
+      "principal_sat": 50000000,
+      "stake_policy": "TEN_PERCENT_OF_REWARD",
+      "stake_sat": 714,
+      "time_cost_sat_per_attempt_assumed": 2000
+    },
+    {
+      "actual_payment_or_subjective_truth": false,
+      "completion_probability_bps_hypothetical": 7500,
+      "conditional_objective_miss_probability_bps_hypothetical": 5000,
+      "exact_expected": {
+        "cost_numerator": "200000000000",
+        "denominator": 100000000,
+        "net_numerator": "326725000000",
+        "net_sat_decimal_exact": "3267.25000000",
+        "penalty_numerator": "8925000000",
+        "reward_numerator": "535650000000"
+      },
+      "individual_reward_sat": 7142,
+      "minimum_completion_bps_for_nonnegative_expected_net": 3144,
+      "modeled_nonnegative_net": true,
+      "primary_jury_size": 7,
+      "principal_sat": 50000000,
+      "stake_policy": "TEN_PERCENT_OF_REWARD",
+      "stake_sat": 714,
+      "time_cost_sat_per_attempt_assumed": 2000
+    },
+    {
+      "actual_payment_or_subjective_truth": false,
+      "completion_probability_bps_hypothetical": 9500,
+      "conditional_objective_miss_probability_bps_hypothetical": 5000,
+      "exact_expected": {
+        "cost_numerator": "200000000000",
+        "denominator": 100000000,
+        "net_numerator": "476705000000",
+        "net_sat_decimal_exact": "4767.05000000",
+        "penalty_numerator": "1785000000",
+        "reward_numerator": "678490000000"
+      },
+      "individual_reward_sat": 7142,
+      "minimum_completion_bps_for_nonnegative_expected_net": 3144,
+      "modeled_nonnegative_net": true,
+      "primary_jury_size": 7,
+      "principal_sat": 50000000,
+      "stake_policy": "TEN_PERCENT_OF_REWARD",
+      "stake_sat": 714,
+      "time_cost_sat_per_attempt_assumed": 2000
+    },
+    {
+      "actual_payment_or_subjective_truth": false,
+      "completion_probability_bps_hypothetical": 2500,
+      "conditional_objective_miss_probability_bps_hypothetical": 5000,
+      "exact_expected": {
+        "cost_numerator": "200000000000",
+        "denominator": 100000000,
+        "net_numerator": "-289275000000",
+        "net_sat_decimal_exact": "-2892.75000000",
+        "penalty_numerator": "267825000000",
+        "reward_numerator": "178550000000"
+      },
+      "individual_reward_sat": 7142,
+      "minimum_completion_bps_for_nonnegative_expected_net": 5201,
+      "modeled_nonnegative_net": false,
+      "primary_jury_size": 7,
+      "principal_sat": 50000000,
+      "stake_policy": "FULL_REWARD_EQUIVALENT",
+      "stake_sat": 7142,
+      "time_cost_sat_per_attempt_assumed": 2000
+    },
+    {
+      "actual_payment_or_subjective_truth": false,
+      "completion_probability_bps_hypothetical": 7500,
+      "conditional_objective_miss_probability_bps_hypothetical": 5000,
+      "exact_expected": {
+        "cost_numerator": "200000000000",
+        "denominator": 100000000,
+        "net_numerator": "246375000000",
+        "net_sat_decimal_exact": "2463.75000000",
+        "penalty_numerator": "89275000000",
+        "reward_numerator": "535650000000"
+      },
+      "individual_reward_sat": 7142,
+      "minimum_completion_bps_for_nonnegative_expected_net": 5201,
+      "modeled_nonnegative_net": true,
+      "primary_jury_size": 7,
+      "principal_sat": 50000000,
+      "stake_policy": "FULL_REWARD_EQUIVALENT",
+      "stake_sat": 7142,
+      "time_cost_sat_per_attempt_assumed": 2000
+    },
+    {
+      "actual_payment_or_subjective_truth": false,
+      "completion_probability_bps_hypothetical": 9500,
+      "conditional_objective_miss_probability_bps_hypothetical": 5000,
+      "exact_expected": {
+        "cost_numerator": "200000000000",
+        "denominator": 100000000,
+        "net_numerator": "460635000000",
+        "net_sat_decimal_exact": "4606.35000000",
+        "penalty_numerator": "17855000000",
+        "reward_numerator": "678490000000"
+      },
+      "individual_reward_sat": 7142,
+      "minimum_completion_bps_for_nonnegative_expected_net": 5201,
+      "modeled_nonnegative_net": true,
+      "primary_jury_size": 7,
+      "principal_sat": 50000000,
+      "stake_policy": "FULL_REWARD_EQUIVALENT",
+      "stake_sat": 7142,
+      "time_cost_sat_per_attempt_assumed": 2000
+    }
+  ],
+  "verification": {
+    "tests_passed": 5,
+    "clippy_warnings_denied": "PASS",
+    "release_generation": "PASS",
+    "status": "OFFLINE_SYNTHETIC_ONLY"
+  },
+  "limitations": [
+    "No actual signed evidence, review verification, CAPTCHA, human presence, subjective verdict correctness, Lightning/Bitcoin network or funds.",
+    "Probability and time-cost assumptions are illustrative, not empirical or forecasts.",
+    "No stake before commitment; a missed commitment requires independent evidence, grace, and appeal before forfeiture.",
+    "No actual penalty distribution, liquidity opportunity cost, or full fee accounting.",
+    "Raising stake raises the participation threshold and does not prove a reduction in rubber-stamping."
+  ]
+}

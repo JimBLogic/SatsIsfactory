@@ -60,6 +60,7 @@ logical jury model, actual 20- and 30-actor Lightning transport, and an isolated
 · [500 mined allocations / peer model](docs/satsisquorum-500.md) ·
 [250-case lottery and stake analysis](docs/satsisquorum-lottery250.md) ·
 [Independent roundtable](docs/satsisquorum-roundtable.md) ·
+[Fairness, finite balances and 500-node scale decision](docs/satsisquorum-policy-comparison.md) ·
 [Windows/Docker continuity and limits](docs/satsisquorum-lab.md#windows-11-reproduction-queue).
 No public accounts, artificial followers, live 500-node network or real funds.
 

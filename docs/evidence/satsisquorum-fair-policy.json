@@ -1,0 +1,1355 @@
+{
+  "assumptions": {
+    "buyer_seller_excluded": true,
+    "common_inputs": "all candidate draws, roles, case order, amount, opt-in and priority permutations generated once per seed, reused without alteration across policies and rates",
+    "cooldown_logical_blocks": 144,
+    "jury_primary_standby_quorum": [
+      [
+        7,
+        5,
+        5
+      ],
+      [
+        10,
+        6,
+        7
+      ]
+    ],
+    "modeled_valid_vote_event_percent": 95,
+    "no_real_challenge_or_payment": true,
+    "no_signed_vote_or_verdict": true,
+    "pass_rates_bot_label_fixed_illustrative_percent": [
+      25,
+      35,
+      20
+    ],
+    "pass_rates_human_sensitivity_percent": [
+      99,
+      95,
+      90
+    ],
+    "penalty_pool_redistribution_not_modeled_in_this_comparison": true,
+    "principal_sat": [
+      10000000,
+      50000000,
+      100000000
+    ],
+    "retry_choice_human_bot_illustrative_percent": [
+      50,
+      80
+    ],
+    "stake": "max(1,floor(principal/1000/primary_jury_size/10))"
+  },
+  "cases_per_policy_seed_parameter": 250,
+  "limits": [
+    "Conditional hypothetical outcomes only; one seed is one sequential trajectory.",
+    "Parameter grid is sensitivity, not calibration or an empirical population sample.",
+    "Forfeiture/refund+pause identical eligibility by construction; differing losses are monetary policy effects under common inputs.",
+    "Refund/no-pause baseline is not a security recommendation.",
+    "No verdict, truth, network, actual identity or real challenge."
+  ],
+  "mode": "OFFLINE_SYNTHETIC_COMMON_INPUT_FAIRNESS_SENSITIVITY",
+  "rows": [
+    {
+      "common_inputs_id": "seed-20261224",
+      "human_pass_per_attempt_percent": 99,
+      "policy": "FORFEIT_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1132,
+          "cooldown_candidate_case_exclusions": 25747,
+          "first_failures": 1026,
+          "lost_stake_sat": 412410,
+          "modeled_valid_voters": 1,
+          "second_failures": 717,
+          "withdrawals": 214
+        },
+        "forfeited_sat": 419406,
+        "human_label": {
+          "applicant_cases": 54149,
+          "cooldown_candidate_case_exclusions": 421,
+          "first_failures": 1153,
+          "lost_stake_sat": 6996,
+          "modeled_valid_voters": 1880,
+          "second_failures": 11,
+          "withdrawals": 593
+        },
+        "modeled_no_vote_quorums": 1,
+        "modeled_valid_votes": 1881,
+        "modeled_vote_quorums": 249,
+        "refunded_sat": 33893790,
+        "reserved_sat": 34313196,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261224
+    },
+    {
+      "common_inputs_id": "seed-20261224",
+      "human_pass_per_attempt_percent": 99,
+      "policy": "REFUND_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1132,
+          "cooldown_candidate_case_exclusions": 25747,
+          "first_failures": 1026,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1,
+          "second_failures": 717,
+          "withdrawals": 214
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 54149,
+          "cooldown_candidate_case_exclusions": 421,
+          "first_failures": 1153,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1880,
+          "second_failures": 11,
+          "withdrawals": 593
+        },
+        "modeled_no_vote_quorums": 1,
+        "modeled_valid_votes": 1881,
+        "modeled_vote_quorums": 249,
+        "refunded_sat": 34313196,
+        "reserved_sat": 34313196,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261224
+    },
+    {
+      "common_inputs_id": "seed-20261224",
+      "human_pass_per_attempt_percent": 99,
+      "policy": "REFUND_NO_PAUSE_BASELINE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 3673,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 3348,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 3,
+          "second_failures": 2313,
+          "withdrawals": 685
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 54417,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 1156,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1879,
+          "second_failures": 11,
+          "withdrawals": 594
+        },
+        "modeled_no_vote_quorums": 1,
+        "modeled_valid_votes": 1882,
+        "modeled_vote_quorums": 249,
+        "refunded_sat": 35950740,
+        "reserved_sat": 35950740,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261224
+    },
+    {
+      "common_inputs_id": "seed-20261224",
+      "human_pass_per_attempt_percent": 95,
+      "policy": "FORFEIT_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1127,
+          "cooldown_candidate_case_exclusions": 25810,
+          "first_failures": 1024,
+          "lost_stake_sat": 413838,
+          "modeled_valid_voters": 1,
+          "second_failures": 719,
+          "withdrawals": 212
+        },
+        "forfeited_sat": 534328,
+        "human_label": {
+          "applicant_cases": 49890,
+          "cooldown_candidate_case_exclusions": 7331,
+          "first_failures": 5055,
+          "lost_stake_sat": 120490,
+          "modeled_valid_voters": 1887,
+          "second_failures": 202,
+          "withdrawals": 2495
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1888,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 31138204,
+        "reserved_sat": 31672532,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261224
+    },
+    {
+      "common_inputs_id": "seed-20261224",
+      "human_pass_per_attempt_percent": 95,
+      "policy": "REFUND_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1127,
+          "cooldown_candidate_case_exclusions": 25810,
+          "first_failures": 1024,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1,
+          "second_failures": 719,
+          "withdrawals": 212
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 49890,
+          "cooldown_candidate_case_exclusions": 7331,
+          "first_failures": 5055,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1887,
+          "second_failures": 202,
+          "withdrawals": 2495
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1888,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 31672532,
+        "reserved_sat": 31672532,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261224
+    },
+    {
+      "common_inputs_id": "seed-20261224",
+      "human_pass_per_attempt_percent": 95,
+      "policy": "REFUND_NO_PAUSE_BASELINE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 3673,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 3349,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 3,
+          "second_failures": 2315,
+          "withdrawals": 685
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 54417,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 5478,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1877,
+          "second_failures": 223,
+          "withdrawals": 2686
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1880,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 35950740,
+        "reserved_sat": 35950740,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261224
+    },
+    {
+      "common_inputs_id": "seed-20261224",
+      "human_pass_per_attempt_percent": 90,
+      "policy": "FORFEIT_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1127,
+          "cooldown_candidate_case_exclusions": 25824,
+          "first_failures": 1028,
+          "lost_stake_sat": 415410,
+          "modeled_valid_voters": 4,
+          "second_failures": 720,
+          "withdrawals": 215
+        },
+        "forfeited_sat": 805742,
+        "human_label": {
+          "applicant_cases": 40025,
+          "cooldown_candidate_case_exclusions": 22990,
+          "first_failures": 7897,
+          "lost_stake_sat": 390332,
+          "modeled_valid_voters": 1892,
+          "second_failures": 630,
+          "withdrawals": 3881
+        },
+        "modeled_no_vote_quorums": 1,
+        "modeled_valid_votes": 1896,
+        "modeled_vote_quorums": 249,
+        "refunded_sat": 24689474,
+        "reserved_sat": 25495216,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261224
+    },
+    {
+      "common_inputs_id": "seed-20261224",
+      "human_pass_per_attempt_percent": 90,
+      "policy": "REFUND_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1127,
+          "cooldown_candidate_case_exclusions": 25824,
+          "first_failures": 1028,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 4,
+          "second_failures": 720,
+          "withdrawals": 215
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 40025,
+          "cooldown_candidate_case_exclusions": 22990,
+          "first_failures": 7897,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1892,
+          "second_failures": 630,
+          "withdrawals": 3881
+        },
+        "modeled_no_vote_quorums": 1,
+        "modeled_valid_votes": 1896,
+        "modeled_vote_quorums": 249,
+        "refunded_sat": 25495216,
+        "reserved_sat": 25495216,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261224
+    },
+    {
+      "common_inputs_id": "seed-20261224",
+      "human_pass_per_attempt_percent": 90,
+      "policy": "REFUND_NO_PAUSE_BASELINE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 3673,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 3350,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 4,
+          "second_failures": 2317,
+          "withdrawals": 685
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 54417,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 10639,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1885,
+          "second_failures": 825,
+          "withdrawals": 5234
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1889,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 35950740,
+        "reserved_sat": 35950740,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261224
+    },
+    {
+      "common_inputs_id": "seed-20261225",
+      "human_pass_per_attempt_percent": 99,
+      "policy": "FORFEIT_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1095,
+          "cooldown_candidate_case_exclusions": 26171,
+          "first_failures": 1010,
+          "lost_stake_sat": 458058,
+          "modeled_valid_voters": 0,
+          "second_failures": 686,
+          "withdrawals": 225
+        },
+        "forfeited_sat": 465340,
+        "human_label": {
+          "applicant_cases": 56762,
+          "cooldown_candidate_case_exclusions": 386,
+          "first_failures": 1224,
+          "lost_stake_sat": 7282,
+          "modeled_valid_voters": 1868,
+          "second_failures": 11,
+          "withdrawals": 617
+        },
+        "modeled_no_vote_quorums": 2,
+        "modeled_valid_votes": 1868,
+        "modeled_vote_quorums": 248,
+        "refunded_sat": 34069790,
+        "reserved_sat": 34535130,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261225
+    },
+    {
+      "common_inputs_id": "seed-20261225",
+      "human_pass_per_attempt_percent": 99,
+      "policy": "REFUND_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1095,
+          "cooldown_candidate_case_exclusions": 26171,
+          "first_failures": 1010,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 0,
+          "second_failures": 686,
+          "withdrawals": 225
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 56762,
+          "cooldown_candidate_case_exclusions": 386,
+          "first_failures": 1224,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1868,
+          "second_failures": 11,
+          "withdrawals": 617
+        },
+        "modeled_no_vote_quorums": 2,
+        "modeled_valid_votes": 1868,
+        "modeled_vote_quorums": 248,
+        "refunded_sat": 34535130,
+        "reserved_sat": 34535130,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261225
+    },
+    {
+      "common_inputs_id": "seed-20261225",
+      "human_pass_per_attempt_percent": 99,
+      "policy": "REFUND_NO_PAUSE_BASELINE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 3336,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 3057,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 8,
+          "second_failures": 2081,
+          "withdrawals": 652
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 57009,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 1227,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1860,
+          "second_failures": 11,
+          "withdrawals": 619
+        },
+        "modeled_no_vote_quorums": 2,
+        "modeled_valid_votes": 1868,
+        "modeled_vote_quorums": 248,
+        "refunded_sat": 36034428,
+        "reserved_sat": 36034428,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261225
+    },
+    {
+      "common_inputs_id": "seed-20261225",
+      "human_pass_per_attempt_percent": 95,
+      "policy": "FORFEIT_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1093,
+          "cooldown_candidate_case_exclusions": 26210,
+          "first_failures": 1010,
+          "lost_stake_sat": 459344,
+          "modeled_valid_voters": 0,
+          "second_failures": 687,
+          "withdrawals": 225
+        },
+        "forfeited_sat": 593698,
+        "human_label": {
+          "applicant_cases": 51838,
+          "cooldown_candidate_case_exclusions": 7771,
+          "first_failures": 5212,
+          "lost_stake_sat": 134354,
+          "modeled_valid_voters": 1863,
+          "second_failures": 209,
+          "withdrawals": 2649
+        },
+        "modeled_no_vote_quorums": 2,
+        "modeled_valid_votes": 1863,
+        "modeled_vote_quorums": 248,
+        "refunded_sat": 30993122,
+        "reserved_sat": 31586820,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261225
+    },
+    {
+      "common_inputs_id": "seed-20261225",
+      "human_pass_per_attempt_percent": 95,
+      "policy": "REFUND_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1093,
+          "cooldown_candidate_case_exclusions": 26210,
+          "first_failures": 1010,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 0,
+          "second_failures": 687,
+          "withdrawals": 225
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 51838,
+          "cooldown_candidate_case_exclusions": 7771,
+          "first_failures": 5212,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1863,
+          "second_failures": 209,
+          "withdrawals": 2649
+        },
+        "modeled_no_vote_quorums": 2,
+        "modeled_valid_votes": 1863,
+        "modeled_vote_quorums": 248,
+        "refunded_sat": 31586820,
+        "reserved_sat": 31586820,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261225
+    },
+    {
+      "common_inputs_id": "seed-20261225",
+      "human_pass_per_attempt_percent": 95,
+      "policy": "REFUND_NO_PAUSE_BASELINE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 3336,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 3058,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 8,
+          "second_failures": 2084,
+          "withdrawals": 652
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 57009,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 5721,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1859,
+          "second_failures": 230,
+          "withdrawals": 2910
+        },
+        "modeled_no_vote_quorums": 2,
+        "modeled_valid_votes": 1867,
+        "modeled_vote_quorums": 248,
+        "refunded_sat": 36034428,
+        "reserved_sat": 36034428,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261225
+    },
+    {
+      "common_inputs_id": "seed-20261225",
+      "human_pass_per_attempt_percent": 90,
+      "policy": "FORFEIT_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1091,
+          "cooldown_candidate_case_exclusions": 26259,
+          "first_failures": 1010,
+          "lost_stake_sat": 459342,
+          "modeled_valid_voters": 0,
+          "second_failures": 689,
+          "withdrawals": 225
+        },
+        "forfeited_sat": 850808,
+        "human_label": {
+          "applicant_cases": 41502,
+          "cooldown_candidate_case_exclusions": 23340,
+          "first_failures": 8120,
+          "lost_stake_sat": 391466,
+          "modeled_valid_voters": 1859,
+          "second_failures": 640,
+          "withdrawals": 4146
+        },
+        "modeled_no_vote_quorums": 1,
+        "modeled_valid_votes": 1859,
+        "modeled_vote_quorums": 249,
+        "refunded_sat": 24564460,
+        "reserved_sat": 25415268,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261225
+    },
+    {
+      "common_inputs_id": "seed-20261225",
+      "human_pass_per_attempt_percent": 90,
+      "policy": "REFUND_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1091,
+          "cooldown_candidate_case_exclusions": 26259,
+          "first_failures": 1010,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 0,
+          "second_failures": 689,
+          "withdrawals": 225
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 41502,
+          "cooldown_candidate_case_exclusions": 23340,
+          "first_failures": 8120,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1859,
+          "second_failures": 640,
+          "withdrawals": 4146
+        },
+        "modeled_no_vote_quorums": 1,
+        "modeled_valid_votes": 1859,
+        "modeled_vote_quorums": 249,
+        "refunded_sat": 25415268,
+        "reserved_sat": 25415268,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261225
+    },
+    {
+      "common_inputs_id": "seed-20261225",
+      "human_pass_per_attempt_percent": 90,
+      "policy": "REFUND_NO_PAUSE_BASELINE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 3336,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 3058,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 8,
+          "second_failures": 2086,
+          "withdrawals": 652
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 57009,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 11046,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1849,
+          "second_failures": 855,
+          "withdrawals": 5650
+        },
+        "modeled_no_vote_quorums": 3,
+        "modeled_valid_votes": 1857,
+        "modeled_vote_quorums": 247,
+        "refunded_sat": 36034428,
+        "reserved_sat": 36034428,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261225
+    },
+    {
+      "common_inputs_id": "seed-20261226",
+      "human_pass_per_attempt_percent": 99,
+      "policy": "FORFEIT_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1077,
+          "cooldown_candidate_case_exclusions": 25317,
+          "first_failures": 977,
+          "lost_stake_sat": 473932,
+          "modeled_valid_voters": 2,
+          "second_failures": 685,
+          "withdrawals": 193
+        },
+        "forfeited_sat": 477214,
+        "human_label": {
+          "applicant_cases": 53732,
+          "cooldown_candidate_case_exclusions": 272,
+          "first_failures": 1096,
+          "lost_stake_sat": 3282,
+          "modeled_valid_voters": 1882,
+          "second_failures": 7,
+          "withdrawals": 536
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1884,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 33845320,
+        "reserved_sat": 34322534,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261226
+    },
+    {
+      "common_inputs_id": "seed-20261226",
+      "human_pass_per_attempt_percent": 99,
+      "policy": "REFUND_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1077,
+          "cooldown_candidate_case_exclusions": 25317,
+          "first_failures": 977,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 2,
+          "second_failures": 685,
+          "withdrawals": 193
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 53732,
+          "cooldown_candidate_case_exclusions": 272,
+          "first_failures": 1096,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1882,
+          "second_failures": 7,
+          "withdrawals": 536
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1884,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 34322534,
+        "reserved_sat": 34322534,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261226
+    },
+    {
+      "common_inputs_id": "seed-20261226",
+      "human_pass_per_attempt_percent": 99,
+      "policy": "REFUND_NO_PAUSE_BASELINE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 3191,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 2917,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 6,
+          "second_failures": 2045,
+          "withdrawals": 588
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 53901,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 1102,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1878,
+          "second_failures": 7,
+          "withdrawals": 538
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1884,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 35777564,
+        "reserved_sat": 35777564,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261226
+    },
+    {
+      "common_inputs_id": "seed-20261226",
+      "human_pass_per_attempt_percent": 95,
+      "policy": "FORFEIT_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1076,
+          "cooldown_candidate_case_exclusions": 25318,
+          "first_failures": 977,
+          "lost_stake_sat": 474218,
+          "modeled_valid_voters": 2,
+          "second_failures": 685,
+          "withdrawals": 193
+        },
+        "forfeited_sat": 589442,
+        "human_label": {
+          "applicant_cases": 49854,
+          "cooldown_candidate_case_exclusions": 6490,
+          "first_failures": 4901,
+          "lost_stake_sat": 115224,
+          "modeled_valid_voters": 1889,
+          "second_failures": 177,
+          "withdrawals": 2418
+        },
+        "modeled_no_vote_quorums": 1,
+        "modeled_valid_votes": 1891,
+        "modeled_vote_quorums": 249,
+        "refunded_sat": 31351302,
+        "reserved_sat": 31940744,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261226
+    },
+    {
+      "common_inputs_id": "seed-20261226",
+      "human_pass_per_attempt_percent": 95,
+      "policy": "REFUND_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1076,
+          "cooldown_candidate_case_exclusions": 25318,
+          "first_failures": 977,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 2,
+          "second_failures": 685,
+          "withdrawals": 193
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 49854,
+          "cooldown_candidate_case_exclusions": 6490,
+          "first_failures": 4901,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1889,
+          "second_failures": 177,
+          "withdrawals": 2418
+        },
+        "modeled_no_vote_quorums": 1,
+        "modeled_valid_votes": 1891,
+        "modeled_vote_quorums": 249,
+        "refunded_sat": 31940744,
+        "reserved_sat": 31940744,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261226
+    },
+    {
+      "common_inputs_id": "seed-20261226",
+      "human_pass_per_attempt_percent": 95,
+      "policy": "REFUND_NO_PAUSE_BASELINE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 3191,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 2917,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 6,
+          "second_failures": 2045,
+          "withdrawals": 588
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 53901,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 5315,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1880,
+          "second_failures": 194,
+          "withdrawals": 2636
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1886,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 35777564,
+        "reserved_sat": 35777564,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261226
+    },
+    {
+      "common_inputs_id": "seed-20261226",
+      "human_pass_per_attempt_percent": 90,
+      "policy": "FORFEIT_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1076,
+          "cooldown_candidate_case_exclusions": 25318,
+          "first_failures": 977,
+          "lost_stake_sat": 474218,
+          "modeled_valid_voters": 2,
+          "second_failures": 685,
+          "withdrawals": 193
+        },
+        "forfeited_sat": 846562,
+        "human_label": {
+          "applicant_cases": 40247,
+          "cooldown_candidate_case_exclusions": 21949,
+          "first_failures": 7812,
+          "lost_stake_sat": 372344,
+          "modeled_valid_voters": 1889,
+          "second_failures": 600,
+          "withdrawals": 3842
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1891,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 25086206,
+        "reserved_sat": 25932768,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261226
+    },
+    {
+      "common_inputs_id": "seed-20261226",
+      "human_pass_per_attempt_percent": 90,
+      "policy": "REFUND_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1076,
+          "cooldown_candidate_case_exclusions": 25318,
+          "first_failures": 977,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 2,
+          "second_failures": 685,
+          "withdrawals": 193
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 40247,
+          "cooldown_candidate_case_exclusions": 21949,
+          "first_failures": 7812,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1889,
+          "second_failures": 600,
+          "withdrawals": 3842
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1891,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 25932768,
+        "reserved_sat": 25932768,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261226
+    },
+    {
+      "common_inputs_id": "seed-20261226",
+      "human_pass_per_attempt_percent": 90,
+      "policy": "REFUND_NO_PAUSE_BASELINE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 3191,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 2917,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 7,
+          "second_failures": 2047,
+          "withdrawals": 588
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 53901,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 10503,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1881,
+          "second_failures": 805,
+          "withdrawals": 5173
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1888,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 35777564,
+        "reserved_sat": 35777564,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261226
+    },
+    {
+      "common_inputs_id": "seed-20261227",
+      "human_pass_per_attempt_percent": 99,
+      "policy": "FORFEIT_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1103,
+          "cooldown_candidate_case_exclusions": 24716,
+          "first_failures": 1015,
+          "lost_stake_sat": 459190,
+          "modeled_valid_voters": 0,
+          "second_failures": 698,
+          "withdrawals": 212
+        },
+        "forfeited_sat": 466470,
+        "human_label": {
+          "applicant_cases": 54266,
+          "cooldown_candidate_case_exclusions": 499,
+          "first_failures": 1108,
+          "lost_stake_sat": 7280,
+          "modeled_valid_voters": 1925,
+          "second_failures": 13,
+          "withdrawals": 546
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1925,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 34804166,
+        "reserved_sat": 35270636,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261227
+    },
+    {
+      "common_inputs_id": "seed-20261227",
+      "human_pass_per_attempt_percent": 99,
+      "policy": "REFUND_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1103,
+          "cooldown_candidate_case_exclusions": 24716,
+          "first_failures": 1015,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 0,
+          "second_failures": 698,
+          "withdrawals": 212
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 54266,
+          "cooldown_candidate_case_exclusions": 499,
+          "first_failures": 1108,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1925,
+          "second_failures": 13,
+          "withdrawals": 546
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1925,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 35270636,
+        "reserved_sat": 35270636,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261227
+    },
+    {
+      "common_inputs_id": "seed-20261227",
+      "human_pass_per_attempt_percent": 99,
+      "policy": "REFUND_NO_PAUSE_BASELINE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 3604,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 3304,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 8,
+          "second_failures": 2236,
+          "withdrawals": 688
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 54569,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 1118,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1918,
+          "second_failures": 13,
+          "withdrawals": 550
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1926,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 37045608,
+        "reserved_sat": 37045608,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261227
+    },
+    {
+      "common_inputs_id": "seed-20261227",
+      "human_pass_per_attempt_percent": 95,
+      "policy": "FORFEIT_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1103,
+          "cooldown_candidate_case_exclusions": 24717,
+          "first_failures": 1016,
+          "lost_stake_sat": 459762,
+          "modeled_valid_voters": 1,
+          "second_failures": 698,
+          "withdrawals": 213
+        },
+        "forfeited_sat": 592268,
+        "human_label": {
+          "applicant_cases": 50242,
+          "cooldown_candidate_case_exclusions": 6843,
+          "first_failures": 5013,
+          "lost_stake_sat": 132506,
+          "modeled_valid_voters": 1923,
+          "second_failures": 198,
+          "withdrawals": 2500
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1924,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 32108106,
+        "reserved_sat": 32700374,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261227
+    },
+    {
+      "common_inputs_id": "seed-20261227",
+      "human_pass_per_attempt_percent": 95,
+      "policy": "REFUND_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1103,
+          "cooldown_candidate_case_exclusions": 24717,
+          "first_failures": 1016,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1,
+          "second_failures": 698,
+          "withdrawals": 213
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 50242,
+          "cooldown_candidate_case_exclusions": 6843,
+          "first_failures": 5013,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1923,
+          "second_failures": 198,
+          "withdrawals": 2500
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1924,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 32700374,
+        "reserved_sat": 32700374,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261227
+    },
+    {
+      "common_inputs_id": "seed-20261227",
+      "human_pass_per_attempt_percent": 95,
+      "policy": "REFUND_NO_PAUSE_BASELINE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 3604,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 3304,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 8,
+          "second_failures": 2236,
+          "withdrawals": 688
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 54569,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 5437,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1917,
+          "second_failures": 212,
+          "withdrawals": 2712
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1925,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 37045608,
+        "reserved_sat": 37045608,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261227
+    },
+    {
+      "common_inputs_id": "seed-20261227",
+      "human_pass_per_attempt_percent": 90,
+      "policy": "FORFEIT_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1099,
+          "cooldown_candidate_case_exclusions": 24714,
+          "first_failures": 1013,
+          "lost_stake_sat": 462336,
+          "modeled_valid_voters": 4,
+          "second_failures": 698,
+          "withdrawals": 212
+        },
+        "forfeited_sat": 861258,
+        "human_label": {
+          "applicant_cases": 40796,
+          "cooldown_candidate_case_exclusions": 22103,
+          "first_failures": 7922,
+          "lost_stake_sat": 398922,
+          "modeled_valid_voters": 1926,
+          "second_failures": 620,
+          "withdrawals": 3969
+        },
+        "modeled_no_vote_quorums": 1,
+        "modeled_valid_votes": 1930,
+        "modeled_vote_quorums": 249,
+        "refunded_sat": 25865732,
+        "reserved_sat": 26726990,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261227
+    },
+    {
+      "common_inputs_id": "seed-20261227",
+      "human_pass_per_attempt_percent": 90,
+      "policy": "REFUND_AND_PAUSE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 1099,
+          "cooldown_candidate_case_exclusions": 24714,
+          "first_failures": 1013,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 4,
+          "second_failures": 698,
+          "withdrawals": 212
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 40796,
+          "cooldown_candidate_case_exclusions": 22103,
+          "first_failures": 7922,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1926,
+          "second_failures": 620,
+          "withdrawals": 3969
+        },
+        "modeled_no_vote_quorums": 1,
+        "modeled_valid_votes": 1930,
+        "modeled_vote_quorums": 249,
+        "refunded_sat": 26726990,
+        "reserved_sat": 26726990,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261227
+    },
+    {
+      "common_inputs_id": "seed-20261227",
+      "human_pass_per_attempt_percent": 90,
+      "policy": "REFUND_NO_PAUSE_BASELINE",
+      "results": {
+        "bot_label": {
+          "applicant_cases": 3604,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 3305,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 10,
+          "second_failures": 2239,
+          "withdrawals": 688
+        },
+        "forfeited_sat": 0,
+        "human_label": {
+          "applicant_cases": 54569,
+          "cooldown_candidate_case_exclusions": 0,
+          "first_failures": 10654,
+          "lost_stake_sat": 0,
+          "modeled_valid_voters": 1917,
+          "second_failures": 821,
+          "withdrawals": 5333
+        },
+        "modeled_no_vote_quorums": 0,
+        "modeled_valid_votes": 1927,
+        "modeled_vote_quorums": 250,
+        "refunded_sat": 37045608,
+        "reserved_sat": 37045608,
+        "roster_referrals": 0,
+        "stake_conserved": true,
+        "truth_or_actual_funds_authorized": false,
+        "zero_voter_cases": 0
+      },
+      "seed": 20261227
+    }
+  ],
+  "seed_count": 4,
+  "stable_fixture_population_labels": {
+    "bot": 150,
+    "human": 350
+  }
+}
