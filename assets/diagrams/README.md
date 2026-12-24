@@ -7,6 +7,8 @@ remain authoritative if a graphic ever differs.
 
 | Graphic | Evidence and implementation |
 |---|---|
+| `experiment-1.svg`, `experiment-2.svg`, `experiment-3.svg` | [Visual walkthrough](../../docs/visual-walkthrough.md), [Phase 5 aggregate, scenarios 1–3](../../docs/evidence/phase5-native-aggregate.json), [`jury_v2.py`](../../scripts/jury_v2.py), [`phase5.py`](../../scripts/phase5.py). Juror labels are illustrative, grouped by vote or participation rather than actual node keys. |
+| `experiment-transport.svg` | [Phase 4 aggregate](../../docs/evidence/phase4-native-aggregate.json), [independent-juror experiment](../../docs/independent-jurors.md), [`independent_jurors.py`](../../scripts/independent_jurors.py). |
 | `architecture.svg` | [Phase 5 ladder](../../docs/phase5-ladder.md), [Phase 5 aggregate](../../docs/evidence/phase5-native-aggregate.json), [`phase5.py`](../../scripts/phase5.py), [`escrow_v2.py`](../../scripts/escrow_v2.py), [`beneficiary_proofs.rs`](../../rust-core/src/beneficiary_proofs.rs) |
 | `phase4-transport.svg` | [Independent-juror experiment](../../docs/independent-jurors.md), [Phase 4 aggregate](../../docs/evidence/phase4-native-aggregate.json), [PR 5 second exact-checkout reproduction](https://github.com/JimBLogic/SatsIsfactory/pull/5), [`independent_jurors.py`](../../scripts/independent_jurors.py) |
 | `phase5-ladder.svg` | [Actual 3-level aggregate](../../docs/evidence/phase5-native-aggregate.json), [detailed tests and limits](../../docs/phase5-ladder.md) |

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="750" viewBox="0 0 1120 750" role="img" aria-labelledby="title desc"><title id="title">Seven Lightning nodes independently receive test sats</title><desc id="desc">Actual standalone native Linux Regtest experiment: distinct payer, router and seven receiver node keys. Seven 10,000-sat payments settled; 70,000 sats received. No linked escrow or Nostr proof.</desc><defs>
+<marker id="money" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb04e"/></marker>
+<marker id="pay" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#6de0aa"/></marker>
+<marker id="mute" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#8fa0ad"/></marker>
+<marker id="danger" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#ff8994"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="750" rx="0" fill="#131c27"/>
+<text x="32" y="42" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start">EARLIER EXPERIMENT  ·  PHASE 4</text>
+<text x="32" y="85" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="35" font-weight="700" text-anchor="start">Seven Lightning receivers, not one</text>
+<text x="32" y="117" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start">Actual local Regtest transport only · No escrow or Nostr identity binding</text>
+<text x="32" y="167" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">01</text>
+<text x="82" y="167" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="27" font-weight="700" text-anchor="start">The payer sends seven payments</text>
+<text x="82" y="194" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">Each of the seven recipients has its own LND process, node identity and invoice.</text>
+<rect x="217" y="230" width="56" height="44" rx="6" fill="#182431" stroke="#79bfff" stroke-width="2"/>
+<path d="M228 243 L251 243" stroke="#79bfff" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="261" cy="243" r="3" fill="#79bfff"/>
+<path d="M228 257 L251 257" stroke="#79bfff" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="261" cy="257" r="3" fill="#79bfff"/>
+<text x="245" y="298" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">Buyer LND</text>
+<rect x="532" y="230" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M543 243 L566 243" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="576" cy="243" r="3" fill="#6de0aa"/>
+<path d="M543 257 L566 257" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="576" cy="257" r="3" fill="#6de0aa"/>
+<text x="560" y="298" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">Router LND</text>
+<path d="M285 252 L520 252" stroke="#6de0aa" fill="none" stroke-width="4" stroke-linecap="round" marker-end="url(#pay)"/>
+<text x="400" y="230" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">7 payments</text>
+<path d="M560 313 L81 405" stroke="#6de0aa" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#pay)"/>
+<rect x="53" y="416" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M64 429 L87 429" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="97" cy="429" r="3" fill="#6de0aa"/>
+<path d="M64 443 L87 443" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="97" cy="443" r="3" fill="#6de0aa"/>
+<text x="81" y="482" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">Node 1</text>
+<text x="81" y="511" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">+10,000</text>
+<path d="M560 313 L240 405" stroke="#6de0aa" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#pay)"/>
+<rect x="212" y="416" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M223 429 L246 429" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="256" cy="429" r="3" fill="#6de0aa"/>
+<path d="M223 443 L246 443" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="256" cy="443" r="3" fill="#6de0aa"/>
+<text x="240" y="482" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">Node 2</text>
+<text x="240" y="511" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">+10,000</text>
+<path d="M560 313 L399 405" stroke="#6de0aa" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#pay)"/>
+<rect x="371" y="416" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M382 429 L405 429" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="415" cy="429" r="3" fill="#6de0aa"/>
+<path d="M382 443 L405 443" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="415" cy="443" r="3" fill="#6de0aa"/>
+<text x="399" y="482" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">Node 3</text>
+<text x="399" y="511" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">+10,000</text>
+<path d="M560 313 L558 405" stroke="#6de0aa" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#pay)"/>
+<rect x="530" y="416" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M541 429 L564 429" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="574" cy="429" r="3" fill="#6de0aa"/>
+<path d="M541 443 L564 443" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="574" cy="443" r="3" fill="#6de0aa"/>
+<text x="558" y="482" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">Node 4</text>
+<text x="558" y="511" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">+10,000</text>
+<path d="M560 313 L717 405" stroke="#6de0aa" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#pay)"/>
+<rect x="689" y="416" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M700 429 L723 429" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="733" cy="429" r="3" fill="#6de0aa"/>
+<path d="M700 443 L723 443" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="733" cy="443" r="3" fill="#6de0aa"/>
+<text x="717" y="482" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">Node 5</text>
+<text x="717" y="511" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">+10,000</text>
+<path d="M560 313 L876 405" stroke="#6de0aa" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#pay)"/>
+<rect x="848" y="416" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M859 429 L882 429" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="892" cy="429" r="3" fill="#6de0aa"/>
+<path d="M859 443 L882 443" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="892" cy="443" r="3" fill="#6de0aa"/>
+<text x="876" y="482" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">Node 6</text>
+<text x="876" y="511" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">+10,000</text>
+<path d="M560 313 L1035 405" stroke="#6de0aa" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#pay)"/>
+<rect x="1007" y="416" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M1018 429 L1041 429" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1051" cy="429" r="3" fill="#6de0aa"/>
+<path d="M1018 443 L1041 443" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1051" cy="443" r="3" fill="#6de0aa"/>
+<text x="1035" y="482" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">Node 7</text>
+<text x="1035" y="511" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">+10,000</text>
+<rect x="32" y="550" width="1056" height="128" rx="12" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="560" y="589" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="30" font-weight="700" text-anchor="middle">70,000 sats received by 7 separate nodes</text>
+<text x="560" y="625" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">8 funded channels · 7 unique settled hashes · 7,070 msat routing fees</text>
+<text x="560" y="653" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle">Bitcoin Core confirmed the channel funding. Nothing here proves a real trade or human jury.</text>
+<text x="560" y="717" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="middle">One lab operator controls all nine nodes. Native Linux, not Windows/Docker.</text>
+</svg>

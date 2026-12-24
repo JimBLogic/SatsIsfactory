@@ -7,6 +7,20 @@ Open research laboratory for Bitcoin Core, Lightning and signed Nostr-style cont
 
 > ⚠️ Experimental software. Bitcoin Regtest only. Synthetic identities and funds. Not an exchange, wallet, production escrow or financial service. No real money. No claim of production security.
 
+## Follow the sats: what we actually tested
+
+The three Phase 5 experiments ask a simple question: can a signed synthetic jury
+control an on-chain payout and pay its own distinct Lightning receivers, even
+when jurors are absent or a signature is wrong?
+
+![Experiment 1: five votes for seller, 100,000-sat Bitcoin payout, seven separate Lightning receivers](assets/diagrams/experiment-1.svg)
+
+**[See all three visual experiments, step by step](docs/visual-walkthrough.md).**
+The second shows why four votes cannot produce a verdict; the third shows why
+a wrong beneficiary signature stops every Lightning reward even after escrow
+settlement. [Technical architecture](assets/diagrams/architecture.svg) ·
+[Diagram sources](assets/diagrams/README.md).
+
 ## What this explores
 
 - Agreements priced in satoshis, with two participants retaining control.
@@ -14,12 +28,6 @@ Open research laboratory for Bitcoin Core, Lightning and signed Nostr-style cont
 - Local BIP340-signed participant and operator events, linked to ECDSA witness keys.
 - Modelled opt-in Lightning remuneration for jurors, independent of the vote.
 - Minimized evidence dossiers and a deterministic analytical economic matrix (216 synthetic scenarios).
-
-## How it works
-
-![SatsIsfactory Regtest architecture: agreement, jury, Core payout, beneficiary proof and seven Lightning receivers](assets/diagrams/architecture.svg)
-
-[Diagram sources and verification limits](assets/diagrams/README.md).
 
 ## Rust policy core — experimental
 
@@ -42,7 +50,7 @@ reward group. Never real funds. See the [phase 3 guide](docs/rust-phase3.md).
 
 [Progressive verification ladder](docs/phase5-ladder.md) connects actual Rust-backed escrow, signed eligible jurors and distinct Lightning receiver nodes. Research only; verify one scenario at a time.
 
-![Phase 5 verified experiment milestones and expected stop](assets/diagrams/phase5-ladder.svg)
+[Detailed milestone diagram](assets/diagrams/phase5-ladder.svg).
 
 ## Independent Lightning receiver experiment
 
@@ -73,7 +81,7 @@ structured JSON under the ignored `results/` directory.
 
 The next lab increment adds separate local Python actor processes, with independent ephemeral keys, signed evidence review and deliberate no-shows/disputes. See [process-level actors](docs/actors-v3.md). They remain local, synthetic, and not independent humans or network nodes.
 
-[Complete lab guide (ES)](docs/v2-lab-guide.md) · [Threat model](docs/v2-review.md) · [Validation](docs/v2-validation.md)
+[Complete lab guide](docs/v2-lab-guide.md) · [Threat model](docs/v2-review.md) · [Validation](docs/v2-validation.md)
 
 ## Verified and unproven
 
