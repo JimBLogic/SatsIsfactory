@@ -27,6 +27,9 @@ For affected visuals:
 
 | Graphic | Evidence and implementation |
 |---|---|
+| `satsisquorum-n01-linked.svg`, `learn-01-three-layers-n01.svg` | [N01 actual synthetic result](../../docs/satsisquorum-n01.md), [aggregate](../../docs/evidence/satsisquorum-n01-native-aggregate.json). One local case, no real-world privacy or human review. |
+| `learn-06-runner-n01.svg` | [N01 common offline evidence](../../docs/evidence/satsisquorum-common-offline-n01-linux.json). Supersedes the seven-suite overview, not the historical results. |
+| `learn-n02-evidence-flow.svg` | [Privacy roundtable](../../docs/satsisquorum-physical-evidence-privacy.md). Proposed evidence access design only, no real media or KYC processing. |
 | `learn-01-three-layers.svg` | [Research question](../../README.md#the-research-question), [historical actual walkthrough](../../docs/visual-walkthrough.md), [M14 limits](../../docs/satsisquorum-case-integration.md). Conceptual roles; not a new experiment. |
 | `learn-02-evidence-privacy.svg` | [Proposed privacy and evidence design](../../docs/satsisquorum-lab.md#privacy-and-evidence-quality). No physical evidence verified. |
 | `learn-03-scale-evidence.svg` | [500 allocations](../../docs/satsisquorum-500.md), [lab evidence](../../docs/evidence/satsisquorum-lab-aggregate.json), [blocked resource preflight](../../docs/evidence/satsisquorum-500-preflight.json). Counts belong to separate experiments. |

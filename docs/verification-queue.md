@@ -83,7 +83,7 @@ its own unique project and journal have not been reserved.
 | W5-05 | Mutating, isolated once | Same command with `--scenario invalid-proof` | Expected stop: actual escrow preserved, seven invoices open, zero payments |
 | W5-06 | Read-only | Each scenario's `--status`; keep and privately share its original report | Expected PASS or PASS_STOPPED_INVALID_PROOF, no repeated payment |
 
-Historical phase 5 acceptance gates are documented in [integration and acceptance gates](phase5-integration.md); the subsequent native percentage-budget M09 cases verified 5/7 and 7/10 under their own historical contract policy. The newer M14 signed-case integration is a separate pending gate. See the [chronological history and current frontier](history/README.md#current-frontier).
+Historical phase 5 acceptance gates are documented in [integration and acceptance gates](phase5-integration.md); the subsequent native percentage-budget M09 cases verified 5/7 and 7/10 under their own historical contract policy. The newer M14 signed-case integration advanced with N01 on native Linux; Windows/Docker remains pending. See the [chronological history and current frontier](history/README.md#current-frontier).
 For each Linux-verified increment append corresponding Windows checkpoints
 with their recorded commit, command, expected result and report location.
 Keep unimplemented or untested behavior clearly labeled. No new automation
@@ -99,11 +99,15 @@ Use the [Windows queue](satsisquorum-lab.md#windows-11-reproduction-queue): `Run
 
 ## Common current offline runner (Windows/Linux)
 
-Use the [guided, locked offline runner](../experiments/satsisquorum-offline-runner/README.md) before new local verification. The seven current SatsIsquorum suites passed on Linux; the Windows CMD entry point remains a queued native reproduction, not an actual Windows test. The runner reports optional Python, pip, WSL and Docker prerequisites without requiring them for offline tests. Execute Regtest separately with explicit scope and original attempt journals.
+Use the [guided, locked offline runner](../experiments/satsisquorum-offline-runner/README.md) before new local verification. The eight current SatsIsquorum suites passed on Linux (42/42 steps, 106 suite tests and 3 runner tests); the Windows CMD entry point remains a queued native reproduction, not an actual Windows test. The runner reports optional Python, pip, WSL and Docker prerequisites without requiring them for offline tests. Execute Regtest separately with explicit scope and original attempt journals.
 
 ## Latest expert roundtable (24 December)
 
 Before the historical Windows queue, reproduce the current common offline
 runner once with `--check` then `--guided`. The [roundtable and next gates](satsisfactory-roundtable-2026-12-24.md)
 record seven clean Linux launcher preflight checks and independent arithmetic
-readback. This is not a Windows or new Regtest result; N01 remains pending.
+readback. This was not a Windows or new Regtest result at that time. [N01 subsequently passed one synthetic case](satsisquorum-n01.md) on native Linux.
+
+## N01 cross-platform follow-up
+
+Native Windows/Docker: NOT TESTED. First reproduce the eight-suite offline launcher from the N01 revision, including the nominal and referral case fixtures. Preserve distinct logs and do not replay payments from earlier attempts. The N01 native runner is Linux-only at present; a Windows/Docker adapter is still pending. Original recorded private evidence may be checked separately, without making payments. [N01 scope and readback](satsisquorum-n01.md).

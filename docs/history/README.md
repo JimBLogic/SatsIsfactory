@@ -1,6 +1,6 @@
 # SatsIsfactory research history
 
-**Start here for chronological progress.** Research verification through M14 (24 December 2026, 09:05 UTC, [PR 14](https://github.com/JimBLogic/SatsIsfactory/pull/14)); subsequent documentation milestones are indexed separately.
+**Start here for chronological progress.** Research verification through N01 (24 December 2026); see the exact linked evidence below. Earlier experiments retain their original scope.
 All monetary amounts are synthetic Regtest sats or offline modeled sats.
 No real funds, live commercial disputes, public account automation or
 production readiness. This index does not replace the original reports.
@@ -45,22 +45,23 @@ evidence and the exact code revision.
 | [M17](2026-12-24.md#m17--common-offline-runner) | Dec 24 09:29 (validation) | Guided prerequisites, one Windows/Linux offline entry point | Linux offline verified; Windows pending |
 | [M18](2026-12-24.md#m18--visual-learning-round-1) | Dec 24 09:37 (validation) | Seven contextual learning diagrams | Documentation only |
 
+| [M19](2026-12-24.md#m19--visual-maintenance-policy) | Dec 24 | Diagram maintenance discipline | Documentation only |
+| [M20](2026-12-24.md#m20--expert-roundtable) | Dec 24 | Next-gate review and launcher checks | Read-only and offline preflight |
+| [M21 / N01](2026-12-24.md#m21--n01-linked-native-case) | Dec 24 | One signed 5/7 case through Core and seven LND recipients | Actual local Regtest + offline readback |
+
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
 
-**The next genuine integration milestone is not another commodity transport
-smoke.** Join the latest signed case and explicit closed review snapshot to
-a fresh actual Bitcoin escrow/spend, independently verify funding and payout,
-and bind each eligible recipient's actual local Lightning proof and payment.
-The earlier M06–M09 ceremonies are valid under their historical contract
-policy; they are not evidence of this newer case workflow. The latest M14
-fixture reports match, but are not an execution adapter.
+**N01 passed once in the isolated native Linux laboratory.** The next genuine
+checkpoint is safe handling of inconclusive evidence and referral/recovery,
+not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
+[Contract design](../satsisquorum-contract-design-next.md) · [Privacy roundtable](../satsisquorum-physical-evidence-privacy.md).
 
 | Next checkpoint | Required evidence | Status |
 |---|---|---|
-| N01: integrated 5/7 case | Latest signed case, closed review, exact confirmed Core payout and independent LND receipts with case binding; one-attempt journal | Pending |
-| N02: no-quorum / inconclusive | Pre-agreed referral or recovery, no unsupported principal disposition; earned review compensation and appeal separately reconciled | Pending |
+| N01: integrated 5/7 case | Latest signed case, closed review, exact confirmed Core payout and independent LND receipts with case binding; one-attempt journal | PASS: one fixed synthetic Linux case only |
+| N02: no-quorum / inconclusive | Pre-agreed referral or recovery, no unsupported principal disposition; earned review compensation and appeal separately reconciled; mock receipts and privacy boundaries | Pending |
 | N03: integrated 7/10, independent substitutes | Same invariants with larger panel, standby eligibility and exact fees; no duplicate claims | Pending |
 | N04: Windows/Docker reproducibility | Follow the [chronological queue](../verification-queue.md); preserve original reports and avoid repeating uncertain payments | Pending |
 | N05: resource scaling | Recommended 20 participants per run on current Linux when preflight passes; Windows 30 then 50 as candidate; 500 simultaneous real channels still an explicit independent [LDK research goal](../satsisquorum-ldk-scale-plan.md) | Pending |

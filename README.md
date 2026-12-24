@@ -8,9 +8,9 @@ principal and resolve disputes without depending on a single intermediary.
 > **Experimental software. Bitcoin Regtest only.** Synthetic identities, evidence
 > and funds. This is not a wallet, exchange, production escrow or financial service.
 
-[![SatsIsfactory research presentation – click to open the 14-slide overview](docs/presentation/SatsIsfactory-research-cover.png)](docs/presentation/SatsIsfactory-research-M14-preview.pdf)
+[![SatsIsfactory research presentation – historical M14 snapshot](docs/presentation/SatsIsfactory-research-cover.png)](docs/presentation/SatsIsfactory-research-M14-preview.pdf)
 
-**[Open the presentation (PDF)](docs/presentation/SatsIsfactory-research-M14-preview.pdf)** ·
+**[Open the historical M14 presentation (PDF)](docs/presentation/SatsIsfactory-research-M14-preview.pdf)** ·
 **[Download the editable PowerPoint](docs/presentation/SatsIsfactory-research-M14.pptx)** ·
 **[Follow the research history](docs/history/README.md)**
 
@@ -19,14 +19,14 @@ principal and resolve disputes without depending on a single intermediary.
 | I want to… | Go to |
 |---|---|
 | Understand the idea and its limits | [Research brief](docs/research-brief.md) · [Presentation](docs/presentation/README.md) |
-| See the actual experiments | [Verified settlement and reward walkthrough](docs/visual-walkthrough.md) · [Historical stress tests](docs/visual-walkthrough-legacy.md) |
+| See the actual experiments | [N01: one linked case](docs/satsisquorum-n01.md) · [Verified settlement and reward walkthrough](docs/visual-walkthrough.md) · [Historical stress tests](docs/visual-walkthrough-legacy.md) |
 | Follow each milestone, fix and next gate | [Chronological evidence and milestone history](docs/history/README.md) |
 | Run tests on Windows or Linux | [Guided offline runner](experiments/satsisquorum-offline-runner/README.md) · [Cross-platform verification queue](docs/verification-queue.md) |
 | Help improve the research | [Contributing](CONTRIBUTING.md) · [Current frontier](docs/history/README.md#current-frontier) · [Security scope](SECURITY.md) |
 
 ## The research question
 
-[![Three roles and three separate layers: Nostr information, Bitcoin principal and Lightning compensation.](assets/diagrams/learn-01-three-layers.svg)](assets/diagrams/learn-01-three-layers.svg)
+[![Three roles and three separate layers: Nostr information, Bitcoin principal and Lightning compensation.](assets/diagrams/learn-01-three-layers-n01.svg)](assets/diagrams/learn-01-three-layers-n01.svg)
 
 *Conceptual map, not proof of the complete workflow. Select the diagram to zoom.*
 
@@ -48,7 +48,7 @@ Can strangers trade in sats with a credible, inexpensive path for disputes?
 
 ## Current evidence and limitations
 
-Snapshot through **24 December 2026, M14**. These are distinct experiments;
+Snapshot through **24 December 2026, N01**. These are distinct experiments;
 do not add counts or combine them into a single claimed end-to-end result.
 
 | Verified layer | What the evidence supports |
@@ -57,10 +57,10 @@ do not add counts or combine them into a single claimed end-to-end result.
 | Actual Lightning and linked historical cases | Distinct receiver nodes and real confirmed local payments. Four native 50m/100m principal cases with a 0.1% total jury budget and 27 eligible receivers, including two pre-agreed recovery cases. [Phase 5](docs/phase5-ladder.md) · [Percentage rewards](docs/percentage-rewards.md) |
 | Private coordination and scale | 200 local participant Nostr keys; native transport with 20 and 30 actors/channels, separately 500 mature distinct Core coinbases in one controlled wallet. [Private lab](docs/satsisquorum-lab.md) · [500 allocations](docs/satsisquorum-500.md) |
 | Offline incentive and lifecycle research | 250 lottery cases plus different finite-balance, policy, appeal and common-outage experiments. [Comparisons](docs/satsisquorum-policy-comparison.md) · [Review gates](docs/satsisquorum-review-gates.md) |
-| Latest integration boundary | Signed case and independent finite accounting agree on three exact reward fixtures. A fresh two-actor Lightning transport run passed separately. [M14](docs/satsisquorum-case-integration.md) |
+| Latest integrated case | One 50m-sat synthetic 5/7 case linked from signed terms through confirmed Core payout to seven distinct LND reward receipts. 49,994 sats paid; direct measured cost 0.104662098% (excludes channel setup and other costs). [N01 evidence](docs/satsisquorum-n01.md) · [Historical M14](docs/satsisquorum-case-integration.md) |
 
-**Not yet demonstrated:** one actual settlement using the newest signed case
-and closed review policy, 500 simultaneous actual LND nodes/channels,
+**Not yet demonstrated:** an actual inconclusive or 7/10 case using the new
+case-linked workflow, 500 simultaneous actual LND nodes/channels,
 independent human jurors, authentic physical evidence, real economic
 viability or mainnet security. New Windows/Docker execution remains pending
 where marked. [Next verification gate](docs/history/README.md#current-frontier).
@@ -74,7 +74,7 @@ Do not rerun an uncertain payout.
 
 ### 1. Offline first (Windows and Linux)
 
-The common SatsIsquorum runner checks the same seven locked Rust research
+The common SatsIsquorum runner checks the same eight locked Rust research
 suites, generates fresh reports and reconciles the signed intent/accounting
 fixtures. It does not start Docker or a network.
 
@@ -90,7 +90,7 @@ step; it never installs software or silently downloads dependencies.
 Run [the first-time installation and locked dependency preparation guide](experiments/satsisquorum-offline-runner/README.md)
 before attempting offline compilation.
 
-**Verified:** common Linux execution passed. Native Windows launcher and
+**Verified:** common Linux execution passed (42/42 steps, 106 suite tests, 3 runner tests). Native Windows launcher and
 compilation await a real Windows reproduction; older Phase 3 Windows
 Regtest success remains separate. GitHub Actions are not required.
 
@@ -113,7 +113,7 @@ For native Linux/WSL2 benchmark transport, follow the
 [checksum-pinned native harness](experiments/satsisquorum-native/README.md).
 The [native2 case](docs/satsisquorum-case-integration.md#3-fresh-actual-native-transport--verified)
 and earlier 20/30 profiles are transport tests, not the latest integrated
-commercial case. On Windows or Linux Docker, do not claim a profile is
+commercial case. The new [N01 native case](docs/satsisquorum-n01.md) has its own Linux evidence. On Windows or Linux Docker, do not claim a profile is
 verified unless its actual run has been recorded.
 
 ### 3. Inspect and preserve evidence
@@ -139,7 +139,7 @@ The [evidence index](docs/history/README.md) links to the original reports.
 
 We welcome reproducible negative results and critical reviews, particularly:
 
-1. Link the latest signed case and explicit closed review snapshot to one new actual isolated Core escrow and independently verified LND rewards.
+1. Extend the verified N01 case to a safe inconclusive outcome and a typed contract/evidence workflow. [Next design](docs/satsisquorum-contract-design-next.md) · [Privacy roundtable](docs/satsisquorum-physical-evidence-privacy.md).
 2. Compare no-quorum, inconclusive, refund and appeal behavior without asserting a decision where evidence is insufficient.
 3. Reproduce the verified native milestones on Windows/Docker and keep platform-specific differences explicit.
 4. Evaluate the resource-bounded LDK alternative with independent keys/state, starting small before the 500-channel target.

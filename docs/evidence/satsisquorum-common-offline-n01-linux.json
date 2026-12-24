@@ -1,0 +1,183 @@
+{
+  "common_scope": "offline only, no live node or payment",
+  "historical_private_readback_test_in_common_suite": "ignored by default; separately executed and passed with original private files",
+  "original_summary_sha256": "3bde456838ea11bdb8c0b87e276b0bed39e1d6033b8b4a22a6beb85d0349487e",
+  "platform_actual": "Linux x86_64",
+  "runner_unit_tests_passed": 3,
+  "status": "PASS",
+  "steps": [
+    {
+      "status": "PASS",
+      "step": "toolchain-version"
+    },
+    {
+      "status": "PASS",
+      "step": "rustfmt-version"
+    },
+    {
+      "status": "PASS",
+      "step": "clippy-version"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-fmt"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-tests"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-clippy"
+    },
+    {
+      "status": "PASS",
+      "step": "offline-report"
+    },
+    {
+      "status": "PASS",
+      "step": "signed-review-receipt"
+    },
+    {
+      "status": "PASS",
+      "step": "signed-settlement-intent"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-fair-policy-fmt"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-fair-policy-tests"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-fair-policy-clippy"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-fair-policy-report"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-finite-ledger-fmt"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-finite-ledger-tests"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-finite-ledger-clippy"
+    },
+    {
+      "status": "PASS",
+      "step": "finite-ledger-local-replay-test"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-finite-ledger-report"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-commitment-economics-fmt"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-commitment-economics-tests"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-commitment-economics-clippy"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-commitment-economics-report"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-review-lifecycle-fmt"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-review-lifecycle-tests"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-review-lifecycle-clippy"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-review-lifecycle-report"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-outage-fmt"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-outage-tests"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-outage-clippy"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-outage-report"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-settlement-boundary-fmt"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-settlement-boundary-tests"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-settlement-boundary-clippy"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-settlement-boundary-report"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-case-binding-fmt"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-case-binding-tests"
+    },
+    {
+      "status": "PASS",
+      "step": "satsisquorum-case-binding-clippy"
+    },
+    {
+      "status": "PASS",
+      "step": "n01-nominal-bundle"
+    },
+    {
+      "status": "PASS",
+      "step": "n01-nominal-readback"
+    },
+    {
+      "status": "PASS",
+      "step": "n01-referral-bundle"
+    },
+    {
+      "status": "PASS",
+      "step": "n01-referral-readback"
+    },
+    {
+      "status": "PASS",
+      "step": "signed-intent-ledger-arithmetic-crosscheck"
+    }
+  ],
+  "steps_passed": 42,
+  "steps_total": 42,
+  "suite_tests_passed": 106,
+  "toolchain_requested": "1.100.1",
+  "windows_native_actual": "NOT TESTED"
+}
