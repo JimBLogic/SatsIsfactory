@@ -1,0 +1,19 @@
+{
+  "upstream_sha256": {
+    "core": "61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963",
+    "lnd": "4910a14801e10164ca2ea67f5935e2486874331d56bbd0638a68c6158a8e82c9",
+    "verified_binary_sha256": {
+      "bitcoind": "580ac61190154da31aac3f82d13c4254ef453d70e1bf2c39d338dac5129c92ac",
+      "bitcoin-cli": "83dad233fb62b1b2931efd446f7c66fe02585055143e0f0087c742732c75b52d",
+      "lnd": "daa1a6c0c1c83fd48cc6f283b39ce6882828ecb00205dd03ecd3c539545677e8",
+      "lncli": "5674a245ff3a3a0edca1483689222bdd3d013c09870c1cf08e875341808a7f2d"
+    }
+  },
+  "memory_total_kib": 10206448,
+  "memory_available_kib": 6561412,
+  "actual_lnd_target": 3,
+  "capacity_sat": 200000,
+  "wallet_funding_sat": 300000,
+  "planned_ring_payments": 2,
+  "regtest_only": true
+}

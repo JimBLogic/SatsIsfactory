@@ -1,0 +1,783 @@
+{
+  "assumptions": {
+    "bounded_deposit_sat": 714,
+    "fee_fixture_route_sat": 15,
+    "fee_fixture_sat_per_vbyte": 2,
+    "fee_fixture_vbytes": 250,
+    "fee_reserve_sat": 1000,
+    "neutral_forfeiture_pool": "segregated modeled balance, never distributed in this model",
+    "principal_sat": 50000000,
+    "review_budget_sat": 50000,
+    "review_reward_per_completed_sat": 7142,
+    "unresolved_appeal_closure": "refund proposal, no penalty, no work reward; distinct from interim pending lifecycle hold"
+  },
+  "closure_guard_regression": {
+    "all_terminal_without_explicit_closure_rejected": true,
+    "closed_new_record_rejected": true,
+    "closed_unchanged": true,
+    "ledger": {
+      "actual_payment_or_principal_authorized": false,
+      "all_finite_balances_conserved": true,
+      "bounded_deposit_sat": 714,
+      "case": 77,
+      "closed_review_snapshot": {
+        "completed_count": 5,
+        "fixture_case": 77,
+        "remaining_review_budget_sat": 14290,
+        "review_credit_liability_sat": 35710,
+        "signed_snapshot_verified": false,
+        "terminal_record_count": 7
+      },
+      "committed_deposit_reserve_sat": 0,
+      "completed_review_count": 5,
+      "modeled_fee_sink_sat": 515,
+      "modeled_review_credit_total_sat": 35710,
+      "modeled_role_balance_liabilities_and_reserves_sat": {
+        "0": 49000,
+        "1": 50001000,
+        "2": 8142,
+        "3": 8142,
+        "4": 8142,
+        "5": 8142,
+        "6": 8142,
+        "7": 1000,
+        "8": 1000
+      },
+      "neutral_undistributed_forfeiture_pool_sat": 0,
+      "opening_finite_total_sat_exact": "50108000",
+      "principal_reserve_sat": 0,
+      "quorum_required": 5,
+      "remaining_fee_reserve_sat": 485,
+      "remaining_review_budget_sat": 14290,
+      "review_credit_is_modeled_liability_not_actual_disbursement": true,
+      "review_credit_per_completion_sat": 7142,
+      "review_records": [
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 2,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 3,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 4,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 5,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 6,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 7,
+          "fixture_case": 77,
+          "lifecycle": "UnresolvedAppealConservativeClosure",
+          "modeled_review_credit_sat": 0,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 8,
+          "fixture_case": 77,
+          "lifecycle": "FreeWithdrawalBeforeCommit",
+          "modeled_review_credit_sat": 0,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 0
+        }
+      ]
+    },
+    "proposal_after_explicit_closure": {
+      "abstract_valid_verdict_fixture_input": true,
+      "actual_payment": false,
+      "actual_principal_authorized": false,
+      "actual_signature_verified": false,
+      "case": 77,
+      "closed_snapshot": {
+        "completed_count": 5,
+        "fixture_case": 77,
+        "remaining_review_budget_sat": 14290,
+        "review_credit_liability_sat": 35710,
+        "signed_snapshot_verified": false,
+        "terminal_record_count": 7
+      },
+      "directional_quorum_fixture_input": true,
+      "lightning_route_fee_fixture_sat": 15,
+      "modeled_principal_disposition_sat": 50000000,
+      "modeled_quorum_requirement_met": true,
+      "onchain_fee_fixture_sat": 500,
+      "remaining_fee_reserve_sat": 485,
+      "synthetic_recipient": 1,
+      "total_modeled_fee_sat": 515
+    },
+    "unchanged_on_unresolved": true,
+    "unchanged_without_closure": true,
+    "unresolved_closure_rejected": true,
+    "unresolved_proposal_rejected": true
+  },
+  "limits": [
+    "All lifecycle statuses and verdict validity are explicit trusted fixture inputs, not verified evidence or signatures.",
+    "Separate reservations are synthetic ledger accounting, not an actual escrow or transaction.",
+    "Unresolved appeal closure refunds by conservative proposal; no finding of guilt or liability.",
+    "Fee numbers are conditional reserve fixtures for the principal proposal, not measured network costs or pricing forecasts; actual review reward-disbursement fees are not modeled independently.",
+    "Review credit records are modeled balance liabilities, not actual disbursements. Closed snapshot is unsigned and abstract.",
+    "Completed credit is modeled independently of quorum and subjective outcome; no proof of substantive human review."
+  ],
+  "mode": "OFFLINE_SYNTHETIC_SETTLEMENT_ACCOUNTING_BOUNDARY",
+  "no_quorum": {
+    "ledger": {
+      "actual_payment_or_principal_authorized": false,
+      "all_finite_balances_conserved": true,
+      "bounded_deposit_sat": 714,
+      "case": 77,
+      "closed_review_snapshot": {
+        "completed_count": 4,
+        "fixture_case": 77,
+        "remaining_review_budget_sat": 21432,
+        "review_credit_liability_sat": 28568,
+        "signed_snapshot_verified": false,
+        "terminal_record_count": 7
+      },
+      "committed_deposit_reserve_sat": 0,
+      "completed_review_count": 4,
+      "modeled_fee_sink_sat": 0,
+      "modeled_review_credit_total_sat": 28568,
+      "modeled_role_balance_liabilities_and_reserves_sat": {
+        "0": 49000,
+        "1": 1000,
+        "2": 8142,
+        "3": 8142,
+        "4": 8142,
+        "5": 8142,
+        "6": 1000,
+        "7": 1000,
+        "8": 1000
+      },
+      "neutral_undistributed_forfeiture_pool_sat": 0,
+      "opening_finite_total_sat_exact": "50108000",
+      "principal_reserve_sat": 50000000,
+      "quorum_required": 5,
+      "remaining_fee_reserve_sat": 1000,
+      "remaining_review_budget_sat": 21432,
+      "review_credit_is_modeled_liability_not_actual_disbursement": true,
+      "review_credit_per_completion_sat": 7142,
+      "review_records": [
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 2,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 3,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 4,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 5,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 6,
+          "fixture_case": 77,
+          "lifecycle": "TechnicalOrAccessibilityIssue",
+          "modeled_review_credit_sat": 0,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 7,
+          "fixture_case": 77,
+          "lifecycle": "UnresolvedAppealConservativeClosure",
+          "modeled_review_credit_sat": 0,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 8,
+          "fixture_case": 77,
+          "lifecycle": "FreeWithdrawalBeforeCommit",
+          "modeled_review_credit_sat": 0,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 0
+        }
+      ]
+    },
+    "principal_proposal_blocked": true,
+    "review_credits_independent_of_quorum": true
+  },
+  "seven_seats_50m_all_completed": {
+    "before_verdict": {
+      "actual_payment_or_principal_authorized": false,
+      "all_finite_balances_conserved": true,
+      "bounded_deposit_sat": 714,
+      "case": 77,
+      "closed_review_snapshot": {
+        "completed_count": 7,
+        "fixture_case": 77,
+        "remaining_review_budget_sat": 6,
+        "review_credit_liability_sat": 49994,
+        "signed_snapshot_verified": false,
+        "terminal_record_count": 7
+      },
+      "committed_deposit_reserve_sat": 0,
+      "completed_review_count": 7,
+      "modeled_fee_sink_sat": 0,
+      "modeled_review_credit_total_sat": 49994,
+      "modeled_role_balance_liabilities_and_reserves_sat": {
+        "0": 49000,
+        "1": 1000,
+        "2": 8142,
+        "3": 8142,
+        "4": 8142,
+        "5": 8142,
+        "6": 8142,
+        "7": 8142,
+        "8": 8142
+      },
+      "neutral_undistributed_forfeiture_pool_sat": 0,
+      "opening_finite_total_sat_exact": "50108000",
+      "principal_reserve_sat": 50000000,
+      "quorum_required": 5,
+      "remaining_fee_reserve_sat": 1000,
+      "remaining_review_budget_sat": 6,
+      "review_credit_is_modeled_liability_not_actual_disbursement": true,
+      "review_credit_per_completion_sat": 7142,
+      "review_records": [
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 2,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 3,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 4,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 5,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 6,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 7,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 8,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        }
+      ]
+    },
+    "ledger": {
+      "actual_payment_or_principal_authorized": false,
+      "all_finite_balances_conserved": true,
+      "bounded_deposit_sat": 714,
+      "case": 77,
+      "closed_review_snapshot": {
+        "completed_count": 7,
+        "fixture_case": 77,
+        "remaining_review_budget_sat": 6,
+        "review_credit_liability_sat": 49994,
+        "signed_snapshot_verified": false,
+        "terminal_record_count": 7
+      },
+      "committed_deposit_reserve_sat": 0,
+      "completed_review_count": 7,
+      "modeled_fee_sink_sat": 515,
+      "modeled_review_credit_total_sat": 49994,
+      "modeled_role_balance_liabilities_and_reserves_sat": {
+        "0": 49000,
+        "1": 50001000,
+        "2": 8142,
+        "3": 8142,
+        "4": 8142,
+        "5": 8142,
+        "6": 8142,
+        "7": 8142,
+        "8": 8142
+      },
+      "neutral_undistributed_forfeiture_pool_sat": 0,
+      "opening_finite_total_sat_exact": "50108000",
+      "principal_reserve_sat": 0,
+      "quorum_required": 5,
+      "remaining_fee_reserve_sat": 485,
+      "remaining_review_budget_sat": 6,
+      "review_credit_is_modeled_liability_not_actual_disbursement": true,
+      "review_credit_per_completion_sat": 7142,
+      "review_records": [
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 2,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 3,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 4,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 5,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 6,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 7,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 8,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        }
+      ]
+    },
+    "principal_proposal": {
+      "abstract_valid_verdict_fixture_input": true,
+      "actual_payment": false,
+      "actual_principal_authorized": false,
+      "actual_signature_verified": false,
+      "case": 77,
+      "closed_snapshot": {
+        "completed_count": 7,
+        "fixture_case": 77,
+        "remaining_review_budget_sat": 6,
+        "review_credit_liability_sat": 49994,
+        "signed_snapshot_verified": false,
+        "terminal_record_count": 7
+      },
+      "directional_quorum_fixture_input": true,
+      "lightning_route_fee_fixture_sat": 15,
+      "modeled_principal_disposition_sat": 50000000,
+      "modeled_quorum_requirement_met": true,
+      "onchain_fee_fixture_sat": 500,
+      "remaining_fee_reserve_sat": 485,
+      "synthetic_recipient": 1,
+      "total_modeled_fee_sat": 515
+    },
+    "principal_remains_reserved_without_verdict": true
+  },
+  "ten_seats_100m_all_completed": {
+    "ledger": {
+      "actual_payment_or_principal_authorized": false,
+      "all_finite_balances_conserved": true,
+      "bounded_deposit_sat": 1000,
+      "case": 77,
+      "closed_review_snapshot": {
+        "completed_count": 10,
+        "fixture_case": 77,
+        "remaining_review_budget_sat": 0,
+        "review_credit_liability_sat": 100000,
+        "signed_snapshot_verified": false,
+        "terminal_record_count": 10
+      },
+      "committed_deposit_reserve_sat": 0,
+      "completed_review_count": 10,
+      "modeled_fee_sink_sat": 515,
+      "modeled_review_credit_total_sat": 100000,
+      "modeled_role_balance_liabilities_and_reserves_sat": {
+        "0": 99000,
+        "1": 100002000,
+        "10": 12000,
+        "11": 12000,
+        "2": 12000,
+        "3": 12000,
+        "4": 12000,
+        "5": 12000,
+        "6": 12000,
+        "7": 12000,
+        "8": 12000,
+        "9": 12000
+      },
+      "neutral_undistributed_forfeiture_pool_sat": 0,
+      "opening_finite_total_sat_exact": "100222000",
+      "principal_reserve_sat": 0,
+      "quorum_required": 7,
+      "remaining_fee_reserve_sat": 485,
+      "remaining_review_budget_sat": 0,
+      "review_credit_is_modeled_liability_not_actual_disbursement": true,
+      "review_credit_per_completion_sat": 10000,
+      "review_records": [
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 2,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 10000,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 1000
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 3,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 10000,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 1000
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 4,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 10000,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 1000
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 5,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 10000,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 1000
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 6,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 10000,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 1000
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 7,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 10000,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 1000
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 8,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 10000,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 1000
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 9,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 10000,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 1000
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 10,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 10000,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 1000
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 11,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 10000,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 1000
+        }
+      ]
+    },
+    "no_directional_quorum_rejected": true,
+    "principal_proposal": {
+      "abstract_valid_verdict_fixture_input": true,
+      "actual_payment": false,
+      "actual_principal_authorized": false,
+      "actual_signature_verified": false,
+      "case": 77,
+      "closed_snapshot": {
+        "completed_count": 10,
+        "fixture_case": 77,
+        "remaining_review_budget_sat": 0,
+        "review_credit_liability_sat": 100000,
+        "signed_snapshot_verified": false,
+        "terminal_record_count": 10
+      },
+      "directional_quorum_fixture_input": true,
+      "lightning_route_fee_fixture_sat": 15,
+      "modeled_principal_disposition_sat": 100000000,
+      "modeled_quorum_requirement_met": true,
+      "onchain_fee_fixture_sat": 500,
+      "remaining_fee_reserve_sat": 485,
+      "synthetic_recipient": 1,
+      "total_modeled_fee_sat": 515
+    },
+    "unchanged_on_invalid": true
+  },
+  "valid_abstract_verdict_fixture": {
+    "absent_rejected": true,
+    "invalid_rejected": true,
+    "ledger": {
+      "actual_payment_or_principal_authorized": false,
+      "all_finite_balances_conserved": true,
+      "bounded_deposit_sat": 714,
+      "case": 77,
+      "closed_review_snapshot": {
+        "completed_count": 5,
+        "fixture_case": 77,
+        "remaining_review_budget_sat": 14290,
+        "review_credit_liability_sat": 35710,
+        "signed_snapshot_verified": false,
+        "terminal_record_count": 7
+      },
+      "committed_deposit_reserve_sat": 0,
+      "completed_review_count": 5,
+      "modeled_fee_sink_sat": 515,
+      "modeled_review_credit_total_sat": 35710,
+      "modeled_role_balance_liabilities_and_reserves_sat": {
+        "0": 49000,
+        "1": 50001000,
+        "2": 8142,
+        "3": 8142,
+        "4": 8142,
+        "5": 8142,
+        "6": 8142,
+        "7": 1000,
+        "8": 286
+      },
+      "neutral_undistributed_forfeiture_pool_sat": 714,
+      "opening_finite_total_sat_exact": "50108000",
+      "principal_reserve_sat": 0,
+      "quorum_required": 5,
+      "remaining_fee_reserve_sat": 485,
+      "remaining_review_budget_sat": 14290,
+      "review_credit_is_modeled_liability_not_actual_disbursement": true,
+      "review_credit_per_completion_sat": 7142,
+      "review_records": [
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 2,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 3,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 4,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 5,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 6,
+          "fixture_case": 77,
+          "lifecycle": "CompletedObjectiveWorkFixture",
+          "modeled_review_credit_sat": 7142,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 7,
+          "fixture_case": 77,
+          "lifecycle": "IncompleteUnproven",
+          "modeled_review_credit_sat": 0,
+          "modeled_stake_forfeit_sat": 0,
+          "modeled_stake_refund_sat": 714
+        },
+        {
+          "actual_payment_authorized": false,
+          "fixture_actor": 8,
+          "fixture_case": 77,
+          "lifecycle": "ProvenMissAfterGraceAppealFixture",
+          "modeled_review_credit_sat": 0,
+          "modeled_stake_forfeit_sat": 714,
+          "modeled_stake_refund_sat": 0
+        }
+      ]
+    },
+    "ledger_unchanged_on_invalid": true,
+    "principal_proposal": {
+      "abstract_valid_verdict_fixture_input": true,
+      "actual_payment": false,
+      "actual_principal_authorized": false,
+      "actual_signature_verified": false,
+      "case": 77,
+      "closed_snapshot": {
+        "completed_count": 5,
+        "fixture_case": 77,
+        "remaining_review_budget_sat": 14290,
+        "review_credit_liability_sat": 35710,
+        "signed_snapshot_verified": false,
+        "terminal_record_count": 7
+      },
+      "directional_quorum_fixture_input": true,
+      "lightning_route_fee_fixture_sat": 15,
+      "modeled_principal_disposition_sat": 50000000,
+      "modeled_quorum_requirement_met": true,
+      "onchain_fee_fixture_sat": 500,
+      "remaining_fee_reserve_sat": 485,
+      "synthetic_recipient": 1,
+      "total_modeled_fee_sat": 515
+    },
+    "replay_rejected": true
+  }
+}
