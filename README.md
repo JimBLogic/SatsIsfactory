@@ -17,7 +17,7 @@ Open research laboratory for Bitcoin Core, Lightning and signed Nostr-style cont
 
 ## Rust policy core — experimental
 
-The Rust core verifies signed synthetic jury reports and dual-key binding, builds P2WSH scripts and BIP143 transaction signatures, and serializes the final spend. Bitcoin Core independently validates and confirms the Regtest transactions. Python remains the fixture generator, independent test reference and local RPC driver. No real funds or production settlement authority. [Phase 3: actual Regtest reproduction](docs/rust-phase3.md) · [Phase 2](docs/rust-phase2.md) · [Phase 1](docs/rust-migration.md).
+The Rust 0.4 core verifies signed synthetic jury reports and dual-key binding, builds P2WSH scripts and BIP143 transaction signatures, and serializes the final spend. Bitcoin Core independently validates and confirms the Regtest transactions. Rust now also includes a read-only local Core diagnostic, offline report consistency audit and combined synthetic Nostr + LND key proof verifier. Python remains the fixture generator, independent test reference and local mutating RPC driver. No real funds or production settlement authority. [Phase 4: local diagnostics and report verification](docs/rust-phase4.md) · [Phase 3: actual Regtest reproduction](docs/rust-phase3.md) · [Phase 2](docs/rust-phase2.md) · [Phase 1](docs/rust-migration.md).
 
 ## Reproduce the Rust-backed Regtest lab
 
@@ -31,6 +31,13 @@ Run-SatsIsfactory-Rust-Regtest.cmd --regtest --rewards
 This runs the offline gate, starts the existing isolated Regtest containers,
 checks nine escrow settlements, and optionally tests one seven-invoice LND
 reward group. Never real funds. See the [phase 3 guide](docs/rust-phase3.md).
+
+## Independent Lightning receiver experiment
+
+Seven actual distinct receiver processes were verified in a separate native
+Regtest run; the new isolated Docker topology is available for local
+reproduction, not yet Windows-tested. It is not linked to a prior escrow.
+[Read the experiment and limits](docs/independent-jurors.md).
 
 ## Reproduce the original Python lab
 
@@ -57,6 +64,13 @@ The next lab increment adds separate local Python actor processes, with independ
 [Complete lab guide (ES)](docs/v2-lab-guide.md) · [Threat model](docs/v2-review.md) · [Validation](docs/v2-validation.md)
 
 ## Verified and unproven
+
+**24 December 2026:** Real local Core/LND Regtest tests on native Linux
+confirmed the nine-escrow + seven-reward flows through the new durable guard
+in both Rust-backed and reference paths, and an independent 9-LND topology
+paid seven distinct receiver nodes. The Phase 3 Windows Docker run had
+already passed on 23 December. Phase 4 Windows/Docker execution has not yet
+been verified. [Phase 4 evidence and limits](docs/rust-phase4.md).
 
 The first Windows Regtest experiment finished with **288 PASS**, zero
 failures, skips or untested cases in the selected suite. It included nine

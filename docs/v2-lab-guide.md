@@ -78,7 +78,7 @@ Ajusta la ruta a tu instalación, es un ejemplo. Logic usó la distribución Lin
 - `report.md`: tabla legible; PASS/FAIL/SKIP/NOT TESTED, esperado/observado, segundos.
 - `tests/*.json`: una ficha por prueba y experimento (incluye parámetros, resultados y enlace al reporte original cuando procede).
 - `economics-matrix.json`: 216 escenarios matemáticos exactos, no son observaciones estadísticas.
-- Los expedientes firmados están bajo `results/integrated-<id>-.../report.json`, `escrow-fixture.json`, `linked-<id>-.../report.json`, `reward-plan-<id>-.../report.json` y los candidatos Regtest bajo `results/suite-escrow-.../report.json`. Si una recompensa queda incierta, preserva `results/rewards-ledger/<txid>/report.json`; no borres ni reintentes el diario.
+- Los expedientes firmados están bajo `results/integrated-<id>-.../report.json`, `escrow-fixture.json`, `linked-<id>-.../report.json`, `reward-plan-<id>-.../report.json` y los candidatos Regtest bajo `results/suite-escrow-.../report.json`. Si una recompensa queda incierta, preserva `results/rewards-ledger/<txid>/report.json` y la base SQLite del mismo usuario `~/.satsisfactory/regtest-rewards-v2.sqlite3`; no borres ni reintentes el diario. [Guardia de repetición y límites](reward-replay-guard.md).
 
 Puedes adjuntar el JSON consolidado y Markdown primero. Si hace falta te pediré solo los originales concretos. Los reportes contienen datos de prueba (incluidos canarios claramente ficticios con la bandera), nunca copies claves privadas, seeds ni datos de personas reales a este repositorio. Los directorios de resultados están ignorados por Git. En Windows puedes seleccionar los archivos a mano o comprimir **solamente los informes solicitados**, no la venv ni volúmenes Docker.
 

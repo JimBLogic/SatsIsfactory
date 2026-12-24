@@ -349,7 +349,7 @@ def main():
                       "synthetic_only":True,"production_ready":False}
                 rewards.write_report(reward_out, rr)
                 mark_stage("lightning_reward_payment")
-                rewards.pay_regtest(reward_source, plan, reward_out, rr)
+                rewards.pay_regtest(reward_source, plan, reward_out, rr, fresh_fixture=True)
                 escrow.check(rr["status"] == "PASS_REGTEST_FIXTURE_PAYMENTS", "reward run unconfirmed")
                 summary["lightning"] = "PASS"
                 cases.append({"name":"rewards","status":rr["status"],"payment_count":len(rr["payments"])})

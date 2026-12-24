@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+import hashlib
 import json
 import os
 import re
+import secrets
+import sqlite3
 import sys
 import time
 from pathlib import Path
@@ -54,6 +58,7 @@ def write_report(directory, report):
         f.flush()
         os.fsync(f.fileno())
     temp.replace(p)
+    sync_directory(directory)
 
 
 def now():
@@ -142,7 +147,7 @@ def verify_settlement(escrow):
             or strict_int(escrow.get("payout_confirmations"), "confirmations", 1) < 1):
         raise RewardError("A confirmed Regtest escrow report is required")
     funding, payout = escrow.get("funding_txid"), escrow.get("payout_txid")
-    idx = strict_int(escrow.get("funding_vout"), "funding_vout")
+    idx = strict_int(escrow.get("funding_vout"), "funding_vout", 0, 0xFFFFFFFF)
     if not hex64(funding) or not hex64(payout) or funding == payout:
         raise RewardError("Invalid settlement transaction IDs")
     tx = lab.data(lab.btc("getrawtransaction", payout, "true"))
@@ -189,21 +194,213 @@ def verify_payment(payment_hash, amount, keys):
     if receiver.get("state") != "SETTLED" or rpc_uint(receiver.get("amt_paid_sat"),"received amount") != amount:
         raise RewardError("Payment unconfirmed; never auto-retry")
     payments = lab.lnj("buyer", "listpayments").get("payments", [])
-    matches = [p for p in payments if p.get("payment_hash") == payment_hash
-               and p.get("status") == "SUCCEEDED"]
-    if len(matches) != 1:
+    matches = [p for p in payments if p.get("payment_hash") == payment_hash]
+    if len(matches) != 1 or matches[0].get("status") != "SUCCEEDED":
         raise RewardError("Sender evidence missing/ambiguous; never auto-retry")
     payment = matches[0]
-    if rpc_uint(payment.get("value_sat"),"sender value")!=amount or rpc_uint(payment.get("fee_sat"),"sender fee")>100:
-        raise RewardError("Sender amount or fee limit mismatch")
+    fee_sat = rpc_uint(payment.get("fee_sat"),"sender fee")
+    fee_msat = rpc_uint(payment.get("fee_msat"),"exact sender fee")
+    if (rpc_uint(payment.get("value_sat"),"sender value")!=amount
+            or fee_msat>100_000 or fee_sat!=fee_msat//1000):
+        raise RewardError("Sender amount or exact fee limit mismatch")
     routes = [[h.get("pub_key") for h in a.get("route", {}).get("hops", [])]
               for a in payment.get("htlcs", []) if a.get("status") == "SUCCEEDED"]
     if not routes or any(r != [keys["router"], keys["seller"]] for r in routes):
         raise RewardError("Payment route not verified")
     return {"payment_hash": payment_hash, "amount_sat": amount,
             "receiver_state": "SETTLED", "sender_state": "SUCCEEDED",
-            "fee_sat": payment.get("fee_sat"), "routes": routes,
+            "fee_sat": payment.get("fee_sat"), "fee_msat": payment.get("fee_msat"), "routes": routes,
             "verified_at": now()}
+
+
+# Upstream Bitcoin Core kernel/chainparams.cpp, canonical Regtest genesis.
+REGTEST_GENESIS = "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206"
+CLAIMS_SCHEMA = """CREATE TABLE reward_claims (
+    chain_id TEXT NOT NULL,
+    funding_txid TEXT NOT NULL,
+    funding_vout INTEGER NOT NULL,
+    payout_txid TEXT NOT NULL,
+    plan_sha256 TEXT NOT NULL,
+    reserved_at TEXT NOT NULL,
+    owner_token TEXT NOT NULL UNIQUE,
+    PRIMARY KEY (chain_id, funding_txid, funding_vout),
+    UNIQUE (chain_id, payout_txid)
+)"""
+ATTEMPTS_SCHEMA = """CREATE TABLE reward_attempts (
+    chain_id TEXT NOT NULL,
+    funding_txid TEXT NOT NULL,
+    funding_vout INTEGER NOT NULL,
+    juror TEXT NOT NULL,
+    payment_hash TEXT NOT NULL UNIQUE,
+    amount_sat INTEGER NOT NULL CHECK (amount_sat > 0),
+    reserved_at TEXT NOT NULL,
+    confirmed_at TEXT,
+    PRIMARY KEY (chain_id, funding_txid, funding_vout, juror),
+    FOREIGN KEY (chain_id, funding_txid, funding_vout)
+        REFERENCES reward_claims (chain_id, funding_txid, funding_vout)
+)"""
+
+
+def sync_directory(directory):
+    # On POSIX, the rename/mkdir metadata must also survive process/device
+    # restart. Windows uses SQLite EXTRA synchronization for the shared guard;
+    # Python cannot portably fsync a directory handle on Windows.
+    if os.name != "nt":
+        fd = os.open(directory, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+
+def shared_ledger_path():
+    """Same user account, even when GitHub is extracted to a new folder."""
+    return Path.home().resolve() / ".satsisfactory" / "regtest-rewards-v2.sqlite3"
+
+
+def chain_identity():
+    info = lab.chain_info()
+    if not isinstance(info, dict) or info.get("chain") != "regtest":
+        raise RewardError("Canonical Regtest chain required")
+    genesis = lab.btc("getblockhash", 0).strip()
+    if genesis != REGTEST_GENESIS:
+        raise RewardError("Unexpected Regtest genesis")
+    return genesis
+
+
+def payment_identity(chain_id, proof):
+    funding, payout = proof.get("funding_txid"), proof.get("payout_txid")
+    idx = strict_int(proof.get("funding_vout"), "funding outpoint", 0, 0xFFFFFFFF)
+    if chain_id != REGTEST_GENESIS or not hex64(funding) or not hex64(payout) or funding == payout:
+        raise RewardError("Invalid Regtest settlement identity")
+    return chain_id, funding, idx
+
+
+def plan_digest(reward_plan):
+    return hashlib.sha256(json.dumps(reward_plan, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+@contextmanager
+def shared_transaction(db_path, *, allow_initialize=False):
+    """Durable, cross-process local claim; never fall back to a checkout ledger.
+
+    A missing DB is initialized only by a new payout claim. A pre-existing
+    empty/malformed DB, missing schema, lock or I/O failure is ambiguous and
+    fails closed. This is a local laboratory guard, not security against
+    malicious deletion, a different OS user, or already-running old code.
+    """
+    connection = None
+    try:
+        if db_path.parent.is_symlink() or db_path.is_symlink():
+            raise RewardError("Shared reward ledger must not be a symlink")
+        db_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        existed = db_path.exists()
+        if not existed and not allow_initialize:
+            raise RewardError("Shared reward ledger missing; no payment")
+        if existed and (not db_path.is_file() or db_path.stat().st_size == 0):
+            raise RewardError("Shared reward ledger is empty or invalid; inspect without retry")
+        connection = sqlite3.connect(str(db_path), timeout=10, isolation_level=None)
+        connection.execute("PRAGMA foreign_keys=ON")
+        if connection.execute("PRAGMA journal_mode=DELETE").fetchone() != ("delete",):
+            raise RewardError("Shared reward ledger journal unavailable")
+        connection.execute("PRAGMA synchronous=EXTRA")
+        if connection.execute("PRAGMA synchronous").fetchone() != (3,):
+            raise RewardError("Shared reward ledger synchronization unavailable")
+        connection.execute("BEGIN IMMEDIATE")
+        version = connection.execute("PRAGMA user_version").fetchone()[0]
+        if version == 0 and not existed and allow_initialize:
+            if connection.execute("SELECT COUNT(*) FROM sqlite_master").fetchone()[0]:
+                raise RewardError("Unexpected shared reward ledger schema")
+            connection.execute(CLAIMS_SCHEMA)
+            connection.execute(ATTEMPTS_SCHEMA)
+            connection.execute("PRAGMA user_version=1")
+            version = 1
+        schema = dict(connection.execute(
+            "SELECT name, sql FROM sqlite_master WHERE type='table'"
+        ).fetchall())
+        if version != 1 or schema != {
+            "reward_claims": CLAIMS_SCHEMA, "reward_attempts": ATTEMPTS_SCHEMA
+        }:
+            raise RewardError("Unexpected or incomplete shared reward ledger schema")
+        if connection.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+            raise RewardError("Shared reward ledger integrity check failed")
+        if connection.execute("PRAGMA foreign_key_check").fetchall():
+            raise RewardError("Shared reward ledger reference check failed")
+        yield connection
+        connection.execute("COMMIT")
+        sync_directory(db_path.parent)
+        if not existed:
+            sync_directory(db_path.parent.parent)
+    except sqlite3.IntegrityError as exc:
+        raise RewardError("Reward claim or payment hash already reserved; inspect without retry") from exc
+    except (sqlite3.Error, OSError) as exc:
+        raise RewardError("Shared reward ledger unavailable or ambiguous; no payment") from exc
+    finally:
+        if connection is not None:
+            try:
+                if connection.in_transaction:
+                    connection.rollback()
+            finally:
+                connection.close()
+
+
+def reserve_shared_payout(db_path, chain_id, proof, digest):
+    identity = payment_identity(chain_id, proof)
+    if not hex64(digest):
+        raise RewardError("Invalid reward plan digest")
+    owner = secrets.token_hex(32)
+    with shared_transaction(db_path, allow_initialize=True) as db:
+        db.execute("INSERT INTO reward_claims VALUES (?, ?, ?, ?, ?, ?, ?)",
+                   (*identity, proof["payout_txid"], digest, now(), owner))
+    return owner
+
+
+def reserve_shared_payment(db_path, chain_id, proof, owner, juror, payment_hash, amount):
+    identity = payment_identity(chain_id, proof)
+    strict_int(amount, "reward amount", 1, 150_000)
+    if not hex64(owner) or not hex64(juror) or not hex64(payment_hash):
+        raise RewardError("Invalid reward attempt identity")
+    with shared_transaction(db_path) as db:
+        if db.execute(
+            "SELECT payout_txid, owner_token FROM reward_claims "
+            "WHERE chain_id=? AND funding_txid=? AND funding_vout=?", identity
+        ).fetchone() != (proof["payout_txid"], owner):
+            raise RewardError("Shared reward claim is missing or does not match payout")
+        db.execute("INSERT INTO reward_attempts VALUES (?, ?, ?, ?, ?, ?, ?, NULL)",
+                   (*identity, juror, payment_hash, amount, now()))
+
+
+def confirm_shared_payment(db_path, chain_id, proof, owner, juror, payment_hash, amount):
+    identity = payment_identity(chain_id, proof)
+    strict_int(amount, "reward amount", 1, 150_000)
+    if not hex64(owner) or not hex64(juror) or not hex64(payment_hash):
+        raise RewardError("Invalid reward confirmation identity")
+    with shared_transaction(db_path) as db:
+        matched = db.execute(
+            "UPDATE reward_attempts SET confirmed_at=? "
+            "WHERE chain_id=? AND funding_txid=? AND funding_vout=? AND juror=? "
+            "AND payment_hash=? AND amount_sat=? AND confirmed_at IS NULL "
+            "AND EXISTS (SELECT 1 FROM reward_claims WHERE chain_id=? "
+            "AND funding_txid=? AND funding_vout=? AND payout_txid=? AND owner_token=?)",
+            (now(), *identity, juror, payment_hash, amount, *identity, proof["payout_txid"], owner)
+        )
+        if matched.rowcount != 1:
+            raise RewardError("Ambiguous shared payment confirmation; inspect without retry")
+
+
+def validate_payment_plan(reward_plan):
+    rows = reward_plan.get("recipients")
+    if (not isinstance(rows, list) or not 1 <= len(rows) <= 10
+            or strict_int(reward_plan.get("recipient_count"), "recipient count", 1, 10) != len(rows)
+            or any(not isinstance(row, dict) or not hex64(row.get("test_pubkey")) for row in rows)):
+        raise RewardError("Invalid reward recipients")
+    if len({row["test_pubkey"] for row in rows}) != len(rows):
+        raise RewardError("Duplicate reward recipient")
+    total = sum(strict_int(row.get("amount_sat"), "reward amount", 1, 150_000) for row in rows)
+    cap = strict_int(reward_plan.get("max_total_sat"), "reward cap", 1, 150_000)
+    if total != strict_int(reward_plan.get("total_reward_sat"), "total rewards", 1, 150_000) or total > cap:
+        raise RewardError("Invalid reward budget")
 
 
 def reserve_once(ledger_root, payout):
@@ -215,39 +412,80 @@ def reserve_once(ledger_root, payout):
         directory.mkdir()
     except FileExistsError as exc:
         raise RewardError("This payout already has a reward attempt journal. Inspect it; no retry.") from exc
+    sync_directory(ledger_root)
+    sync_directory(ledger_root.parent)
     return directory
 
 
-def pay_regtest(escrow, reward_plan, out, report):
+def spendable_channel(channels, peer):
+    """Conservative route preflight; do not aggregate ambiguous channels."""
+    if not isinstance(channels, list) or any(not isinstance(c, dict) for c in channels):
+        raise RewardError("Invalid channel state")
+    matching = [c for c in channels if c.get("remote_pubkey") == peer]
+    if len(matching) != 1 or matching[0].get("active") is not True:
+        raise RewardError("Expected one uniquely active payout-route channel")
+    channel = matching[0]
+    if channel.get("pending_htlcs") != [] or rpc_uint(channel.get("unsettled_balance"), "unsettled balance") != 0:
+        raise RewardError("Channel has pending or ambiguous HTLC state; no payment")
+    balance = rpc_uint(channel.get("local_balance"), "local balance")
+    reserve = rpc_uint(channel.get("local_chan_reserve_sat"), "local reserve")
+    capacity = rpc_uint(channel.get("capacity"), "capacity")
+    if balance > capacity or reserve > capacity:
+        raise RewardError("Invalid channel balance or reserve")
+    return max(0, balance - reserve)
+
+
+def pay_regtest(escrow, reward_plan, out, report, *, fresh_fixture=False):
+    # Old generic reward invoices cannot be reliably mapped to payouts.
+    # Only the trusted current-run orchestrators can attest a fresh payout
+    # from their own newly executed escrow case; never a standalone report.
+    if fresh_fixture is not True:
+        raise RewardError("Historical escrow reward attempts are refused; run a fresh full Regtest fixture")
     if reward_plan.get("binding")!="FIXED_SYNTHETIC_NOSTR_ECDSA_PANEL_BOUND_TO_ESCROW_TEMPLATE":
         raise RewardError("Linked synthetic jury required before any payment")
+    validate_payment_plan(reward_plan)
     local_docker_guard()
     lab.preflight()
     net = lab.verify_runtime_network()
-    lab.chain_info()
+    genesis = chain_identity()
+    proof = verify_settlement(escrow)
+    # The canonical claim is committed before the old checkout-local marker or
+    # any invoice. A legacy marker for this exact, verified payout still blocks
+    # execution; its presence also leaves a shared claim in place. Historical
+    # journals in different old checkout folders cannot be reconstructed here.
+    db_path = shared_ledger_path()
+    digest = plan_digest(reward_plan)
+    local_ledger = ROOT / "results" / "rewards-ledger"
+    legacy_marker = local_ledger / proof["payout_txid"]
+    if legacy_marker.exists() or legacy_marker.is_symlink():
+        reserve_shared_payout(db_path, genesis, proof, digest)
+        raise RewardError("Legacy payout marker preserved in shared ledger; inspect without retry")
     keys = lab.topology()
     if not lab.active("buyer", keys["router"]) or not lab.active("router", keys["seller"]):
         raise RewardError("Run lab.py setup first")
-    proof = verify_settlement(escrow)
-    # Check spendable outgoing liquidity plus bounded fee allowance before any invoice.
-    buyer_channels = lab.channels("buyer")
-    router_channels = lab.channels("router")
-    buyer_out = sum(int(c.get("local_balance", 0)) for c in buyer_channels
-                    if c.get("remote_pubkey") == keys["router"] and c.get("active"))
-    router_out = sum(int(c.get("local_balance", 0)) for c in router_channels
-                    if c.get("remote_pubkey") == keys["seller"] and c.get("active"))
+    # Check reserve-adjusted outgoing liquidity and reject pending/ambiguous
+    # channels. This preflight cannot guarantee capacity against a competing
+    # unrelated payment; any uncertain result still permanently stops this payout.
+    buyer_out = spendable_channel(lab.channels("buyer"), keys["router"])
+    router_out = spendable_channel(lab.channels("router"), keys["seller"])
     needed = reward_plan["total_reward_sat"] + reward_plan["recipient_count"] * 100
     if min(buyer_out, router_out) < needed:
         raise RewardError("Insufficient test-channel liquidity; do not pay partial plan")
-    journal = reserve_once(ROOT/"results"/"rewards-ledger", proof["payout_txid"])
+    owner = reserve_shared_payout(db_path, genesis, proof, digest)
+    journal = None
     report.update({"settlement": proof, "network": "regtest", "status":"RESERVED",
                    "internal_network": net["Internal"], "started_at": now(),
-                   "before_channels": {n:lab.channels(n) for n in lab.NODES},"payments":[]})
+                   "replay_guard": {"scope": "regtest-user-home-sqlite-v1+checkout-journal",
+                                    "chain_id": genesis, "plan_sha256": digest},
+                   "payments":[]})
     def persist():
-        write_report(journal, report)
+        if journal is not None:
+            write_report(journal, report)
         write_report(out, report)
-    persist()
     try:
+        journal = reserve_once(local_ledger, proof["payout_txid"])
+        report["before_channels"] = {n:lab.channels(n) for n in lab.NODES}
+        persist()
         for i, rec in enumerate(reward_plan["recipients"]):
             amount = rec["amount_sat"]
             entry = {"synthetic_juror": rec["test_pubkey"], "amount_sat":amount,
@@ -255,13 +493,14 @@ def pay_regtest(escrow, reward_plan, out, report):
             report["payments"].append(entry)
             persist()
             invoice = lab.lnj("seller", "addinvoice", f"--amt={amount}",
-                              f"--memo=CypherLab-reward-v2-{i}")["payment_request"]
+                              f"--memo=SatsIsfactory-regtest-{proof['payout_txid']}-{i}")["payment_request"]
             decoded = lab.lnj("buyer", "decodepayreq", invoice)
             payment_hash = check_invoice(invoice, decoded, keys["seller"], amount)
             if any(row.get("payment_hash")==payment_hash for row in report["payments"][:-1]):
                 raise RewardError("Duplicate invoice hash in this reward run")
             entry.update({"status":"PAYMENT_ATTEMPT_RESERVED","payment_hash":payment_hash})
             persist()
+            reserve_shared_payment(db_path, genesis, proof, owner, rec["test_pubkey"], payment_hash, amount)
             try:
                 lab.ln("buyer", "payinvoice", "--force", "--fee_limit=100",
                        "--timeout=45s", "--json", invoice)
@@ -270,6 +509,7 @@ def pay_regtest(escrow, reward_plan, out, report):
                 entry["command_returned_exception"] = True
                 persist()
             entry.update(verify_payment(payment_hash, amount, keys))
+            confirm_shared_payment(db_path, genesis, proof, owner, rec["test_pubkey"], payment_hash, amount)
             entry["status"]="PASS"
             persist()
         report["after_channels"]={n:lab.channels(n) for n in lab.NODES}
@@ -312,8 +552,8 @@ def main():
     args=parser.parse_args()
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}",args.out):
         parser.error("--out must be a short unique name")
-    if args.mode=="regtest" and (not args.yes_regtest or args.allow_independent_fixtures):
-        parser.error("Regtest requires --yes-regtest and a linked fixture; never any real funds")
+    if args.mode=="regtest":
+        parser.error("Standalone historical reward payment refused; use a new full Regtest fixture run. Offline plans remain available.")
     out=ROOT/"results"/args.out
     out.mkdir(parents=True,exist_ok=False)
     report={"schema":"cypherlab-rewards-v2","mode":args.mode,"started_at":now(),
@@ -329,12 +569,9 @@ def main():
         verified=verify_report(jury)
         reward_plan=plan(escrow,jury,verified,args.max_total_sat,binding_verified=link)
         report["plan"]=reward_plan
-        if args.mode=="offline":
-            report["status"]="PASS_OFFLINE_PLAN_ONLY"
-            report["finished_at"]=now()
-            write_report(out,report)
-        else:
-            pay_regtest(escrow,reward_plan,out,report)
+        report["status"]="PASS_OFFLINE_PLAN_ONLY"
+        report["finished_at"]=now()
+        write_report(out,report)
         print(f"{report['status']}: {out / 'report.json'}")
         return 0
     except Exception as exc:

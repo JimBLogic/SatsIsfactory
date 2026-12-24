@@ -1057,16 +1057,20 @@ def escrow_suite(enabled, run_id, baseline_ok, root=ROOT):
                        "--jury", str(jury), "--amount-sat", str(amount), "--link-jury"], timeout=900, cwd=root)
         report = root / "results" / folder / "report.json"
         try:
-            proof = escrow_evidence(json.loads(report.read_text(encoding="utf-8")),
-                                    jury, scenario, amount, outcome) if cmd["returncode"] == 0 else None
+            raw_report = report.read_bytes() if cmd["returncode"] == 0 and report.stat().st_size <= 5_000_000 else None
+            proof = escrow_evidence(json.loads(raw_report), jury, scenario, amount,
+                                    outcome) if raw_report is not None else None
             if proof:
                 check=command([sys.executable,"-B",str(source),"--verify-file",str(report)],timeout=120,cwd=root)
                 verified=json.loads(check["stdout"]) if check["returncode"]==0 else {}
                 if (verified.get("synthetic_jury_links")!="PASS" or
                     verified.get("payout_witness")!="PASS_OFFLINE_SIGNATURES_AND_STRUCTURE"):
                     proof=None
+                elif report.read_bytes() != raw_report:
+                    proof=None
                 else:
                     proof["saved_report_verification"]=verified
+                    proof["source_report_sha256"]=hashlib.sha256(raw_report).hexdigest()
         except (OSError, ValueError, TypeError):
             proof = None
         ready = proof is not None
@@ -1134,43 +1138,102 @@ def rewards_regtest(enabled, run_id, escrow_records, root=ROOT):
     expected="seven 10000-sat synthetic jury invoices settled with Core-confirmed linked template, 70000-sat total"
     if not enabled:
         return make_record(name,"NOT TESTED",expected,"opt-in --rewards-regtest not supplied")
-    if not escrow_records or any(r["status"]!="PASS" for r in escrow_records):
+    expected_cases = {f"escrow.{n}.{scenario}" for n, scenario, _, _ in ESCROW_CASES}
+    if (len(escrow_records or []) != len(expected_cases)
+            or {r.get("test_id") for r in escrow_records} != expected_cases
+            or any(r.get("status") != "PASS" for r in escrow_records)):
         return make_record(name,"NOT TESTED",expected,"all required escrow cases must first pass")
-    match=[r for r in escrow_records if r["test_id"]=="escrow.7.seller-win"]
+    match=[r for r in escrow_records if r.get("test_id")=="escrow.7.seller-win"]
     if len(match)!=1 or not match[0].get("source_report"):
         return make_record(name,"NOT TESTED",expected,"confirmed linked source report unavailable")
     source=root/"scripts"/"rewards_v2.py"
     if not source.is_file():
         return make_record(name,"NOT TESTED",expected,"rewards module unavailable")
+    if not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z-[a-f0-9]{8}",run_id):
+        return make_record(name,"FAIL",expected,"invalid fresh-run identity; no payment")
+    # Use the exact newly created report from this live suite invocation,
+    # never the standalone historical-report payment CLI. Compare both the
+    # recorded file digest and independently reverified escrow evidence.
+    expected_source = Path("results") / f"suite-escrow-{run_id}-7-seller-win" / "report.json"
+    if match[0]["source_report"] != expected_source.as_posix():
+        return make_record(name,"FAIL",expected,"reward source is not from this run; no payment")
     folder=f"regtest-rewards-{run_id}"
     reportpath=root/"results"/folder/"report.json"
-    cmd=command([sys.executable,"-B",str(source),"--mode","regtest","--yes-regtest",
-        "--escrow-report",str(root/match[0]["source_report"]),"--out",folder],
-        timeout=1200,cwd=root)
+    started=time.monotonic()
+    report=None
+    owns_output=False
+    code=1
     proof=None
     try:
-        if cmd["returncode"]==0:
-            obj=json.loads(reportpath.read_text(encoding="utf-8"))
-            plan=obj["plan"]; payments=obj["payments"]
-            if (obj["network"]=="regtest" and obj["status"]=="PASS_REGTEST_FIXTURE_PAYMENTS" and
-                plan["binding"]=="FIXED_SYNTHETIC_NOSTR_ECDSA_PANEL_BOUND_TO_ESCROW_TEMPLATE" and
-                plan["total_reward_sat"]==70_000 and len(payments)==7 and
-                obj["settlement"]["payout_txid"]==match[0]["proof"]["payout_txid"] and
-                len({row["payment_hash"] for row in payments})==7 and
-                all(row["status"]=="PASS" and row["sender_state"]=="SUCCEEDED" and
-                    row["receiver_state"]=="SETTLED" and row["amount_sat"]==10_000 and
-                    SAFE_HEX64.fullmatch(row["payment_hash"]) for row in payments)):
-                proof={"linked_payout":obj["settlement"]["payout_txid"],"recipient_count":len(payments),
-                       "total_rewards_sat":sum(row["amount_sat"] for row in payments),
-                       "receiver_model":plan["receiver_model"],
-                       "payment_hashes":[row["payment_hash"] for row in payments]}
-    except (OSError,ValueError,TypeError,KeyError):
-        proof=None
+        try:
+            from . import rewards_v2 as rewards, escrow_v2 as escrow, jury_v2 as jury
+        except ImportError:
+            import rewards_v2 as rewards
+            import escrow_v2 as escrow
+            import jury_v2 as jury
+        source_path=root/expected_source
+        if (root.resolve()!=rewards.ROOT.resolve() or source_path.resolve()!=root.resolve()/expected_source
+                or source_path.stat().st_size>5_000_000):
+            raise ValueError("unexpected fresh reward source")
+        raw=source_path.read_bytes()
+        previous=match[0]["proof"]
+        if hashlib.sha256(raw).hexdigest()!=previous["source_report_sha256"]:
+            raise ValueError("fresh escrow report changed")
+        escrow_report=json.loads(raw)
+        current=escrow_evidence(escrow_report,7,"seller-win",100_000,"seller")
+        original={k:v for k,v in previous.items()
+                  if k not in ("saved_report_verification","source_report_sha256")}
+        if current is None or current!=original:
+            raise ValueError("fresh escrow evidence differs")
+        saved=escrow.verify_saved_report(escrow_report)
+        if saved!=previous["saved_report_verification"]:
+            raise ValueError("fresh escrow signature evidence differs")
+        jury_report,bound=rewards.load_linked_jury(escrow_report,None,False,lambda _:saved)
+        decision=jury.verify_report(jury_report)
+        plan=rewards.plan(escrow_report,jury_report,decision,100_000,binding_verified=bound)
+        if (plan["total_reward_sat"]!=70_000 or plan["recipient_count"]!=7
+                or len(plan["recipients"])!=7 or any(row["amount_sat"]!=10_000 for row in plan["recipients"])):
+            raise ValueError("unexpected baseline reward distribution")
+        reportpath.parent.mkdir(exist_ok=False)
+        owns_output=True
+        report={"schema":"cypherlab-rewards-v2","mode":"regtest","started_at":rewards.now(),
+                "network":"offline","status":"NOT_TESTED","synthetic_only":True,
+                "production_ready":False,"plan":plan}
+        rewards.write_report(reportpath.parent,report)
+        rewards.pay_regtest(escrow_report,plan,reportpath.parent,report,fresh_fixture=True)
+        code=0
+        # The report persisted by the reward driver, not just its return value,
+        # must reproduce the existing strict evidence gate.
+        obj=json.loads(reportpath.read_text(encoding="utf-8"))
+        plan=obj["plan"]; payments=obj["payments"]
+        if (obj["network"]=="regtest" and obj["status"]=="PASS_REGTEST_FIXTURE_PAYMENTS" and
+            plan["binding"]=="FIXED_SYNTHETIC_NOSTR_ECDSA_PANEL_BOUND_TO_ESCROW_TEMPLATE" and
+            plan["total_reward_sat"]==70_000 and len(payments)==7 and
+            obj["settlement"]["payout_txid"]==previous["payout_txid"] and
+            len({row["payment_hash"] for row in payments})==7 and
+            all(row["status"]=="PASS" and row["sender_state"]=="SUCCEEDED" and
+                row["receiver_state"]=="SETTLED" and row["amount_sat"]==10_000 and
+                SAFE_HEX64.fullmatch(row["payment_hash"]) for row in payments)):
+            proof={"linked_payout":obj["settlement"]["payout_txid"],"recipient_count":len(payments),
+                   "total_rewards_sat":sum(row["amount_sat"] for row in payments),
+                   "receiver_model":plan["receiver_model"],
+                   "payment_hashes":[row["payment_hash"] for row in payments]}
+    except Exception as exc:
+        # In-process orchestration is bounded by the existing local RPC command
+        # timeouts. Never retry a failed or uncertain payment. Do not overwrite
+        # another run's report or serialize raw exception details.
+        if owns_output and report is not None and report.get("status") not in (
+                "STOP_NO_RETRY","PASS_REGTEST_FIXTURE_PAYMENTS"):
+            report.update({"status":"FAIL_NO_RETRY","error_class":type(exc).__name__,"finished_at":rewards.now()})
+            try:
+                rewards.write_report(reportpath.parent,report)
+            except Exception:
+                pass  # The shared claim, if acquired, remains fail-closed.
     return make_record(name,"PASS" if proof else "FAIL",expected,
         "verified unique invoices, sender and receiver records; one receiver node model" if proof else
         "unproven or partial, inspect original journal; never auto-retry",
-        cmd["elapsed_seconds"],exit_code=cmd["returncode"],proof=proof,
-        source_report=reportpath.relative_to(root).as_posix() if reportpath.is_file() else None)
+        time.monotonic()-started,exit_code=code,proof=proof,
+        source_report=reportpath.relative_to(root).as_posix() if owns_output and reportpath.is_file() else None)
 
 
 def create_run_dir(output_root):

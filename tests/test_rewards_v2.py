@@ -148,12 +148,19 @@ class RewardTests(unittest.TestCase):
 
     def test_successful_payment_requires_both_sides_and_two_hop(self):
         keys={"router":"router","seller":"seller"}
-        payment={"payment_hash":PAY,"status":"SUCCEEDED","value_sat":"1000","fee_sat":"1","htlcs":[
+        payment={"payment_hash":PAY,"status":"SUCCEEDED","value_sat":"1000","fee_sat":"1","fee_msat":"1010","htlcs":[
             {"status":"SUCCEEDED","route":{"hops":[{"pub_key":"router"},{"pub_key":"seller"}]}}]}
         with patch.object(r.lab,"lnj",side_effect=[{"state":"SETTLED","amt_paid_sat":"1000"},{"payments":[payment]}]):
-            self.assertEqual(r.verify_payment(PAY,1000,keys)["payment_hash"],PAY)
+            proof=r.verify_payment(PAY,1000,keys)
+            self.assertEqual(proof["payment_hash"],PAY)
+            self.assertEqual(proof["fee_msat"],"1010")
         with patch.object(r.lab,"lnj",return_value={"state":"OPEN","amt_paid_sat":"0"}):
             with self.assertRaises(r.RewardError): r.verify_payment(PAY,1000,keys)
+        for exact, rounded in ((None,"1"),("100001","100"),("1010","2"),("999","1")):
+            altered=copy.deepcopy(payment)
+            altered.update(fee_msat=exact,fee_sat=rounded)
+            with patch.object(r.lab,"lnj",side_effect=[{"state":"SETTLED","amt_paid_sat":"1000"},{"payments":[altered]}]):
+                with self.assertRaises(r.RewardError): r.verify_payment(PAY,1000,keys)
         altered=copy.deepcopy(payment);altered["htlcs"][0]["route"]["hops"]=[{"pub_key":"seller"}]
         with patch.object(r.lab,"lnj",side_effect=[{"state":"SETTLED","amt_paid_sat":"1000"},{"payments":[altered]}]):
             with self.assertRaises(r.RewardError): r.verify_payment(PAY,1000,keys)
