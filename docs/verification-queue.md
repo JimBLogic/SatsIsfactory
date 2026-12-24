@@ -174,3 +174,12 @@ From `experiments/satsisquorum-standby-sensitivity`, follow the
 Expect 15/15 tests per build profile, clean fmt/Clippy and 96,000 synthetic
 records; compare both hashes to the [Linux receipt](evidence/standby-b2-receipt.json).
 No Docker or payment execution is involved.
+
+
+### B3 offline Windows checkpoint (pending)
+
+From `experiments/satsisquorum-dynamic-standby` follow the
+[standalone Rust runner instructions](../experiments/satsisquorum-dynamic-standby/README.md).
+Expect 15/15 tests per build profile, clean fmt/Clippy and 64,000 synthetic
+records; compare both hashes to the [Linux receipt](evidence/dynamic-standby-b3-receipt.json).
+No Docker or payment execution is involved.

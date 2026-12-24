@@ -1,0 +1,16 @@
+{
+  "cases": 64000,
+  "configurations": 256,
+  "sponsor_split_checks": 256000,
+  "rust_tests_debug": 15,
+  "rust_tests_release": 15,
+  "fmt": "PASS",
+  "clippy": "PASS",
+  "byte_identical_repeat": true,
+  "independent_readback": "PASS",
+  "scope": "Linux Rust 1.100.1, offline locked synthetic model",
+  "sha256": {
+    "aggregate.json": "30444d909d2a87cf886758550d02374e9a7f55dfd5d5565b667c680ddb98f362",
+    "cases.jsonl": "de3b53fd4bd3ea65a5739c3c77cf2f232d8352ec163ff32962d2fe9255be9210"
+  }
+}
