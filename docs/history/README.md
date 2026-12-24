@@ -1,6 +1,6 @@
 # SatsIsfactory research history
 
-**Start here for chronological progress.** Research verification through N01 (24 December 2026); see the exact linked evidence below. Earlier experiments retain their original scope.
+**Start here for chronological progress.** Research verification through N01 and N02-B (24 December 2026); see the exact linked evidence below. Earlier experiments retain their original scope.
 All monetary amounts are synthetic Regtest sats or offline modeled sats.
 No real funds, live commercial disputes, public account automation or
 production readiness. This index does not replace the original reports.
@@ -51,6 +51,8 @@ evidence and the exact code revision.
 
 | [M22 / N02-A](2026-12-24.md#m22--offline-media-redaction) | Dec 24 | Known fictional image and moving video identifier redaction | Offline actual local tool run |
 
+| [M23 / N02-B](2026-12-24.md#m23--evidence-continuity-private-envelope-fixtures) | Dec 24 | Decoded continuity, signed assertions, encrypted file and private envelopes | Offline local tests + recorded readback |
+
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
@@ -63,7 +65,7 @@ not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
 | Next checkpoint | Required evidence | Status |
 |---|---|---|
 | N01: integrated 5/7 case | Latest signed case, closed review, exact confirmed Core payout and independent LND receipts with case binding; one-attempt journal | PASS: one fixed synthetic Linux case only |
-| N02: no-quorum / inconclusive | Pre-agreed referral or recovery, no unsupported principal disposition; earned review compensation and appeal separately reconciled; mock receipts and privacy boundaries | Media sub-gate N02-A passed synthetic Linux; settlement and transport pending |
+| N02: no-quorum / inconclusive | Pre-agreed referral or recovery, no unsupported principal disposition; earned review compensation and appeal separately reconciled; mock receipts and privacy boundaries | Media N02-A and continuity/private envelope N02-B passed synthetic Linux; actual transport and settlement pending |
 | N03: integrated 7/10, independent substitutes | Same invariants with larger panel, standby eligibility and exact fees; no duplicate claims | Pending |
 | N04: Windows/Docker reproducibility | Follow the [chronological queue](../verification-queue.md); preserve original reports and avoid repeating uncertain payments | Pending |
 | N05: resource scaling | Recommended 20 participants per run on current Linux when preflight passes; Windows 30 then 50 as candidate; 500 simultaneous real channels still an explicit independent [LDK research goal](../satsisquorum-ldk-scale-plan.md) | Pending |

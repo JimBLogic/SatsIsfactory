@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="670" viewBox="0 0 1000 670" role="img" aria-labelledby="title desc">
+<title id="title">N02-B offline continuity and file privacy experiment</title>
+<desc id="desc">Four 12-frame groups, signed local manifest and synthetic receipts, actual local encryption and seven private envelopes, unauthorized recipient rejected. No real stream or human truth.</desc>
+<rect width="1000" height="670" fill="#121c26"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="28" y="38" font-size="16" font-weight="bold" fill="#ffb24c">SATSISFACTORY / N02-B OFFLINE VERIFIED</text>
+<text x="28" y="79" font-size="29" font-weight="bold" fill="#f3f5f7">One synthetic clip, four checksummed groups</text>
+<text x="28" y="109" font-size="17" fill="#b9c9d6">Decoded local frames, not a network stream • 45/45 expected outcomes.</text>
+<g fill="#202c39" stroke="#73b9ff" stroke-width="2">
+<rect x="28" y="135" width="224" height="96" rx="10"/><rect x="268" y="135" width="224" height="96" rx="10"/>
+<rect x="508" y="135" width="224" height="96" rx="10"/><rect x="748" y="135" width="224" height="96" rx="10"/>
+</g>
+<g font-size="19" font-weight="bold" fill="#73b9ff"><text x="44" y="168">Group 1</text><text x="284" y="168">Group 2</text><text x="524" y="168">Group 3</text><text x="764" y="168">Group 4</text></g>
+<g font-size="17" fill="#f3f5f7"><text x="44" y="196">Frames 0–11</text><text x="284" y="196">Frames 12–23</text><text x="524" y="196">Frames 24–35</text><text x="764" y="196">Frames 36–47</text></g>
+<path d="M500 231v28" stroke="#73b9ff" stroke-width="3"/><path d="m494 249 6 10 6-10" fill="#73b9ff"/>
+<rect x="28" y="260" width="944" height="98" rx="10" fill="#202c39" stroke="#bb9dff" stroke-width="2"/>
+<text x="44" y="291" font-size="21" font-weight="bold" fill="#bb9dff">Case-bound signed manifest and four simulated receipts</text>
+<text x="44" y="319" font-size="17" fill="#f3f5f7">Missing, modified, duplicated or reordered group → referral, not guilt.</text>
+<text x="44" y="344" font-size="17" fill="#f3f5f7">Recorded assertions independently re-read; no human witness or camera proof.</text>
+<path d="M500 358v25" stroke="#bb9dff" stroke-width="3"/><path d="m494 373 6 10 6-10" fill="#bb9dff"/>
+<rect x="28" y="384" width="944" height="98" rx="10" fill="#202c39" stroke="#63e6b6" stroke-width="2"/>
+<text x="44" y="415" font-size="21" font-weight="bold" fill="#63e6b6">Actual local encrypted derivative: 51,610 → 51,626 bytes</text>
+<text x="44" y="444" font-size="17" fill="#f3f5f7">Seven selected synthetic keys opened their own local NIP-17/NIP-59 envelope.</text>
+<text x="44" y="469" font-size="17" fill="#f3f5f7">7/7 local file decryptions; unselected identity rejected for 7/7 envelopes.</text>
+<rect x="28" y="510" width="944" height="88" rx="10" fill="#202c39" stroke="#ffb24c" stroke-width="2"/>
+<text x="44" y="542" font-size="19" font-weight="bold" fill="#ffb24c">Next: actual private relay, replaceable storage and live witness test</text>
+<text x="44" y="572" font-size="17" fill="#f3f5f7">Grant expiry is a modeled rule. Prior decrypted copies cannot be recalled.</text>
+<text x="28" y="632" font-size="15" fill="#b9c9d6">Source: N02-B Linux result • no real funds, actual service, live capture or external arbitration.</text>
+</g></svg>

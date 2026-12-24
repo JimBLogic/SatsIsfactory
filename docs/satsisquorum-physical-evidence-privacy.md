@@ -240,3 +240,5 @@ segment referral. No public live broadcast, real identities, external
 uploads, actual financial settlement, or proof of authentic shipping.
 A link alone is not proof of authorized access. Recipient copies cannot
 be recalled; follow explicit retention and disclosure rules.
+
+**Subsequent N02-B:** [offline continuity, local NIP-17 private envelope and encrypted file tests](satsisquorum-n02b-continuity.md) passed 45/45 fixture assertions; actual relay delivery, private streaming/VOD, hosting and real-world consent remain unverified.

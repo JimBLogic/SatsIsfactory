@@ -115,3 +115,7 @@ Native Windows/Docker: NOT TESTED. First reproduce the eight-suite offline launc
 ## N02-A media test (optional Windows/Linux check)
 
 The [independent synthetic media gate](../experiments/satsisquorum-media-redaction/README.md) passed on Linux with 48/48 frames and separate image/metadata controls. Native Windows and mobile applications remain NOT TESTED. Prepare official ImageMagick, FFmpeg and font dependencies explicitly; use a fresh directory. This does not start Docker or make payments.
+
+## N02-B continuity and private envelope (optional)
+
+After the fixed N02-A synthetic gate, [run the continuity fixture](../experiments/satsisquorum-evidence-continuity/README.md) once in a new directory and then its readback. 45/45 local assertions, distinct signed synthetic statements and a second process readback passed on Linux. Windows remains NOT TESTED. Actual relays, file servers, live streams and settlement are separate pending gates.
