@@ -1,10 +1,10 @@
-# CypherLab v2 · economía exacta, competencia y jurados compartidos
+# CypherLab v2 · exact economics, competition and shared juries
 
-**Estado: experimento matemático local, no recomendación financiera, no una prueba de seguridad operativa ni previsión de fraude.** Todos los montos se expresan exclusivamente en sats. Los porcentajes y tasas son hipótesis sustituibles; no se han medido usuarios, tarifas de terceros, disponibilidad real, intención de fraude ni comportamiento de Nostr o de Lightning. Sin red, RPC, claves, fondos, APIs ni dependencias de terceros.
+**Status: local mathematical experiment, not financial advice, proof of operational security or a fraud forecast.** All amounts are expressed exclusively in sats. Percentages and rates are replaceable assumptions; users, third-party fees, actual availability, fraud intentions and Nostr or Lightning behavior have not been measured. No network, RPC, keys, funds, APIs or third-party dependencies.
 
-## Ejecutar en Windows
+## Run on Windows
 
-Desde la raíz del repositorio (Python 3.12 o posterior):
+From the repository root (Python 3.12 or later):
 
 ```powershell
 py -3.12 scripts/economics_v2.py
@@ -15,148 +15,148 @@ py -3.12 scripts/economics_v2.py --matrix
 py -3.12 -m unittest discover -s tests -p test_economics_v2.py -v
 ```
 
-En Linux/macOS, sustituir `py -3.12` por `python3`. El comando `--help` explica las opciones. `--jury 1` existe exclusivamente como comparación teórica de un árbitro, no como propuesta CypherLab. `--jury 7` fija 5 firmas; `--jury 10` fija 7. El modelo no elige por sí mismo el umbral de importe para usar una u otra opción.
+On Linux/macOS, replace `py -3.12` with `python3`. The `--help` command explains the options. `--jury 1` exists exclusively as a theoretical single-arbitrator comparison, not as the CypherLab proposal. `--jury 7` sets 5 signatures; `--jury 10` sets 7. The model does not itself choose the amount threshold for either option.
 
-La salida JSON es determinista: cualquier resultado racional contiene `exact` (numerador/denominador) y `decimal`. El valor decimal es una representación legible de precisión limitada, nunca la base para una decisión interna. La matriz contiene 8 importes × 3 tamaños × 3 tasas de disputa × 3 perfiles de riesgo = **216 escenarios**; 144 corresponden a los diseños de 5/7 y 7/10, 72 al comparador de árbitro único.
+JSON output is deterministic: every rational result contains `exact` (numerator/denominator) and `decimal`. The decimal value is a human-readable representation with limited precision, never the basis for an internal decision. The matrix contains 8 amounts × 3 sizes × 3 dispute rates × 3 risk profiles = **216 scenarios**; 144 correspond to the 5/7 and 7/10 designs, and 72 to the single-arbitrator comparator.
 
-### Unidades
+### Units
 
-- 1 punto básico (bp) = 0,01 %. 2 bp = 0,02 %. Un coste de 10.000 sats sobre 50.000.000 sats equivale a 2 bp.
-- `1/100` = probabilidad 1 %. `0.01` funciona también.
-- Las comisiones liquidables se redondean hacia arriba a sats enteros; las esperanzas matemáticas pueden tener fracciones de sat.
-- `null` significa imposibilidad o ausencia de valor bajo las hipótesis, no que sea gratis.
+- 1 basis point (bp) = 0.01%. 2 bp = 0.02%. A cost of 10,000 sats on 50,000,000 sats equals 2 bp.
+- `1/100` = probability 1%. `0.01` also works.
+- Settleable fees are rounded up to integer sats; mathematical expectations may contain fractional sats.
+- `null` means impossibility or absence of a value under the assumptions, not that it is free.
 
-## Hipótesis iniciales, no resultados empíricos
+## Initial assumptions, not empirical results
 
-| Variable | Base experimental |
+| Variable | Experimental baseline |
 |---|---:|
-| Principal | 50.000.000 sats |
-| Jurados elegibles / claves maliciosas | 100 / 10 |
-| Asistencia honesta condicional | 90 % |
-| Asistencia maliciosa condicional | 100 % |
-| Caída común de todo el panel | 0,1 % |
-| Evidencia común que induce error | 1 % |
-| Disputa por acuerdo | 1 % |
-| Trabajo pagado por árbitro que participa | 10.000 sats |
-| Selecciones por caso | 7 |
-| Comisión de operador | 2 bp |
-| Red cooperativa / incremental por disputa | 3.000 / 2.000 sats |
-| Presupuesto de routing para jueces | 10 bp sobre salarios, aproximación |
-| Fianza partes | 100 bp cada una |
-| Coste anual de oportunidad de liquidez | 5 % |
-| Bloqueo con/sin disputa | 14/3 días |
-| Proporción del principal perdida con decisión errónea | 100 % (estrés conservador) |
-| Pérdida irreversible adicional si no hay cuórum | 0 (hipótesis de salida sin pérdida; NO excluye inmovilización) |
+| Principal | 50,000,000 sats |
+| Eligible jurors / malicious keys | 100 / 10 |
+| Conditional honest attendance | 90% |
+| Conditional malicious attendance | 100% |
+| Common outage of entire panel | 0.1% |
+| Common evidence inducing error | 1% |
+| Disputes per agreement | 1% |
+| Paid work per participating arbitrator | 10,000 sats |
+| Selections per case | 7 |
+| Operator fee | 2 bp |
+| Cooperative network / additional dispute network fees | 3,000 / 2,000 sats |
+| Juror routing allowance | 10 bp on wages, approximation |
+| Party bonds | 100 bp each |
+| Annual liquidity opportunity cost | 5% |
+| Lockup with/without dispute | 14/3 days |
+| Proportion of principal lost with an incorrect decision | 100% (conservative stress test) |
+| Additional irreversible loss without quorum | 0 (lossless exit assumption; does NOT exclude lockup) |
 
-Las comisiones de red son variables de escenario, no estimaciones de una fecha real o promesas. Los fondos que inmoviliza un vendedor en inventario, envío o trabajo no quedan modelados automáticamente: la carga estimada de vendedor es un mínimo parcial.
+Network fees are scenario variables, not estimates for a real date or promises. Funds a seller locks into inventory, shipping or work are not modeled automatically: the estimated seller burden is a partial lower bound.
 
-## Qué se puede demostrar por cálculo
+## What can be demonstrated by calculation
 
-### 1. Selección de jueces y posibilidad de bloqueo
+### 1. Juror selection and possible blocking
 
-La probabilidad de extraer exactamente k claves maliciosas al seleccionar n sin reemplazo de N claves, M malas, es:
+The probability of drawing exactly k malicious keys when selecting n without replacement from N keys, M malicious, is:
 
 ```
 P(K=k) = C(M,k) C(N−M,n−k) / C(N,n)
-P(captura de claves) = sum[P(K=k), k >= q]
+P(key capture) = sum[P(K=k), k >= q]
 ```
 
-El modelo cruza esta selección con distribuciones binomiales de asistencia de honestos y maliciosos. Una caída común tiene probabilidad separada c y afecta a todos. Una hipótesis de evidencia engañosa común u hace que todos los asistentes honestos se equivoquen en el mismo sentido. El parámetro de disenso independiente permite repartir entre tres desenlaces preacordados (por ejemplo comprador, vendedor o parcial). Los maliciosos votan coordinadamente por uno de los erróneos; no se simula una intención delictiva real.
+The model combines this selection with binomial attendance distributions for honest and malicious jurors. A common outage has a separate probability c and affects everyone. A common misleading-evidence assumption u causes all attending honest jurors to err in the same direction. The independent-dissent parameter allows votes to be split across three pre-agreed outcomes (for example buyer, seller or partial). Malicious jurors vote in coordination for one incorrect outcome; no actual criminal intent is simulated.
 
-Como q > n/2, solo uno de los tres desenlaces puede alcanzar q votos. Se distingue acierto, error y cuórum insuficiente, con suma exactamente 1. Un cuórum no acredita la verdad material. No hay porcentaje objetivo sin datos de evidencia, operadores y jurados.
+Because q > n/2, only one of the three outcomes can reach q votes. Correct outcome, incorrect outcome and insufficient quorum are distinguished, summing to exactly 1. A quorum does not establish material truth. There is no objective percentage without data about evidence, operators and jurors.
 
-| Perfil (condicionado a que se dispute) | Panel | Error | Sin cuórum |
+| Profile (conditional on dispute) | Panel | Error | No quorum |
 |---|---:|---:|---:|
-| Base | 1/1 | 10,7992 % | 9,0910 % |
-| Base | 5/7 | 0,9861 % | 12,7514 % |
-| Base | 7/10 | 0,9903 % | 9,8750 % |
-| Caída común 5 % | 5/7 | 0,9377 % | 17,0309 % |
-| Caída común 5 % | 7/10 | 0,9417 % | 14,2955 % |
-| 30 malas, 80 % asistencia honesta, 10 % evidencia engañosa | 5/7 | 11,5534 % | 58,5413 % |
-| Mismo escenario hostil | 7/10 | 10,2541 % | 64,4170 % |
+| Baseline | 1/1 | 10.7992% | 9.0910% |
+| Baseline | 5/7 | 0.9861% | 12.7514% |
+| Baseline | 7/10 | 0.9903% | 9.8750% |
+| 5% common outage | 5/7 | 0.9377% | 17.0309% |
+| 5% common outage | 7/10 | 0.9417% | 14.2955% |
+| 30 malicious, 80% honest attendance, 10% misleading evidence | 5/7 | 11.5534% | 58.5413% |
+| Same hostile scenario | 7/10 | 10.2541% | 64.4170% |
 
-**Hallazgo negativo importante.** En el escenario base, ni siquiera asistencia honesta perfecta permite bajar de 1 % el riesgo de no cuórum de 5/7: las minorías que bloquean con votos opuestos no desaparecen aumentando asistencia. Aumentar jueces a 10 no es automáticamente eficaz. El script calcula el umbral de asistencia exacto sobre una rejilla de 1 bp, o devuelve null si no puede alcanzar la meta.
+**Important negative finding.** In the baseline scenario, even perfect honest attendance cannot reduce the 5/7 no-quorum risk below 1%: blocking minorities casting opposing votes do not disappear by increasing attendance. Increasing the jury to 10 is not automatically effective. The script calculates the exact attendance threshold on a 1 bp grid, or returns null if the target cannot be reached.
 
-La preparación previa sí se puede mejorar: a 90 % de asistencia independiente, 7 invitaciones para 7 puestos → 47,83 %; 12 invitaciones para 7 → 99,9459 % (sin caída común). Pero este cálculo solo vale **antes de financiar** y supone candidatos con la asistencia indicada. No sustituir claves de un contrato financiado mediante ninguna promesa del coordinador. La salida de no cuórum debe estar acordada y firmada antes de depositar, sin presumir culpa ni redistribuir automáticamente una propiedad disputada.
+Readiness can be improved beforehand: at 90% independent attendance, 7 invitations for 7 seats → 47.83%; 12 invitations for 7 → 99.9459% (excluding common outage). But this calculation is valid only **before funding** and assumes candidates with the stated attendance. Do not replace keys in a funded contract based on any promise from the coordinator. The no-quorum exit must be agreed and signed before deposit, without presuming guilt or automatically redistributing disputed property.
 
-Con disenso honesto individual de 1 %, 5 % y 20 %, conservando los otros supuestos de 5/7 base, el no-cuórum sube a 14,1069 %, 20,0603 % y 46,6058 %, respectivamente. El cuello de botella no es solo identidad o asistencia: también lo es evidencia objetiva.
+With individual honest dissent of 1%, 5% and 20%, keeping other baseline 5/7 assumptions unchanged, no-quorum increases to 14.1069%, 20.0603% and 46.6058%, respectively. The bottleneck is not merely identity or attendance; objective evidence also matters.
 
-### 2. Economía del servicio y competencia
+### 2. Service economics and competition
 
-Caso base de 50.000.000 sats:
+50,000,000 sat baseline case:
 
-| Concepto | Sats |
+| Item | Sats |
 |---|---:|
-| Comisión operador (2 bp) | 10.000 |
-| Cuota red cooperativa | 3.000 |
-| Cooperativo total | 13.000 |
-| Reserva máxima jurados (7 × 10.000) | 70.000 |
-| Reserva routing LN | 70 |
-| Red incremental disputa | 2.000 |
-| Total si hay disputa | 85.070 |
-| Esperanza comisión/red al 1 % disputado | 13.720,7 |
+| Operator fee (2 bp) | 10,000 |
+| Cooperative network fee | 3,000 |
+| Cooperative total | 13,000 |
+| Maximum juror reserve (7 × 10,000) | 70,000 |
+| LN routing reserve | 70 |
+| Additional dispute network fee | 2,000 |
+| Total if disputed | 85,070 |
+| Expected fees/network cost with 1% disputed | 13,720.7 |
 
-La esperanza de coste de 13.720,7 sats no es lo que hay que tener disponible para un caso de 85.070 sats.
+The expected cost of 13,720.7 sats is not the amount that must be available for an 85,070 sat case.
 
-El coste de oportunidad es principal/bond inmovilizado × tasa anual × días / 365. Se estiman ambas partes separadamente. Suponiendo 50/50 de comisiones y pérdida errónea, cargas esperadas de comprador y vendedor de aproximadamente 30.839,95 y 9.538,58 sats. Se compara cada una contra costes y pérdidas esperadas de su alternativa. Si solo sale a cuenta a una parte, la hipótesis bilateral no pasa. Ajustar los argumentos `--outside-buyer-cost-sat`, `--outside-seller-cost-sat`, `--outside-buyer-loss-sat`, `--outside-seller-loss-sat` para una alternativa simple; no introducir tasas de proveedores como si fueran medidas.
+Opportunity cost is locked principal/bond × annual rate × days / 365. Both parties are estimated separately. Assuming a 50/50 split of fees and wrong-decision loss, expected buyer and seller burdens are approximately 30,839.95 and 9,538.58 sats. Compare each against the cost and expected losses of its alternative. If it only benefits one party, the bilateral hypothesis fails. Adjust the arguments `--outside-buyer-cost-sat`, `--outside-seller-cost-sat`, `--outside-buyer-loss-sat`, `--outside-seller-loss-sat` for a simple alternative; do not enter provider rates as if measured.
 
-Competencia, hipótesis de coste fijo 100.000 sats/mes y variable 2.000 sats/acuerdo:
+Competition, assuming a fixed cost of 100,000 sats/month and variable cost of 2,000 sats/agreement:
 
-| Margen de servicio | Precio operador | Contribución por acuerdo | Acuerdos/mes para equilibrio |
+| Service margin | Operator price | Contribution per agreement | Agreements/month to break even |
 |---|---:|---:|---:|
-| 1 bp | 5.000 sats | 3.000 sats | 34 |
-| 2 bp | 10.000 sats | 8.000 sats | 13 |
-| 3 bp | 15.000 sats | 13.000 sats | 8 |
+| 1 bp | 5,000 sats | 3,000 sats | 34 |
+| 2 bp | 10,000 sats | 8,000 sats | 13 |
+| 3 bp | 15,000 sats | 13,000 sats | 8 |
 
-El sueldo de árbitros y comisiones de red son pagos a terceros, no ingresos del operador. Si contribución es negativa, aumentar volumen no arregla el déficit. No se estimaron costes reales de infraestructura, licencias, soporte o cumplimiento.
+Arbitrator compensation and network fees are payments to third parties, not operator revenue. If contribution is negative, increasing volume does not fix the deficit. Actual infrastructure, licensing, support or compliance costs were not estimated.
 
-### 3. La paradoja de la disponibilidad
+### 3. The availability paradox
 
-Un pool de 100 claves y 7 puestos requiere 29 disputas/mes para dar dos asignaciones esperadas por clave. Sorteo uniforme en cada disputa, independiente entre casos:
+A pool of 100 keys and 7 seats needs 29 disputes/month for two expected assignments per key. Uniform selection at each dispute, independent between cases:
 
 ```
-E[trabajos] = d·n/N
-P(ninguna asignación) = (1−n/N)^d
-P(≥2 asignaciones) = 1−P(0)−P(1)
+E[jobs] = d·n/N
+P(no assignments) = (1−n/N)^d
+P(≥2 assignments) = 1−P(0)−P(1)
 ```
 
-Con 29 disputas: 2,03 asignaciones/mes; 12,19 % no reciben ninguna; 61,20 % reciben dos o más. A 10.000 sats/encargo, 20.300 sats brutos esperados. Una revisión de 20 min son 30.000 sats/h de trabajo activo; si cada candidato reserva 20 h/mes, remuneración bruta esperada por hora de disponibilidad de solo 1.015 sats, antes de costes. No es sueldo garantizado.
+With 29 disputes: 2.03 assignments/month; 12.19% receive none; 61.20% receive two or more. At 10,000 sats/job, expected gross compensation is 20,300 sats. A 20 min review pays 30,000 sats/h of active work; if every candidate reserves 20 h/month, expected gross compensation per hour of availability is only 1,015 sats, before costs. This is not a guaranteed wage.
 
-| Tasa hipotética de disputa | Acuerdos mensuales necesarios |
+| Hypothetical dispute rate | Required monthly agreements |
 |---|---:|
-| 0,1 % | 29.000 |
-| 0,5 % | 5.800 |
-| 1 % | 2.900 |
-| 2 % | 1.450 |
-| 5 % | 580 |
+| 0.1% | 29,000 |
+| 0.5% | 5,800 |
+| 1% | 2,900 |
+| 2% | 1,450 |
+| 5% | 580 |
 
-La solución preferida no busca subidas de disputa. Pool común interoperable entre servicios, tareas puntuales legítimas de verificación, turnos cortos y remuneración por trabajo (o reserva acordada) en Lightning. Un juez no seleccionado recupera su stake según las condiciones pactadas; este modelo no implementa ni verifica custodia o liquidación de tal stake.
+The preferred solution does not aim to increase disputes. A shared, interoperable pool across services, legitimate occasional verification tasks, short shifts and compensation for work (or an agreed availability reservation) on Lightning. An unselected juror recovers their stake under the agreed conditions; this model neither implements nor verifies custody or settlement of such a stake.
 
-### 4. Fianza, Sybil y fabricación de disputas
+### 4. Bonds, Sybil attacks and fabricated disputes
 
-Con ganancia G, fianza confiscable B, probabilidad p de detección de una infracción demostrable, coste C:
+With gain G, confiscatable bond B, probability p of detecting a demonstrable violation, cost C:
 
 ```
-EV_fraude = (1−p)·G − p·B − C
+EV_fraud = (1−p)·G − p·B − C
 ```
 
-Se calcula la fianza entera mínima que hace EV estrictamente negativo. Ejemplo: G=100.000, B=5.000, p=80 %, C=500 → EV=+15.500 sats; mínimo estricto 24.376 sats. Con p=0 y ganancia neta positiva no hay fianza finita que disuada. Penalizar minorías honestas solo porque discrepan del resultado cambiaría la naturaleza del servicio, no solucionaría la detección.
+The minimum integer bond that makes EV strictly negative is calculated. Example: G=100,000, B=5,000, p=80%, C=500 → EV=+15,500 sats; strict minimum 24,376 sats. With p=0 and positive net gain, no finite bond deters the behavior. Penalizing honest minorities just because they disagree with the outcome would change the nature of the service, not solve detection.
 
-Sin coste de identidad suficiente, una fianza reembolsable no evita que un actor cree muchas claves. Hipótesis de 100 claves honestas + 10 falsas, 7 puestos, 29 casos, 10.000 sats por trabajo, stake 20.000 por clave, coste anual 5 %, 30 días, esfuerzo 100 sats/asignación y admisión 100/clave: 200.000 sats de liquidez bloqueada, no gastada; EV esperado del actor Sybil ≈ +180.878 sats. No significa que ese ataque exista en un sistema desplegado. Significa que estas reglas económicas aisladas no lo desalientan.
+Without sufficient identity cost, a refundable bond does not prevent an actor from creating many keys. Assuming 100 honest keys + 10 fake keys, 7 seats, 29 cases, 10,000 sats per job, 20,000 stake per key, 5% annual cost, 30 days, 100 sats/assignment effort and 100/key admission: 200,000 sats of liquidity locked, not spent; expected EV of the Sybil actor ≈ +180,878 sats. This does not mean such an attack exists in a deployed system. It means these isolated economic rules do not deter it.
 
-Fabricar una disputa no crea beneficio por cobrar los propios honorarios si el actor paga el 100 % del coste de los jueces y las demás comisiones. Si solo paga el 50 % y controla todos los puestos, sí puede existir ganancia bajo estos supuestos. El modelo separa ambas cosas y rechaza equiparar número de claves con número de personas. Penalizaciones solo basadas en infracciones objetivas, con procedimiento verificable; sin quórum ni silencio de red no son pruebas de infracción.
+Fabricating a dispute creates no profit from collecting one's own fees if the actor pays 100% of juror costs and all other fees. If the actor only pays 50% and controls all seats, profit may exist under these assumptions. The model distinguishes both cases and rejects equating the number of keys with the number of people. Penalties must be based only on objective violations with a verifiable procedure; lack of quorum and network silence are not evidence of wrongdoing.
 
-## Criterios para experimentar con el protocolo
+## Protocol experimentation criteria
 
-1. **Primero cooperación.** Probar principal custodiado por el contrato, no el operador, acuerdos firmados, dos partes liquidan, pago de red, sin facturar jurado.
-2. **Luego prueba antifallo.** Selección de claves antes de financiar; voto 5/7 y 7/10; opositores, ausentes, votos divididos, pérdida de evidencia y caída del operador. Verificar los resultados on-chain por separado.
-3. **Sin salida segura no hay caso viable.** Acreditar un camino de recuperación pactado, con límites de tiempo y sin permitir confiscación injustificada; cobrar el servicio no confiere poder unilateral.
-4. **Liquidar incentivos LN reales solo con saldo Regtest.** Demostrar fallo parcial, reintentos idempotentes, no doble abono y correspondencia con participación. Las variables del modelo no garantizan la existencia de una primitiva criptográfica de confiscación ni de pago condicionado a la confirmación on-chain.
-5. **Hacer ligeras las tarifas y las pruebas.** Medición real de fees y tiempos en laboratorio, nunca estimar tasas de fraude de Regtest; mantener dataset sintético no sensible.
-6. **No certificar privacidad de pruebas materiales por sus hashes.** Mitigar correlación y exposición de dirección física antes de que ningún árbitro la reciba.
+1. **Cooperation first.** Test principal held by the contract, not the operator; signed agreements; both parties settle; network fees paid without charging for jurors.
+2. **Then failure tests.** Key selection before funding; 5/7 and 7/10 voting; opponents, absences, split votes, lost evidence and operator failure. Verify on-chain outcomes separately.
+3. **Without a safe exit, the case is not viable.** Demonstrate an agreed recovery path with time limits and no unjustified confiscation; charging for the service does not confer unilateral power.
+4. **Settle real LN incentives only with Regtest balances.** Demonstrate partial failure, idempotent retries, no duplicate payment and correspondence with participation. Model variables do not guarantee that a cryptographic confiscation primitive or a payment conditioned on on-chain confirmation exists.
+5. **Keep fees and tests lightweight.** Measure real fees and durations in the laboratory, never estimate fraud rates from Regtest; maintain a synthetic, non-sensitive dataset.
+6. **Do not certify privacy of material evidence by its hashes.** Mitigate correlation and physical-address exposure before any arbitrator receives evidence.
 
-En resumen: el cálculo exacto permite descartar hipótesis débiles; no convierte probabilidades hipotéticas en seguridad ni demuestra que mercado de árbitros sea viable. La prueba mínima razonable sigue siendo pequeña, Regtest, sin saldo real y con retorno seguro previamente comprobado.
+In summary: exact calculation can eliminate weak hypotheses; it does not turn hypothetical probabilities into security or demonstrate a viable arbitrator marketplace. The reasonable minimum test remains small, on Regtest, without real funds and with safe recovery verified in advance.
 
-## Evidencia de esta revisión
+## Evidence from this review
 
-Python 3.12.16; 26 regresiones unitarias aprobadas, incluida enumeración completa de pequeñas poblaciones y tres desenlaces, verificación de partición exacta y búsqueda del umbral de asistencia. CLI base y matriz ejecutadas; 216 filas. No se arrancó Docker, no se consultó proveedor y no se movieron fondos. Pruebas ejecutadas en memoria con las fuentes completas debido al entorno de solo lectura; en PC local se ejecutan exactamente mediante unittest discovery como arriba.
+Python 3.12.16; 26 unit regression tests passed, including complete enumeration of small populations and three outcomes, exact partition verification and attendance-threshold search. Baseline CLI and matrix executed; 216 rows. Docker was not started, no provider was queried and no funds were moved. Tests were executed in memory with complete sources because of the read-only environment; on a local PC they run exactly through unittest discovery as above.

@@ -1,9 +1,9 @@
-# Privacidad CypherLab v2 — extractor sintético local
+# CypherLab v2 Privacy — local synthetic extractor
 
-**Estado: prototipo aislado, no es un sistema de privacidad de producción.**
-Sólo utiliza datos ficticios. No conecta a Nostr, Telegram, un transportista o Bitcoin. No requiere dependencias adicionales a Python 3.12+.
+**Status: isolated prototype, not a production privacy system.**
+Uses fictional data only. It does not connect to Nostr, Telegram, a carrier or Bitcoin. It requires no additional dependencies beyond Python 3.12+.
 
-## Ejecutar en Windows desde la raíz de la rama del laboratorio
+## Run on Windows from the laboratory branch root
 
 ```powershell
 py -3.12 scripts/privacy_v2.py
@@ -11,33 +11,33 @@ py -3.12 scripts/privacy_v2.py --show-synthetic-private
 py -3.12 -m unittest discover -s tests -p test_privacy_v2.py -v
 ```
 
-La segunda orden muestra **únicamente** los datos inventados que contiene el script para comparar la vista local con la del jurado y la pública. Nunca se debe suministrar evidencia real a este módulo.
-La salida por defecto no imprime esos valores.
-El exit code es 0 sólo si todas las comprobaciones del escenario son verdaderas.
+The second command displays **only** the invented data in the script, to compare local, jury and public views. Never provide actual evidence to this module.
+Default output does not print these values.
+The exit code is 0 only when all scenario checks are true.
 
-## Quién necesita saber qué
+## Who needs to know what
 
-| Dato | Comprador / vendedor / transportista, según necesidad | Jurado designado | Nostr público / Telegram |
+| Data | Buyer / seller / carrier, as needed | Appointed jury | Public Nostr / Telegram |
 |---|---|---|---|
-| Dirección, contacto, nombre de comprador | Sólo cuando necesario para entrega, nunca anunciar | Excluido por defecto | No |
-| Seguimiento y certificado original | Parte/carrier necesarios, local | Sólo comprobación excepcional autorizada cuando indispensable | No |
-| Foto/vídeo originales, EXIF, voz, ubicación | Local privado | No por defecto; eventual medio revisado y redactado bajo control del usuario | No |
-| Observación seleccionada de menú (precinto, serie, etc.) | Sí | Sí, como afirmación no verificada | No |
-| Compromiso criptográfico salado | Sí | Sí, si asignado | No por defecto |
-| Identificador fresco de caso y alias único del comprador | Sí | Sí, dependiente del caso | No |
-| Reputación comercial del vendedor | Proporcionada mediante su propia identidad Nostr estable | Sólo si necesaria | Eventualmente sí, sin compradores enlazados |
-| Métricas | Sí | Sólo las necesarias | Total agregado, en esta demo se suprime si hay menos de 5 casos |
+| Address, contact, buyer name | Only when needed for delivery, never announce | Excluded by default | No |
+| Tracking and original certificate | Necessary party/carrier, local | Only authorised exceptional verification when indispensable | No |
+| Original photo/video, EXIF, voice, location | Private local | No by default; possibly reviewed and redacted media under user control | No |
+| Observation selected from menu (seal, serial number, etc.) | Yes | Yes, as an unverified claim | No |
+| Salted cryptographic commitment | Yes | Yes, if appointed | No by default |
+| Fresh case identifier and unique buyer alias | Yes | Yes, case-specific | No |
+| Seller's commercial reputation | Provided via their own stable Nostr identity | Only if necessary | Eventually yes, without linked buyers |
+| Metrics | Yes | Only necessary metrics | Aggregate total; suppressed in this demo if there are fewer than 5 cases |
 
-Las marcas `audience` no son permisos técnicos: el receptor debe verificarse y los datos deben cifrarse fuera de esta demo.
-La contraparte que conoce la dirección no puede ser obligatoriamente anónima para el vendedor/transportista.
-No incluir importes, direcciones Bitcoin, importes de cartera ni timestamps exactos en el dossier por defecto; cuando sean necesarios para la disputa, sólo acceso limitado en el contrato autenticado. La cadena Bitcoin es pública y la asociación de transacciones y metadatos es un riesgo separado.
+The `audience` labels are not technical permissions: the recipient must be verified and data encrypted outside this demo.
+The counterparty whose address is known cannot necessarily remain anonymous to the seller/carrier.
+Exclude amounts, Bitcoin addresses, wallet amounts and exact timestamps from the dossier by default; when needed for a dispute, allow limited access within the authenticated contract only. The Bitcoin chain is public, and transaction linkage and metadata are separate risks.
 
-## Algoritmo y flujo implementado
+## Implemented algorithm and workflow
 
-1. Crear un identificador de caso y un alias de comprador independientes utilizando el generador criptográfico del sistema, cada uno de 256 bits. Nunca derivarlos de email, teléfono, dirección, npub comercial o Telegram ID.
-2. Mantener el original en un objeto local en memoria. Nunca serializar el objeto completo ni utilizar `dataclasses.asdict` en él.
-3. Elegir tipo de evidencia y observación mediante enumeraciones cerradas. No se admiten campos libres, nombres de fichero, archivos, URLs ni metadatos. No se procesa ni redacta ninguna imagen/vídeo.
-4. Generar para cada pieza una sal aleatoria secreta independiente de 32 bytes, junto con un identificador de pieza, también aleatorio. Calcular:
+1. Create an independent case identifier and buyer alias using the system cryptographic generator, each 256 bits. Never derive them from email, phone number, address, commercial npub or Telegram ID.
+2. Keep the original in a local in-memory object. Never serialise the whole object or use `dataclasses.asdict` on it.
+3. Choose evidence type and observation using closed enumerations. No free-text fields, file names, files, URLs or metadata are accepted. No image/video is processed or redacted.
+4. Generate an independent random secret 32-byte salt for each item, plus a random item identifier. Calculate:
 
 ```text
 C = SHA256(
@@ -49,28 +49,28 @@ context = JSON_canonical([schema, case_ref, evidence_ref, role, kind])
 DOMAIN = b"CypherLab/commitment/privacy-v2\x00"
 ```
 
-5. Exportar **solamente** el descriptor permitido: ref, rol, tipo, observación y compromiso. La sal y el original no salen del objeto; el hash directo de un dato como un seguimiento permitiría ataques de diccionario. La sal secreta impide probar un candidato sin conocerla. Revelar una sal de un secreto de baja entropía permitiría buscarlo; evitar revelaciones salvo necesidad justificada y autorización explícita.
-6. Revalidar forma exacta del dossier, tipos, IDs hex de 32 bytes, listas acotadas, observaciones enumeradas, duplicados y autoridad cero. Usar canarios conocidos como una comprobación separada **sólo en el ensayo**.
-7. Recepción e inspección permanecen separadas: `claimed_received` no significa `claimed_accepted`. Ninguna afirmación, incluso la de aceptación, tiene autoridad de liquidación (`settlement_authority: false`). El mecanismo de firmas autenticadas del contrato y Bitcoin debe verificar una aceptación separada y todas las autorizaciones relevantes.
-8. Una verificación de apertura local prueba que el original suministrado coincide con el compromiso, incluye contexto/rol/tipo/caso y no ha cambiado desde ese compromiso. **No prueba que el original sea verdadero ni que existiera en una hora concreta, ni el origen o calidad de la mercancía.**
+5. Export **only** the allowed descriptor: ref, role, type, observation and commitment. The salt and original remain in the object; a direct hash of data such as a tracking number would allow dictionary attacks. The secret salt prevents testing a candidate without knowing the salt. Revealing the salt for a low-entropy secret would allow searching for it; avoid disclosure unless justified by necessity and explicitly authorised.
+6. Revalidate exact dossier shape, types, 32-byte hex IDs, bounded lists, enumerated observations, duplicates and zero authority. Use known canaries as a separate check **only in the experiment**.
+7. Receipt and inspection remain separate: `claimed_received` does not mean `claimed_accepted`. No claim, even acceptance, confers settlement authority (`settlement_authority: false`). The authenticated contract-signature and Bitcoin mechanism must verify separate acceptance and all relevant authorisations.
+8. Local opening verification proves that the provided original matches the commitment, includes context/role/type/case and has not changed since that commitment. **It does not prove that the original is truthful or existed at a particular time, or establish the origin or quality of the goods.**
 
-El alias del jurado es distinto del identificador Nostr. Una integración posterior debe generar una **clave Nostr real nueva por contrato** mediante el módulo de comercio firmado existente. No reutilizar la clave persistente del comprador; el vendedor puede utilizar su clave comercial de reputación. El alias local no prueba identidad o unicidad humana. La relación privada entre clave y alias no está implementada.
+The jury alias is distinct from the Nostr identifier. A future integration must generate a **fresh real Nostr key per contract** using the existing signed commerce module. Do not reuse the buyer's persistent key; the seller may use their commercial reputation key. A local alias does not prove identity or human uniqueness. The private key-to-alias relationship is not implemented.
 
-## Canarios ficticios y resultado verificable
+## Fictional canaries and verifiable outcome
 
-Con el flag de demo explícito la sección `local_synthetic_fixture_only` muestra ocho valores inventados. Ejemplos: `CYLAB-CANARY-ALICE-TEST`, `CYLAB-CANARY-TEST AVENUE 987`, `CYLAB-CANARY-TRACK-0000123`, `cylab-canary@example.com`, `CYLAB-CANARY-GPS-00.1234`. Los árbitros sólo deben ver el tipo/coarse status de evidencia y el compromiso. La vista pública debe mostrar `suppressed_under_5` por tratarse de una única operación.
+With the explicit demo flag, the `local_synthetic_fixture_only` section displays eight invented values. Examples: `CYLAB-CANARY-ALICE-TEST`, `CYLAB-CANARY-TEST AVENUE 987`, `CYLAB-CANARY-TRACK-0000123`, `cylab-canary@example.com`, `CYLAB-CANARY-GPS-00.1234`. Jurors should see only evidence type/coarse status and commitment. The public view should display `suppressed_under_5` because this is a single transaction.
 
-La demo intenta inyectar deliberadamente el objeto privado en el dossier: debe ser rechazado independientemente por la validación del esquema y por la comprobación de canarios. No imprime el objeto adversarial. Los tests también prueban mayúsculas, Unicode normalizado, metadatos anidados, duplicados, tipo incorrecto, manipulación del original, sal y contexto, separación de estados, y que ni la aceptación declarada concede autoridad de liquidación.
+The demo deliberately attempts to inject the private object into the dossier: both schema validation and canary checking must independently reject it. It does not print the adversarial object. Tests also cover case, normalised Unicode, nested metadata, duplicates, incorrect type, manipulation of original, salt and context, state separation, and the fact that even declared acceptance does not confer settlement authority.
 
-**Verificación de esta entrega:** fuentes exactas ejecutadas in-memory con Python 3.12.16 en entorno de sólo lectura (no se escribieron archivos). 25/25 pruebas unitarias, compilación del código, y el CLI con el flag de demo pasaron. Los siete campos booleanos de `checks` fueron true. La ejecución local mediante el repositorio y la integración con los demás módulos requieren verificación independiente.
+**Verification of this delivery:** the exact sources were executed in memory with Python 3.12.16 in a read-only environment (no files written). All 25/25 unit tests, code compilation and the CLI with the demo flag passed. All seven Boolean fields in `checks` were true. Local repository execution and integration with the other modules require independent verification.
 
-## Riesgos y trabajo que falta
+## Risks and remaining work
 
-- No es un motor DLP. La validación no descubre datos personales desconocidos, codificados, fragmentados o incorporados deliberadamente en un campo formalmente válido (un campo de 64 hex puede ocultar datos). Sólo aceptar salida del **constructor local confiable**, no un JSON externo arbitrario. No hay autenticación de los descriptores todavía. Un actor puede mentir en la opción de un menú.
-- No hay autorización por rol, acceso cifrado, distribución, persistencia segura, borrado verificable, protección de memoria ni resistencia a análisis de tiempo/red. El censo y las métricas repetidas pueden correlacionarse, incluso con supresión de muestras pequeñas. No publicar por defecto. La vista del jurado no se enviará a Telegram/Nostr público.
-- No subir fotos/vídeos con metadatos, etiquetas, ambiente, rostros, reflejos o voz sin un proceso real local revisado. La continuidad de un vídeo aparente no excluye manipulación/IA, un QR de recepción no prueba contenido, un screenshot de una aplicación de paquetería no autentica al transportista.
-- Un compromiso no permite al jurado comprobar un original que no recibe. Un hash de una versión redactada tampoco demuestra que derive fielmente del original. Se necesita una evidencia selectivamente revelable emitida por una fuente verificable o un control independiente excepcional. Si no puede obtenerse evidencia suficiente sin exponer información desproporcionada, el jurado deberá declarar inconclusión y usar la salida no acusatoria previamente pactada.
-- No almacenar secretos reales en código, pruebas, logs o resultados. En producción, cifrado en cliente con destinatarios específicos y revisión de necesidad de acceso; ninguna clave privada se entrega al operador. Un árbitro que vea datos puede copiarlos: la defensa primaria es no dárselos.
-- No hay anonimato absoluto, ni pruebas de no-Sybil ni reputación validada en este módulo. Las fianzas no autorizan la exposición de datos. No hay resolución de fondos, firma real, conexión a nodo, ni comprobación de delivery carrier.
-- Fuentes técnicas que conviene consultar durante integración: [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md), [NIP-17](https://github.com/nostr-protocol/nips/blob/master/17.md), [NIP-44](https://github.com/nostr-protocol/nips/blob/master/44.md) y [W3C VC Data Model](https://www.w3.org/TR/vc-data-model/). Sus implementaciones deben verificarse antes de prometer interoperabilidad.
+- This is not a DLP engine. Validation does not detect unknown personal data, data that is encoded or fragmented, or data deliberately embedded in a formally valid field (a 64-character hex field can conceal data). Accept only output from the **trusted local constructor**, not arbitrary external JSON. Descriptors are not yet authenticated. An actor can lie when choosing a menu option.
+- There is no role-based authorisation, encrypted access, distribution, secure persistence, verifiable deletion, memory protection or resistance to timing/network analysis. Repeated counts and metrics may be correlated even when small samples are suppressed. Do not publish by default. The jury view will not be sent to public Telegram/Nostr.
+- Do not upload photos/videos with metadata, labels, surroundings, faces, reflections or voice without a real, reviewed local process. Apparent video continuity does not rule out manipulation/AI; a receipt QR does not prove contents; a parcel-app screenshot does not authenticate the carrier.
+- A commitment does not allow the jury to verify an original it has not received. A hash of a redacted version does not establish that the version accurately derives from the original either. Selectively disclosable evidence issued by a verifiable source or exceptional independent verification is needed. If sufficient evidence cannot be obtained without disproportionate disclosure, the jury must declare the case inconclusive and use the previously agreed non-accusatory exit.
+- Do not store real secrets in code, tests, logs or results. In production, use client-side encryption for specific recipients and review access necessity; no private key is handed to the operator. A juror who sees data can copy it: the primary defence is not to provide it.
+- This module establishes neither absolute anonymity, non-Sybil properties nor validated reputation. Bonds do not authorise disclosure of data. There is no fund resolution, actual signature, node connection or delivery-carrier verification.
+- Technical references to consult during integration: [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md), [NIP-17](https://github.com/nostr-protocol/nips/blob/master/17.md), [NIP-44](https://github.com/nostr-protocol/nips/blob/master/44.md) and [W3C VC Data Model](https://www.w3.org/TR/vc-data-model/). Implementations must be verified before promising interoperability.
 

@@ -1,19 +1,19 @@
-# Arranca CypherLab desde tu PC Windows
+# Run SatsIsfactory on your Windows PC
 
-**Regtest real, no simulación de protocolo.** El daemon Bitcoin Core valida y mina bloques locales; LND crea canales, firma transacciones de financiación y usa HTLC, onion routing y facturas BOLT11. Las claves, direcciones y fondos son de una cadena ficticia separada. No conectar a mainnet ni cambiar flags para convertir esta configuración en producción.
+**Real Regtest, not a protocol simulation.** The Bitcoin Core daemon validates and mines local blocks; LND creates channels, signs funding transactions, and uses HTLCs, onion routing, and BOLT11 invoices. The keys, addresses, and funds belong to a separate, fictional chain. Do not connect to mainnet or change flags to turn this configuration into a production environment.
 
-## Versiones y procedencia (revisado 22/12/2026)
+## Versions and provenance (reviewed 2026-12-22)
 
-- Bitcoin Core **32.1** ([release oficial](https://github.com/bitcoin/bitcoin/releases/tag/v32.1)). Imagen de prueba **comunitaria** `bitcoin/bitcoin:32.1` ([Docker Hub](https://hub.docker.com/r/bitcoin/bitcoin), [receta de build](https://github.com/willcl-ark/bitcoin-core-docker/blob/master/32.1/Dockerfile)). No es una imagen oficial del proyecto Bitcoin Core. Se usa solo en este lab.
-- LND **v0.21.8-beta** ([release](https://github.com/lightningnetwork/lnd/releases/tag/v0.21.8-beta), [imagen Lightning Labs](https://hub.docker.com/r/lightninglabs/lnd/tags)). Es una versión de distribución normal, no RC: se publicó el 11/11. v0.22.0-beta salió el 18/12, por lo que conservamos la anterior línea mantenida durante la ventana prudencial de siete días. Revisar notas y advisories antes de actualizar. Las etiquetas están fijadas por versión, no por digest; el primer run debe registrar los digests reales. La primera reproducción Windows en Regtest pasó; consultar v2-validation.md y los límites.
-- [Guía Docker LND](https://github.com/lightningnetwork/lnd/blob/v0.21.8-beta/docker/README.md) y [configuración LND](https://github.com/lightningnetwork/lnd/blob/v0.21.8-beta/sample-lnd.conf).
-- [Especificación Lightning BOLTs](https://github.com/lightning/bolts): referencia del protocolo interactuado realmente, no una dependencia que deba compilarse.
+- Bitcoin Core **32.1** ([official release](https://github.com/bitcoin/bitcoin/releases/tag/v32.1)). **Community-built** test image `bitcoin/bitcoin:32.1` ([Docker Hub](https://hub.docker.com/r/bitcoin/bitcoin), [build recipe](https://github.com/willcl-ark/bitcoin-core-docker/blob/master/32.1/Dockerfile)). This is not an official Bitcoin Core project image. It is used only in this lab.
+- LND **v0.21.8-beta** ([release](https://github.com/lightningnetwork/lnd/releases/tag/v0.21.8-beta), [Lightning Labs image](https://hub.docker.com/r/lightninglabs/lnd/tags)). This is a regular distribution release, not an RC: it was published on November 11. v0.22.0-beta was released on December 18, so we retained the previous maintained release line during the seven-day precautionary window. Review release notes and advisories before updating. Tags are pinned by version, not digest; the first run must record the actual digests. The first Windows Regtest reproduction passed; see v2-validation.md and its limitations.
+- [LND Docker guide](https://github.com/lightningnetwork/lnd/blob/v0.21.8-beta/docker/README.md) and [LND configuration](https://github.com/lightningnetwork/lnd/blob/v0.21.8-beta/sample-lnd.conf).
+- [Lightning BOLT specifications](https://github.com/lightning/bolts): references for the actual protocol exercised, not a dependency that needs to be compiled.
 
-## 1. Prepara tu equipo
+## 1. Prepare your computer
 
-En tu **PC personal**: Docker Desktop con WSL2 en marcha, Python 3 (comprobar `py -3 --version`; si en tu instalación se llama `python`, sustituir `py -3` por `python`). No necesitas Polar, GitHub Actions, ni una wallet de Bitcoin real. No uses un equipo del trabajo.
+On your **personal PC**: Docker Desktop with WSL2 running and Python 3 (check `py -3 --version`; if your installation uses `python`, substitute `python` for `py -3`). You do not need Polar, GitHub Actions, or a real Bitcoin wallet. Do not use a work computer.
 
-Abre PowerShell en la carpeta donde descomprimiste o clonaste los archivos del laboratorio. No se necesitan submódulos.
+Open PowerShell in the folder where you extracted or cloned the lab files. No submodules are required.
 
 ```powershell
 docker version
@@ -22,15 +22,15 @@ py -3 --version
 docker compose config --quiet
 ```
 
-## Opcional: prueba la economía antes de Docker
+## Optional: test the economics before using Docker
 
 ```powershell
 py -3 scripts/economics.py --out results/economics-01
 ```
 
-[Guía del simulador](economics.md). No toca el ledger y no requiere Docker ni acceso a red.
+[Simulator guide](economics.md). This does not touch the ledger and requires neither Docker nor network access.
 
-## 2. Arranca y prueba una misión cada vez
+## 2. Start the lab and test one mission at a time
 
 ```powershell
 py -3 scripts/lab.py up
@@ -39,15 +39,15 @@ py -3 scripts/lab.py status
 py -3 scripts/lab.py pay
 ```
 
-- `up`: revisa Compose, arranca Bitcoin Core y cuatro LND, comprueba red interna y Regtest.
-- `setup`: mina bloques para madurar recompensas, abona hasta 500.000 sats ficticios a Buyer y Router si necesitan fondos, abre dos canales de 200.000 sats y espera ruta. No paga facturas.
-- `status`: muestra la subred Docker real, la cadena, versiones LND, balances y canales.
-- `pay`: crea una factura **BOLT11 de Regtest** para Seller, de 10.000 sats, valida destino/importe y red, hace un intento con comisión máxima de 100 sats ficticios, exige receptor liquidado, emisor SUCCEEDED y dos saltos. Verifica los outputs de financiación on-chain y devuelve evidencias. No recibe facturas externas ni reintenta automáticamente.
-- `stop`: para los contenedores sin borrar volúmenes.
+- `up`: checks Compose, starts Bitcoin Core and four LND nodes, and verifies the internal network and Regtest.
+- `setup`: mines blocks to mature rewards, credits Buyer and Router with up to 500,000 fictional sats if they need funds, opens two 200,000-sat channels, and waits for a route. It does not pay invoices.
+- `status`: displays the actual Docker subnet, chain, LND versions, balances, and channels.
+- `pay`: creates a **Regtest BOLT11 invoice** for Seller for 10,000 sats, validates destination, amount, and network, makes one attempt with a maximum fee of 100 fictional sats, and requires the recipient to be settled, the sender to report SUCCEEDED, and a two-hop route. It verifies the on-chain funding outputs and returns evidence. It does not accept external invoices or automatically retry.
+- `stop`: stops containers without deleting volumes.
 
-Cada ejecución de `pay` genera una nueva factura de prueba; no repetir ante un error ambiguo sin revisar el hash. Todos los comandos pasan por el proyecto Docker `cypherlab-regtest` y el fichero local, no por otros nodos.
+Each execution of `pay` creates a new test invoice. Do not repeat an ambiguous error without reviewing its payment hash. All commands use the `cypherlab-regtest` Docker project and the local file, not other nodes.
 
-Para comprobar que las imágenes usadas coinciden con las que descargaste:
+To verify that the images in use match the images you downloaded:
 
 ```powershell
 docker compose images
@@ -56,37 +56,39 @@ docker image inspect lightninglabs/lnd:v0.21.8-beta --format '{{json .RepoDigest
 docker compose ps
 ```
 
-## 3. Evidencia de funcionamiento
+## 3. Evidence of operation
 
-Cuando se complete `pay`, el objetivo es ver un JSON con:
+When `pay` completes, the objective is to see JSON containing:
 
-- Cadena `regtest`, versión Bitcoin y cuatro versiones LND.
-- Identificador de pago, importe, comisión y ruta Buyer → Router → Seller.
-- Dos TXIDs de financiación, bloque, confirmaciones, índice de output, tipo de script y cantidad.
-- Saldos de canales antes/después, incluyendo huellas públicas de los nodos.
-- Estado final `SETTLED_TWO_HOP`. Solo sale si las partes verifican lo anterior.
+- The `regtest` chain, Bitcoin version, and four LND versions.
+- Payment identifier, amount, fee, and Buyer → Router → Seller route.
+- Two funding TXIDs, block, confirmations, output index, script type, and amount.
+- Channel balances before and after the payment, including public node fingerprints.
+- Final `SETTLED_TWO_HOP` status. This appears only if the parties verify the conditions above.
 
-Para comprobar manualmente un identificador de financiación impreso en el informe:
+To manually verify a funding identifier shown in the report:
+
 ```powershell
 docker compose exec -T bitcoin bitcoin-cli -regtest -rpcuser=cypherlab -rpcpassword=regtest-only-not-a-real-secret getrawtransaction <TXID_REGTEST> true
 ```
-Sustituye el marcador por el TXID real de tu prueba. Verás inputs, witness cuando proceda y outputs. No tendrás que exportar claves privadas.
 
-Un pago validado por Core y LND demostraría las reglas criptográficas concretas que empleamos en Regtest. No demuestra que una dirección `bcrt1...` funcione en mainnet: en mainnet se usarían direcciones, UTXOs, parámetros de red y liquidez de mainnet, con las correspondientes firmas válidas. Las pruebas no miden todavía latencia pública, seguridad operativa de fondos, comisiones reales, comportamiento hostil de peers ni todas las activaciones/variantes de scripts y canales. No cambiar flags para asumir que este proyecto sea apto para capital real.
+Replace the placeholder with your actual test TXID. You will see inputs, witness data where applicable, and outputs. No private-key export is required.
 
-## 4. Detén sin perder progreso
+A payment validated by Core and LND would demonstrate the specific cryptographic rules used in Regtest. It does not demonstrate that a `bcrt1...` address works on mainnet: mainnet would use its own addresses, UTXOs, network parameters, and liquidity, with the corresponding valid signatures. The tests do not yet measure public-network latency, operational fund security, real fees, hostile peer behavior, or every script and channel activation or variant. Do not change flags and assume that this project is suitable for real capital.
+
+## 4. Stop without losing progress
 
 ```powershell
 py -3 scripts/lab.py stop
 ```
 
-Al volver, ejecuta `up` y después `status`. `setup` detecta canales activos o pendientes del baseline y no vuelve a financiarlos; puede minar más bloques ficticios. El script no ejecuta `down -v`, no borra wallets ni publica puertos. El nodo Adversary no tiene canales en la primera misión.
+When returning, execute `up` and then `status`. `setup` detects active or pending baseline channels and does not fund them again; it may mine more fictional blocks. The script does not invoke `down -v`, delete wallets, or publish ports. The Adversary node has no channels in the first mission.
 
-## 5. Validación realizada y pendiente
+## 5. Completed and pending validation
 
-- Python: compilación, CLI help y 8 pruebas unitarias de las barreras de seguridad; PASS en Linux gestionado el 22/12/2026.
-- YAML: lectura, nombres de 5 servicios/volúmenes aislados, sin puertos, parámetros Regtest y hash de credencial de ejemplo verificados estáticamente.
-- Docker E2E Regtest: primer ensayo Windows confirmado; es un laboratorio aislado, no una garantía de producción. Consulta v2-validation.md.
-- Comprobaciones locales antes de la misión: `py -3 -m unittest discover -s tests -v` y `docker compose config --quiet`.
+- Python: compilation, CLI help, and eight safety-barrier unit tests; PASS in managed Linux on 2026-12-22.
+- YAML: parsing, names of five isolated services and volumes, no ports, Regtest parameters, and the sample credential hash were statically verified.
+- Docker E2E Regtest: first Windows trial confirmed; this is an isolated lab, not a production guarantee. See v2-validation.md.
+- Local checks before the mission: `py -3 -m unittest discover -s tests -v` and `docker compose config --quiet`.
 
-Si falla: `docker compose ps`, `docker compose logs --tail 100 bitcoin buyer router seller adversary`. Comparte solo fragmentos no sensibles. Nunca macaroons, semillas, claves ni dumps completos.
+If something fails: `docker compose ps`, `docker compose logs --tail 100 bitcoin buyer router seller adversary`. Share only non-sensitive excerpts. Never share macaroons, seeds, keys, or complete dumps.

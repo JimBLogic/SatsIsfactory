@@ -1,10 +1,10 @@
-# CypherLab Lite — contrato, recepción, pruebas y arbitraje
+# CypherLab Lite — contract, receipt, evidence and arbitration
 
-**Misión de investigación local, no producto financiero.** Esta etapa separa evidencias, aceptación, liquidación Bitcoin y routing Lightning. Solo fondos ficticios Regtest y claves Nostr recién generadas, nunca cuentas reales. No se conectan relays ni servicios CAPTCHA. No hay GitHub Actions, ni coste, ni publicación de datos.
+**Local research exercise, not a financial product.** This stage separates evidence, acceptance, Bitcoin settlement and Lightning routing. Only fictional Regtest funds and freshly generated Nostr keys, never real accounts. No relays or CAPTCHA services are connected. No GitHub Actions, cost or publication of data.
 
-## 1. Prueba que se puede ejecutar sin Docker
+## 1. Test that can run without Docker
 
-En tu PC personal, usa Python 3.12 o 3.13 (las ruedas de Coincurve 21.0.0 no cubren todos los Python nuevos). PowerShell, en la rama cypherlab:
+On your personal PC, use Python 3.12 or 3.13 (Coincurve 21.0.0 wheels do not cover every newer Python version). PowerShell, on the cypherlab branch:
 
 ~~~powershell
 py -3.12 -m venv .venv
@@ -16,64 +16,64 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe scripts/commerce.py --scenario unconfirmed --carrier-claim --out unconfirmed-01
 ~~~
 
-El precio de prueba es por defecto 50.000.000 sats **modelados**, no se envían. Para probar el jurado mayor:
+The default test price is 50,000,000 **modelled** sats; nothing is sent. To test the larger jury:
 
 ~~~powershell
 .\.venv\Scripts\python.exe scripts/commerce.py --amount-sat 100000000 --scenario accepted --out jury-10-01
 ~~~
 
-Cada comando genera un directorio irrepetible bajo results/ (ignorado por Git):
-- report.json con las claves **públicas** generadas, contrato firmado por ambos, anuncios de disponibilidad y check-in firmados, ranking, suplentes, evidencias y resultado.
-- challenge-1.svg es el QR de recepción. challenge-2.svg aparece si además se simula aceptación o rechazo. Ábrelos en tu navegador sin enviar los datos a servicios.
-- Los QR contienen un reto del vendedor firmado, no claves privadas, dirección física ni contenido de bienes. Leer un QR no crea una firma ni autoriza dinero.
+Each command creates a unique directory under results/ (ignored by Git):
+- report.json with generated **public** keys, the contract signed by both parties, signed availability announcements and check-ins, ranking, reserves, evidence and outcome.
+- challenge-1.svg is the receipt QR. challenge-2.svg appears if acceptance or refusal is also simulated. Open them in your browser without sending the data to other services.
+- The QR codes contain a signed seller challenge, not private keys, a physical address or the goods' contents. Reading a QR code does not create a signature or authorise funds.
 
-Control humano: añade --gate manual. Se solicita un código aleatorio local **antes de firmar o financiar**. Cancelar, fallar o cerrar entrada detiene el comando. --gate auto-test solo automatiza una prueba sintética sin red; no resuelve CAPTCHAs de terceros ni demuestra identidad humana. La puerta manual tampoco es protección antibot de producción. Un sistema real necesitaría una solución de accesibilidad y anti-Sybil que no dependa de un custodio de identidades. Nunca habilitar auto-test en producción.
+Human control: add --gate manual. A random local code is requested **before signing or funding**. Cancelling, failing or closing input stops the command. --gate auto-test only automates a synthetic offline test; it does not solve third-party CAPTCHAs or establish human identity. The manual gate is not production anti-bot protection either. A real system would require accessibility and anti-Sybil measures that do not depend on an identity custodian. Never enable auto-test in production.
 
-## 2. Qué vale como prueba
+## 2. What counts as evidence
 
-| Evento | Qué acredita en el laboratorio | Qué NO acredita |
+| Event | What it establishes in the lab | What it does NOT establish |
 |---|---|---|
-| AGREED comprador + vendedor | Dos claves concretas firman exactamente el mismo hash de condiciones | Que sean personas distintas o tengan identidad legal |
-| Reto firmado por vendedor, QR | Vincula pedido, hash del contrato, paquete, entregable, comprador, nonce de un solo uso, acción y expiración | Que un repartidor entregó un paquete |
-| RECEIVED firmado por comprador | Esa clave afirma haber recibido ese paquete | Contenido correcto, estado, calidad, aceptación ni pago |
-| ACCEPTED firmado por comprador | Aceptación separada, nuevo nonce, referencia a recibo, autorización **de política** para cooperar | No es una firma Bitcoin ni liquida automáticamente |
-| REFUSED firmado por comprador | Rechazo explícito conservado como evidencia | Que exista fraude; se requiere investigar |
-| Sin firma de recepción | El estado queda AGREED con UNCONFIRMED_NOT_NONDELIVERY | La ausencia no demuestra que no se entregó |
-| CARRIER_CLAIM opcional | El vendedor firma el hash de un documento alegado, con fuente declarada | Firma del transportista; autenticación del emisor aún no realizada |
-| EVIDENCE_MANIFEST | Un participante firma los hashes etiquetados de sus evidencias privadas y el hash de contrato/entregable | Veracidad del contenido, origen físico o ausencia de edición previa |
+| AGREED buyer + seller | Two specific keys sign exactly the same terms hash | That they belong to distinct people or have legal identities |
+| Seller-signed challenge, QR | Binds order, contract hash, parcel, deliverable, buyer, one-use nonce, action and expiry | That a delivery driver delivered a parcel |
+| Buyer-signed RECEIVED | That key claims to have received that parcel | Correct contents, condition, quality, acceptance or payment |
+| Buyer-signed ACCEPTED | Separate acceptance, fresh nonce, reference to receipt, **policy** authorisation to cooperate | Neither a Bitcoin signature nor automatic settlement |
+| Buyer-signed REFUSED | Explicit refusal retained as evidence | That fraud occurred; investigation is required |
+| No receipt signature | State remains AGREED with UNCONFIRMED_NOT_NONDELIVERY | Absence does not prove non-delivery |
+| Optional CARRIER_CLAIM | Seller signs the hash of an alleged document with a declared source | Carrier signature; issuer authentication not yet performed |
+| EVIDENCE_MANIFEST | A participant signs labelled hashes of private evidence and the contract/deliverable hash | Truthfulness of contents, physical origin or absence of prior editing |
 
-No aceptar capturas de pantalla como único criterio; una firma y un hash impiden cambiar bytes sin detección **después** de firmar, no acreditan que lo firmado sea cierto. La recepción certificada es una señal adicional.
+Do not accept screenshots as the sole criterion; a signature and hash prevent undetected byte changes **after** signing, but do not establish that the signed claim is true. Certified receipt is an additional signal.
 
-### Bienes físicos de valor: política propuesta antes de financiar
+### Valuable physical goods: proposed policy before funding
 
-1. Ambas partes fijan fabricante/modelo, identificador/serial (su hash o referencia privada), condiciones de inspección y plazos, importe, gasto máximo, reparto y salida ante falta de quórum. Si no pueden acordar una evidencia verificable, se limita la exposición por hitos o se rechaza la operación.
-2. Cualquier transportista: justificante verificable de envío/recepción, referencia de seguimiento, sello/identificación del paquete y firma/confirmación de quien recibe. Comprobar procedencia con fuente del transportista; sin API, no fingir autenticidad. No ligar el protocolo a un operador nacional.
-3. Vendedor: fotos de contenido, serial y embalaje/sello antes de cerrar. Comprador: fotos de estado al recibir y video desde paquete sellado hasta el contenido/serial, sin cortes en el tramo relevante. Puede existir una entrega a un tercero o recepción sin inspección.
-4. Cada parte conserva su material original y firma un manifiesto con hashes de archivos, contrato/pedido, tipo, fecha declarada y fuente. Las evidencias de terceros deben guardar la firma/procedencia original si existe. En el prototipo son hashes de etiquetas inventadas, no archivos reales.
-5. Cifrar los activos de forma privada directamente para las partes y los árbitros autorizados; no publicar nombres, domicilios, seriales sin protección, fotos, videos, identificadores de seguimiento o claves en relays públicos. La transferencia cifrada real está **pendiente**. El demo no almacena ni transmite medios.
-6. Firmar RECEIVED primero; tras inspección, firmar ACCEPTED, REFUSED o plantear disputa. La firma de recepción no equivale a renunciar a una reclamación posterior. Ni pruebas visuales ni firma de transportista garantizan justicia perfecta. Para operaciones de alto riesgo, acordar peritaje, perito y coste.
+1. Both parties set manufacturer/model, identifier/serial number (its hash or private reference), inspection conditions and deadlines, amount, spending limit, split and no-quorum exit. If verifiable evidence cannot be agreed, limit exposure through milestones or decline the transaction.
+2. Any carrier: verifiable dispatch/receipt proof, tracking reference, package seal/identifier and recipient signature/confirmation. Check provenance with the carrier's source; without an API, do not pretend authenticity. Do not bind the protocol to a national operator.
+3. Seller: photos of contents, serial number and packing/seal before closing. Buyer: photos of condition on receipt and video from sealed package to contents/serial number, without cuts in the relevant segment. Delivery to a third party or receipt without inspection may occur.
+4. Each party retains their original material and signs a manifest containing file hashes, contract/order, type, declared date and source. Third-party evidence should retain the original signature/provenance if available. The prototype hashes invented labels, not real files.
+5. Encrypt assets privately and directly for the parties and authorised jurors; do not publish names, addresses, unprotected serial numbers, photos, videos, tracking identifiers or keys on public relays. Actual encrypted transfer is **pending**. The demo neither stores nor transmits media.
+6. Sign RECEIVED first; after inspection, sign ACCEPTED, REFUSED or open a dispute. A receipt signature does not waive a later claim. Neither visual evidence nor carrier signatures guarantee perfect justice. For high-risk transactions, agree on expert assessment, expert and cost.
 
-La demo verifica formato y firma BIP340 de eventos tipo NIP-01 utilizando libsecp256k1, el contexto del contrato, nonce, acción, expiración y antirreplay en una sesión local. El identificador de evento y el hash del contenido se recalculan. El tipo 20088 y las etiquetas son **solo experimentales locales**, no un NIP registrado. No hay persistencia distribuida de nonces aún, de forma que no se debe usar esta demo como backend multiusuario.
+The demo verifies the format and BIP340 signature of NIP-01-style events using libsecp256k1, as well as contract context, nonce, action, expiry and anti-replay within one local session. The event ID and content hash are recalculated. Kind 20088 and its tags are **local experimental identifiers only**, not a registered NIP. There is no distributed nonce persistence yet, so do not use this demo as a multi-user backend.
 
-### Privacidad asimétrica (diseño, no implementado aún)
+### Asymmetric privacy (design, not yet implemented)
 
-- Vendedor: npub comercial persistente para construir reputación verificable; no obliga a exponer su identidad legal públicamente. Comprador: clave Nostr nueva por contrato, sin enlace público obligatorio a otras compras.
-- Para bienes físicos, entrega de los datos imprescindibles únicamente al vendedor/transportista autorizado. No prometer anonimato frente a quien efectivamente entrega el paquete. Para servicios digitales, no solicitar datos innecesarios.
-- Evidencia para el jurado: versión redactada por defecto, acceso cifrado y limitado a datos originales solo cuando sean necesarios para resolver el caso. Ninguna dirección, nombre, seguimiento, foto o vídeo en eventos públicos; evitar reutilización de claves de pago y metadatos de red que permitan correlacionar operaciones.
-- Compromisos sobre datos de baja entropía (por ejemplo, direcciones o números de seguimiento): no publicar su hash directo; si es imprescindible comprometerlos, usar aleatoriedad secreta independiente, mantenerla privada y revelar únicamente ante necesidad. Documentar retención, borrado y quién accede a cada evidencia. En esta demo se generan identidades ficticias por ejecución, sin transferencia de medios ni persistencia del vendedor: estos controles son requisitos futuros, no garantías demostradas.
+- Seller: persistent commercial npub to build verifiable reputation; legal identity need not be publicly exposed. Buyer: fresh Nostr key per contract, with no mandatory public link to other purchases.
+- Physical goods: supply indispensable data only to the authorised seller/carrier. Do not promise anonymity from whoever actually delivers the parcel. For digital services, do not request unnecessary information.
+- Jury evidence: redacted by default, with encrypted and limited access to original data only when needed to resolve the case. No address, name, tracking number, photo or video in public events; avoid payment-key reuse and network metadata that can correlate transactions.
+- Commitments to low-entropy data (for example, addresses or tracking numbers): do not publish direct hashes; if a commitment is indispensable, use independent secret randomness, keep it private and disclose only when necessary. Document retention, deletion and who accesses each evidence item. This demo generates fictional identities per run, without media transfer or seller persistence: these controls are future requirements, not established guarantees.
 
-## 3. Jurados, suplentes y fianzas
+## 3. Jurors, reserves and bonds
 
-- 24 candidatos son entidades ficticias, cada cual con una clave recién creada. No certifica 24 humanos ni resistencia a Sybil.
-- Declaraciones firmadas de disponibilidad, se congela la lista, se toma semilla aleatoria local y se ordenan claves por hash reproducible. Se verifican check-ins firmados solo dentro del conjunto invitado y se eligen titulares por orden de ranking.
-- 5/7 con cinco suplentes; 7/10 con seis suplentes a partir del **umbral experimental de 100.000.000 sats**, no norma final. Dos ausencias sintéticas activan suplentes antes de fijar y firmar el jurado; si falta un jurado completo, se aborta. No hay sustitución posterior a financiación implementada.
-- La selección usa una semilla generada en un único proceso, **no un sorteo descentralizado**. Pueden comprobarse resultados pero no independencia del coordinador. Siguiente paso: acuerdo de roster por ambos, fuente de azar verificable e imprevisible elegida antes de conocer su salida.
-- Fianza 20.000 sats y remuneración por árbitro 5.000 sats son cifras modeladas que pueden rechazar los participantes. No hay pago o confiscación implementados, no hay bote. Separar ausencia previa de incumplimiento tras aceptar, no penalizar minoría honesta.
-- El resultado posible 100% a vendedor, 100% a comprador y 70/30 se compromete en los términos, pero no se aplica a una transacción arbitrada todavía. Si no hay quórum nunca se presume culpabilidad. La garantía de salida, pagos Lightning por trabajo, defensa ante colusión y contrato con firmas por umbral quedan pendientes.
+- 24 candidates are fictional entities, each with a fresh key. This does not certify 24 humans or Sybil resistance.
+- Availability statements are signed, the list is frozen, a local random seed is generated and keys are ranked by reproducible hash. Signed check-ins are verified only within the invited set and primary jurors are selected by ranking.
+- 5/7 with five reserves; 7/10 with six reserves starting at the **experimental threshold of 100,000,000 sats**, not a final rule. Two synthetic absences activate reserves before fixing and signing the jury; abort if a full jury is unavailable. Post-funding replacement is not implemented.
+- Selection uses a seed generated by one process, **not decentralised selection**. Results can be checked but the coordinator's independence cannot. Next step: bilateral agreement on the roster and a verifiable, unpredictable randomness source chosen before its output is known.
+- A 20,000-sat bond and 5,000-sat fee per juror are modelled figures that participants may reject. Payment or confiscation is not implemented, and there is no reward pot. Separate pre-acceptance absence from failure to fulfil an accepted commitment, and do not penalise an honest minority.
+- The possible outcomes of 100% to the seller, 100% to the buyer and 70/30 are committed to in the terms but not yet applied to an arbitrated transaction. No quorum never implies guilt. An exit guarantee, Lightning payments for work, collusion defence and a contract with threshold signatures remain pending.
 
-## 4. Prueba Bitcoin y Lightning real (Regtest, nunca mainnet)
+## 4. Actual Bitcoin and Lightning test (Regtest, never mainnet)
 
-Lee primero [arranque existente](run-local.md). Solo con Docker Desktop en tu PC personal:
+First read the [existing startup guide](run-local.md). Only use Docker Desktop on your personal PC:
 
 ~~~powershell
 .\.venv\Scripts\python.exe scripts/lab.py up
@@ -85,15 +85,15 @@ Lee primero [arranque existente](run-local.md). Solo con Docker Desktop en tu PC
 .\.venv\Scripts\python.exe scripts/lab.py stop
 ~~~
 
-El primer comando commerce_regtest para RECEIVED solo escribe un informe, no llama a Docker/RPC. El segundo **si aceptas el reto manual** prueba la primitiva cooperativa: se genera evidencia ficticia aceptada, se verifica que toda la red local es Regtest y que Compose sigue siendo la red interna existente, se crean dos claves Bitcoin nuevas independientes de las Nostr y se financia un P2WSH 2-of-2 con 11.000 sats falsos. Una firma debe ser rechazada por Core; dos permiten enviar 10.000 sats al nodo Seller (1.000 sats fee explícito de prueba, sin contar la financiación). Se guardan TXID de financiación y salida, confirmaciones, tamaño, rechazo de una firma y resultado de la comprobación de dos. No se guarda ninguna clave nueva. Si falla tras financiación, los sats falsos pueden quedar irrecuperables por ser claves efímeras; se guarda evidencia y no se reintenta automáticamente.
+The first commerce_regtest command for RECEIVED writes only a report, without Docker/RPC. The second, **if you accept the manual challenge**, tests the cooperative primitive: accepted fictional evidence is generated, the entire local network is verified as Regtest and Compose as the existing internal network, two new Bitcoin keys independent of Nostr are created, and an 11,000-fake-sat P2WSH 2-of-2 is funded. Core must reject one signature; two allow 10,000 sats to be sent to the Seller node (1,000-sat explicit test fee, not including funding). Funding and payout TXIDs, confirmations, size, one-signature rejection and two-signature check results are saved. No new key is saved. If failure occurs after funding, fake sats may be unrecoverable because keys are ephemeral; evidence is saved and there is no automatic retry.
 
-**Es una demostración separada de firmas y liquidación cooperativa**, no escrow financiado antes de la entrega ni un contrato donde el recibo Nostr sea ejecutado por Bitcoin Script. El jurado aún no puede liquidar. El comando existente lab.py pay demuestra, de forma independiente, una factura real BOLT11 local Buyer→Router→Seller de 10.000 sats ficticios; no es pago a árbitros. Para comparar, mide los costes de esta ruta y de una futura ruta con pagos individuales, no los mezcles con el precio de la demo. El ledger no se borra.
+**This is a separate demonstration of signatures and cooperative settlement**, not escrow funded before delivery or a contract where Bitcoin Script executes the Nostr receipt. The jury cannot settle yet. The existing lab.py pay command independently demonstrates a real local BOLT11 invoice for 10,000 fictional sats, Buyer→Router→Seller; it is not payment to jurors. For comparison, measure the costs of this route and a future route using individual payments; do not confuse them with the demo price. The ledger is not erased.
 
-## 5. Verificación y límites (23/12/2026)
+## 5. Verification and limits (2026-12-23)
 
-- **PASS:** 26 pruebas específicas con Python 3.12 y Coincurve 21.0.0 real; firmas NIP-01 BIP340, contrato, suplentes, check-in, manifiestos, replay, expiración, manipulación, clave incorrecta, pedido/acción incorrectos, falta de jurado y puerta manual. Las pruebas sin Coincurve instalado se marcan SKIP y no rompen el laboratorio base.
-- **PASS:** las cuatro rutas CLI de evidencia, QR SVG generados y XML legible; negativa ante RECEIVED antes de RPC. No se probó lectura con cámara de móvil.
-- **NOT TESTED:** entorno Docker, financiación/mempool/confirmación on-chain, Lightning, garantías de pago, elección descentralizada, custodia, resistencia real a Sybil, validez de documentos/logística. El ordenador utilizado para pruebas no tenía Docker. No declarar el flujo completo operativo.
-- No se ejecutó código de terceros de proyectos comparados. Solo dependencias fijadas de Python y las referencias públicas de protocolo.
+- **PASS:** 26 specific tests with Python 3.12 and real Coincurve 21.0.0; NIP-01 BIP340 signatures, contract, reserves, check-in, manifests, replay, expiry, tampering, incorrect key, incorrect order/action, insufficient jury and manual gate. Tests without Coincurve installed are marked SKIP and do not break the base lab.
+- **PASS:** all four evidence CLI paths, generated QR SVGs and readable XML; RECEIVED rejected before RPC. Reading with a mobile camera was not tested.
+- **NOT TESTED:** Docker environment, on-chain funding/mempool/confirmation, Lightning, payment guarantees, decentralised selection, custody, actual Sybil resistance, validity of documents/logistics. The test computer did not have Docker. Do not claim the full flow is operational.
+- No third-party code from compared projects was executed. Only pinned Python dependencies and public protocol references were used.
 
-Fuentes técnicas: [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md), [Coincurve API](https://ofek.dev/coincurve/api/), [qrcode 8.2](https://pypi.org/project/qrcode/8.2/), [createmultisig Core 32](https://bitcoincore.org/en/doc/32.0.0/rpc/util/createmultisig/), [signrawtransactionwithkey Core 32](https://bitcoincore.org/en/doc/32.0.0/rpc/rawtransactions/signrawtransactionwithkey/), [contratos multi-oráculo DLC](https://github.com/discreetlogcontracts/dlcspecs/blob/master/MultiOracle.md), [azar verificable drand](https://docs.drand.love/).
+Technical sources: [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md), [Coincurve API](https://ofek.dev/coincurve/api/), [qrcode 8.2](https://pypi.org/project/qrcode/8.2/), [createmultisig Core 32](https://bitcoincore.org/en/doc/32.0.0/rpc/util/createmultisig/), [signrawtransactionwithkey Core 32](https://bitcoincore.org/en/doc/32.0.0/rpc/rawtransactions/signrawtransactionwithkey/), [multi-oracle DLC contracts](https://github.com/discreetlogcontracts/dlcspecs/blob/master/MultiOracle.md), [drand verifiable randomness](https://docs.drand.love/).
