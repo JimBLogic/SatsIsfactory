@@ -1,0 +1,351 @@
+{
+  "bash_syntax": "PASS",
+  "common_suite_tests_passed": 100,
+  "crosscheck": {
+    "actual_payment_authorized": false,
+    "cases": [
+      {
+        "arithmetic_matches": true,
+        "credit_sat": 49994,
+        "ledger_fixture": "seven_seats_50m_all_completed",
+        "remaining_budget_sat": 6,
+        "signed_fixture": "7-seat-seller"
+      },
+      {
+        "arithmetic_matches": true,
+        "credit_sat": 28568,
+        "ledger_fixture": "no_quorum",
+        "remaining_budget_sat": 21432,
+        "signed_fixture": "7-seat-partial-review"
+      },
+      {
+        "arithmetic_matches": true,
+        "credit_sat": 100000,
+        "ledger_fixture": "ten_seats_100m_all_completed",
+        "remaining_budget_sat": 0,
+        "signed_fixture": "10-seat-seller"
+      }
+    ],
+    "integrated_crypto_or_wallet_settlement_verified": false,
+    "no_quorum_principal_blocked": true,
+    "scope": "ARITHMETIC_COMPARISON_OF_INDEPENDENT_SYNTHETIC_REPORTS",
+    "status": "PASS"
+  },
+  "guided_linux_prompt": "PASS: optional requirements reported, explicit Enter-to-run prompt reached, Ctrl+C stopped before tests; default runner separately PASS",
+  "linux_entrypoint": "Run-SatsIsquorum-AllOffline.sh",
+  "original_summary_sha256": "5bd0a3d302dd23d82b14fe6149dc5122b182a0178feadb55e37bc542a7271916",
+  "platform_actual": "linux x86_64",
+  "prerequisite_check_linux": "PASS",
+  "required_toolchain": "1.100.1",
+  "runner_clippy": "PASS",
+  "runner_unit_tests_passed": 3,
+  "scope": "COMMON_SATSISQUORUM_OFFLINE_ONLY",
+  "summary": {
+    "arch": "x86_64",
+    "error": null,
+    "explicitly_not_run": [
+      "public relays",
+      "wire runtime",
+      "native Bitcoin Core/LND",
+      "Docker",
+      "mined-readback runtime",
+      "GitHub Actions",
+      "real funds"
+    ],
+    "no_real_funds_authorized": true,
+    "os": "linux",
+    "scope": "OFFLINE_LOCKED_SYNTHETIC_ONLY",
+    "status": "PASS",
+    "steps": [
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "toolchain-version.log",
+        "step": "toolchain-version"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "rustfmt-version.log",
+        "step": "rustfmt-version"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "clippy-version.log",
+        "step": "clippy-version"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-fmt.log",
+        "step": "satsisquorum-fmt"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-tests.log",
+        "step": "satsisquorum-tests"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-clippy.log",
+        "step": "satsisquorum-clippy"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": "offline-report.stderr.log",
+        "stdout_file": "offline-report.json",
+        "step": "offline-report"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": "signed-review-receipt.stderr.log",
+        "stdout_file": "signed-review-receipt.json",
+        "step": "signed-review-receipt"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": "signed-settlement-intent.stderr.log",
+        "stdout_file": "signed-settlement-intent.json",
+        "step": "signed-settlement-intent"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-fair-policy-fmt.log",
+        "step": "satsisquorum-fair-policy-fmt"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-fair-policy-tests.log",
+        "step": "satsisquorum-fair-policy-tests"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-fair-policy-clippy.log",
+        "step": "satsisquorum-fair-policy-clippy"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": "satsisquorum-fair-policy-report.stderr.log",
+        "stdout_file": "satsisquorum-fair-policy-report.json",
+        "step": "satsisquorum-fair-policy-report"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-finite-ledger-fmt.log",
+        "step": "satsisquorum-finite-ledger-fmt"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-finite-ledger-tests.log",
+        "step": "satsisquorum-finite-ledger-tests"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-finite-ledger-clippy.log",
+        "step": "satsisquorum-finite-ledger-clippy"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "finite-ledger-local-replay-test.log",
+        "step": "finite-ledger-local-replay-test"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": "satsisquorum-finite-ledger-report.stderr.log",
+        "stdout_file": "satsisquorum-finite-ledger-report.json",
+        "step": "satsisquorum-finite-ledger-report"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-commitment-economics-fmt.log",
+        "step": "satsisquorum-commitment-economics-fmt"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-commitment-economics-tests.log",
+        "step": "satsisquorum-commitment-economics-tests"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-commitment-economics-clippy.log",
+        "step": "satsisquorum-commitment-economics-clippy"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": "satsisquorum-commitment-economics-report.stderr.log",
+        "stdout_file": "satsisquorum-commitment-economics-report.json",
+        "step": "satsisquorum-commitment-economics-report"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-review-lifecycle-fmt.log",
+        "step": "satsisquorum-review-lifecycle-fmt"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-review-lifecycle-tests.log",
+        "step": "satsisquorum-review-lifecycle-tests"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-review-lifecycle-clippy.log",
+        "step": "satsisquorum-review-lifecycle-clippy"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": "satsisquorum-review-lifecycle-report.stderr.log",
+        "stdout_file": "satsisquorum-review-lifecycle-report.json",
+        "step": "satsisquorum-review-lifecycle-report"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-outage-fmt.log",
+        "step": "satsisquorum-outage-fmt"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-outage-tests.log",
+        "step": "satsisquorum-outage-tests"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-outage-clippy.log",
+        "step": "satsisquorum-outage-clippy"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": "satsisquorum-outage-report.stderr.log",
+        "stdout_file": "satsisquorum-outage-report.json",
+        "step": "satsisquorum-outage-report"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-settlement-boundary-fmt.log",
+        "step": "satsisquorum-settlement-boundary-fmt"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-settlement-boundary-tests.log",
+        "step": "satsisquorum-settlement-boundary-tests"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": null,
+        "stdout_file": "satsisquorum-settlement-boundary-clippy.log",
+        "step": "satsisquorum-settlement-boundary-clippy"
+      },
+      {
+        "exit_code": 0,
+        "status": "PASS",
+        "stderr_file": "satsisquorum-settlement-boundary-report.stderr.log",
+        "stdout_file": "satsisquorum-settlement-boundary-report.json",
+        "step": "satsisquorum-settlement-boundary-report"
+      },
+      {
+        "status": "PASS",
+        "stdout_file": "crosscheck.json",
+        "step": "signed-intent-ledger-arithmetic-crosscheck"
+      }
+    ],
+    "toolchain_requested": "1.100.1",
+    "wsl_environment_hint": false
+  },
+  "test_counts": {
+    "finite-ledger-local-replay-test": {
+      "failed": 0,
+      "ignored_in_this_invocation": 0,
+      "passed": 1
+    },
+    "satsisquorum-commitment-economics-tests": {
+      "failed": 0,
+      "ignored_in_this_invocation": 0,
+      "passed": 5
+    },
+    "satsisquorum-fair-policy-tests": {
+      "failed": 0,
+      "ignored_in_this_invocation": 0,
+      "passed": 4
+    },
+    "satsisquorum-finite-ledger-tests": {
+      "failed": 0,
+      "ignored_in_this_invocation": 1,
+      "passed": 4
+    },
+    "satsisquorum-outage-tests": {
+      "failed": 0,
+      "ignored_in_this_invocation": 0,
+      "passed": 6
+    },
+    "satsisquorum-review-lifecycle-tests": {
+      "failed": 0,
+      "ignored_in_this_invocation": 0,
+      "passed": 12
+    },
+    "satsisquorum-settlement-boundary-tests": {
+      "failed": 0,
+      "ignored_in_this_invocation": 0,
+      "passed": 13
+    },
+    "satsisquorum-tests": {
+      "failed": 0,
+      "ignored_in_this_invocation": 0,
+      "passed": 55
+    }
+  },
+  "windows_entrypoint": "Run-SatsIsquorum-AllOffline.cmd",
+  "windows_native_actual": "NOT TESTED"
+}

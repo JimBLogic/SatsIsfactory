@@ -4,3 +4,6 @@ Run-SatsIsquorum.cmd text eol=crlf
 docs/presentation/*.pdf binary
 docs/presentation/*.pptx binary
 docs/presentation/*.png binary
+
+Run-SatsIsquorum-AllOffline.cmd text eol=crlf
+Run-SatsIsquorum-AllOffline.sh text eol=lf

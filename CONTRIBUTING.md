@@ -6,8 +6,7 @@ Separate the intended hypothesis, exact setup, expected result and observed
 result. Add negative tests when changing a trust boundary. No funding,
 deployment, public payment rails or production integrations.
 
-Run the offline suite before proposing a change; run Docker Regtest on a
-personal setup when changing transaction or Lightning handling. Preserve
+Run the [common guided offline test runner](experiments/satsisquorum-offline-runner/README.md) before proposing a SatsIsquorum change. Use `--check` to see prerequisites without starting a test and `--guided` for the manual recheck/continue flow. The same Rust runner serves Windows CMD and Linux Bash; Windows reproduction of this latest runner is pending. For changes to the earlier Rust-core transaction or Lightning path, also use the historical offline parity and isolated Regtest verification queue on a personal test setup. Preserve
 existing independent evidence. Avoid logging secret material. Do not check
 in generated results, wallet state, external credentials or third-party
 source code. Validate permits and licenses before incorporating dependencies.

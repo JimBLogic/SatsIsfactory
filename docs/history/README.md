@@ -1,8 +1,6 @@
 # SatsIsfactory research history
 
-**Start here for chronological progress.** Baseline through 24 December 2026,
-09:05 UTC ([PR 14](https://github.com/JimBLogic/SatsIsfactory/pull/14), commit
-[`cdcd602`](https://github.com/JimBLogic/SatsIsfactory/commit/cdcd602a904e4b72ca4f734cf82b6301e1900811)).
+**Start here for chronological progress.** Research verification through M14 (24 December 2026, 09:05 UTC, [PR 14](https://github.com/JimBLogic/SatsIsfactory/pull/14)); subsequent documentation milestones are indexed separately.
 All monetary amounts are synthetic Regtest sats or offline modeled sats.
 No real funds, live commercial disputes, public account automation or
 production readiness. This index does not replace the original reports.
@@ -42,6 +40,9 @@ evidence and the exact code revision.
 | [M12](2026-12-24.md#m12--fairness-and-finite-balances) | Dec 24 08:49 | Refund/penalty contrasts, finite balances, explicit commitment | Offline; 500-node run blocked |
 | [M13](2026-12-24.md#m13--review-and-appeal-gates) | Dec 24 08:56 | Signed review and ballot, grace/appeal bug fix, outages | Offline |
 | [M14](2026-12-24.md#m14--signed-case-and-accounting-boundary) | Dec 24 09:05 | Signed case intent, terminal closure guard, matching report arithmetic, fresh transport | Offline + separate actual Regtest |
+| [M15](2026-12-24.md#m15--chronological-research-index) | Dec 24 09:11 | Evidence index and verification queue | Docs |
+| [M16](2026-12-24.md#m16--portfolio-presentation-and-readme) | Dec 24 09:26 | Clickable 14-slide presentation, README navigation | Docs, validated presentation artifacts |
+| [M17](2026-12-24.md#m17--common-offline-runner) | Dec 24 09:29 (validation) | Guided prerequisites, one Windows/Linux offline entry point | Linux offline verified; Windows pending |
 
 ## Current frontier
 

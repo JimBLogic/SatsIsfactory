@@ -21,7 +21,7 @@ principal and resolve disputes without depending on a single intermediary.
 | Understand the idea and its limits | [Research brief](docs/research-brief.md) · [Presentation](docs/presentation/README.md) |
 | See the actual experiments | [Verified settlement and reward walkthrough](docs/visual-walkthrough.md) · [Historical stress tests](docs/visual-walkthrough-legacy.md) |
 | Follow each milestone, fix and next gate | [Chronological M00–M14 evidence history](docs/history/README.md) |
-| Reproduce the laboratory | [Cross-platform verification queue](docs/verification-queue.md) · [Local lab guide](docs/v2-lab-guide.md) |
+| Run tests on Windows or Linux | [Guided offline runner](experiments/satsisquorum-offline-runner/README.md) · [Cross-platform verification queue](docs/verification-queue.md) |
 | Help improve the research | [Contributing](CONTRIBUTING.md) · [Current frontier](docs/history/README.md#current-frontier) · [Security scope](SECURITY.md) |
 
 ## The research question
@@ -70,26 +70,29 @@ Do not rerun an uncertain payout.
 
 ### 1. Offline first (Windows and Linux)
 
-On Windows, the established launchers are:
+The common SatsIsquorum runner checks the same seven locked Rust research
+suites, generates fresh reports and reconciles the signed intent/accounting
+fixtures. It does not start Docker or a network.
 
-```cmd
-Run-SatsIsfactory-Rust.cmd
-Run-SatsIsquorum.cmd
-```
+| Windows CMD | Linux or WSL2 terminal |
+|---|---|
+| `Run-SatsIsquorum-AllOffline.cmd --check` | `./Run-SatsIsquorum-AllOffline.sh --check` |
+| `Run-SatsIsquorum-AllOffline.cmd --guided` | `./Run-SatsIsquorum-AllOffline.sh --guided` |
+| `Run-SatsIsquorum-AllOffline.cmd` | `./Run-SatsIsquorum-AllOffline.sh` |
 
-On Linux/WSL2, equivalent crate-level offline entry points are:
+`--check` reports installed tools without running tests. `--guided` offers
+official setup instructions, a manual recheck and an explicit Enter-to-run
+step; it never installs software or silently downloads dependencies.
+Run [the first-time installation and locked dependency preparation guide](experiments/satsisquorum-offline-runner/README.md)
+before attempting offline compilation.
 
-```sh
-cargo test --manifest-path rust-core/Cargo.toml --locked --offline
-cargo test --manifest-path experiments/satsisquorum/Cargo.toml --locked --offline
-cargo run --manifest-path experiments/satsisquorum/Cargo.toml --locked --offline --quiet
-```
+**Verified:** common Linux execution passed. Native Windows launcher and
+compilation await a real Windows reproduction; older Phase 3 Windows
+Regtest success remains separate. GitHub Actions are not required.
 
-A first-time toolchain and dependency preparation is required before offline
-execution. See [Rust setup and parity](docs/rust-phase2.md) and
-[local SatsIsquorum experiments](docs/satsisquorum-lab.md).
-For the newer policy, lifecycle, outage and settlement boundary fixtures,
-use the reproduction instructions linked in [the history](docs/history/README.md).
+For the historical Rust-core/Python parity reference, follow the
+[separate Windows and Linux preparation and commands](experiments/satsisquorum-offline-runner/README.md).
+The older `Run-SatsIsfactory-Rust.cmd` and `Run-SatsIsquorum.cmd` remain available.
 
 ### 2. Isolated Regtest (only after the offline gate)
 
