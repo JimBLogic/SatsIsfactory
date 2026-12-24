@@ -20,3 +20,13 @@ claims added.
 
 All amounts are synthetic and all actual Bitcoin/Lightning runs are private
 Regtest. No secrets, real funds, or production assurances are included.
+
+## Keeping the overview current
+
+At each verified milestone, review whether the presentation's story or any
+visible factual claim changes. If so, create a new explicitly milestone-dated
+editable deck and matching PDF, inspect every rendered slide, verify evidence
+links and update the clickable front-page cover and download links. Retain the
+previous snapshot with its original scope (never silently revise historical
+results). If the new milestone does not affect the overview, leave the deck
+unchanged and record the reason in the [milestone history](../history/README.md).

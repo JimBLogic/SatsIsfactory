@@ -15,3 +15,24 @@ Use English for documentation, diagrams, code comments, user-facing prompts,
 and new examples. Preserve existing wire identifiers, signed fixture bytes,
 cryptographic domain separators, historical report values and third-party
 attribution; language edits must not change the protocol or the evidence.
+
+## Visual learning is part of milestone completion
+
+- When a verified breakthrough changes a workflow, a numerical result, a
+  limitation, or the next research gate, review the affected diagrams,
+  nearby explanations, README navigation and presentation snapshot.
+- Update relevant current-state visuals in the same milestone PR. If a complex
+  concept has no useful diagram, add one next to the explanation. If nothing
+  visual changes, record "Visual review: unchanged" with a brief reason.
+- Distinguish actual Regtest, local wire, offline fixtures, conceptual designs
+  and pending work. Link each new or revised graphic to exact versioned
+  evidence and scope. Never combine unrelated experiment counts or imply a
+  previously unverified platform or settlement has passed.
+- Preserve historical graphics and dated reports; if superseded, label and
+  link to the current view instead of rewriting their evidence. Refresh the
+  clickable presentation when the verified high-level story changes; keep
+  the previous dated snapshot available.
+- Check the rendered result (including small-screen legibility or a zoom
+  path), descriptive alt text, relative links and numerical reconciliation.
+  Record the visual review in the [milestone entry](docs/history/template.md)
+  and follow the [diagram maintenance guide](assets/diagrams/README.md).
