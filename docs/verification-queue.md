@@ -94,3 +94,7 @@ or GitHub Actions is necessary for this queue.
 ## Percentage-budget follow-up (50 million / 100 million sats)
 
 After the Phase 5 queue, run the four fixed [percentage-budget profiles](percentage-rewards.md) one at a time: `50m-seller-win`, `1btc-seller-win`, `50m-no-quorum`, `1btc-no-quorum`. First inspect each offline plan and use `--regtest --yes-regtest` only when explicitly ready. Each profile has a distinct project and marker. Windows/Docker execution NOT TESTED. Do not retry an uncertain payment or reset an existing ledger.
+
+## SatsIsquorum local laboratory — Windows follow-up
+
+Use the [Windows queue](satsisquorum-lab.md#windows-11-reproduction-queue): `Run-SatsIsquorum.cmd`, then `--wire`, then the isolated [native Linux/WSL2 experiments](../experiments/satsisquorum-native/README.md) and [mining500](../experiments/satsisquorum-native/mining500.md). Preserve earlier results. The [Docker continuity profiles](../experiments/satsisquorum-docker/README.md) have static config evidence only; real start/resume and payment/mining adapters remain pending. No new public Nostr activity, actual 500 LND or real funds.

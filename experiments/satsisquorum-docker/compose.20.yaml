@@ -1,0 +1,188 @@
+# CONFIG-ONLY CANDIDATE. Fictional Regtest; no mainnet, real wallets or automatic mining.
+# Explicit project name and project-scoped named volumes preserve state across stop/up.
+name: satsisquorum-20-regtest
+x-lnd: &lnd
+  # Local disposable synthetic identity; wallet/channel DB persists in its own volume.
+  image: lightninglabs/lnd:v0.21.8-beta
+  depends_on:
+    bitcoin:
+      condition: service_healthy
+  networks: [labnet]
+  restart: "no"
+  pull_policy: missing
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 512m
+  cpus: 1.0
+  stop_grace_period: 45s
+  environment:
+    GOMAXPROCS: "2"
+    GOMEMLIMIT: "180MiB"
+  command:
+    - --bitcoin.active
+    - --bitcoin.regtest
+    - --bitcoin.node=bitcoind
+    - --bitcoind.rpchost=bitcoin:18443
+    - --bitcoind.rpcuser=cypherlab
+    - --bitcoind.rpcpass=regtest-only-not-a-real-secret
+    - --bitcoind.zmqpubrawblock=tcp://bitcoin:28332
+    - --bitcoind.zmqpubrawtx=tcp://bitcoin:28333
+    - --listen=0.0.0.0:9735
+    - --rpclisten=127.0.0.1:10009
+    - --norest
+    - --nobootstrap
+    - --noseedbackup
+    - --trickledelay=1000
+    - --gossip.sub-batch-delay=250ms
+    - --debuglevel=warn
+  healthcheck:
+    test: ["CMD", "lncli", "--network=regtest", "getinfo"]
+    interval: 10s
+    timeout: 5s
+    retries: 30
+    start_period: 30s
+services:
+  bitcoin:
+    # Community test image; Bitcoin Core project does not endorse it.
+    image: bitcoin/bitcoin:32.1
+    command:
+      - bitcoind
+      - -regtest
+      - -server=1
+      - -listen=0
+      - -connect=0
+      - -dnsseed=0
+      - -discover=0
+      - -listenonion=0
+      - -fallbackfee=0.0002
+      - -txindex=1
+      - -dbcache=64
+      - -rpcauth=cypherlab:cypherlab20261222$$a2411fbdefefa68fc9ca8fd7d753e1560345f92d1eb5ae99e700ae7a1dd5ef1f
+      - -rpcbind=0.0.0.0:18443
+      - -rpcallowip=0.0.0.0/0
+      - -zmqpubrawblock=tcp://0.0.0.0:28332
+      - -zmqpubrawtx=tcp://0.0.0.0:28333
+    volumes: [bitcoin-data:/home/bitcoin/.bitcoin]
+    networks: [labnet]
+    restart: "no"
+    pull_policy: missing
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 2.0
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "bitcoin-cli", "-regtest", "-rpcuser=cypherlab", "-rpcpassword=regtest-only-not-a-real-secret", "getblockchaininfo"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+  router:
+    <<: *lnd
+    volumes: [router-data:/root/.lnd]
+    hostname: router
+  actor01:
+    <<: *lnd
+    volumes: [actor01-data:/root/.lnd]
+    hostname: actor01
+  actor02:
+    <<: *lnd
+    volumes: [actor02-data:/root/.lnd]
+    hostname: actor02
+  actor03:
+    <<: *lnd
+    volumes: [actor03-data:/root/.lnd]
+    hostname: actor03
+  actor04:
+    <<: *lnd
+    volumes: [actor04-data:/root/.lnd]
+    hostname: actor04
+  actor05:
+    <<: *lnd
+    volumes: [actor05-data:/root/.lnd]
+    hostname: actor05
+  actor06:
+    <<: *lnd
+    volumes: [actor06-data:/root/.lnd]
+    hostname: actor06
+  actor07:
+    <<: *lnd
+    volumes: [actor07-data:/root/.lnd]
+    hostname: actor07
+  actor08:
+    <<: *lnd
+    volumes: [actor08-data:/root/.lnd]
+    hostname: actor08
+  actor09:
+    <<: *lnd
+    volumes: [actor09-data:/root/.lnd]
+    hostname: actor09
+  actor10:
+    <<: *lnd
+    volumes: [actor10-data:/root/.lnd]
+    hostname: actor10
+  actor11:
+    <<: *lnd
+    volumes: [actor11-data:/root/.lnd]
+    hostname: actor11
+  actor12:
+    <<: *lnd
+    volumes: [actor12-data:/root/.lnd]
+    hostname: actor12
+  actor13:
+    <<: *lnd
+    volumes: [actor13-data:/root/.lnd]
+    hostname: actor13
+  actor14:
+    <<: *lnd
+    volumes: [actor14-data:/root/.lnd]
+    hostname: actor14
+  actor15:
+    <<: *lnd
+    volumes: [actor15-data:/root/.lnd]
+    hostname: actor15
+  actor16:
+    <<: *lnd
+    volumes: [actor16-data:/root/.lnd]
+    hostname: actor16
+  actor17:
+    <<: *lnd
+    volumes: [actor17-data:/root/.lnd]
+    hostname: actor17
+  actor18:
+    <<: *lnd
+    volumes: [actor18-data:/root/.lnd]
+    hostname: actor18
+  actor19:
+    <<: *lnd
+    volumes: [actor19-data:/root/.lnd]
+    hostname: actor19
+  actor20:
+    <<: *lnd
+    volumes: [actor20-data:/root/.lnd]
+    hostname: actor20
+networks:
+  labnet:
+    driver: bridge
+    internal: true
+volumes:
+  bitcoin-data:
+  router-data:
+  actor01-data:
+  actor02-data:
+  actor03-data:
+  actor04-data:
+  actor05-data:
+  actor06-data:
+  actor07-data:
+  actor08-data:
+  actor09-data:
+  actor10-data:
+  actor11-data:
+  actor12-data:
+  actor13-data:
+  actor14-data:
+  actor15-data:
+  actor16-data:
+  actor17-data:
+  actor18-data:
+  actor19-data:
+  actor20-data:
