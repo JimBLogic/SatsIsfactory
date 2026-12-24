@@ -155,3 +155,13 @@ directory and records `report.json`; `verify-evidence` checks signed public
 records, not decryption. Also run `verify-handoff` to confirm A2 unchanged.
 Windows native remains NOT TESTED. No Docker, real media, public relays,
 funds or payment authority.
+
+
+## B1 — Standby market (offline)
+
+[Run B1 after the signed-agreement and evidence fixtures](../experiments/satsisquorum-standby-market/README.md).
+Linux debug/release: 15 unit tests, one integration test, and separate
+8,000-case seeded ledger readback. Run in a new directory, preserve
+`cases.jsonl` (~12 MB) and `report.json`, then repeat read-only `verify`.
+Expected `VERIFIED_SYNTHETIC_STANDBY_LEDGER: 8000 cases`. Windows remains
+NOT TESTED. No Docker or actual funds.
