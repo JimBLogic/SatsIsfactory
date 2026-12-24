@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="500" viewBox="0 0 1040 500" role="img" aria-labelledby="title description">
+<title id="title">A2: local coordinator interruption and continuation</title>
+<desc id="description">Synthetic parties pin terms and distinct worker keys. Coordinator A signs and syncs export. The controller retains the export, terminates A and retires its directory. B independently verifies the retained export with its pinned anchor, signs import and awaiting evidence. Independent process verifies public files only. No payments.</desc>
+<rect width="1040" height="500" rx="22" fill="#111923"/>
+<g font-family="system-ui,sans-serif" fill="#f3f5f7">
+<text x="34" y="46" font-size="26" font-weight="700">A2 · Can B continue when A stops?</text>
+<text x="34" y="76" font-size="15" fill="#aab8ca">Actual local subprocess interruption · same host and controller · synthetic experiment</text>
+<rect x="34" y="106" width="220" height="147" rx="12" fill="#233042" stroke="#90c2ec" stroke-width="2"/>
+<text x="50" y="135" font-size="18" font-weight="700" fill="#90c2ec">1. Parties / setup</text>
+<text x="50" y="163" font-size="15">Both sign exact terms</text><text x="50" y="188" font-size="15">A and B keys distinct</text><text x="50" y="213" font-size="15">B pins expected terms</text><text x="50" y="237" font-size="13" fill="#aab8ca">Before export</text>
+<path d="M254 178 H285" stroke="#90c2ec" stroke-width="2"/><path d="M285 178 l-8 -5 v10z" fill="#90c2ec"/>
+<rect x="286" y="106" width="220" height="147" rx="12" fill="#233042" stroke="#fd9f34" stroke-width="2"/>
+<text x="302" y="135" font-size="18" font-weight="700" fill="#fd9f34">2. Coordinator A</text>
+<text x="302" y="163" font-size="15">Signs verified export</text><text x="302" y="188" font-size="15">File saved and synced</text><text x="302" y="213" font-size="15">Retained copy kept</text><text x="302" y="237" font-size="13" fill="#aab8ca">A private key not exported</text>
+<path d="M506 178 H537" stroke="#fd9f34" stroke-width="2"/><path d="M537 178 l-8 -5 v10z" fill="#fd9f34"/>
+<rect x="538" y="106" width="198" height="147" rx="12" fill="#392626" stroke="#e78876" stroke-width="2"/>
+<text x="554" y="135" font-size="18" font-weight="700" fill="#ffb3a5">3. Interrupt A</text>
+<text x="554" y="163" font-size="15">Stop process and wait</text><text x="554" y="188" font-size="15">Retire A's directory</text><text x="554" y="213" font-size="15">No import yet</text><text x="554" y="237" font-size="13" fill="#e1b5b0">Retain signed export</text>
+<path d="M736 178 H767" stroke="#79dba5" stroke-width="2"/><path d="M767 178 l-8 -5 v10z" fill="#79dba5"/>
+<rect x="768" y="106" width="238" height="147" rx="12" fill="#19362c" stroke="#79dba5" stroke-width="2"/>
+<text x="784" y="135" font-size="18" font-weight="700" fill="#8ce7b6">4. Coordinator B</text>
+<text x="784" y="163" font-size="15">Checks pinned agreement</text><text x="784" y="188" font-size="15">Signs import once</text><text x="784" y="213" font-size="15">Signs next state:</text><text x="784" y="237" font-size="13" fill="#8ce7b6">AWAITING EVIDENCE</text>
+<rect x="34" y="274" width="972" height="68" rx="10" fill="#19362c" stroke="#79dba5"/>
+<text x="50" y="300" font-size="17" font-weight="700" fill="#8ce7b6">5. Separate verifier after B exits</text>
+<text x="50" y="324" font-size="15">Authenticates public records, reservation and continuation. All five exported fields preserved.</text>
+<rect x="34" y="356" width="972" height="65" rx="10" fill="#382c22" stroke="#c6905c"/>
+<text x="50" y="382" font-size="17" font-weight="700" fill="#f5c382">Expected stops</text>
+<text x="50" y="406" font-size="15">Missing export, changed terms, repeat import, prefilled ack or ambiguous reservation: no new state.</text>
+<text x="34" y="455" font-size="15" fill="#aab8ca">NOT demonstrated: separate operators, power-loss recovery, encrypted transport, real payments or custody.</text>
+<text x="34" y="478" font-size="14" fill="#aab8ca">The controller observes process termination; the public verifier checks signed records, not process history.</text>
+</g></svg>

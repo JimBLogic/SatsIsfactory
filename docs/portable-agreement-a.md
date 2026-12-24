@@ -67,3 +67,5 @@ anti-replay state, a flexible typed contract schema with explicit negotiated
 recovery, and an isolated Core/LND adapter. No public marketplace,
 real-time expiry, payment, custody, human identity, privacy guarantee,
 physical delivery, or mainnet readiness is established by this fixture.
+
+**Follow-up:** [A2 local subprocess interruption and signed continuation](portable-handoff-a2.md) addresses the same-process limitation, not independent operator or network trust.

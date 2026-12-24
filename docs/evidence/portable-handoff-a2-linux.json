@@ -1,0 +1,128 @@
+{
+  "status": "PASS_SYNTHETIC_LOCAL_HANDOFF",
+  "base_commit": "04d3c63db5a102afc92c7cfff9b1e3078c789b5f",
+  "platform": "Linux x86_64",
+  "toolchain": "Rust 1.100.1",
+  "nostr": "0.44.8",
+  "format": "PASS",
+  "clippy_strict": "PASS",
+  "build": "PASS",
+  "debug": {
+    "prior_unit_tests": 17,
+    "new_integration_tests": 1
+  },
+  "release": {
+    "prior_unit_tests": 17,
+    "new_integration_tests": 1
+  },
+  "prior_n02c_unit_tests": 13,
+  "a1_cli_regression": "PASS",
+  "separate_readback_matches": true,
+  "separate_readback_without_retired_a_directory": "PASS (integration test)",
+  "truncated_copy_refused": "PASS (integration test)",
+  "existing_run_refused": "PASS (integration test)",
+  "next_state": "AWAITING_SYNTHETIC_EVIDENCE",
+  "original_fields_unchanged": 5,
+  "source_sha256": {
+    "experiments/satsisquorum-portable-agreement/src/main.rs": "3eb21df20c31b745a9be8eed484c2f4bfc69069a564dd4c5a6a84e3f34ae36a1",
+    "experiments/satsisquorum-portable-agreement/src/handoff.rs": "f36cd97a95723422405e08ab6a67488dd4d059c2b25de43e3802db4ee7c6f82e",
+    "experiments/satsisquorum-portable-agreement/tests/handoff_cli.rs": "0386a5d4d0e0c3a1dcf140978a4646dabaf9302b7221e517eeb0434347c2f696",
+    "experiments/satsisquorum-portable-agreement/Cargo.lock": "7d1702075daa0eaf8fa29444bf267e65dd6af62d380fa211e11e65cf47f0b3f1"
+  },
+  "artifact_sha256": {
+    "a-retired/export.json": "06066cac9801042aaad2ef8a15509020a83c3491cf41a381f926850029ef6fb2",
+    "retained-export.json": "06066cac9801042aaad2ef8a15509020a83c3491cf41a381f926850029ef6fb2",
+    "b/anchor.json": "a0b8862e7264c210651a9093538ebbfad1f807c6e9d461abffc6f2f2d0a4822a",
+    "b/reservation.json": "92835541e215e00d82b5b1b2e8ca4324973634c0899ef58f51421e10bb77a8ba",
+    "b/imported.json": "a53035c9fe3fb9e0e8b6188543b91593de0c2d4bdbd480ae8ba36ee6d5f98f9c",
+    "b/continuation.json": "74944b03e36c9e60d8fa6b204d5c830daff890928c5c56d5fe4b0c8e96b72c2d",
+    "setup-anchor.json": "a0b8862e7264c210651a9093538ebbfad1f807c6e9d461abffc6f2f2d0a4822a",
+    "report.json": "fa87834094ce92c43cd8a5c5206fc28487013f1aa510eb8f253d5465cd49b6b0"
+  },
+  "windows": "NOT TESTED",
+  "independent_hosts": "NOT TESTED",
+  "persistent_key_recovery": "NOT TESTED",
+  "power_loss": "NOT TESTED",
+  "payment_authority": false,
+  "a_interrupted": {
+    "exit_code": null,
+    "pid": 6,
+    "terminated": true
+  },
+  "b_pid": 8,
+  "b_interrupted_after_continuation": {
+    "exit_code": null,
+    "pid": 8,
+    "terminated": true
+  },
+  "early_a_interrupted": {
+    "exit_code": null,
+    "pid": 10,
+    "terminated": true
+  },
+  "a_key_generated_in_worker": true,
+  "b_key_generated_in_worker": true,
+  "private_keys_serialized_by_program": false,
+  "a_exited_before_import": true,
+  "a_original_directory_retired": true,
+  "original_export_bytes_unchanged": true,
+  "import_replay_unchanged": true,
+  "continuation_replay_unchanged": true,
+  "early_interruption_no_state": true,
+  "synthetic_reservation_only_stop": true,
+  "checks": [
+    {
+      "check": "import before pin",
+      "detail": "no pinned anchor",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "second pin",
+      "detail": "anchor already pinned",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "continue before import",
+      "detail": "No such file or directory (os error 2)",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "changed price",
+      "detail": "exact trusted terms",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "prefilled acknowledgment",
+      "detail": "export must have five fields",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "repeat import",
+      "detail": "import already reserved or recorded; no retry",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "repeat continuation",
+      "detail": "continuation already recorded",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "missing export after early interruption",
+      "detail": "export must have five fields",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "no continuation after early interruption",
+      "detail": "No such file or directory (os error 2)",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "ambiguous reservation without acknowledgment",
+      "detail": "import already reserved or recorded; no retry",
+      "result": "EXPECTED_STOP"
+    }
+  ],
+  "same_host_and_operator": true,
+  "network": false,
+  "funds_moved": false
+}

@@ -133,3 +133,14 @@ readback PASS. Run from a fresh directory on Windows after locked dependency
 setup. Expect `VERIFIED_SYNTHETIC_AGREEMENT` from both export and verify.
 Preserve artifacts and share the synthetic aggregate separately. No Docker,
 funds, or public relays required. Windows remains NOT TESTED.
+
+
+## A2 — Local coordinator interruption (offline)
+
+[Run A2 after A1](../experiments/satsisquorum-portable-agreement/README.md#a2--separate-local-coordinator-processes).
+Linux debug/release: 17 existing unit tests plus one new integration test per
+profile; ten expected protocol stops; original A1 CLI verified. The
+`handoff` command requires a fresh directory, records `report.json`, and
+terminates only owned local synthetic subprocesses. Run `verify-handoff`
+afterward; expect `VERIFIED_SYNTHETIC_HANDOFF`. Preserve the directory.
+Windows native remains NOT TESTED; no Docker, real payments or public relays.
