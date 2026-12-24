@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="556" viewBox="0 0 1000 556" role="img" aria-labelledby="title desc"><title id="title">Phase 4 independent Lightning receiver topology</title><desc id="desc">Actual separate native Regtest transport proof: one Core, buyer, router and seven independent LND receivers; eight confirmed channel outputs, seven settled payments of ten thousand sats each, total seventy thousand test sats, exact fees 7070 millisats. Not linked to an escrow or Nostr ceremony in this experiment.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffac4a"/></marker></defs><rect width="100%" height="100%" rx="19" fill="#10151c"/>
+<text x="32" y="38" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="start">PHASE 4  /  SEPARATE TRANSPORT EXPERIMENT</text>
+<text x="32" y="80" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" text-anchor="start">9 LND processes, 7 distinct receivers</text>
+<text x="32" y="110" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" text-anchor="start">Native Linux Regtest: two independent runs verified. Docker/Windows still pending.</text>
+<rect x="32" y="145" width="936" height="67" rx="12" fill="#1a222d" stroke="#374656" stroke-width="2"/>
+<text x="52" y="174" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" text-anchor="start">BITCOIN CORE 32.1  /  isolated Regtest chain</text>
+<text x="52" y="196" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" text-anchor="start">All 8 channel funding outputs confirmed; no external Bitcoin peers.</text>
+<rect x="32" y="266" width="200" height="94" rx="12" fill="#1a222d" stroke="#ffac4a" stroke-width="2"/>
+<text x="52" y="301" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" text-anchor="start">BUYER LND</text>
+<text x="52" y="332" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" text-anchor="start">200,000 sat channel</text>
+<path d="M233 315L346 315" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="350" y="266" width="189" height="94" rx="12" fill="#1a222d" stroke="#ffac4a" stroke-width="2"/>
+<text x="370" y="301" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" text-anchor="start">ROUTER LND</text>
+<text x="370" y="332" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" text-anchor="start">7 outgoing links</text>
+<path d="M540 315 L635 245" stroke="#ffac4a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="640" y="230" width="328" height="30" rx="6" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="652" y="251" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">JUROR 1     +10,000 sats</text>
+<path d="M540 315 L635 279" stroke="#ffac4a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="640" y="264" width="328" height="30" rx="6" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="652" y="285" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">JUROR 2     +10,000 sats</text>
+<path d="M540 315 L635 313" stroke="#ffac4a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="640" y="298" width="328" height="30" rx="6" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="652" y="319" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">JUROR 3     +10,000 sats</text>
+<path d="M540 315 L635 347" stroke="#ffac4a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="640" y="332" width="328" height="30" rx="6" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="652" y="353" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">JUROR 4     +10,000 sats</text>
+<path d="M540 315 L635 381" stroke="#ffac4a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="640" y="366" width="328" height="30" rx="6" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="652" y="387" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">JUROR 5     +10,000 sats</text>
+<path d="M540 315 L635 415" stroke="#ffac4a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="640" y="400" width="328" height="30" rx="6" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="652" y="421" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">JUROR 6     +10,000 sats</text>
+<path d="M540 315 L635 449" stroke="#ffac4a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="640" y="434" width="328" height="30" rx="6" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="652" y="455" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">JUROR 7     +10,000 sats</text>
+<rect x="32" y="406" width="493" height="67" rx="12" fill="#17322d" stroke="#59d7a3" stroke-width="2"/>
+<text x="52" y="433" fill="#59d7a3" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" text-anchor="start">70,000 sats settled  •  7 unique hashes</text>
+<text x="52" y="456" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" text-anchor="start">7,070 msat exact aggregate routing fees.</text>
+<text x="32" y="511" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="start">Each router-to-recipient channel: 50,000 sats. Total capacity: 550,000 fictional sats.</text>
+<text x="32" y="538" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="start">Transport experiment only: no Nostr/escrow binding in Phase 4.</text>
+</svg>

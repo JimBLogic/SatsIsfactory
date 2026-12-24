@@ -1,0 +1,27 @@
+# Diagram provenance and interpretation
+
+These are self-contained vector diagrams of the actual lab, not AI-generated
+screenshots, product mockups or proof of mainnet readiness. They are summaries
+of repeatable code and named test evidence; the underlying evidence/limitations
+remain authoritative if a graphic ever differs.
+
+| Graphic | Evidence and implementation |
+|---|---|
+| `architecture.svg` | [Phase 5 ladder](../../docs/phase5-ladder.md), [Phase 5 aggregate](../../docs/evidence/phase5-native-aggregate.json), [`phase5.py`](../../scripts/phase5.py), [`escrow_v2.py`](../../scripts/escrow_v2.py), [`beneficiary_proofs.rs`](../../rust-core/src/beneficiary_proofs.rs) |
+| `phase4-transport.svg` | [Independent-juror experiment](../../docs/independent-jurors.md), [Phase 4 aggregate](../../docs/evidence/phase4-native-aggregate.json), [PR 5 second exact-checkout reproduction](https://github.com/JimBLogic/SatsIsfactory/pull/5), [`independent_jurors.py`](../../scripts/independent_jurors.py) |
+| `phase5-ladder.svg` | [Actual 3-level aggregate](../../docs/evidence/phase5-native-aggregate.json), [detailed tests and limits](../../docs/phase5-ladder.md) |
+| `payment-gate.svg` | [Phase 5 aggregate, level 3](../../docs/evidence/phase5-native-aggregate.json), [`phase5.py`](../../scripts/phase5.py), [durable reward guard](../../docs/reward-replay-guard.md) |
+
+Protocol terminology is grounded in the upstream [BIP141 (P2WSH)](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki),
+[BIP68 (relative lock-time)](https://github.com/bitcoin/bips/blob/master/bip-0068.mediawiki),
+[BIP112 (CHECKSEQUENCEVERIFY)](https://github.com/bitcoin/bips/blob/master/bip-0112.mediawiki),
+[NIP-01 event encoding and signature](https://github.com/nostr-protocol/nips/blob/master/01.md),
+[pinned LND v0.21.8-beta SignMessage implementation](https://github.com/lightningnetwork/lnd/blob/v0.21.8-beta/rpcserver.go),
+and [LND receiving-payment documentation](https://docs.lightning.engineering/lightning-network-tools/lnd/receiving).
+Those upstream specifications describe protocol mechanisms; they do not prove
+that SatsIsfactory implements a production-safe commercial protocol. The
+actual test evidence here is local native Regtest only. Windows/Docker Phase
+4 and Phase 5 are untested; Phase 3 Windows passed earlier. All nodes and
+selected jurors are synthetic and controlled by one lab operator. Do not infer
+independent humans, real-market incentives, atomic transfer across layers or
+mainnet readiness from any of the diagrams.

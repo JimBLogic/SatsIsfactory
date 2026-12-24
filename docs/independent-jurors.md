@@ -4,6 +4,8 @@
 existing Phase 3 escrow and reward runner. The existing `compose.yaml`,
 five-container laboratory, channel balances, and results are unaffected.
 
+![Isolated phase 4 topology: one Core, buyer, router and seven LND recipient nodes](../assets/diagrams/phase4-transport.svg)
+
 ## Demonstration target
 
 Seven distinct synthetic recipient LND identities, not seven invoices on one

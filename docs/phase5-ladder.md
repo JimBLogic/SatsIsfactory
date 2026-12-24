@@ -13,6 +13,8 @@ loopback endpoints and Bitcoin RPC polling; it is not Docker/ZMQ evidence.
 The final Docker Compose model is validated separately; Windows execution
 will be queued until the user can test it.
 
+![Escalating Regtest milestones: successful dispute, no quorum and invalid beneficiary stop](../assets/diagrams/phase5-ladder.svg)
+
 ## Progressive hypotheses and evidence
 
 | Level | Scenario | Required outcome |
@@ -70,6 +72,8 @@ NOT TESTED in that offline invocation. Actual native runs above are separate.
 Pinned Rust dependencies unchanged. The final three Compose project models
 passed strict configuration checks using official checksum-verified Compose
 v2.39.4. Docker/Windows execution itself remains NOT TESTED.
+
+![Fail-closed beneficiary payment gate and confirmed settlement boundary](../assets/diagrams/payment-gate.svg)
 
 ## Run (only after explicitly choosing the scenario)
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="675" viewBox="0 0 1000 675" role="img" aria-labelledby="title desc"><title id="title">Phase 5 experiment ladder</title><desc id="desc">Three experiments verified in isolated native Linux Regtest. Level 1 seller receives 100,000 sats, seven rewards paid. Level 2 four votes cannot reach quorum; timed recovery repays 50,000 each and only four receive rewards. Level 3 invalid beneficiary signature blocks all Lightning payments while on-chain settlement stays confirmed. Docker and Windows not yet tested.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffac4a"/></marker></defs><rect width="100%" height="100%" rx="19" fill="#10151c"/>
+<text x="32" y="38" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="start">PHASE 5  /  VERIFIED IN NATIVE LINUX</text>
+<text x="32" y="80" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" text-anchor="start">Escalate one failure mode at a time</text>
+<text x="32" y="110" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" text-anchor="start">All sats below are fictional Regtest funds. Windows/Docker: NOT TESTED.</text>
+<rect x="32" y="144" width="936" height="127" rx="12" fill="#1a222d" stroke="#59d7a3" stroke-width="2"/>
+<text x="54" y="181" fill="#59d7a3" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="700" text-anchor="start">01</text>
+<text x="112" y="178" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" text-anchor="start">SELLER VERDICT: 5/7 AGREE</text>
+<text x="112" y="210" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="400" text-anchor="start">100,000 sats → seller</text>
+<text x="112" y="243" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" text-anchor="start">7/7 paid  •  70,000 sats</text>
+<text x="944" y="179" fill="#59d7a3" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="end">PASS</text>
+<text x="944" y="211" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" text-anchor="end">7,070 msat fee</text>
+<path d="M500 273L500 289" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="291" width="936" height="127" rx="12" fill="#1a222d" stroke="#59d7a3" stroke-width="2"/>
+<text x="54" y="328" fill="#59d7a3" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="700" text-anchor="start">02</text>
+<text x="112" y="325" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" text-anchor="start">NO QUORUM: 4/7 VOTED</text>
+<text x="112" y="357" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="400" text-anchor="start">50,000 / 50,000 after delay</text>
+<text x="112" y="390" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" text-anchor="start">4 paid  •  3 absent: 0 sats</text>
+<text x="944" y="326" fill="#59d7a3" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="end">PASS</text>
+<text x="944" y="358" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" text-anchor="end">4,040 msat fee</text>
+<path d="M500 420L500 436" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="438" width="936" height="127" rx="12" fill="#1a222d" stroke="#ffac4a" stroke-width="2"/>
+<text x="54" y="475" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="700" text-anchor="start">03</text>
+<text x="112" y="472" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" text-anchor="start">SWAPPED BENEFICIARY SIGNATURE</text>
+<text x="112" y="504" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="400" text-anchor="start">Escrow already confirmed</text>
+<text x="112" y="537" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" text-anchor="start">7 invoices OPEN  •  0 payments</text>
+<text x="944" y="473" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" text-anchor="end">EXPECTED STOP</text>
+<text x="944" y="505" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" text-anchor="end">0 msat paid</text>
+<text x="32" y="620" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" text-anchor="start">12 altered proof checks rejected in valid runs; 3 live invoice mismatches checked.</text>
+<text x="32" y="651" fill="#ff8383" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="start">Key finding: one invalid beneficiary proof can block all rewards after settlement.</text>
+</svg>

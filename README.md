@@ -15,6 +15,12 @@ Open research laboratory for Bitcoin Core, Lightning and signed Nostr-style cont
 - Modelled opt-in Lightning remuneration for jurors, independent of the vote.
 - Minimized evidence dossiers and a deterministic analytical economic matrix (216 synthetic scenarios).
 
+## How it works
+
+![SatsIsfactory Regtest architecture: agreement, jury, Core payout, beneficiary proof and seven Lightning receivers](assets/diagrams/architecture.svg)
+
+[Diagram sources and verification limits](assets/diagrams/README.md).
+
 ## Rust policy core — experimental
 
 The Rust 0.4 core verifies signed synthetic jury reports and dual-key binding, builds P2WSH scripts and BIP143 transaction signatures, and serializes the final spend. Bitcoin Core independently validates and confirms the Regtest transactions. Rust now also includes a read-only local Core diagnostic, offline report consistency audit and combined synthetic Nostr + LND key proof verifier. Python remains the fixture generator, independent test reference and local mutating RPC driver. No real funds or production settlement authority. [Phase 4: local diagnostics and report verification](docs/rust-phase4.md) · [Phase 3: actual Regtest reproduction](docs/rust-phase3.md) · [Phase 2](docs/rust-phase2.md) · [Phase 1](docs/rust-migration.md).
@@ -35,6 +41,8 @@ reward group. Never real funds. See the [phase 3 guide](docs/rust-phase3.md).
 ## Phase 5: linked escrow and beneficiary experiments
 
 [Progressive verification ladder](docs/phase5-ladder.md) connects actual Rust-backed escrow, signed eligible jurors and distinct Lightning receiver nodes. Research only; verify one scenario at a time.
+
+![Phase 5 verified experiment milestones and expected stop](assets/diagrams/phase5-ladder.svg)
 
 ## Independent Lightning receiver experiment
 
