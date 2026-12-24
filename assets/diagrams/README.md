@@ -64,3 +64,5 @@ mainnet readiness from any of the diagrams.
 The three PNGs in [n02-synthetic-preview](n02-synthetic-preview/) contain only planted fictional media, extracted from frame 20 of [N02-A actual local offline test](../../docs/satsisquorum-n02-redaction.md). Metadata-free explanatory copies, not the original hashed media.
 
 `satsisquorum-n02b-continuity.svg`: [actual local synthetic continuity/envelope test](../../docs/satsisquorum-n02b-continuity.md), [recorded result](../../docs/evidence/satsisquorum-n02b-continuity-linux.json). No actual stream or independent witness.
+
+`satsisquorum-n02c-handoff.svg`: [actual local synthetic policy, journal and separate ledger model](../../docs/satsisquorum-n02c-handoff.md), [recorded result](../../docs/evidence/satsisquorum-n02c-linux.json). No authenticated or distributed recovery.

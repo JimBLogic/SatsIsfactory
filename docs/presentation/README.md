@@ -10,7 +10,7 @@ Click the cover to read all 17 slides in GitHub.
 - [Download the editable PowerPoint](SatsIsfactory-research-N02B.pptx) (native text, diagram shapes, two native tables and presenter notes).
 - [Chronological evidence history](../history/README.md).
 
-[Latest N02-B results](../satsisquorum-n02b-continuity.md) are local fixture checks, not a live implementation.
+[N02-B results](../satsisquorum-n02b-continuity.md) are local fixture checks, not a live implementation. The dated deck is supplemented by [N02-C local policy and journal visual](../satsisquorum-n02c-handoff.md).
 
 The new snapshot updates the historical overview to distinguish the one actual
 N01 linked synthetic case, N02 coordination/privacy design, and separately

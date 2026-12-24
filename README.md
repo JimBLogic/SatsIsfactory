@@ -1,8 +1,10 @@
 # SatsIsfactory
 
 **Bitcoin-native commercial agreement research.** An MIT-licensed laboratory
-exploring how two strangers can agree a price in satoshis, retain control of the
-principal and resolve disputes without depending on a single intermediary.
+exploring how two strangers can agree a price and safeguards in satoshis,
+retain control of principal and resolve disputes without depending on a
+single mandatory intermediary. Open listings, portable reputation and agreed
+protection are design goals, not deployed features. [Open commerce and trust](docs/open-commerce-and-trust.md).
 
 > [!WARNING]
 > **Experimental software. Bitcoin Regtest only.** Synthetic identities, evidence
@@ -14,14 +16,14 @@ principal and resolve disputes without depending on a single intermediary.
 **[Download the editable PowerPoint](docs/presentation/SatsIsfactory-research-N02B.pptx)** ·
 **[Follow the research history](docs/history/README.md)**
 
-[Latest N02-B results and diagram](docs/satsisquorum-n02b-continuity.md) · [Fresh exact-published Linux reproduction](docs/evidence/satsisquorum-n02-published-reproduction.json).
+[Latest N02-C results and diagram](docs/satsisquorum-n02c-handoff.md) · [N02-B results](docs/satsisquorum-n02b-continuity.md) · [Fresh exact-published Linux reproduction](docs/evidence/satsisquorum-n02-published-reproduction.json).
 
 ## Start here
 
 | I want to… | Go to |
 |---|---|
 | Understand the idea and its limits | [Research brief](docs/research-brief.md) · [Presentation](docs/presentation/README.md) |
-| See the actual experiments | [N01: one linked case](docs/satsisquorum-n01.md) · [N02-A: synthetic media privacy](docs/satsisquorum-n02-redaction.md) · [N02-B: continuity and local private envelopes](docs/satsisquorum-n02b-continuity.md) · [Verified settlement and reward walkthrough](docs/visual-walkthrough.md) · [Historical stress tests](docs/visual-walkthrough-legacy.md) |
+| See the actual experiments | [N01: one linked case](docs/satsisquorum-n01.md) · [N02-A: synthetic media privacy](docs/satsisquorum-n02-redaction.md) · [N02-B: continuity and local private envelopes](docs/satsisquorum-n02b-continuity.md) · [N02-C: modeled referral and local journal](docs/satsisquorum-n02c-handoff.md) · [Verified settlement and reward walkthrough](docs/visual-walkthrough.md) · [Historical stress tests](docs/visual-walkthrough-legacy.md) |
 | Follow each milestone, fix and next gate | [Chronological evidence and milestone history](docs/history/README.md) |
 | Run tests on Windows or Linux | [Guided offline runner](experiments/satsisquorum-offline-runner/README.md) · [Cross-platform verification queue](docs/verification-queue.md) |
 | Help improve the research | [Contributing](CONTRIBUTING.md) · [Current frontier](docs/history/README.md#current-frontier) · [Security scope](SECURITY.md) |
@@ -50,7 +52,7 @@ Can strangers trade in sats with a credible, inexpensive path for disputes?
 
 ## Current evidence and limitations
 
-Snapshot through **24 December 2026, N01 and N02-B**. These are distinct experiments;
+Snapshot through **24 December 2026, N01 and N02-C**. These are distinct experiments;
 do not add counts or combine them into a single claimed end-to-end result.
 
 | Verified layer | What the evidence supports |
@@ -60,6 +62,7 @@ do not add counts or combine them into a single claimed end-to-end result.
 | Private coordination and scale | 200 local participant Nostr keys; native transport with 20 and 30 actors/channels, separately 500 mature distinct Core coinbases in one controlled wallet. [Private lab](docs/satsisquorum-lab.md) · [500 allocations](docs/satsisquorum-500.md) |
 | Media privacy preparation | Two still container cases and 48/48 synthetic video frames passed known opaque masks, with source unchanged. [N02-A offline test](docs/satsisquorum-n02-redaction.md) |
 | Continuity and private envelope research | 45/45 local assertions: 48 decoded frames, simulated signed receipts, actual encrypted file and seven local NIP-17 envelopes. [N02-B](docs/satsisquorum-n02b-continuity.md) |
+| Coordinator/evidence referral model | 41 policy assertions, local 23-record journal readback, 11 independent accounting tests. Scope only local models and file reconstruction. [N02-C](docs/satsisquorum-n02c-handoff.md) |
 | Offline incentive and lifecycle research | 250 lottery cases plus different finite-balance, policy, appeal and common-outage experiments. [Comparisons](docs/satsisquorum-policy-comparison.md) · [Review gates](docs/satsisquorum-review-gates.md) |
 | Latest integrated case | One 50m-sat synthetic 5/7 case linked from signed terms through confirmed Core payout to seven distinct LND reward receipts. 49,994 sats paid; direct measured cost 0.104662098% (excludes channel setup and other costs). [N01 evidence](docs/satsisquorum-n01.md) · [Historical M14](docs/satsisquorum-case-integration.md) |
 

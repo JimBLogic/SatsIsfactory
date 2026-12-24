@@ -119,3 +119,7 @@ The [independent synthetic media gate](../experiments/satsisquorum-media-redacti
 ## N02-B continuity and private envelope (optional)
 
 After the fixed N02-A synthetic gate, [run the continuity fixture](../experiments/satsisquorum-evidence-continuity/README.md) once in a new directory and then its readback. 45/45 local assertions, distinct signed synthetic statements and a second process readback passed on Linux. Windows remains NOT TESTED. Actual relays, file servers, live streams and settlement are separate pending gates.
+
+## N02-C independent policy and ledger models
+
+[Handoff policy and local journal](../experiments/satsisquorum-handoff-policy/README.md) and [inconclusive accounting](../experiments/satsisquorum-inconclusive-ledger/README.md) use Rust 1.100.1, standard library only. Linux: 41 assertions, two unit tests, 23-record local journal and readback, and separate 11 ledger tests. Windows remains NOT TESTED. Actual authenticated transport or Regtest recovery remains a separate gate; no funds or verified payment authority.

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-labelledby="title desc">
+<title id="title">N02-C separate synthetic coordinator and accounting test</title>
+<desc id="desc">Local policy with coordinator interruption and joint handoff results in evidence referral; journal readback; independent modeled ledger keeps principal locked and reconciles review credits. No actual funds or failover.</desc>
+<rect width="1000" height="680" fill="#141e29"/>
+<g font-family="DejaVu Sans,sans-serif"><text x="30" y="38" font-size="16" font-weight="bold" fill="#ffb24c">SATSISFACTORY / N02-C OFFLINE VERIFIED</text><text x="30" y="78" font-size="29" font-weight="bold" fill="#f3f5f7">Evidence fails? Preserve the case, not a verdict</text><text x="30" y="108" font-size="17" fill="#b9c9d6">41 named policy checks + 11 independent Rust ledger tests • synthetic only.</text>
+<g stroke="#78b8ff" stroke-width="2" fill="#202c39"><rect x="30" y="136" width="295" height="112" rx="10"/><rect x="353" y="136" width="295" height="112" rx="10"/><rect x="676" y="136" width="294" height="112" rx="10"/></g>
+<g font-size="20" font-weight="bold" fill="#78b8ff"><text x="47" y="169">Coordinator X</text><text x="370" y="169">Bilateral handoff</text><text x="693" y="169">Coordinator Y</text></g>
+<g font-size="16" fill="#f3f5f7"><text x="47" y="198">Two reviews, outage</text><text x="47" y="224">Old writes rejected</text><text x="370" y="198">Epoch 0 → 1 (model)</text><text x="370" y="224">Revocation preserved</text><text x="693" y="198">Two more reviews</text><text x="693" y="224">Evidence unavailable</text></g>
+<path d="M325 190h28 M648 190h28" stroke="#78b8ff" stroke-width="3"/><path d="m344 185 9 5-9 5m323 -10 9 5-9 5" fill="#78b8ff"/>
+<rect x="30" y="273" width="940" height="100" rx="10" stroke="#bb9dff" stroke-width="2" fill="#202c39"/>
+<text x="47" y="305" font-size="21" font-weight="bold" fill="#bb9dff">23 synthetic journal records → second-process local readback</text>
+<text x="47" y="334" font-size="17" fill="#f3f5f7">Evidence referral, 28,568 modeled review credits, 21,432 unallocated.</text>
+<text x="47" y="359" font-size="16" fill="#b9c9d6">Seven broken disk-copy variants refused. Not authenticated state or distributed failover.</text>
+<rect x="30" y="400" width="940" height="142" rx="10" stroke="#63e6b6" stroke-width="2" fill="#202c39"/>
+<text x="47" y="433" font-size="21" font-weight="bold" fill="#63e6b6">Separate ledger example (amounts match, state not integrated)</text>
+<text x="47" y="461" font-size="17" fill="#f3f5f7">50,000,000 principal unchanged • 28,568 accrued = 14,284 modeled paid + 14,284 owed</text>
+<text x="47" y="488" font-size="17" fill="#f3f5f7">After hypothetical reconciliation: 10,731 refund to each contributor</text>
+<text x="47" y="516" font-size="16" fill="#b9c9d6">No automatic winner, no principal redistribution, no real transfers or fees.</text>
+<rect x="30" y="568" width="940" height="76" rx="10" stroke="#ffb24c" stroke-width="2" fill="#202c39"/>
+<text x="47" y="599" font-size="20" font-weight="bold" fill="#ffb24c">Next: authenticate portable state, consent and case identity</text>
+<text x="47" y="627" font-size="16" fill="#f3f5f7">Then independent Regtest recovery proof under pre-agreed terms. Windows pending.</text>
+<text x="30" y="665" font-size="14" fill="#b9c9d6">Source: N02-C recorded Linux tests. All financial amounts are modeled test sats.</text></g></svg>
