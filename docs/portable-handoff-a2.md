@@ -68,3 +68,5 @@ independent trust anchor and testing lost or conflicting evidence before
 any Regtest settlement integration.
 
 [Windows/Linux reproduction](../experiments/satsisquorum-portable-agreement/README.md#a2--separate-local-coordinator-processes)
+
+**Follow-up:** [A3 scoped encrypted evidence](portable-evidence-a3.md) binds a fresh owner grant to the imported case and its signed review state. Actual remote media delivery remains pending.

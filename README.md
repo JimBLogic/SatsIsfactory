@@ -16,7 +16,7 @@ protection are design goals, not deployed features. [Open commerce and trust](do
 **[Download the editable PowerPoint](docs/presentation/SatsIsfactory-research-N02B.pptx)** ·
 **[Follow the research history](docs/history/README.md)**
 
-[Latest A2: local coordinator interruption](docs/portable-handoff-a2.md) · [A1: portable signed agreement (local fixture)](docs/portable-agreement-a.md) · [Latest N02-C results and diagram](docs/satsisquorum-n02c-handoff.md) · [N02-B results](docs/satsisquorum-n02b-continuity.md) · [Fresh exact-published Linux reproduction](docs/evidence/satsisquorum-n02-published-reproduction.json).
+[Latest A3: scoped encrypted evidence](docs/portable-evidence-a3.md) · [A2: local coordinator interruption](docs/portable-handoff-a2.md) · [A1: portable signed agreement (local fixture)](docs/portable-agreement-a.md) · [Latest N02-C results and diagram](docs/satsisquorum-n02c-handoff.md) · [N02-B results](docs/satsisquorum-n02b-continuity.md) · [Fresh exact-published Linux reproduction](docs/evidence/satsisquorum-n02-published-reproduction.json).
 
 ## Start here
 
@@ -52,7 +52,7 @@ Can strangers trade in sats with a credible, inexpensive path for disputes?
 
 ## Current evidence and limitations
 
-Snapshot through **24 December 2026, N01, N02-C and A2**. These are distinct experiments;
+Snapshot through **24 December 2026, N01, N02-C and A3**. These are distinct experiments;
 do not add counts or combine them into a single claimed end-to-end result.
 
 | Verified layer | What the evidence supports |
@@ -65,6 +65,7 @@ do not add counts or combine them into a single claimed end-to-end result.
 | Coordinator/evidence referral model | 41 policy assertions, local 23-record journal readback, 11 independent accounting tests. Scope only local models and file reconstruction. [N02-C](docs/satsisquorum-n02c-handoff.md) |
 | Portable agreement A | Five signed event records, four synthetic roles, 17 unit tests and separate copied-bundle readback. [A evidence](docs/portable-agreement-a.md) |
 | Local coordinator interruption A2 | A stopped before B imports the retained agreement, B signs an awaiting-evidence state; independent public readback. [A2 evidence](docs/portable-handoff-a2.md) |
+| Scoped encrypted evidence A3 | Fresh owner-signed NIP-44 v2 grant to replacement B after interruption; signed receipt without a verdict. [A3 evidence](docs/portable-evidence-a3.md) |
 | Offline incentive and lifecycle research | 250 lottery cases plus different finite-balance, policy, appeal and common-outage experiments. [Comparisons](docs/satsisquorum-policy-comparison.md) · [Review gates](docs/satsisquorum-review-gates.md) |
 | Latest integrated case | One 50m-sat synthetic 5/7 case linked from signed terms through confirmed Core payout to seven distinct LND reward receipts. 49,994 sats paid; direct measured cost 0.104662098% (excludes channel setup and other costs). [N01 evidence](docs/satsisquorum-n01.md) · [Historical M14](docs/satsisquorum-case-integration.md) |
 

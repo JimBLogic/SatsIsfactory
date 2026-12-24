@@ -1,0 +1,158 @@
+{
+  "status": "PASS_SYNTHETIC_SCOPED_EVIDENCE",
+  "base_commit": "a85cb4e2cb234bfa97cf1ad2b029ba43cc55f242",
+  "platform": "Linux x86_64",
+  "toolchain": "Rust 1.100.1",
+  "nostr": "0.44.8",
+  "encryption": "NIP-44 v2 within signed synthetic NIP-01 event",
+  "format": "PASS",
+  "clippy_strict": "PASS",
+  "build": "PASS",
+  "debug": {
+    "unit_tests": 18,
+    "integration_tests": 2
+  },
+  "release": {
+    "unit_tests": 18,
+    "integration_tests": 2
+  },
+  "new_tests": {
+    "unit": 1,
+    "integration": 1
+  },
+  "prior_a2_readback_matches": "PASS",
+  "separate_readback_matches": true,
+  "existing_run_refused": "PASS (integration test)",
+  "corrupted_grant_receipt_reservation_refused": "PASS (integration test)",
+  "expired_policy_does_not_remove_existing_key_access": "PASS (unit test)",
+  "readback_decrypts": false,
+  "scope_profile": "synthetic-receipt-and-opening-observation",
+  "positive_path_fresh_owner_grant_after_A_exit": true,
+  "windows": "NOT TESTED",
+  "independent_hosts": "NOT TESTED",
+  "real_media": "NOT TESTED",
+  "real_clock": "NOT TESTED",
+  "payment_authority": false,
+  "artifact_sha256": {
+    "a-retired/export.json": "019bcdad529257c8f70d2b50f6dd6bbfb36c7ee130ef26bb34fa92f98954eadf",
+    "retained-export.json": "019bcdad529257c8f70d2b50f6dd6bbfb36c7ee130ef26bb34fa92f98954eadf",
+    "b/anchor.json": "317090f02827e5a58441acd46d67bcfe150ac52c68c5cba1a88ba72f2074ea51",
+    "b/reservation.json": "59e66ef58b93558417425ce2684b490dec91479db7b0abb9375d97a883a06e48",
+    "b/imported.json": "8dcd6332f9918b201bacdd541c385730776c3d42e407069d3ca908aa73a37c3a",
+    "b/continuation.json": "373f21757c03b725749da51d8eea2ee030deb465cf08628e5545fcf60161e853",
+    "b/evidence-reservation.json": "fa31ab77bf54e48fbc98c66235671da1e7316136981b032948e6867286163bf8",
+    "b/evidence-grant.json": "2500c5960e773ab2d968b46dcd765f4f220352246e14fab25a0cbc3ce9f615a1",
+    "b/evidence-receipt.json": "4213348cbed4bd55eb9c71ccd5615f2460633ffcf1714bf921efa48f3429ee60",
+    "setup-anchor.json": "317090f02827e5a58441acd46d67bcfe150ac52c68c5cba1a88ba72f2074ea51",
+    "report.json": "8a992b7ca3e4127bc559f9874e41aad71e29909ec21174ff30ac65c30f6f1fb9"
+  },
+  "source_sha256": {
+    "experiments/satsisquorum-portable-agreement/src/main.rs": "4d44fb48c5d27ffe771fc65f67a6920df388e102334708557827d0b8ae70f056",
+    "experiments/satsisquorum-portable-agreement/src/handoff.rs": "01f8cca5df8abc592165e49868542db2090a6e6b9622aaf3eb8a60577e708e1c",
+    "experiments/satsisquorum-portable-agreement/src/handoff/evidence.rs": "c447c0c019b9aa8dafcaf98df6f258d30f8c4aeea65c3204bb2bfd920caf2107",
+    "experiments/satsisquorum-portable-agreement/tests/handoff_cli.rs": "0a10d92c40a5d887600192dd34c3e630e858c7d0e4e69703119bee504125fd86",
+    "experiments/satsisquorum-portable-agreement/Cargo.lock": "7d1702075daa0eaf8fa29444bf267e65dd6af62d380fa211e11e65cf47f0b3f1"
+  },
+  "a_interrupted_before_import": {
+    "exit_code": null,
+    "pid": 6,
+    "terminated": true
+  },
+  "b_exited_after_receipt": {
+    "exit_code": null,
+    "pid": 8,
+    "terminated": true
+  },
+  "retained_export_unchanged": true,
+  "import_and_continuation_unchanged": true,
+  "private_marker_absent_in_checked_files": true,
+  "unselected_seller_decrypt_rejected": true,
+  "successful_receipt_without_plaintext_return": true,
+  "negative_grants_before_reservation": true,
+  "checks": [
+    {
+      "check": "evidence before import",
+      "detail": "No such file or directory (os error 2)",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "evidence before review state",
+      "detail": "No such file or directory (os error 2)",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "wrong encryption recipient",
+      "detail": "encrypted evidence authentication failed",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "signed but damaged ciphertext",
+      "detail": "encrypted evidence authentication failed",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "truncated signed ciphertext",
+      "detail": "encrypted evidence authentication failed",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "invalid grant signature",
+      "detail": "Invalid event ID",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "scope export_id",
+      "detail": "grant scope or action mismatch",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "scope case_id",
+      "detail": "grant scope or action mismatch",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "scope recipient",
+      "detail": "grant scope or action mismatch",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "scope purpose",
+      "detail": "grant scope or action mismatch",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "scope epoch",
+      "detail": "grant scope or action mismatch",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "scope expires_tick",
+      "detail": "grant scope or action mismatch",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "scope continuation_id",
+      "detail": "grant scope or action mismatch",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "wrong evidence owner",
+      "detail": "evidence signer or domain mismatch",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "overbroad derivative rejected",
+      "detail": "unexpected evidence derivative",
+      "result": "EXPECTED_STOP"
+    },
+    {
+      "check": "duplicate evidence grant",
+      "detail": "evidence already reserved or recorded; no retry",
+      "result": "EXPECTED_STOP"
+    }
+  ],
+  "same_host_and_operator": true,
+  "network": false,
+  "funds_moved": false,
+  "verdict": null
+}

@@ -76,3 +76,27 @@ are ephemeral in their respective processes. This is not a networked
 service or independently authenticated external anchor. The fixture
 does not recover a lost secret key, reconcile real concurrent operators or
 authorize payments. Windows remains NOT TESTED. See [A2 evidence](../../docs/portable-handoff-a2.md).
+
+## A3 — Scoped encrypted evidence
+
+After A2, reproduce the new local fictional evidence fixture using the
+same pinned dependency set:
+
+```text
+cargo test --locked --offline
+cargo test --release --locked --offline
+cargo run --release --locked --offline -- handoff-evidence "a3 example"
+cargo run --release --locked --offline -- verify-evidence "a3 example"
+cargo run --release --locked --offline -- verify-handoff "a3 example"
+```
+
+Choose a **fresh** output folder. The first handoff-evidence run records
+`report.json`, the retained signed agreement, ciphertext grant, reservation
+and signed receipt. The two verify commands are read-only and can be
+repeated. Expect `VERIFIED_SYNTHETIC_EVIDENCE_RECEIPT` and the unchanged
+`VERIFIED_SYNTHETIC_HANDOFF` respectively. The public verifier cannot decrypt
+the evidence; no private key is exported. Grant expiry is a local policy,
+not erasure. No real media or PII, no network/relay and no funds.
+
+[Measured results and boundaries](../../docs/portable-evidence-a3.md).
+Windows native remains NOT TESTED.
