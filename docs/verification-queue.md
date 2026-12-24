@@ -68,7 +68,22 @@ report privately for analysis; do not post raw logs or the local replay DB.
 
 ## Future Linux-first increments
 
-Phase 5 is planned, not complete. Follow [integration and acceptance gates](phase5-integration.md):
+Phase 5 levels 1–3 are now Linux native PASS; see [progressive proof ladder](phase5-ladder.md).
+The following independent Windows tests remain NOT TESTED. Do not rerun W4
+payments solely because code advanced; the Rust binary is unchanged. Before
+executing a Phase 5 live scenario, verify its offline plan/status and ensure
+its own unique project and journal have not been reserved.
+
+| ID | Type | Verification | Success |
+|---|---|---|---|
+| W5-01 | Offline | `.venv\Scripts\python.exe -m unittest discover -s tests -p test_phase5.py` | 12 new focused checks PASS; use the existing pinned environment |
+| W5-02 | Offline/read-only | `.venv\Scripts\python.exe scripts\phase5.py --scenario seller-win` and respective `--status` for all three scenarios | Fixed Regtest plan and read-only status; no state writes |
+| W5-03 | Mutating, isolated once | `.venv\Scripts\python.exe scripts\phase5.py --scenario seller-win --regtest --yes-regtest` | Confirmed seller payout and seven dual-key signed verified rewards; 70,000 sats |
+| W5-04 | Mutating, isolated once | Same command with `--scenario no-quorum` | Four valid votes, 50/50 timelocked recovery after six blocks, four paid / three unpaid |
+| W5-05 | Mutating, isolated once | Same command with `--scenario invalid-proof` | Expected stop: actual escrow preserved, seven invoices open, zero payments |
+| W5-06 | Read-only | Each scenario's `--status`; keep and privately share its original report | Expected PASS or PASS_STOPPED_INVALID_PROOF, no repeated payment |
+
+The next level is planned, not complete. Follow [integration and acceptance gates](phase5-integration.md):
 first one actual fresh 5/7 escrow linked to its independently verified
 beneficiaries, then the 7/10 case, negative evidence and failure/recovery cases.
 For each Linux-verified increment append corresponding Windows checkpoints

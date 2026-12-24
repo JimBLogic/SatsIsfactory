@@ -388,7 +388,7 @@ def verify_key_links(policy, panel, links):
     return True
 
 
-def demo(scenario, amount_sat=50_000_000, fee_sat=10_000, bond_sat=20_000, link_callback=None):
+def demo(scenario, amount_sat=50_000_000, fee_sat=10_000, bond_sat=20_000, link_callback=None, reward_signer_sink=None):
     buyer, seller, coord = (PrivateKey() for _ in range(3))
     order = secrets.token_hex(32)
     policy = make_policy(order, amount_sat, pub(buyer), pub(seller), pub(coord),
@@ -448,11 +448,48 @@ def demo(scenario, amount_sat=50_000_000, fee_sat=10_000, bond_sat=20_000, link_
                       "observed_at": 1043})
     for record in votes:
         case.submit(record["event"], record["observed_at"])
+    result = case.result(1060)
+    if reward_signer_sink is not None:
+        # Private in-memory synthetic key capability, not a durable wallet or
+        # an external signer. Once consumed, cannot authorize a replacement batch.
+        expected = {k: result["compensation_sat_modelled"][k] for k in result["completed_jurors"]}
+        consumed = False
+        def sign_reward_batch(context):
+            nonlocal consumed
+            need(not consumed, "reward signer already consumed")
+            consumed = True  # fail closed even if subsequent validation fails
+            need(context.get("schema") == "satsisfactory-reward-binding-v1" and
+                 context.get("network") == "OFFLINE_SYNTHETIC", "wrong reward fixture domain")
+            rows = context.get("recipients")
+            need(isinstance(rows,list) and len(rows)==len(expected) and
+                 len({r.get("juror_pubkey") for r in rows})==len(rows) and
+                 {r.get("juror_pubkey"):r.get("amount_sat") for r in rows}==expected,
+                 "reward recipients differ from signed jury result")
+            for k in ("session_id","funding_txid","payout_txid"):
+                need(hex32(context.get(k)), "invalid reward fixture identifier")
+            need(context["funding_txid"]!=context["payout_txid"] and uint(context.get("funding_vout"),0,2**32-1),"invalid funding outpoint")
+            vf,vu,obs=(context.get(k) for k in ("valid_from","valid_until","observed_at"))
+            need(all(uint(v,1) for v in (vf,vu,obs)) and vf <= obs <= vu and vf < vu,"invalid reward fixture window")
+            events=[]
+            for r in rows:
+                pk=r["juror_pubkey"]
+                need(hex32(r.get("payment_hash")) and isinstance(r.get("lnd_pubkey"),str)
+                     and re.fullmatch(r"0[23][a-f0-9]{64}",r["lnd_pubkey"]),"invalid beneficiary fixture")
+                payload={k:context[k] for k in ("schema","network","session_id","funding_txid","funding_vout","payout_txid","valid_from","valid_until")}
+                payload.update({k:r[k] for k in ("lnd_pubkey","payment_hash","amount_sat")})
+                ev={"pubkey":pk,"created_at":obs,"kind":20090,
+                    "tags":[["t",context["schema"]],["session",context["session_id"]],["action","AUTHORIZE_REWARD"],["payout",context["payout_txid"]]],
+                    "content":canonical(payload)}
+                ev["id"]=event_id(ev)
+                ev["sig"]=key_by_pub[pk].sign_schnorr(bytes.fromhex(ev["id"])).hex()
+                events.append(ev)
+            return events
+        reward_signer_sink(sign_reward_batch)
     return {"network": "OFFLINE_SYNTHETIC", "policy": policy, "offers": offers, "freeze": freeze,
             "seed": seed, "checkins": checkins, "panel": panel, "terms": terms,
             "agreements": agreements, "evidence_snapshot": evidence_snapshot,
             "votes": votes, "finalized_at": 1060,
-            "result": case.result(1060),
+            "result": result,
             "limits": ["Local observation timestamps are not independently certified.",
                        "Synthetic keys and local seed cannot establish independent humans or unbiased lottery.",
                        "Signed verdicts are not Bitcoin settlement signatures or proof of physical delivery.",

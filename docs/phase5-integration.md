@@ -1,9 +1,7 @@
 # Phase 5 — integrate the actual escrow and independent beneficiaries
 
 Research handoff. **Regtest-only, no real funds, no public relays, no production
-claims.** Phase 4 is implemented and independently reproduced in native Linux;
-its Windows Docker path must still be verified. Do not equate transport or
-signature proofs with a complete arbitration protocol.
+claims.** The first three Phase 5 levels have now been verified in native Linux: [progressive ladder and actual evidence](phase5-ladder.md). Windows Docker reproduction remains pending. Larger 7/10, transport interruption, and economics are subsequent levels. Do not equate proofs with a production arbitration protocol.
 
 ## Objective
 
@@ -18,7 +16,7 @@ The two current experiments already establish constituent capabilities:
 - [Phase 4](rust-phase4.md): actual seven distinct LND receivers, durable local
   replay guard, and independently verified synthetic dual-key beneficiary proofs.
 
-They are **not yet linked into one payment ceremony**.
+The first linked synthetic payment ceremony and no-quorum fallback are now verified. It still models one lab operator and synthetic jury timing; no production protocol is proven.
 
 ## Sequence (one integrator, independent reviewer)
 

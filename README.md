@@ -32,6 +32,10 @@ This runs the offline gate, starts the existing isolated Regtest containers,
 checks nine escrow settlements, and optionally tests one seven-invoice LND
 reward group. Never real funds. See the [phase 3 guide](docs/rust-phase3.md).
 
+## Phase 5: linked escrow and beneficiary experiments
+
+[Progressive verification ladder](docs/phase5-ladder.md) connects actual Rust-backed escrow, signed eligible jurors and distinct Lightning receiver nodes. Research only; verify one scenario at a time.
+
 ## Independent Lightning receiver experiment
 
 Seven actual distinct receiver processes were verified in a separate native
