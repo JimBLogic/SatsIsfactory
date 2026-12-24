@@ -1,0 +1,106 @@
+name: satsisfactory-jurors-regtest
+x-lnd: &lnd
+  image: lightninglabs/lnd:v0.21.8-beta
+  depends_on:
+    bitcoin:
+      condition: service_healthy
+  networks: [labnet]
+  restart: "no"
+  security_opt: ["no-new-privileges:true"]
+  # Only test wallets. LND auto-creates an insecure disposable wallet.
+  # Never reuse these settings on mainnet.
+  command: &lnd_args
+    - --bitcoin.active
+    - --bitcoin.regtest
+    - --bitcoin.node=bitcoind
+    - --bitcoind.rpchost=bitcoin:18443
+    - --bitcoind.rpcuser=cypherlab
+    - --bitcoind.rpcpass=regtest-only-not-a-real-secret
+    - --bitcoind.zmqpubrawblock=tcp://bitcoin:28332
+    - --bitcoind.zmqpubrawtx=tcp://bitcoin:28333
+    - --listen=0.0.0.0:9735
+    - --rpclisten=127.0.0.1:10009
+    - --restlisten=127.0.0.1:8080
+    - --nobootstrap
+    - --noseedbackup
+    - --debuglevel=info
+services:
+  bitcoin:
+    # Community test image; Bitcoin Core project does not endorse it.
+    image: bitcoin/bitcoin:32.1
+    command:
+      - bitcoind
+      - -regtest
+      - -server=1
+      - -listen=0
+      - -connect=0
+      - -dnsseed=0
+      - -discover=0
+      - -rpcbind=0.0.0.0:18443
+      - -rpcallowip=0.0.0.0/0
+      # $$ is Compose's literal dollar escape, needed for Bitcoin rpcauth.
+      - -rpcauth=cypherlab:cypherlab20261222$$a2411fbdefefa68fc9ca8fd7d753e1560345f92d1eb5ae99e700ae7a1dd5ef1f
+      - -fallbackfee=0.0002
+      - -txindex=1
+      - -zmqpubrawblock=tcp://0.0.0.0:28332
+      - -zmqpubrawtx=tcp://0.0.0.0:28333
+    volumes: [bitcoin-data:/home/bitcoin/.bitcoin]
+    networks: [labnet]
+    restart: "no"
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "bitcoin-cli", "-regtest", "-rpcuser=cypherlab", "-rpcpassword=regtest-only-not-a-real-secret", "getblockchaininfo"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  buyer:
+    <<: *lnd
+    volumes: [buyer-data:/root/.lnd]
+    hostname: buyer
+  router:
+    <<: *lnd
+    volumes: [router-data:/root/.lnd]
+    hostname: router
+  juror01:
+    <<: *lnd
+    volumes: [juror01-data:/root/.lnd]
+    hostname: juror01
+  juror02:
+    <<: *lnd
+    volumes: [juror02-data:/root/.lnd]
+    hostname: juror02
+  juror03:
+    <<: *lnd
+    volumes: [juror03-data:/root/.lnd]
+    hostname: juror03
+  juror04:
+    <<: *lnd
+    volumes: [juror04-data:/root/.lnd]
+    hostname: juror04
+  juror05:
+    <<: *lnd
+    volumes: [juror05-data:/root/.lnd]
+    hostname: juror05
+  juror06:
+    <<: *lnd
+    volumes: [juror06-data:/root/.lnd]
+    hostname: juror06
+  juror07:
+    <<: *lnd
+    volumes: [juror07-data:/root/.lnd]
+    hostname: juror07
+networks:
+  labnet:
+    driver: bridge
+    internal: true
+volumes:
+  bitcoin-data:
+  buyer-data:
+  router-data:
+  juror01-data:
+  juror02-data:
+  juror03-data:
+  juror04-data:
+  juror05-data:
+  juror06-data:
+  juror07-data:

@@ -3,6 +3,12 @@
 #![forbid(unsafe_code)]
 
 use std::fmt;
+pub mod beneficiary_proofs;
+mod json_guard;
+pub mod lnd_proof;
+pub mod reward_binding;
+pub mod rpc_doctor;
+pub mod run_report;
 pub mod settlement;
 pub mod signed;
 

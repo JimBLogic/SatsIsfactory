@@ -1,0 +1,173 @@
+{
+  "date_utc": "2026-12-24",
+  "docker_windows_phase4": "NOT_TESTED",
+  "independent_native_lnd_transport": {
+    "binding": "STANDALONE_LND_TRANSPORT_ONLY_NOT_LINKED_TO_ESCROW_OR_NOSTR",
+    "channel_capacity_total_sat": 550000,
+    "confirmed_channel_outpoint_count": 8,
+    "distinct_node_identity_count": 9,
+    "distinct_recipient_node_count": 7,
+    "minimum_funding_confirmations": 10,
+    "original_report_sha256": "c3fc5c19f8c3733f101464c43c3e532b589b75c6f33df20f8b736cf80b969099",
+    "payer_balance_delta_sat": 70008,
+    "recipient_balance_delta_sat": 70000,
+    "rewards": {
+      "distinct_payment_hashes": 7,
+      "settled_payments": 7,
+      "total_fee_msat": 7070,
+      "total_sat": 70000,
+      "verified_sender_receiver": true
+    },
+    "status": "PASS_REGTEST_SEVEN_DISTINCT_LND_NODES",
+    "wallet_funding_sat": 860000
+  },
+  "limitations": "Sanitized aggregates of private synthetic laboratory reports. SHA256 binds the retained original file bytes only; it is not a public-chain proof, signature attestation or source provenance guarantee. No private keys, payment requests, addresses, public keys, transaction IDs, or raw reports included.",
+  "native_beneficiary_key_proof": {
+    "actual_decoded_regtest_bolt11_invoices": 2,
+    "actual_distinct_lnd_nodes": 2,
+    "changed_invoice_hash_rejected": true,
+    "combined_swapped_signature_rejected": true,
+    "invoice_state": "OPEN",
+    "lnd_key_signatures_verified": 2,
+    "negative_signature_swaps_or_mutations_rejected": 6,
+    "nostr_signatures_verified": 2,
+    "original_proof_summary_sha256": "01cb2c33f065ebcefa017f651aa6dd2944363c509a7f28c90cd45d5f1f02de1b",
+    "payment_attempts": 0,
+    "proposed_reward_sat": 20000,
+    "received_sat": 0,
+    "status": "PASS_SYNTHETIC_DUAL_KEY_BINDING",
+    "synthetic_funding_and_payout_ids": true
+  },
+  "native_transport": "Actual upstream Bitcoin Core 32.1 and LND v0.21.8-beta loopback processes, RPC polling adapter; not Docker",
+  "real_funds": false,
+  "reference_native_regtest": {
+    "confirmed_settlement_cases": 9,
+    "historical_standalone_payment": "REFUSED",
+    "original_rewards_sha256": "a4aae2fbe57014a086f1c1311d3f3316f59cd08a96ee684e0099b9351e5b08f6",
+    "rewards": {
+      "distinct_payment_hashes": 7,
+      "settled_payments": 7,
+      "total_fee_msat": 7070,
+      "total_sat": 70000,
+      "verified_sender_receiver": true
+    },
+    "shared_sqlite_claims": 1,
+    "shared_sqlite_confirmed_reservations": 7,
+    "status": "PASS"
+  },
+  "research_only": true,
+  "rust_backed_native_regtest": {
+    "confirmed_funding_ids_distinct": 9,
+    "confirmed_payout_ids_distinct": 9,
+    "counts": {
+      "confirmed_settlements": 9,
+      "core_acceptances_verified": 41,
+      "core_rejections_verified": 45,
+      "lightning_payments_confirmed": 7,
+      "negative_key_link_checks": 70,
+      "offline_cases_passed": 14
+    },
+    "original_rewards_sha256": "c3d7c9a65661978832117b85bf4ed78790472dd8902380e65af92df746df4ca7",
+    "original_runner_source_fingerprints": {
+      "Run-SatsIsfactory-Rust-Regtest.cmd": "eff8d832778d2c9c5d69cdd8b8f4f8f2fb5d170b1f8e5947ffaace13acbb7872",
+      "compose.yaml": "603dbcaada71fa5f421159cdf77efce9e0a7a4faa0663a62d63ea5b0a57b4918",
+      "rust-core/Cargo.lock": "1931eb858f8f2367f40b62f45f37d1a92100ef6dd6cc0fd70fad0f1c0dc57171",
+      "rust-core/Cargo.toml": "1c1e0349d97fdeacae466b569e554c280b9a2969f7af02c09851fd18061e56f3",
+      "rust-core/src/json_guard.rs": "4ab01124041b322993d1653dbd67a19aa04a9a6d22a4183c7729c1abf57f2681",
+      "rust-core/src/lib.rs": "4a7cdc5a6b123004236c6042e4a15b839da6eb6a1131a4a302c9a460752fb3db",
+      "rust-core/src/main.rs": "6dbc125ad7eb03294615b15794130286091ceadadeb30bccb33148d2fd61a5f9",
+      "rust-core/src/rpc_doctor.rs": "eea19c1b62cc5fff47143f688f0c7c5612792a7de45c3760bcab47ba51f3ce0f",
+      "rust-core/src/run_report.rs": "eb4974700f70d97fd6d3daf43f2cdae78e53d89cbaeb421d0014e7c5fd3b1f32",
+      "rust-core/src/settlement.rs": "b045efaf20bd143a778485735367358dbaef9ec3529e861567394888d014d7cb",
+      "rust-core/src/signed.rs": "ca0e98937e01a443084514b1f4ec26750fbcfb3c9116eafed224cef51a5b31ec",
+      "scripts/escrow_v2.py": "64c5d91632521c986dba874fb518ed48575b75973e1075f4cc10df202766c66f",
+      "scripts/jury_v2.py": "c848885f9e1828e61b941dd2026a520b6bafd5b830567e011e2007f18b76efd1",
+      "scripts/lab.py": "67be83c868f06bbec985f7d8a33e2d69aa1fb2c958bf8965fb64e171260de7b4",
+      "scripts/rewards_v2.py": "e4d24825f418c10704fb6a4d3e0d26fa184088ba280ba6be7655a75d34bcec6c",
+      "scripts/run_rust_parity.py": "a68df9ee5a843fed368bbd19fd0ae2049fd5b7046c82107559217fd9981da5ea",
+      "scripts/rust_regtest.py": "aaa85674a9e7c8fcfe4a83ba34b228696c189ec63c7f6e6806d1d08bdfad0208"
+    },
+    "original_summary_sha256": "394541fc22afaa0a557e39da9d47f486aa3b3f3d366009961658e45ade182898",
+    "rewards": {
+      "distinct_payment_hashes": 7,
+      "settled_payments": 7,
+      "total_fee_msat": 7070,
+      "total_sat": 70000,
+      "verified_sender_receiver": true
+    },
+    "same_live_payout_duplicate_claim": "REJECTED_BEFORE_INVOICE",
+    "settlement_cases": [
+      {
+        "case": "regtest-7-cooperative",
+        "confirmations": 1,
+        "core_acceptances": 5,
+        "core_rejections": 5
+      },
+      {
+        "case": "regtest-7-seller-win",
+        "confirmations": 1,
+        "core_acceptances": 4,
+        "core_rejections": 5
+      },
+      {
+        "case": "regtest-7-buyer-win",
+        "confirmations": 1,
+        "core_acceptances": 4,
+        "core_rejections": 5
+      },
+      {
+        "case": "regtest-7-partial",
+        "confirmations": 1,
+        "core_acceptances": 4,
+        "core_rejections": 5
+      },
+      {
+        "case": "regtest-7-no-quorum",
+        "confirmations": 1,
+        "core_acceptances": 5,
+        "core_rejections": 5
+      },
+      {
+        "case": "regtest-7-receipt-only",
+        "confirmations": 1,
+        "core_acceptances": 5,
+        "core_rejections": 5
+      },
+      {
+        "case": "regtest-7-timeout",
+        "confirmations": 1,
+        "core_acceptances": 5,
+        "core_rejections": 5
+      },
+      {
+        "case": "regtest-10-seller-win",
+        "confirmations": 1,
+        "core_acceptances": 4,
+        "core_rejections": 5
+      },
+      {
+        "case": "regtest-10-no-quorum",
+        "confirmations": 1,
+        "core_acceptances": 5,
+        "core_rejections": 5
+      }
+    ],
+    "shared_sqlite_claims": 1,
+    "shared_sqlite_confirmed_reservations": 7,
+    "status": "PASS"
+  },
+  "schema": "satsisfactory-phase4-aggregate-evidence-v1",
+  "tests": {
+    "crate": "0.4.0",
+    "manual_rustsec_affected_matches": 0,
+    "python_offline_checks_passed": 361,
+    "python_offline_failed": 0,
+    "python_offline_optional_network_not_tested": 14,
+    "python_offline_skipped": 0,
+    "registry_packages_unchanged": 28,
+    "rust_parity_checks_passed": 1623,
+    "rust_tests_each_debug_release": 50,
+    "rust_toolchain": "1.100.1",
+    "rustsec_snapshot": "b935532369496f94343cd356147c9516516e0f42"
+  }
+}
