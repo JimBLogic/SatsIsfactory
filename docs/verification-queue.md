@@ -1,0 +1,77 @@
+# Cross-platform verification queue
+
+Last updated: 2026-12-24. Research only: isolated Regtest, synthetic identities
+and sats, no production wallets, no public relays, no automatic retries.
+
+**Workflow:** Linux is the development and verification platform until Windows
+is available again. Keep Windows pending instead of treating its absence as
+a development blocker. Only insert a new Windows checkpoint if a meaningful
+change needs it; do not make someone repeat an unchanged test for every commit.
+
+For each checkpoint record the exact Git commit, tool versions, platform,
+command, PASS / FAIL / NOT TESTED, summary and relevant log file. After a
+failure, stop at that checkpoint; read the original report before progressing.
+An uncertain payment is never a reason to run the same payout again.
+Existing results, volumes, shared replay journals and run locks must be kept.
+
+## Evidence already achieved
+
+| Phase | Linux native | Windows 11 / Docker |
+|---|---|---|
+| 1–2: Rust policy and signed transcript parity | PASS | PASS (historic 1,540 then 1,623 labeled checks) |
+| 3: Rust-built settlement and Lightning reference | PASS: 9 confirmed settlements, 45 rejects, 41 accepts, 7 payments | PASS, 2026-12-23; exact reports reviewed |
+| 4: Rust 0.4.0, local replay guard and receiver topology | PASS: 1,623 parity, 50 Rust tests per profile (including Unix-only smoke), 361 Python offline checks, original fresh Rust/reference Core/LND flows; two separate seven-recipient native runs; two actual LND key proofs with Nostr | NOT TESTED |
+
+Phase 4 code commit: `0bf6a9adb53ec2b90dc70916916da09a4eaf1359` (merged
+[PR 5](https://github.com/JimBLogic/SatsIsfactory/pull/5)). Later documentation
+commits do not change that tested implementation. See [Phase 4 evidence](rust-phase4.md)
+and [aggregates](evidence/phase4-native-aggregate.json).
+
+## Pending Windows checkpoints, earliest first
+
+Use a single Git checkout of the public repository (see the [Windows guide](independent-jurors.md)).
+Do not delete the old ZIP folders, results, chain or channels. If later changes
+land, choose the recorded compatible revision and proceed in order, not
+indiscriminately rerunning old payment experiments.
+
+| ID | Type | Verification | Success |
+|---|---|---|---|
+| W4-01 | Offline, no Docker | `Run-SatsIsfactory-Rust.cmd` | 1,623 labeled PASS, 0 FAIL; native Rust debug/release and Clippy pass on Windows. The Unix-only fake-Docker smoke is not represented as a Windows run. |
+| W4-02 | Offline | Run the combined beneficiary proof command below against the checked-in fixtures. | Two Nostr + two LND-format key signatures verified, proposed 20,000 synthetic sats, funds_moved=false. |
+| W4-03 | Offline | Audit the saved successful Phase 3 Windows summary and its own rewards report with `verify-regtest-report`. | CONSISTENT_REPORTS_ONLY; 9 confirmed cases reported and 7 payments totaling 70,000 test sats. Never pair reports from different runs. |
+| W4-04 | Read-only Docker | If the original five-container lab is running, run `rpc-doctor`. If idle, mark this deferred. | PASS_READ_ONLY, Regtest, canonical genesis, expected isolated network; no wallet mutation. |
+| W4-05 | Offline | `Run-SatsIsfactory-Independent-Jurors.cmd` then `Run-SatsIsfactory-Independent-Jurors.cmd --status`. | Fixed 9-node plan, 70,000 proposed sats; no state writes. If a reservation already exists, inspect it instead of executing a new attempt. |
+| W4-06 | Mutating, isolated Regtest | **Once only**: `Run-SatsIsfactory-Independent-Jurors.cmd --regtest --yes-regtest`. | Separate 10-container project, 8 confirmed channel outpoints, 7 genuinely distinct receiver keys, 7 distinct settled hashes, 70,000 test sats and exact fee reconciliation. |
+| W4-07 | Read-only | Same independent-juror `--status` after W4-06. | 7 confirmed payments, shared attempt reserved, retry forbidden. Preserve the report and send it for review. Never deliberately repeat the payment command. |
+| W4-08 | Mutating, deferred until a separate fresh baseline is arranged | Reproduce Phase 4's full Rust settlement/reward guard on a dedicated clean test network. Do not use the depleted existing Phase 3 channels or repeat a historical payout. | 9/45/41/7, same-account shared guard and exact msat evidence. |
+
+W4-03 example (substitute paths to the previous successful run):
+
+```cmd
+rust-core\target\release\satsisfactory-core.exe verify-regtest-report "PATH\summary.json" "PATH\rewards\report.json"
+```
+
+W4-02:
+
+```cmd
+rust-core\target\release\satsisfactory-core.exe verify-beneficiary-proofs rust-core\tests\fixtures\reward-binding-context.json rust-core\tests\fixtures\reward-binding-events.json rust-core\tests\fixtures\reward-binding-lnd-proofs.json
+```
+
+W4-04:
+
+```cmd
+rust-core\target\release\satsisfactory-core.exe rpc-doctor
+```
+
+W4-06 report is `results/independent-jurors-ledger/report.json`. Share the
+report privately for analysis; do not post raw logs or the local replay DB.
+
+## Future Linux-first increments
+
+Phase 5 is planned, not complete. Follow [integration and acceptance gates](phase5-integration.md):
+first one actual fresh 5/7 escrow linked to its independently verified
+beneficiaries, then the 7/10 case, negative evidence and failure/recovery cases.
+For each Linux-verified increment append corresponding Windows checkpoints
+with their recorded commit, command, expected result and report location.
+Keep unimplemented or untested behavior clearly labeled. No new automation
+or GitHub Actions is necessary for this queue.
