@@ -1,90 +1,89 @@
-# CypherLab — mapa económico y experimentos reproducibles
+# CypherLab — economic map and reproducible experiments
 
-**Modo 100 % sintético y offline.** El simulador cuantifica hipótesis, no ejecuta transacciones ni verifica que las personas digan la verdad. Arquitectura completa, pagos retenidos, firmas, slashing, Nostr y selección real siguen pendientes de prueba. No se conecta a Bitcoin ni a Lightning, no usa cuentas, no necesita instalar librerías.
+**100% synthetic and offline mode.** The simulator quantifies assumptions; it does not execute transactions or verify that people tell the truth. The full architecture, hold payments, signatures, slashing, Nostr and real selection remain untested. It does not connect to Bitcoin or Lightning, use accounts or require library installation.
 
-## Mapa mental
+## Mind map
 
 ```mermaid
 flowchart TD
-    G["BTC + Lightning: ¿cuándo sale a cuenta ser honesto?"]
-    G --> R["Capas propuestas"]
-    R --> BTC["BTC Regtest · principal escrow · garantías duraderas"]
-    R --> LN["Lightning · liquidez previa · honorarios · hold invoices breves"]
-    R --> N["Nostr · eventos firmados · reputación · PoW"]
-    G --> M["Matriz offline"]
-    M --> V["1k–1M sats · 8 importes"]
-    M --> Q["1 árbitro control · 3/5/7/10 · quórums 2/4/5/7"]
-    M --> I["Fianza · fee · detección · esfuerzo · disponibilidad · capital"]
-    G --> T["Amenazas"]
-    T --> F["Fraude comprador/vendedor"]
-    T --> S["Sybil · colusión · soborno"]
-    T --> P["Disputas ficticias · votos sin investigar"]
-    G --> O["Resultados esperados"]
-    O --> O1["Vendedor 100%"]
-    O --> O2["Comprador 100%"]
-    O --> O3["Parcial 70/30"]
-    O --> O4["Sin cuórum · apelación/salida pactada"]
-    G --> E["Evidencia"]
-    E --> K["Beneficio atacante · pérdida · esfuerzo · fees · liquidez · errores"]
-    E --> PR["Después: TXID · firma · balances · pago LN · rechazo"]
+    G["BTC + Lightning: when does honesty pay?"]
+    G --> R["Proposed layers"]
+    R --> BTC["BTC Regtest · principal escrow · durable bonds"]
+    R --> LN["Lightning · prefunded liquidity · fees · short hold invoices"]
+    R --> N["Nostr · signed events · reputation · PoW"]
+    G --> M["Offline matrix"]
+    M --> V["1k–1M sats · 8 amounts"]
+    M --> Q["1 arbitrator control · 3/5/7/10 · quorums 2/4/5/7"]
+    M --> I["Bond · fee · detection · effort · availability · capital"]
+    G --> T["Threats"]
+    T --> F["Buyer/seller fraud"]
+    T --> S["Sybil · collusion · bribery"]
+    T --> P["Fabricated disputes · voting without investigation"]
+    G --> O["Expected outcomes"]
+    O --> O1["Seller 100%"]
+    O --> O2["Buyer 100%"]
+    O --> O3["Partial 70/30"]
+    O --> O4["No quorum · appeal/agreed exit"]
+    G --> E["Evidence"]
+    E --> K["Attacker profit · loss · effort · fees · liquidity · errors"]
+    E --> PR["Later: TXID · signature · balances · LN payment · rejection"]
 ```
 
-## Ejecuta en la carpeta del repo (Windows)
+## Run from the repository folder (Windows)
 
 ```powershell
 py -3 scripts/economics.py --out results/economics-01
 py -3 -m unittest discover -s tests -v
 ```
 
-Linux: sustituye `py -3` por `python3`. La carpeta indicada puede existir, pero el script rechaza sobreescribir cualquier informe del mismo conjunto. Elige otra ruta para repetir. Las tablas son CSV UTF-8 y se pueden abrir con Excel importando por comas. No se necesitan credenciales ni un tipo de cambio del mercado.
+Linux: replace `py -3` with `python3`. The specified folder may already exist, but the script refuses to overwrite a report from the same set. Choose a different path for repeat runs. Tables are UTF-8 CSV files and can be opened in Excel using comma-separated import. No credentials or market exchange rate are required.
 
-| CSV | Qué calcula | Qué NO demuestra |
+| CSV | What it calculates | What it does NOT demonstrate |
 |---|---|---|
-| fraud | EV incremental, pérdida bruta esperada de la contraparte (sin restitución de fianza) y mínima fianza disuasoria | Probabilidad de detección real |
-| jury | Captura y bloqueo independientes vs correlación común extrema, intersección de certificados | BFT implementado o sentencia veraz |
-| selection | Sorteo proporcional al capital con reemplazo vs plazas únicas vs conjunto aprobado hipotético | Un voto por ser humano; la mejora de conjunto aprobado se introduce como supuesto |
-| fees | Coste relativo de honorarios y beneficio por esfuerzo del jurado | Precios reales ni calidad |
-| collusion | Coste hipotético de conseguir firmas adicionales | Precio real de un soborno ni que se pueda comprar una firma |
-| fee_farming | Recaudación propia, patrocinio externo, coste de crear caso ficticio | Fraude real, reclamos verificables ni duelos |
-| liquidity | Coste de oportunidad simple por sat/día de principal y garantías | Liquidez saliente, HTLC, fees reales |
-| evidence | Voto binario independiente vs todos comparten señal, precisión hipotética | Colusión, tres opciones con probabilidades calibradas o evidencia real |
-| outcomes | Repartos del principal y conservación contable (incluye pendiente por ausencia de cuórum) | Transacciones firmadas o distribución efectiva |
+| fraud | Incremental EV, expected gross counterparty loss (without bond restitution) and minimum deterrent bond | Actual detection probability |
+| jury | Independent capture and blocking vs extreme common correlation, certificate intersection | Implemented BFT or truthful verdict |
+| selection | Capital-weighted lottery with replacement vs unique seats vs hypothetical approved pool | One vote per human; the approved-pool improvement is introduced as an assumption |
+| fees | Relative fee cost and juror income per effort | Actual prices or quality |
+| collusion | Hypothetical cost of obtaining additional signatures | Actual bribe prices or that a signature can be purchased |
+| fee_farming | Self-recovery of fees, external sponsorship, cost of creating a fabricated case | Actual fraud, verifiable claims or duels |
+| liquidity | Simple opportunity cost in sat/days for principal and bonds | Outbound liquidity, HTLC, actual fees |
+| evidence | Independent binary vote vs everyone sharing a signal, hypothetical accuracy | Collusion, three options with calibrated probabilities or real evidence |
+| outcomes | Principal splits and accounting conservation (including pending funds due to no quorum) | Signed transactions or actual distribution |
 
-Las fianzas y honorarios son variables, no recomendaciones de producción. Una garantía bloqueada no equivale a dinero gastado; su coste económico de oportunidad es diferente. No contabilizamos como pérdida principal una transferencia legítima. Las filas buyer/seller usan el mismo beneficio ilícito supuesto para permitir comparar esa sensibilidad; diferencias de coste, entrega de bienes, comisiones reales, falsos positivos y correlación no extrema exigen calibración posterior.
+Bonds and fees are variables, not production recommendations. Locked collateral is not spent money; its economic opportunity cost is different. We do not count a legitimate transfer as a principal loss. The buyer/seller rows use the same assumed illicit gain to compare sensitivity; differences in costs, goods delivery, real fees, false positives and non-extreme correlation require later calibration.
 
-## Ejemplo y criterio de éxito
+## Example and success criterion
 
-Bajo dos resultados mutuamente excluyentes, con G=100.000 sats de ganancia incremental ilícita si no hay penalización, D=5.000 de fianza, C=500 de coste incremental y p=probabilidad conjunta de detección y ejecución:
+Under two mutually exclusive outcomes, with G=100,000 sats of incremental illicit gain if not penalized, D=5,000 bond, C=500 incremental cost and p=joint probability of detection and enforcement:
 
     EV = (1-p)*G - p*D - C
 
 | p | EV |
 |--:|--:|
-| 50% | +47.000 sats |
-| 80% | +15.500 sats |
+| 50% | +47,000 sats |
+| 80% | +15,500 sats |
 | 95% | −250 sats |
 
-A p=80%, 24.375 sats dan EV=0; se necesitan 24.376 para EV estrictamente negativo. Esta hipótesis no vale si el atacante conserva el botín además de ser penalizado. El script calcula con fracciones exactas y exporta decimales legibles. Si p=0, ninguna garantía es disuasoria salvo que el coste ya supere la ganancia. No usar estos números para depósitos reales.
+At p=80%, 24,375 sats give EV=0; 24,376 are needed for strictly negative EV. This assumption does not hold if the attacker retains the proceeds even when penalized. The script calculates using exact fractions and exports readable decimals. If p=0, no bond deters the behavior unless cost already exceeds the gain. Do not use these numbers for real deposits.
 
-Un modelo sin subvención externa no deja beneficios por fabricar una disputa puramente propia y pagar todos sus honorarios, salvo que existan ingresos externos u otros efectos no modelados. Este resultado es contable, no inmunidad contra fraude a terceros. Pagar solo por votar puede incentivar trabajo mínimo, aunque se exija fianza. La identidad pseudónima no demuestra independencia. Las decisiones requieren evidencia, criterios y recursos definidos.
+A model without external subsidy leaves no profit from fabricating a purely self-funded dispute and paying all its fees, unless there is external income or other unmodeled effects. This is an accounting result, not immunity against fraud targeting third parties. Paying solely for votes can incentivize minimal work even when a bond is required. Pseudonymous identity does not demonstrate independence. Decisions require defined evidence, criteria and appeal mechanisms.
 
-## Qué se comprobó
+## What was verified
 
-En Linux con Python 3.12.16: ejecución offline completa, compilación y 18 pruebas unitarias (10 económicas, 8 del runner original). Los nueve CSV se generan localmente. El resumen de referencia está en [economics-baseline.json](economics-baseline.json); repetir con los mismos parámetros devuelve las mismas filas. Los casos con entidades honestas, pruebas objetivas y reparto entero son fixtures, no datos de mercado. El modelo no envía votos ni controla nodos.
+On Linux with Python 3.12.16: full offline execution, compilation and 18 unit tests (10 economic, 8 original runner). All nine CSV files are generated locally. The baseline summary is in [economics-baseline.json](economics-baseline.json); repeating with the same parameters returns the same rows. Cases with honest entities, objective evidence and integer splits are fixtures, not market data. The model neither sends votes nor controls nodes.
 
-## Siguiente fase (Regtest, no mainnet)
+## Next phase (Regtest, not mainnet)
 
-1. Verificar entorno aislado con `scripts/lab.py up/setup/status/pay` y comprobar TXID, ruta y saldos reales del lab.
-2. Probar escrow 2-de-3 como referencia; crear y ejecutar PSBT con claves de prueba independientes y comparar con 2/3, 4/5, 5/7, 7/10 jurados.
-3. Probar LN prefinanciado y hold invoice breve. Registrar cancelación, settlement y expiración. No usar saldos LN como garantía de confiscación automática.
-4. Vincular el veredicto acordado a destinos/importes y plazos, evaluar intentos de firma incompatible y apelación previa a la liquidación. No confundir firma de una afirmación con verdad ni imponer una falsa penalización automática.
-5. Contrastar economía con evidencia sintética de fraude, coste real de ejecución Regtest y, más adelante, hipótesis de coste externas. Para comparación longitudinal conservar estado de red; para experimentos comparativos usar redes aisladas nuevas.
+1. Verify the isolated environment with `scripts/lab.py up/setup/status/pay` and check TXID, actual lab route and balances.
+2. Test 2-of-3 escrow as a reference; create and execute PSBTs with independent test keys and compare with 2/3, 4/5, 5/7, 7/10 juries.
+3. Test prefunded LN and short hold invoices. Record cancellation, settlement and expiry. Do not use LN balances as a guarantee of automatic confiscation.
+4. Bind the agreed verdict to destinations/amounts and deadlines; evaluate incompatible signature attempts and appeal before settlement. Do not confuse signing a claim with truth or impose false automatic penalties.
+5. Compare economic results with synthetic fraud evidence, actual Regtest execution cost and, later, external cost assumptions. For longitudinal comparison, preserve network state; for comparative experiments, use fresh isolated networks.
 
-## Investigación externa (referencias, no dependencias ejecutadas)
+## External research (references, not executed dependencies)
 
-- [Outsourcing Adjudication to Strategic Jurors](https://ijcai.org/proceedings/2023/283), simulaciones con esfuerzo y compensación; sus hipótesis excluyen coordinación directa entre jurados.
-- [Kleros juror selection research](https://blog.kleros.io/research-topics-in-kleros-juror-selection-blockchain-identity-soulbound-tokens-and-models-of-attack-resistance/): selección con/sin reposición y concentración; no copiar su token.
-- [Kleros x402 PoC](https://github.com/kleros/kleros-x402) documenta en testnet dos disputas decididas por un único jurado de IA ocupando tres plazas. Es un caso motivador, no evidencia de fraude mainnet.
-- [Mostro bond](https://mostro.network/protocol/pay_bond_invoice.html) y [RoboSats bond](https://learn.robosats.org/docs/bonds/): garantías mediante facturas retenidas, no slashing nativo universal.
-- [Diseño de arbitraje y amenaza](arbitration-research.md).
-
+- [Outsourcing Adjudication to Strategic Jurors](https://ijcai.org/proceedings/2023/283), simulations with effort and compensation; their assumptions exclude direct coordination among jurors.
+- [Kleros juror selection research](https://blog.kleros.io/research-topics-in-kleros-juror-selection-blockchain-identity-soulbound-tokens-and-models-of-attack-resistance/): selection with/without replacement and concentration; do not copy its token.
+- [Kleros x402 PoC](https://github.com/kleros/kleros-x402) documents two testnet disputes decided by a single AI juror occupying three seats. This is a motivating example, not evidence of mainnet fraud.
+- [Mostro bond](https://mostro.network/protocol/pay_bond_invoice.html) and [RoboSats bond](https://learn.robosats.org/docs/bonds/): bonds using hold invoices, not universal native slashing.
+- [Arbitration and threat design](arbitration-research.md).

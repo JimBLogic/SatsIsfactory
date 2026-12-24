@@ -304,10 +304,10 @@ def demo(amount, trade_kind, scenario, now, choice="cheapest", interactive=False
     selector = 0 if choice == "a" else 1 if choice == "b" else min(
         range(2), key=lambda i: (prices[i]["fee_sat"], i))
     if interactive:
-        print("Acuerdo sintético:", intent["order"], amount, "sats", trade_kind)
+        print("Synthetic agreement:", intent["order"], amount, "sats", trade_kind)
         for i, item in enumerate(prices, 1):
-            print(i, item["alias"], item["fee_sat"], "sats (comisión modelada)")
-        answer = input("Elige operador: 1 o 2 (cualquier otra entrada cancela): ").strip()
+            print(i, item["alias"], item["fee_sat"], "sats (modelled fee)")
+        answer = input("Choose operator: 1 or 2 (any other entry cancels): ").strip()
         require(answer in {"1", "2"}, "cancelled")
         selector = int(answer) - 1
     agreement_at = int(time.time()) if interactive else now

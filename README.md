@@ -97,6 +97,8 @@ participants.
 
 ## Design documentation
 
+Earlier research notes retain their original dates and status. CypherLab is the historical name of this laboratory; some reproducibility commands and protocol identifiers intentionally retain it.
+
 [Economics](docs/economics-v2.md) · [Gateway and portable state](docs/gateway-v2.md) ·
 [Jury](docs/jury-v2.md) · [Escrow](docs/escrow-v2.md) · [Privacy](docs/privacy-v2.md) ·
 [Run suite and reports](docs/run-suite-v2.md) · [Research references](docs/upstreams.md).

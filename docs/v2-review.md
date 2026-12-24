@@ -1,35 +1,35 @@
-# CypherLab v2 · red team, falsación y siguientes experimentos
+# CypherLab v2 · red team, falsification and next experiments
 
-## Dictamen del equipo
+## Team assessment
 
-Objetivo: un protocolo abierto de protección de acuerdos P2P en sats, aplicable a más de un marketplace. No se plantea como servicio operativo ni como alternativa a la regulación. Está en laboratorio con fondos ficticios.
+Objective: an open protocol for protecting P2P agreements in sats, applicable to more than one marketplace. It is not intended as an operational service or a substitute for regulation. It remains a laboratory with fictional funds.
 
-El diseño combina las mejores propiedades de otros proyectos sin copiar sus implementaciones: competencia entre coordinadores de [RoboSats](https://github.com/RoboSats/robosats/blob/main/federation.md), identidad Nostr de [Mostro](https://github.com/MostroP2P/mostro-cli), exploración de escrow on-chain de [TapTrade](https://github.com/RoboSats/taptrade-core), resolución escalonada de [Bisq](https://docs.bisq.network/trading-rules.html) y evaluación por panel de [BitResolve](https://github.com/BitResolve/Bounty-Adjudication-System). No se afirma que el mercado haya aceptado el producto.
+The design combines useful properties of other projects without copying their implementations: coordinator competition from [RoboSats](https://github.com/RoboSats/robosats/blob/main/federation.md), Nostr identity from [Mostro](https://github.com/MostroP2P/mostro-cli), on-chain escrow exploration from [TapTrade](https://github.com/RoboSats/taptrade-core), staged resolution from [Bisq](https://docs.bisq.network/trading-rules.html) and panel evaluation from [BitResolve](https://github.com/BitResolve/Bounty-Adjudication-System). No claim is made that the market has accepted the product.
 
-## Hallazgos exactos, todos condicionados
+## Exact findings, all conditional
 
-- Con 100 claves elegibles, 10 maliciosas, asistencia honesta 90 %, caída común 0,1 % y evidencia engañosa común 1 %, el escenario base da error condicional a disputa del 0,9861 % y no-cuórum 12,7514 % para 5/7; 0,9903 % y 9,8750 % para 7/10. El dossier y los jurados reales no fueron medidos. No existe una probabilidad empírica en este modelo.
-- Sin error común de evidencia y con asistencia honesta perfecta, diez maliciosos de cien aún producen 2,167537 % de no-cuórum 5/7 y 0,921583 % en 7/10, cuando el fallo común es 0,1 %. Umbral exacto en rejilla de 1 bp para no-cuórum ≤1 %: 5/7 con 0/5/7/10 malos requiere 93,19/97,52/99,37 %/imposible; 7/10 con 0/5/7/10 malos requiere 90,95/95,17/96,97/99,79 %. Con veinte malos ninguno alcanza esa meta. La disponibilidad previa no equivale a disponibilidad en la ventana de voto.
-- A 90 % de asistencia independiente y una caída común del 0,1 %, invitar a 11 para 7 o a 15 para 10 supera el 99 % de preparación. Si la caída común es ≥1 %, con asistencia individual inferior a 100 % ningún tamaño finito alcanza el objetivo. Reservas solamente antes de fijar las claves y financiar.
-- 100 candidatos y siete plazas por disputa: 29 disputas/mes dan 2,03 asignaciones esperadas por clave. Probabilidad de cero ≈12,19 %. Para que cada clave tenga ≤10 % de probabilidad de cero necesitaríamos 32 disputas/mes; para ≥90 % de probabilidad de al menos dos, 55. Con diez plazas, 22 y 38 respectivamente. Aumentar transacciones legítimas, no las disputas artificialmente.
-- Pago regular: 50M sats, operador 2 bp, on-chain 3k/2k, remuneración 7×10k, routing asumido 70 sats: 13k cooperativo, 85.070 si se disputa, 13.720,7 esperado al 1 % de disputa. No financiar solo la expectativa. La comisión de operador 1 bp sería 5k sobre 50M, no una tarifa demostrada sostenible.
-- La selección por clave no impide Sybil; bajo el supuesto de veinte o treinta claves coordinadas, el riesgo aumenta; una fianza devuelta sin sanción objetiva puede permitir farming de honorarios. No premiar a la mayoría por detectar una supuesta ausencia. Fallo de relay no demuestra mala fe. Mantener el fondo para honorarios legítimos aportado por participantes y no una subvención explotable.
+- With 100 eligible keys, 10 malicious keys, 90% honest attendance, a 0.1% common outage and 1% common misleading evidence, the baseline has a conditional-on-dispute error rate of 0.9861% and no-quorum rate of 12.7514% for 5/7; 0.9903% and 9.8750% for 7/10. The real evidence dossier and jurors were not measured. No empirical probability exists in this model.
+- With no common evidence error and perfect honest attendance, ten malicious actors out of a hundred still produce 2.167537% no-quorum for 5/7 and 0.921583% for 7/10 when the common failure is 0.1%. Exact threshold on a 1 bp grid for no quorum ≤1%: 5/7 with 0/5/7/10 malicious keys requires 93.19/97.52/99.37%/impossible; 7/10 with 0/5/7/10 malicious keys requires 90.95/95.17/96.97/99.79%. With twenty malicious keys neither reaches that goal. Prior availability is not equivalent to availability during the voting window.
+- At 90% independent attendance and 0.1% common outage, inviting 11 for 7 or 15 for 10 exceeds 99% readiness. If the common outage is ≥1%, with individual attendance below 100% no finite size achieves that target. Backups only before committing the keys and funding.
+- 100 candidates and seven seats per dispute: 29 disputes/month produce 2.03 expected assignments per key. Probability of zero ≈12.19%. For each key to have ≤10% probability of zero, 32 disputes/month would be needed; for ≥90% probability of at least two, 55. With ten seats, 22 and 38 respectively. Increase legitimate transactions, not disputes artificially.
+- Regular payment: 50M sats, operator 2 bp, on-chain 3k/2k, compensation 7×10k, assumed routing 70 sats: 13k cooperative, 85,070 if disputed, 13,720.7 expected with 1% dispute rate. Do not fund only the expectation. A 1 bp operator fee would be 5k on 50M, not a proven sustainable rate.
+- Key-based selection does not prevent Sybil attacks; assuming twenty or thirty coordinated keys increases risk; a refunded bond without objective penalties may enable fee farming. Do not reward the majority for detecting supposed absence. Relay failure does not prove bad faith. Keep a legitimate-fee pool funded by participants rather than an exploitable subsidy.
 
-## Gates para una beta productiva (NO superados)
+## Gates for a production beta (NOT PASSED)
 
-| Severidad | Riesgo | Qué tendría que demostrarse |
+| Severity | Risk | What must be demonstrated |
 |---|---|---|
-| P0 | Bot/operador cae y bloquea fondos | Exportación firmada por ambos antes del depósito, restauración limpia, prueba de liquidación cooperativa y recuperación sin operador. |
-| P0 | Claves Sybil, colusión y sorteo manipulado | Roster comprometido antes de azar verificable independiente; no reroll; votos conflictivos/repetidos excluidos; test adversarial de coaliciones y caída común. |
-| P0 | Verdadero historial contractual posentrega | Separar fases de preselección, financiación confirmada, recepción, evidencia y votación; la versión actual usa relojes, votos y outpoints de fixture. |
-| P0 | Jurados coleccionan datos personales | Claves comprador por contrato, dossier redactado antes de transmisión, ningún dato logístico en Telegram o relay público, cifrado y acceso limitado a jurados; pruebas de canario y análisis de metadatos de red/chain. |
-| P0 | Prueba física o bancaria manipulada | Verificación de emisor independiente donde exista, nonce/serie/sello y evidencia contextual. Captura o hash no prueban el contenido. Si no se puede acreditar, INCONCLUSIVE. |
-| P0 | Liquidez real/pagos posteriores al settlement | Outpoint/payout verificado, firmas de jurado vinculadas, factura individual, doble pago impedido, reorgs y caídas; siete facturas en un LND no son siete participantes independientes. |
-| P1 | Recuperación 50/50 injusta o carrera de gastos | Fallback aceptado deliberadamente antes del depósito, prueba de concurrencia y estrategia de fees. No tratar no-cuórum como culpa. |
-| P1 | Comisiones y bloqueo erosionan rentabilidad bilateral | Observar comparables reales y coste de oportunidad de ambas partes; rechazar caso si solo conviene a una. |
+| P0 | Bot/operator failure locks funds | Export signed by both parties before deposit, clean recovery, cooperative settlement and recovery without operator. |
+| P0 | Sybil keys, collusion and manipulated lottery | Roster committed before independent verifiable randomness; no reroll; conflicting/duplicate votes excluded; adversarial coalition/common outage tests. |
+| P0 | Genuine post-delivery contract history | Separate preselection, confirmed funding, receipt, evidence and voting stages; current version uses fixture clocks, votes and outpoints. |
+| P0 | Jurors collect personal data | Per-contract buyer keys, dossier redacted before transmission, no logistics data on Telegram or public relays, encryption and limited juror access; canary tests and network/chain metadata analysis. |
+| P0 | Manipulated physical or bank evidence | Independent issuer verification where available, nonce/serial/seal and contextual evidence. A screenshot or hash does not prove the contents. If it cannot be established, INCONCLUSIVE. |
+| P0 | Real liquidity/payments after settlement | Verified outpoint/payout, bound juror signatures, individual invoice, prevention of duplicate payment, reorgs and failures; seven invoices in one LND are not seven independent participants. |
+| P1 | Unfair 50/50 recovery or spending race | Fallback deliberately accepted before deposit, concurrency test and fee strategy. Do not treat no quorum as guilt. |
+| P1 | Fees and capital lockup erode bilateral profitability | Observe actual comparables and opportunity cost for both sides; reject a case if only one benefits. |
 
-## Nicho prioritario para validar
+## Priority niche to validate
 
-**Un entregable digital objetivo** (artefacto/versionado y prueba de aceptación determinista) reduce exposición de datos y ambigüedad. A continuación bien físico con serial y un medio independiente de recepción. Compraventa BTC con contrapartida bancaria es otra clase contractual: fondos BTC verificables, pero el abono externo y reversibilidad deben autenticarse independientemente. No automatizar una liberación por captura.
+**An objective digital deliverable** (versioned artifact and deterministic acceptance test) reduces data exposure and ambiguity. Next, physical goods with a serial number and independent proof of receipt. BTC trades with bank settlement form another contractual category: BTC funds are verifiable, but external payment and reversibility must be authenticated independently. Do not automate release based on a screenshot.
 
-No hay un resultado de producción demostrado. Las pruebas de falsación deben ser reproducibles: asegurar exactamente la distribución pactada, impedir terceros destinatarios, recuperación sin operador, fallo honesto cuando no hay certeza, logs de las rutas y fees, y privacidad minimizada. Si no mejora el coste total y riesgo **a ambas partes** comparado con acuerdo directo o arbitraje sencillo, detener esa clase de operación.
+No production outcome has been demonstrated. Falsification tests must be reproducible: enforce exactly the agreed distribution, prevent third-party destinations, recover without the operator, fail honestly when certainty is unavailable, log routes and fees, and minimize privacy exposure. If the total cost and risk for **both parties** do not improve compared with a direct agreement or simple arbitration, stop that category of operation.

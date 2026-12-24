@@ -1,10 +1,10 @@
-# CypherLab Gateway v2 — dos operadores, un contrato portable
+# CypherLab Gateway v2 — two operators, one portable contract
 
-**Experimento local exclusivamente autocontenido.** No crea bots, cuentas, relays ni transacciones; no solicita claves ni tokens. Los importes se expresan exclusivamente en satoshis. Reutiliza las firmas BIP340 reales de `scripts/commerce.py` (coincurve/libsecp256k1). Los eventos son del proyecto local experimental, no un NIP registrado ni una integración Nostr/Telegram operativa.
+**Self-contained local experiment only.** It creates no bots, accounts, relays or transactions, and requests no keys or tokens. Amounts are expressed exclusively in satoshis. It reuses real BIP340 signatures from `scripts/commerce.py` (coincurve/libsecp256k1). Events belong to the local experimental project, not a registered NIP or operational Nostr/Telegram integration.
 
-## 1. Prueba rápida en Windows
+## 1. Quick test on Windows
 
-Desde la raíz del repo, con Python 3.12 o 3.13:
+From the repository root, using Python 3.12 or 3.13:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -16,80 +16,80 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe scripts/gateway_v2.py demo --trade-kind btc-exchange --scenario received --interactive --out gateway-btc-01
 ```
 
-En Linux/macOS, sustituir el ejecutable por `python3` de un entorno virtual con las dependencias del fichero.
+On Linux/macOS, substitute `python3` from a virtual environment with the file's dependencies installed.
 
-La demo imprime el precio, estado y ruta al JSON firmado, y muestra la clave pública hexadecimal del operador seleccionado y el checkpoint final. El parámetro `--interactive` ofrece únicamente elegir 1 o 2, sin entrada de identidad real. Los demás argumentos usan sólo datos sintéticos. Se crea un directorio nuevo bajo `results/`, nunca se sobreescribe.
+The demo prints the price, state and path to signed JSON, and displays the selected operator's hexadecimal public key and final checkpoint. The `--interactive` option only offers a choice of 1 or 2, without real identity input. Other arguments use synthetic data only. A new directory is created under `results/`, never overwritten.
 
-Guarda la clave del operador que elegiste y el checkpoint de forma independiente al reporte. Para verificar después, incluso en otro PC, sustituye los marcadores por los valores impresos originalmente:
+Save the chosen operator key and checkpoint independently of the report. To verify later, even on another PC, substitute the placeholders with the values originally printed:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/gateway_v2.py verify results/gateway-coop-01/report.json --trusted-operator HEX_CLAVE_PUBLICA --known-head HEX_CHECKPOINT
+.\.venv\Scripts\python.exe scripts/gateway_v2.py verify results/gateway-coop-01/report.json --trusted-operator HEX_PUBLIC_KEY --known-head HEX_CHECKPOINT
 ```
 
-No uses como fuente de confianza la clave o el checkpoint de un archivo recibido de un desconocido. Una verificación archivada sigue funcionando después de la expiración, pero no se pueden añadir estados nuevos fuera del plazo.
+Do not treat a key or checkpoint from a file received from a stranger as a trust source. Archive verification still works after expiry, but new states cannot be appended outside the deadline.
 
-## 2. Qué demuestra
+## 2. What it demonstrates
 
-| Operador ficticio | Tarifa experimental | Comisión sobre 50.000.000 sats |
+| Fictional operator | Experimental rate | Fee on 50,000,000 sats |
 |---|---:|---:|
-| A | 2 bps (0,02%) | 10.000 sats |
-| B | 1 bp (0,01%) | 5.000 sats |
+| A | 2 bps (0.02%) | 10,000 sats |
+| B | 1 bp (0.01%) | 5,000 sats |
 
-La fórmula es `ceil(precio_sats × bps / 10.000)`, sin float ni conversión. Para importes diminutos el redondeo al sat superior altera la tasa efectiva. Son tarifas de ejemplo, no óptimas ni cobradas. Las comisiones de red y remuneración del jurado corresponden a módulos separados.
+The formula is `ceil(price_sats × bps / 10,000)`, without floats or conversion. For tiny amounts, rounding up to the nearest sat changes the effective rate. These are sample rates, not optimal or actually collected fees. Network fees and jury remuneration belong to separate modules.
 
-El flujo:
+The workflow:
 
-1. Se generan cuatro claves distintas, dos para la operación comercial, dos para los operadores. En la demo cada operación tiene claves de comprador y vendedor nuevas; en producción la reputación comercial podría conservar una clave pública persistente del vendedor, sin reutilizar la del comprador.
-2. A y B firman perfiles sintéticos con alias, alias hipotético de bot, ventana de validez y tarifa. Ambos declaran el mismo pool experimental de árbitros. La demo **no crea ni reserva árbitros**.
-3. Los operadores cotizan el mismo acuerdo, ligado a compromiso de entregable, importe, categoría, nonce y plazo. El comprador elige (por defecto, menor tarifa) y las dos partes firman la cotización seleccionada.
-4. El historial firmado encadena el estado anterior y la posición: AGREED → RECEIVED → ACCEPTED; o RECEIVED → REFUSED → DISPUTED. También se admite DISPUTED directamente desde AGREED o RECEIVED. El vendedor puede abrir disputa; no puede confirmar recepción/aceptación por el comprador.
-5. Se serializa el paquete completo y el segundo operador puede verificarlo sin que el primero esté conectado. Firma una atestación del hash del paquete y checkpoint. No cambia la cotización pactada, no reasigna un escrow y no decide una disputa.
-6. La revisión reconstruye el estado desde firmas y hashes, rechaza manipulaciones y compara el checkpoint previamente guardado. No depende del resumen de presentación.
+1. Generate four distinct keys, two for the commercial transaction and two for operators. In the demo each transaction has fresh buyer and seller keys; in production commercial reputation could retain a persistent seller public key without reusing the buyer's key.
+2. A and B sign synthetic profiles with alias, hypothetical bot alias, validity window and fee rate. Both declare the same experimental arbitrator pool. The demo **does not create or reserve arbitrators**.
+3. Operators quote the same agreement, bound to deliverable commitment, amount, category, nonce and deadline. The buyer chooses (lowest fee by default) and both parties sign the selected quote.
+4. The signed history chains previous state and position: AGREED → RECEIVED → ACCEPTED; or RECEIVED → REFUSED → DISPUTED. DISPUTED is also allowed directly from AGREED or RECEIVED. The seller may open a dispute; they cannot confirm receipt/acceptance on behalf of the buyer.
+5. The complete package is serialised and the second operator can verify it without the first being online. It signs an attestation of the package hash and checkpoint. It does not change the agreed quote, reassign escrow or decide a dispute.
+6. Verification reconstructs the state from signatures and hashes, rejects tampering and compares the previously saved checkpoint. It does not rely on the presentation summary.
 
-| Caso | Estado esperado | Liquidación |
+| Case | Expected state | Settlement |
 |---|---|---|
 | `unconfirmed` | AGREED | NOT_RUN |
 | `received` | RECEIVED | NOT_RUN |
 | `cooperative` | ACCEPTED | NOT_RUN |
 | `dispute` | DISPUTED | NOT_RUN |
 
-Categorías: cambio BTC, bien físico, bien digital y servicio. Las categorías son datos del contrato; **no** verifican pago bancario, entrega ni calidad.
+Categories: BTC exchange, physical good, digital good and service. Categories are contract data; they do **not** verify bank payment, delivery or quality.
 
-## 3. Fronteras de confianza
+## 3. Trust boundaries
 
-- El experimento reutiliza la firma y digest NIP-01 de la demo de comercio. Un evento demuestra posesión de una clave al firmarlo, no identidad real, independencia de jurados, verdad de un documento ni honestidad.
-- El alias `@synthetic_…bot` es un mero dato firmado por el operador. No acredita control sobre Telegram. Las claves de Nostr se usan en formato hexadecimal de eventos NIP-01; los clientes pueden mostrarlas como npub según NIP-19.
-- La cotización exige la identidad del operador fijada por el cliente, validez temporal de perfil/cotización, términos exactos, precio y comisión correctos. Los tiempos de los eventos son declaraciones firmadas, no un sellado temporal independiente.
-- La verificación de un informe exige la clave conocida del operador seleccionado. A y B son claves distintas controladas por **un mismo proceso de laboratorio**: no prueba independencia humana ni infalsificabilidad de la identidad del operador observador.
-- El replay de pasos dentro de un contrato, el cambio de orden, las ramas incompatibles o el retroceso respecto a un checkpoint conocido son detectables. Sin checkpoint previo, una copia válida pero antigua podría pasar inadvertida; no hay consenso distribuido ni persistencia compartida del registro. Se necesita resolver concurrentes, anti-equivocación y disponibilidad antes de producción.
-- Sólo se publican/exportan datos ficticios. El compromiso del entregable incorpora aleatoriedad nueva, no hay dirección física, teléfono, usuario real, token, seed, nsec ni clave privada.
-- El informe privado de laboratorio sí contiene importe y claves públicas; **no sería un evento público adecuado para contratos reales**. No publicar perfiles del comprador, importes, expedientes, relaciones ni datos de entrega en relays.
-- No hay código de transferencia en el gateway. Un estado ACCEPTED es una declaración firmada, no libera sats. No existe una llave de gasto del operador en esta demo. La prueba criptográfica de no custodia/restricciones la debe efectuar el módulo escrow de Regtest.
+- The experiment reuses the NIP-01 signature and digest from the commerce demo. An event proves possession of a key when signing, not real identity, juror independence, truth of a document or honesty.
+- The `@synthetic_…bot` alias is merely data signed by the operator. It does not establish control over Telegram. Nostr keys use the hexadecimal NIP-01 event format; clients can display them as npub according to NIP-19.
+- Quotes require the client-pinned operator identity, temporal validity of profile/quote, exact terms, correct price and fee. Event times are signed claims, not independently timestamped.
+- Report verification requires the selected operator's known key. A and B are distinct keys controlled by **the same lab process**: this does not prove human independence or unforgeable observer-operator identity.
+- Replayed steps within a contract, reordering, incompatible branches or rollback against a known checkpoint are detectable. Without a prior checkpoint, a valid but old copy could go unnoticed; there is no distributed consensus or shared log persistence. Concurrency, anti-equivocation and availability need to be resolved before production.
+- Only fictional data is published/exported. The deliverable commitment includes fresh randomness; there is no physical address, phone, real user, token, seed, nsec or private key.
+- The private lab report does contain amount and public keys; **it would not be an appropriate public event for real contracts**. Do not publish buyer profiles, amounts, dossiers, relationships or delivery data on relays.
+- There is no transfer code in the gateway. ACCEPTED is a signed statement, not a sat release. There is no operator spending key in this demo. Cryptographic proof of non-custody/restrictions must be provided by the Regtest escrow module.
 
-## 4. Adaptador Telegram/Nostr futuro (sin lock-in)
+## 4. Future Telegram/Nostr adapter (no lock-in)
 
 ```text
-Telegram opcional ───► aviso / localizador opaco (sin claves ni PII)
+Optional Telegram ───► notification / opaque locator (no keys or PII)
                               │
-Cliente de usuario con firma local
-                              ├─► Registro operadores (Nostr público: perfiles/tarifas)
-                              ├─► Acuerdos / estado privado (cifrado, verificado por partes)
-                              ├─► Escrow on-chain independiente del operador
-                              └─► Liquidación Lightning de servicio/jurado
+User client with local signing
+                              ├─► Operator registry (public Nostr: profiles/rates)
+                              ├─► Agreements / private state (encrypted, verified by parties)
+                              ├─► On-chain escrow independent of operator
+                              └─► Lightning settlement for service/jury
 ```
 
-La web o cliente Nostr podrá hacer lo mismo. Nunca entregar el nsec al bot ni firmar contratos desde su backend. El bot debe limitarse a notificar y entregar referencias opacas de un solo uso; abrir exportaciones firmadas/cifradas desde el cliente, no desde el chat. Telegram puede correlacionar metadatos de quien usa su interfaz; no prometer anonimato frente a Telegram ni al proveedor. Si se requiere anonimato fuerte, ofrecer ruta no Telegram.
+A web or Nostr client could provide the same functionality. Never hand the nsec to the bot or sign contracts from its backend. The bot must only notify and deliver opaque one-use references; open signed/encrypted exports from the client, not the chat. Telegram can correlate the metadata of users of its interface; do not promise anonymity from Telegram or the provider. If strong anonymity is required, provide a non-Telegram route.
 
-Para verificar control de dos identidades: el cliente genera un nonce aleatorio de caducidad breve; el operador firma desafío con su clave Nostr, y el bot responde al mismo desafío mediante el canal Telegram autenticado. El cliente compara el ID numérico estable del bot y la clave pública fijada; el alias @ es únicamente localizador mutable. Hace falta definir revocación/rotación y verificar canal auténtico. Esta prueba demostraría control simultáneo en ese momento, no reputación, no identidad humana, no custodia ni honestidad. No se implementa ni se ejecuta contra Telegram en esta versión.
+To verify control of two identities: the client generates a random short-lived nonce; the operator signs the challenge with its Nostr key, and the bot responds to the same challenge over the authenticated Telegram channel. The client compares the bot's stable numeric ID and pinned public key; the @ alias is a mutable locator only. Revocation/rotation and channel authentication must be defined. This would establish simultaneous control at that moment, not reputation, human identity, custody or honesty. It is not implemented or run against Telegram in this version.
 
-El segundo operador debe poder leer, verificar y (en otra fase) transportar el expediente con consentimiento de las partes, pero no modificar tarifas acordadas ni elegir los resultados del contrato. Si el primer operador desaparece, las partes deben conservar su propio paquete, y el protocolo on-chain debe aplicar los mecanismos de recuperación acordados **sin depender de este gateway**.
+The second operator must be able to read, verify and (in another phase) transport the dossier with the parties' consent, but not change agreed fees or choose contract outcomes. If the first operator disappears, the parties must retain their own package, and the on-chain protocol must enforce the agreed recovery mechanisms **without relying on this gateway**.
 
-Fuentes técnicas oficiales de referencia: [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md), [NIP-19](https://github.com/nostr-protocol/nips/blob/master/19.md), [Telegram Bot API](https://core.telegram.org/bots/api), [RoboSats federation](https://github.com/RoboSats/robosats/blob/main/federation.md), [TapTrade](https://github.com/RoboSats/taptrade-core). Compatibilidad/independencia real, privacidad de tráfico, anti-Sybil y fallos de servicio permanecen como hipótesis por probar.
+Official technical references: [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md), [NIP-19](https://github.com/nostr-protocol/nips/blob/master/19.md), [Telegram Bot API](https://core.telegram.org/bots/api), [RoboSats federation](https://github.com/RoboSats/robosats/blob/main/federation.md), [TapTrade](https://github.com/RoboSats/taptrade-core). Actual compatibility/independence, traffic privacy, anti-Sybil and service failures remain hypotheses to test.
 
-## 5. Tests y siguientes pasos
+## 5. Tests and next steps
 
-32 pruebas unitarias, incluyendo 16 combinaciones de las cuatro categorías y cuatro estados: tarifas, firmas, oferta caducada (también durante espera interactiva), doble acuerdo, firmas no autorizadas, trazabilidad anti-replay, rollback/fork, firma del observador, no PII, portabilidad, verificación histórica y CLI.
+32 unit tests, including 16 combinations of four categories and four states: rates, signatures, expired offer (also during interactive wait), double agreement, unauthorised signatures, anti-replay traceability, rollback/fork, observer signature, no PII, portability, historical verification and CLI.
 
-El integrador verificó las 32 con coincurve 21.0.0 real en Python 3.12 y filesystem escribible. El experimento común de `integration_v2.py` añade un compromiso bilateral que une el acuerdo de gateway al jurado y al escrow sintético. Sigue sin existir una integración real de Telegram o relay.
+The integrator verified all 32 with real coincurve 21.0.0 in Python 3.12 and a writable filesystem. The shared `integration_v2.py` experiment adds a bilateral commitment linking the gateway agreement to the jury and synthetic escrow. No actual Telegram or relay integration exists yet.
 
-No activar APIs de Telegram, relays reales, red mainnet, pagos ni automatizaciones de GitHub. Este gateway necesita integración con escrow, incentivos y un protocolo real de distribución de mensajes. No es una plataforma de comercio en producción.
+Do not enable Telegram APIs, real relays, mainnet, payments or GitHub automation. This gateway needs integration with escrow, incentives and an actual message-distribution protocol. It is not a production commerce platform.

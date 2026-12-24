@@ -11,3 +11,8 @@ personal setup when changing transaction or Lightning handling. Preserve
 existing independent evidence. Avoid logging secret material. Do not check
 in generated results, wallet state, external credentials or third-party
 source code. Validate permits and licenses before incorporating dependencies.
+
+Use English for documentation, diagrams, code comments, user-facing prompts,
+and new examples. Preserve existing wire identifiers, signed fixture bytes,
+cryptographic domain separators, historical report values and third-party
+attribution; language edits must not change the protocol or the evidence.

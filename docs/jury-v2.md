@@ -1,11 +1,11 @@
-# Jurado v2: sorteo, firmas y remuneración en sats
+# Jury v2: selection, signatures and remuneration in sats
 
-**Prototipo de protocolo local — no fondos, no relays ni identidades reales.**
-El objetivo es comprobar el recuento y la integridad criptográfica del flujo antes de conectarlo al escrow de Regtest. No demuestra independencia de humanos, verdad física, liquidez Lightning ni finalidad on-chain.
+**Local protocol prototype — no funds, relays or real identities.**
+The objective is to check vote tallying and cryptographic integrity before connecting it to Regtest escrow. It does not establish human independence, physical truth, Lightning liquidity or on-chain finality.
 
-## Inicio rápido
+## Quick start
 
-Desde la raíz de la rama del laboratorio (Python 3.12 recomendado):
+From the laboratory branch root (Python 3.12 recommended):
 
 ```powershell
 py -3.12 -m venv .venv
@@ -19,64 +19,64 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe scripts/jury_v2.py --verify results/jury-v2-seller-01/report.json
 ```
 
-En Linux/macOS, sustituye el ejecutable de PowerShell por `.venv/bin/python`. Si omites `--out`, solo se imprime el resultado y no se escribe un informe. El directorio `results/` debe contener un nombre nuevo por ejecución (nunca sobrescribe un informe). `--verify` recalcula el resultado desde las firmas y los eventos; no necesita claves privadas.
+On Linux/macOS, substitute the PowerShell executable with `.venv/bin/python`. If `--out` is omitted, the outcome is printed only and no report is written. The `results/` directory must contain a new name per run (a report is never overwritten). `--verify` recalculates the outcome from signatures and events; private keys are not required.
 
-## Parámetros experimentales
+## Experimental parameters
 
-| Parámetro | Valor por defecto | Interpretación |
+| Parameter | Default value | Interpretation |
 |---|---:|---|
-| Importe de prueba | 50.000.000 sats | No se bloquea ni se transfieren |
-| Jurado mínimo | 5 de 7 | 5 firmas/votos coincidentes |
-| Operación grande | 7 de 10 | Umbral provisional 100.000.000 sats, no aceptado como definitivo |
-| Reservas invitadas | 5 / 6 | Solo sustitución antes de fijar las claves y financiar |
-| Honorario por review completado | 10.000 sats | Modelado, incluso si queda en minoría y aún no hay quórum |
-| Fianza de disponibilidad | 20.000 sats | Modelada; no existe confiscación por silencio |
-| Resultado parcial | 70% vendedor / 30% comprador | Redondeo entero de sats; suma exacta al principal |
+| Test amount | 50,000,000 sats | Not locked or transferred |
+| Minimum jury | 5 of 7 | 5 matching signatures/votes |
+| Large transaction | 7 of 10 | Provisional 100,000,000-sat threshold, not accepted as final |
+| Invited reserves | 5 / 6 | Replacement only before fixing keys and funding |
+| Fee per completed review | 10,000 sats | Modelled, including minority votes and when quorum is not reached |
+| Availability bond | 20,000 sats | Modelled; silence is not grounds for confiscation |
+| Partial outcome | 70% seller / 30% buyer | Integer sat rounding; exact sum to principal |
 
-`--fee-sat` y `--bond-sat` permiten variar los incentivos sin modificar el código. Los honorarios son **separados del principal**; falta diseñar y probar el mecanismo de financiación anticipada, el pago Lightning real y el coste de disponibilidad. No se presupone que los honorarios propuestos justifiquen tiempo, fianza o esfuerzo de árbitros.
+`--fee-sat` and `--bond-sat` allow varying incentives without changing code. Fees are **separate from principal**; advance funding, actual Lightning payment and availability cost mechanisms remain to be designed and tested. The proposed fees are not assumed to justify jurors' time, bond or effort.
 
-## Secuencia y límites
+## Sequence and limits
 
-1. Política fija importe, tiempos, participantes, quórum, honorarios y opciones de reparto.
-2. Candidatos firman disponibilidad y horizonte hasta la fecha de voto; se excluyen claves de las partes y del coordinador. Una firma no demuestra que la persona ni su fianza sean reales.
-3. Coordinador firma la lista ordenada de IDs de todas las ofertas. Después se genera una semilla local. La clasificación es reproducible por terceros mediante SHA-256 sobre el dominio, ID de congelación, semilla y clave del candidato; no depende del orden de entrada.
-4. Los primeros 12 o 16 candidatos son invitados. Se registran firmas de check-in antes del plazo. Se eligen los primeros 7/10 disponibles, según clasificación. Si faltan, se cancela antes de financiar (`NO_FUNDS`).
-5. Comprador y vendedor firman el hash de las condiciones de financiación: claves del panel, distribución permitida, principal y política. La evidencia posterior **no exige otra firma bilateral**, para que una parte adversaria no pueda vetar la disputa. El jurado no cambia tras esta fase.
-6. La apertura de disputa congela un hash del dossier sintético. Se firma el snapshot local; **no acredita que el dossier sea completo, veraz, ni que hubiera oportunidad justa de aportar pruebas**. En una evolución real deben validarse manifiestos firmados, acceso simétrico a pruebas minimizadas y testigos de recepción independientes; un coordinador no debe poder silenciar pruebas o elegir varios snapshots a capricho.
-7. Votos BIP340 reales con coincurve/libsecp256k1 sobre un evento estructurado como NIP-01, con dominio propio, clave, ID de contrato, hash de dossier, opción y plazo. Se comprueba firma, contexto, participante, fecha firmada y recepción observada localmente.
-8. Se esperan todos los votos hasta el cierre; no se anticipa el resultado. Una única opción alcanza 5/7 o 7/10. Se pagan *modeladamente* todos los votos válidos completados, no solo el ganador. Dos votos contradictorios válidamente firmados por la misma clave excluyen ese voto y crean prueba de equivocación. Ningún código confisca fondos.
-9. Si no hay quórum, no se presume culpa ni se reparte el principal. La resolución requiere una negociación o vía de expiración/recuperación acordada previamente. **Este módulo no ejecuta esa vía**, no conoce ningún UTXO ni firma ninguna transacción.
-10. El informe reconstruye el sorteo, panel, acuerdo, snapshot, votos, recuento, honorarios y prueba de equivocación. Las fechas de recepción incluidas son declaraciones locales; verificar las firmas de los eventos no certifica esas fechas. Tampoco detecta ocultaciones/replays entre múltiples instancias sin un almacenamiento compartido verificable.
+1. Policy fixes amount, times, participants, quorum, fees and distribution options.
+2. Candidates sign availability and a horizon through the voting date; party and coordinator keys are excluded. A signature does not establish that the person or bond is real.
+3. The coordinator signs the ordered list of IDs of all offers. A local seed is then generated. Ranking is reproducible by third parties using SHA-256 over domain, freeze ID, seed and candidate key; it does not depend on input order.
+4. The first 12 or 16 candidates are invited. Signed check-ins are recorded before the deadline. The first 7/10 available candidates are selected according to ranking. If too few are available, cancel before funding (`NO_FUNDS`).
+5. Buyer and seller sign the hash of funding terms: panel keys, permitted distribution, principal and policy. Later evidence **does not require another bilateral signature**, so an adverse party cannot veto the dispute. The jury does not change after this phase.
+6. Opening a dispute freezes a hash of the synthetic dossier. The local snapshot is signed; **this does not establish that the dossier is complete, truthful or that there was a fair opportunity to supply evidence**. A real evolution must validate signed manifests, symmetrical access to minimised evidence and independent reception witnesses; a coordinator should not be able to suppress evidence or arbitrarily choose multiple snapshots.
+7. Actual BIP340 votes with coincurve/libsecp256k1 over an NIP-01-style structured event, with its own domain, key, contract ID, dossier hash, option and deadline. Verify signature, context, participant, signed date and locally observed receipt.
+8. Wait for all votes until closing time; do not anticipate the outcome. A single option reaches 5/7 or 7/10. All completed valid votes receive *modelled payment*, not just the winning side. Two contradictory, validly signed votes by the same key exclude that vote and create evidence of equivocation. No code confiscates funds.
+9. If quorum is absent, do not assume guilt or distribute principal. Resolution requires negotiation or a previously agreed expiry/recovery path. **This module does not execute that path**, know any UTXO or sign any transaction.
+10. The report reconstructs selection, panel, agreement, snapshot, votes, tally, fees and equivocation proof. Included reception times are local claims; verification of event signatures does not certify those times. Nor does it detect suppression/replay across multiple instances without verifiable shared storage.
 
-### Enlace opcional Nostr ↔ clave pública Bitcoin
+### Optional Nostr ↔ Bitcoin public key linking
 
-La función `demo(..., link_callback=mi_callback)` invoca una función local de confianza durante la ceremonia de selección, con `policy, panel, sign_link`. El callback puede generar claves ECDSA independientes en memoria y solicitar `event = sign_link(nostr_pubkey, bitcoin_pubkey_hex)`, con una correspondencia única por árbitro seleccionado. Después la clave Bitcoin firma `bytes.fromhex(event["id"])` con DER ECDSA (coincurve, `hasher=None`). Se entrega un registro `{"event": event, "onchain_pub": bitcoin_pubkey_hex, "ecdsa_sig_hex": proof.hex()}`. `verify_key_links(policy, panel, links)` comprueba posesión de ambas claves, completitud, unicidad y contexto criptográfico del panel. No demuestra independencia humana ni que el UTXO real utilice dichas claves; ese último paso necesita leer el script y la transacción de financiación. No devuelve claves privadas, no admite firmar tras completarse la ceremonia y no es una frontera de aislamiento contra código Python malicioso. La asociación de claves es sensible; estos eventos locales no se publicarán en relays.
+The `demo(..., link_callback=mi_callback)` function invokes a trusted local function during the selection ceremony, with `policy, panel, sign_link`. The callback can generate independent ECDSA keys in memory and request `event = sign_link(nostr_pubkey, bitcoin_pubkey_hex)`, with a unique mapping per selected arbitrator. The Bitcoin key then signs `bytes.fromhex(event["id"])` using DER ECDSA (coincurve, `hasher=None`). A record `{"event": event, "onchain_pub": bitcoin_pubkey_hex, "ecdsa_sig_hex": proof.hex()}` is returned. `verify_key_links(policy, panel, links)` verifies possession of both keys, completeness, uniqueness and the cryptographic context of the panel. This does not establish human independence or that the actual UTXO uses those keys; the latter step requires reading the funding script and transaction. It returns no private keys, does not permit signing after the ceremony has ended and is not an isolation boundary against malicious Python code. Key association is sensitive; these local events will not be published to relays.
 
-### Salidas de los casos comprobados
+### Outcomes of verified cases
 
-| Escenario | 5/7 | Honorarios modelados (5/7) |
+| Scenario | 5/7 | Modelled fees (5/7) |
 |---|---|---:|
-| seller | VERDICT: vendedor 100% | 70.000 |
-| buyer | VERDICT: comprador 100% | 70.000 |
-| partial | VERDICT: vendedor 70% | 70.000 |
-| no-quorum | NO_QUORUM_TIMEOUT (4 votos) | 40.000 |
-| split | NO_QUORUM_TIMEOUT (7 votos repartidos) | 70.000 |
-| equivocation | NO_QUORUM_TIMEOUT (1 voto excluido) | 60.000 |
+| seller | VERDICT: seller 100% | 70,000 |
+| buyer | VERDICT: buyer 100% | 70,000 |
+| partial | VERDICT: seller 70% | 70,000 |
+| no-quorum | NO_QUORUM_TIMEOUT (4 votes) | 40,000 |
+| split | NO_QUORUM_TIMEOUT (7 split votes) | 70,000 |
+| equivocation | NO_QUORUM_TIMEOUT (1 excluded vote) | 60,000 |
 
-En 7/10, los tres resultados con quórum y el empate sin quórum remuneran 10 reviews (100.000 sats), la insuficiencia de 6 reviews supone 60.000 sats y una equivocación en el límite supone 90.000 sats. Nunca se activa una confiscación de fianza. La fianza modelada se devuelve también a participantes no seleccionados y ausentes porque no hay prueba objetiva de incumplimiento; si se quisiera sancionar, habría que crear un protocolo separado que probara recepción de convocatoria, ventana, incumplimiento y apelación, con mecanismos de recuperación.
+In 7/10, the three quorate outcomes and the split without quorum remunerate 10 reviews (100,000 sats); insufficient reviews (6) imply 60,000 sats and equivocation at the threshold implies 90,000 sats. Bond confiscation is never triggered. The modelled bond is also returned to non-selected and absent participants because there is no objective proof of breach; imposing penalties would require a separate protocol proving summons receipt, window, breach and appeal, with recovery mechanisms.
 
-## Riesgos abiertos (no ocultos)
+## Open risks (not hidden)
 
-- **Sorteo**: un coordinador puede excluir ofertas, escoger otra semilla, o publicar distintos congelados. Hashes reproducibles no equivalen a azar imparcial. Evolución: compromiso público de roster y ronda futura de un sistema de azar auditable, prueba de inclusión/consistencia y verificación independiente antes de firmar.
-- **Sybil / colusión**: cada clave es distinta, pero no necesariamente cada persona. Ni una fianza ni CAPTCHA garantizan independencia. Estudiar admisión, incentivos, reputación y concentración sin imponer datos reales al comprador.
-- **Ausencia**: no hay prueba criptográfica universal de que un árbitro guardó silencio. Una desconexión del operador podría ocultar votos. Solo se conserva prueba objetiva de dos votos válidos incompatibles sobre el mismo caso; la sanción no está implementada.
-- **Privacidad**: este informe es sintético, no contiene PII, claves privadas ni medios. En producción, no se debe reutilizar esta publicación íntegra en relays públicos; la selección de eventos y los hashes aún pueden filtrar patrones. Usar compromisos salados y evidencia redactada fuera de la vista del coordinador, con controles de acceso.
-- **Escrow**: el quorum es un recuento local, no una firma Bitcoin. Para impedir drenaje arbitrario por un panel malicioso y garantizar recuperación deben diseñarse transacciones/políticas previamente vinculadas a los únicos repartos autorizados y una salida de bloqueo/no quórum.
-- **Fee farming**: se remunera el trabajo formal de revisión, no la verdad; dos operadores coordinados pueden crear casos falsos. Hace falta medir coste de abrir disputa, exposición y antiabuso sin penalizar reclamaciones honestas. La remuneración del modelo no prueba esfuerzo humano.
-- **Finalidad**: Lightning no permite asumir que una invoice se liquidará automáticamente cuando confirme una transacción on-chain. La integración debe verificar evidencia y prevenir pagos repetidos, y se mantendrá en Regtest hasta demostrarlo.
+- **Selection:** a coordinator can exclude offers, choose another seed or publish different freezes. Reproducible hashes are not equivalent to unbiased randomness. Evolution: public roster commitment and a future round of an auditable randomness system, inclusion/consistency proofs and independent verification before signing.
+- **Sybil / collusion:** each key is distinct, but not necessarily each person. Neither a bond nor CAPTCHA guarantees independence. Study admission, incentives, reputation and concentration without requiring actual buyer data.
+- **Absence:** there is no universal cryptographic proof that a juror stayed silent. Operator downtime could hide votes. Only objective proof of two valid incompatible votes on the same case is retained; penalisation is not implemented.
+- **Privacy:** this report is synthetic and contains no PII, private keys or media. In production, do not reuse this full publication on public relays; event selection and hashes may still leak patterns. Use salted commitments and redacted evidence outside the coordinator's view, with access controls.
+- **Escrow:** quorum is a local tally, not a Bitcoin signature. To prevent arbitrary draining by a malicious panel and guarantee recovery, transactions/policies must be designed and bound in advance to the only authorised distributions and a lock/no-quorum exit.
+- **Fee farming:** formal review work is rewarded, not truth; two coordinated operators can create fake cases. The cost of opening disputes, exposure and abuse prevention must be measured without penalising honest claims. Modelled remuneration does not establish human effort.
+- **Finality:** Lightning does not allow an invoice to be assumed to settle automatically when an on-chain transaction confirms. Integration must verify evidence and prevent repeated payments, and remain on Regtest until demonstrated.
 
-## Evidencia técnica
+## Technical evidence
 
-26 regresiones ejecutadas con coincurve 21.0.0 real en Python 3.12; también se ejecutó el CLI sin exportación para los seis escenarios en 5/7 y 7/10 (12 casos). El módulo no necesita Docker para la parte de voto firmado. No se probaron en esta fase la escritura del informe desde CLI, un relay Nostr, los UTXO, las facturas Lightning ni un beacon distribuido. Ejecuta las órdenes de inicio rápido en tu PC para comprobar la escritura/lectura y luego la integración con Regtest.
+26 regression tests ran with real coincurve 21.0.0 on Python 3.12; the CLI was also executed without export for all six scenarios in 5/7 and 7/10 (12 cases). The module does not require Docker for signed voting. CLI report writing, a Nostr relay, UTXOs, Lightning invoices and a distributed beacon were not tested in this phase. Run the quick-start commands on your PC to verify writing/reading and then Regtest integration.
 
-La fuente de serialización y firma es la especificación [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md). El kind 20089 se utiliza **solo localmente** y no se presenta como estándar Nostr asignado. El código no copia código de terceros.
+The source of serialisation and signing is the [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md) specification. Kind 20089 is used **locally only** and is not presented as an assigned Nostr standard. The code does not copy third-party code.

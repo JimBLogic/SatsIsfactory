@@ -268,7 +268,7 @@ def human_gate(mode, reader=input):
         return False
     challenge = secrets.token_hex(3).upper()
     try:
-        return secrets.compare_digest(reader("Puerta de prueba local. Escribe " + challenge + " para continuar: ").strip(),
+        return secrets.compare_digest(reader("Local test gate. Enter " + challenge + " to continue: ").strip(),
                                       challenge)
     except (EOFError, KeyboardInterrupt):
         return False
