@@ -1,0 +1,15 @@
+{
+  "case_rows": 96000,
+  "aggregate_rows": 384,
+  "payer_splits": 384000,
+  "unit_tests_debug": 15,
+  "unit_tests_release": 15,
+  "fmt": "PASS",
+  "clippy": "PASS",
+  "repeated_run_byte_identical": true,
+  "environment": "Linux, Rust 1.100.1, offline locked dependencies",
+  "sha256": {
+    "aggregate.json": "80b7aa3a10a9fae37fc5b0afbb99c7b5fdbae94ad0f3b0145b7dab0b4d6dbc20",
+    "cases.jsonl": "d4e3a9f25697b3fab14b44b97a4ee19b2b5c284e0aa9c499a49ee71f6cf8c5f5"
+  }
+}

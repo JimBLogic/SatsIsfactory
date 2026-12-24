@@ -69,6 +69,8 @@ evidence and the exact code revision.
 
 | [M31](2026-12-24.md#m31--research-formalization-and-b1-presentation) | Dec 24 | Consolidated assumptions, visual findings and next gates | Documentation and validated presentation only |
 
+| [B2 / M32](2026-12-24.md#b2--standby-sensitivity-and-bounded-reoffers) | Dec 24 | 96,000 synthetic case records, multiple reward profiles and reoffers | Offline Linux repeat and readback PASS |
+
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
@@ -86,6 +88,7 @@ not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
 | A2: local coordinator interruption | Retained signed export, A stopped, B independently verifies and signs next nonfinancial state | PASS same-host subprocesses; separate operators and authenticated remote transport pending |
 | A3: scoped encrypted evidence | Fresh B-specific grant following A interruption, exact unchanged contract and signed receipt | PASS small synthetic NIP-44 fixture; media, remote transport and independent operators pending |
 | B1: standby market | Synthetic availability, activation, substitutions and sponsor accounting | PASS offline; slider quote-only, actual volunteer demand unverified |
+| B2: standby sensitivity | Paired thresholds, quote cap, exact payer splits and reoffers | PASS synthetic Linux; human and Regtest gates pending |
 | N03: integrated 7/10, independent substitutes | Same invariants with larger panel, standby eligibility and exact fees; no duplicate claims | Pending |
 | N04: Windows/Docker reproducibility | Follow the [chronological queue](../verification-queue.md); preserve original reports and avoid repeating uncertain payments | Pending |
 | N05: resource scaling | Recommended 20 participants per run on current Linux when preflight passes; Windows 30 then 50 as candidate; 500 simultaneous real channels still an explicit independent [LDK research goal](../satsisquorum-ldk-scale-plan.md) | Pending |
