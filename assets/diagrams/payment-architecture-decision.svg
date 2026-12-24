@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" role="img" aria-labelledby="title desc">
+<title id="title">SatsIsfactory architecture decision map</title>
+<desc id="desc">Open-source comparisons by function. Adopt native direct Bitcoin and Lightning, NIP-99 discovery and reviewed conditional principal; test portable terms and adjudication, keep Cashu, Fedimint, Ark, Spark, DLC and bridges optional or future comparators. No production guarantee.</desc>
+<rect width="1000" height="700" fill="#141e29"/>
+<g font-family="DejaVu Sans,sans-serif"><text x="30" y="37" font-size="16" font-weight="bold" fill="#ffb24c">SATSISFACTORY / ARCHITECTURE DECISIONS · 24 DEC 2026</text>
+<text x="30" y="77" font-size="29" font-weight="bold" fill="#f3f5f7">Choose the trust boundary, not the biggest stack</text>
+<text x="30" y="106" font-size="16" fill="#b9c9d6">Reference review of open-source structures. Choices, not production readiness.</text>
+<g fill="#202c39" stroke="#78b8ff" stroke-width="2">
+<rect x="30" y="132" width="454" height="110" rx="10"/><rect x="516" y="132" width="454" height="110" rx="10"/>
+</g>
+<g font-size="21" font-weight="bold" fill="#78b8ff"><text x="48" y="165">Discovery + checkout</text><text x="534" y="165">Simple cooperative payment</text></g>
+<g font-size="17" fill="#f3f5f7"><text x="48" y="194">NIP-99, Shopstr / BTCPay concepts</text><text x="48" y="222">Listing ≠ identity ≠ delivery proof</text><text x="534" y="194">Native BTC or Lightning by consent</text><text x="534" y="222">No mandatory jurors or custodian</text></g>
+<g fill="#202c39" stroke="#ffb24c" stroke-width="2"><rect x="30" y="272" width="940" height="123" rx="10"/></g>
+<text x="48" y="306" font-size="21" font-weight="bold" fill="#ffb24c">Higher exposure: separately agreed conditional native principal</text>
+<text x="48" y="337" font-size="17" fill="#f3f5f7">Bitcoin Script / reviewed PSBT and Miniscript • agreed recovery • no unilateral operator spend</text>
+<text x="48" y="363" font-size="17" fill="#f3f5f7">Apply Bisq escalation and RoboSats / Mostro provider choice; do not copy central verdict control.</text>
+<g fill="#202c39" stroke="#63e6b6" stroke-width="2"><rect x="30" y="423" width="454" height="111" rx="10"/><rect x="516" y="423" width="454" height="111" rx="10"/></g>
+<g font-size="20" font-weight="bold" fill="#63e6b6"><text x="48" y="456">Private review + evidence</text><text x="534" y="456">Independent remuneration</text></g>
+<g font-size="16" fill="#f3f5f7"><text x="48" y="485">Nostr encrypted coordination</text><text x="48" y="514">Inconclusive → referral, not guilt</text><text x="534" y="485">Private Lightning, capped in sats</text><text x="534" y="514">Liability ≠ payment; no forced principal</text></g>
+<rect x="30" y="560" width="940" height="104" rx="10" fill="#202c39" stroke="#bb9dff" stroke-width="2"/>
+<text x="48" y="593" font-size="20" font-weight="bold" fill="#bb9dff">Compare later, do not add mandatory trust or bridges</text>
+<text x="48" y="622" font-size="17" fill="#f3f5f7">DLC, Ark/Spark, Cashu/Fedimint, swaps, Liquid/Rootstock: separate risks, no forced use.</text>
+<text x="48" y="649" font-size="15" fill="#b9c9d6">No software can directly prove item authenticity, impartial review or fully eliminate all risk.</text>
+</g></svg>

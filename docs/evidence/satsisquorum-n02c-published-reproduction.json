@@ -1,0 +1,57 @@
+{
+  "clippy_all_targets": "PASS",
+  "commit": "7144f862b96dca00151ee7d3f255702f86593ccd",
+  "environment": "Linux x86_64 Rust 1.100.1",
+  "format": "PASS",
+  "journal": {
+    "actual_coordinator_failover": false,
+    "cryptographic_integrity": false,
+    "epoch": 1,
+    "modeled_review_entitlement_sats": 28568,
+    "outcome": "ReferEvidence",
+    "payment_authority": false,
+    "records": 23,
+    "status": "PASS_SYNTHETIC_JOURNAL_READBACK",
+    "unused_review_budget_sats": 21432
+  },
+  "journal_byte_identical_to_published_fixture": true,
+  "ledger": {
+    "actual_custody": false,
+    "actual_network": false,
+    "actual_payment_authority": false,
+    "all_seven_no_quorum": {
+      "modeled_earned_sats": 49994,
+      "modeled_refund_each_sats": 3,
+      "review_budget_unused_sats": 6
+    },
+    "four_work_evidence_referral": {
+      "modeled_earned_sats": 28568,
+      "modeled_owed_before_reconciliation_sats": 14284,
+      "modeled_paid_before_loss_sats": 14284,
+      "modeled_refund_each_sats": 10731,
+      "network_allowance_unused_sats": 30,
+      "reserve_before_reconciliation_sats": 37766,
+      "review_budget_unused_sats": 21432
+    },
+    "principal_test_sats": 50000000,
+    "review_budget_sats": 50000,
+    "status": "PASS_MODELED_LIABILITIES_RECONCILIATION",
+    "synthetic_bonds_locked_sats": 200000,
+    "synthetic_fee_allowance_sats": 2070
+  },
+  "no_actual_funds": true,
+  "no_network": true,
+  "policy": {
+    "actual_access_service": false,
+    "actual_network": false,
+    "cases": 41,
+    "cryptographic_identity_verified": false,
+    "distributed_consensus_proven": false,
+    "payment_authority": false,
+    "status": "PASS_SYNTHETIC_OFFLINE_HANDOFF_POLICY"
+  },
+  "status": "PASS_EXACT_PUBLISHED_MAIN_REPRODUCTION",
+  "unit_tests_ledger": 11,
+  "unit_tests_policy": 2,
+  "windows_tested": false
+}

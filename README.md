@@ -4,7 +4,7 @@
 exploring how two strangers can agree a price and safeguards in satoshis,
 retain control of principal and resolve disputes without depending on a
 single mandatory intermediary. Open listings, portable reputation and agreed
-protection are design goals, not deployed features. [Open commerce and trust](docs/open-commerce-and-trust.md).
+protection are design goals, not deployed features. [Open commerce and trust](docs/open-commerce-and-trust.md) · [Payment architecture comparison](docs/bitcoin-payment-architecture-comparison.md).
 
 > [!WARNING]
 > **Experimental software. Bitcoin Regtest only.** Synthetic identities, evidence

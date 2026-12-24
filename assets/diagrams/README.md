@@ -66,3 +66,5 @@ The three PNGs in [n02-synthetic-preview](n02-synthetic-preview/) contain only p
 `satsisquorum-n02b-continuity.svg`: [actual local synthetic continuity/envelope test](../../docs/satsisquorum-n02b-continuity.md), [recorded result](../../docs/evidence/satsisquorum-n02b-continuity-linux.json). No actual stream or independent witness.
 
 `satsisquorum-n02c-handoff.svg`: [actual local synthetic policy, journal and separate ledger model](../../docs/satsisquorum-n02c-handoff.md), [recorded result](../../docs/evidence/satsisquorum-n02c-linux.json). No authenticated or distributed recovery.
+
+`payment-architecture-decision.svg`: [24 December primary-source decision comparison](../../docs/bitcoin-payment-architecture-comparison.md); conceptual choices, not a benchmark, live feature or verification.

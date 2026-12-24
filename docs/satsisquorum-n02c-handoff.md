@@ -110,3 +110,5 @@ new Linux-only proofs distinct.
 Actual independent coordinator failover, transport/storage interoperability,
 human evidence adequacy and economic behavior, authenticated ledger
 confirmations, real recovery and production security remain open.
+
+**Fresh exact-published reproduction:** [main 7144f86, both offline crates and a new byte-identical synthetic journal](evidence/satsisquorum-n02c-published-reproduction.json) passed again on Linux. No third-party service or wallet was involved.

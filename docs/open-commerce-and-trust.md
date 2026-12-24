@@ -99,3 +99,5 @@ consented user studies. Compliance, privacy, consumer rights and any legally
 required identity verification or insurance classification are separate
 requirements before any real service. Pseudonymity must not be used to
 evade applicable legal checks.
+
+See the [broader payment/escrow architecture decision matrix](bitcoin-payment-architecture-comparison.md) for what to adopt, test separately, or avoid as a mandatory dependency.
