@@ -123,3 +123,13 @@ After the fixed N02-A synthetic gate, [run the continuity fixture](../experiment
 ## N02-C independent policy and ledger models
 
 [Handoff policy and local journal](../experiments/satsisquorum-handoff-policy/README.md) and [inconclusive accounting](../experiments/satsisquorum-inconclusive-ledger/README.md) use Rust 1.100.1, standard library only. Linux: 41 assertions, two unit tests, 23-record local journal and readback, and separate 11 ledger tests. Windows remains NOT TESTED. Actual authenticated transport or Regtest recovery remains a separate gate; no funds or verified payment authority.
+
+
+## A — Portable agreement (new offline checkpoint)
+
+[Reproduction commands](../experiments/satsisquorum-portable-agreement/README.md).
+Linux: 17 unit tests, strict Clippy, formatting, build and copied-bundle
+readback PASS. Run from a fresh directory on Windows after locked dependency
+setup. Expect `VERIFIED_SYNTHETIC_AGREEMENT` from both export and verify.
+Preserve artifacts and share the synthetic aggregate separately. No Docker,
+funds, or public relays required. Windows remains NOT TESTED.

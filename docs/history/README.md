@@ -1,6 +1,6 @@
 # SatsIsfactory research history
 
-**Start here for chronological progress.** Research verification through N01 and N02-C (24 December 2026); see the exact linked evidence below. Earlier experiments retain their original scope.
+**Start here for chronological progress.** Research verification through N01, N02-C and A (24 December 2026); see the exact linked evidence below. Earlier experiments retain their original scope.
 All monetary amounts are synthetic Regtest sats or offline modeled sats.
 No real funds, live commercial disputes, public account automation or
 production readiness. This index does not replace the original reports.
@@ -59,6 +59,8 @@ evidence and the exact code revision.
 
 | [M26](2026-12-24.md#m26--payment-architectures-and-adoption-decisions) | Dec 24 | Public-source payment/commerce architecture comparison | Research and design only |
 
+| [A / M27](2026-12-24.md#a--portable-signed-agreement-fixture) | Dec 24 | Fixed synthetic listing, bilateral terms and coordinator signed bundle | Offline Linux with separate readback |
+
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
@@ -72,6 +74,7 @@ not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
 |---|---|---|
 | N01: integrated 5/7 case | Latest signed case, closed review, exact confirmed Core payout and independent LND receipts with case binding; one-attempt journal | PASS: one fixed synthetic Linux case only |
 | N02: no-quorum / inconclusive | Pre-agreed referral or recovery, no unsupported principal disposition; earned review compensation and appeal separately reconciled; mock receipts and privacy boundaries | Media N02-A, continuity/private envelope N02-B and independent N02-C models/readback passed synthetic Linux; actual authenticated transport and settlement pending |
+| A: portable signed agreement | Fixed synthetic terms and exporter/importer signatures, independent copied-bundle verification | PASS local fixture; independently provisioned trust and transport pending |
 | N03: integrated 7/10, independent substitutes | Same invariants with larger panel, standby eligibility and exact fees; no duplicate claims | Pending |
 | N04: Windows/Docker reproducibility | Follow the [chronological queue](../verification-queue.md); preserve original reports and avoid repeating uncertain payments | Pending |
 | N05: resource scaling | Recommended 20 participants per run on current Linux when preflight passes; Windows 30 then 50 as candidate; 500 simultaneous real channels still an explicit independent [LDK research goal](../satsisquorum-ldk-scale-plan.md) | Pending |
