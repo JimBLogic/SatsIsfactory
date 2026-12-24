@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="840" viewBox="0 0 1120 840" role="img" aria-labelledby="title desc"><title id="title">Total juror rewards capped at 0.1% of the principal</title><desc id="desc">Actual native Linux Regtest experiments, showing the total budget, actual paid rewards, unspent amount and separate routing fees. All values in synthetic satoshis.</desc>
+<rect x="0" y="0" width="1120" height="840" rx="0" fill="#131c27"/>
+<text x="32" y="38" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#ffb04e" text-anchor="start">PERCENTAGE REWARD EXPERIMENT  ·  ACTUAL LOCAL REGTEST</text>
+<text x="32" y="83" font-family="DejaVu Sans,Arial,sans-serif" font-size="34" font-weight="700" fill="#f2f5f8" text-anchor="start">The entire jury shares at most 0.1%</text>
+<text x="32" y="116" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400" fill="#b6c8d6" text-anchor="start">Each bar expands the small reward budget; it is NOT the trade principal.</text>
+<text x="32" y="148" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" fill="#6de0aa" text-anchor="start">Green = paid rewards</text>
+<text x="440" y="148" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" fill="#b6c8d6" text-anchor="start">Gray = budget not spent</text>
+<rect x="30" y="174" width="1060" height="138" rx="8" fill="#1e2b38"/>
+<text x="50" y="204" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#f2f5f8" text-anchor="start">50,000,000 sats  ·  5/7  ·  Seller verdict</text>
+<text x="1070" y="204" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" fill="#ffb04e" text-anchor="end">Budget 50,000</text>
+<text x="50" y="232" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" fill="#6de0aa" text-anchor="start">7 paid × 7,142 sats = 49,994 sats</text>
+<text x="1070" y="232" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" fill="#b6c8d6" text-anchor="end">Unspent 6</text>
+<rect x="50.0" y="247" width="140.57142857142858" height="24" rx="4" fill="#58c99b"/>
+<rect x="196.57142857142858" y="247" width="140.57142857142858" height="24" rx="4" fill="#58c99b"/>
+<rect x="343.14285714285717" y="247" width="140.57142857142858" height="24" rx="4" fill="#58c99b"/>
+<rect x="489.7142857142858" y="247" width="140.57142857142858" height="24" rx="4" fill="#58c99b"/>
+<rect x="636.2857142857143" y="247" width="140.57142857142858" height="24" rx="4" fill="#58c99b"/>
+<rect x="782.8571428571429" y="247" width="140.57142857142858" height="24" rx="4" fill="#58c99b"/>
+<rect x="929.4285714285716" y="247" width="140.57142857142858" height="24" rx="4" fill="#58c99b"/>
+<text x="50" y="296" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#b6c8d6" text-anchor="start">Routing 7.049 sats  ·  Direct cost 52,331.049 sats  (0.104662%)</text>
+<text x="1070" y="296" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#6de0aa" text-anchor="end">PASS</text>
+<rect x="30" y="324" width="1060" height="138" rx="8" fill="#1e2b38"/>
+<text x="50" y="354" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#f2f5f8" text-anchor="start">100,000,000 sats  ·  7/10  ·  Seller verdict</text>
+<text x="1070" y="354" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" fill="#ffb04e" text-anchor="end">Budget 100,000</text>
+<text x="50" y="382" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" fill="#6de0aa" text-anchor="start">10 paid × 10,000 sats = 100,000 sats</text>
+<text x="1070" y="382" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" fill="#b6c8d6" text-anchor="end">Unspent 0</text>
+<rect x="50.0" y="397" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="152.6" y="397" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="255.2" y="397" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="357.79999999999995" y="397" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="460.4" y="397" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="563.0" y="397" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="665.5999999999999" y="397" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="768.1999999999999" y="397" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="870.8" y="397" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="973.4" y="397" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<text x="50" y="446" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#b6c8d6" text-anchor="start">Routing 10.1 sats  ·  Direct cost 102,340.100 sats  (0.102340%)</text>
+<text x="1070" y="446" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#6de0aa" text-anchor="end">PASS</text>
+<rect x="30" y="474" width="1060" height="138" rx="8" fill="#1e2b38"/>
+<text x="50" y="504" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#f2f5f8" text-anchor="start">50,000,000 sats  ·  5/7  ·  No quorum</text>
+<text x="1070" y="504" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" fill="#ffb04e" text-anchor="end">Budget 50,000</text>
+<text x="50" y="532" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" fill="#6de0aa" text-anchor="start">4 paid × 7,142 sats = 28,568 sats</text>
+<text x="1070" y="532" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" fill="#b6c8d6" text-anchor="end">Unspent 21,432</text>
+<rect x="50.0" y="547" width="140.57142857142858" height="24" rx="4" fill="#58c99b"/>
+<rect x="196.57142857142858" y="547" width="140.57142857142858" height="24" rx="4" fill="#58c99b"/>
+<rect x="343.14285714285717" y="547" width="140.57142857142858" height="24" rx="4" fill="#58c99b"/>
+<rect x="489.7142857142858" y="547" width="140.57142857142858" height="24" rx="4" fill="#58c99b"/>
+<rect x="636.2857142857143" y="547" width="140.57142857142858" height="24" rx="4" fill="#536274"/>
+<rect x="782.8571428571429" y="547" width="140.57142857142858" height="24" rx="4" fill="#536274"/>
+<rect x="929.4285714285716" y="547" width="140.57142857142858" height="24" rx="4" fill="#536274"/>
+<text x="50" y="596" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#b6c8d6" text-anchor="start">Routing 4.028 sats  ·  Direct cost 30,902.028 sats  (0.061804%)</text>
+<text x="1070" y="596" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#6de0aa" text-anchor="end">PASS</text>
+<rect x="30" y="624" width="1060" height="138" rx="8" fill="#1e2b38"/>
+<text x="50" y="654" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" fill="#f2f5f8" text-anchor="start">100,000,000 sats  ·  7/10  ·  No quorum</text>
+<text x="1070" y="654" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" fill="#ffb04e" text-anchor="end">Budget 100,000</text>
+<text x="50" y="682" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" fill="#6de0aa" text-anchor="start">6 paid × 10,000 sats = 60,000 sats</text>
+<text x="1070" y="682" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" fill="#b6c8d6" text-anchor="end">Unspent 40,000</text>
+<rect x="50.0" y="697" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="152.6" y="697" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="255.2" y="697" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="357.79999999999995" y="697" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="460.4" y="697" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="563.0" y="697" width="96.6" height="24" rx="4" fill="#58c99b"/>
+<rect x="665.5999999999999" y="697" width="96.6" height="24" rx="4" fill="#536274"/>
+<rect x="768.1999999999999" y="697" width="96.6" height="24" rx="4" fill="#536274"/>
+<rect x="870.8" y="697" width="96.6" height="24" rx="4" fill="#536274"/>
+<rect x="973.4" y="697" width="96.6" height="24" rx="4" fill="#536274"/>
+<text x="50" y="746" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#b6c8d6" text-anchor="start">Routing 6.06 sats  ·  Direct cost 62,336.060 sats  (0.062336%)</text>
+<text x="1070" y="746" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#6de0aa" text-anchor="end">PASS</text>
+<text x="32" y="799" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#b6c8d6" text-anchor="start">Direct cost = rewards + escrow funding fee + payout fee + Lightning routing.</text>
+<text x="32" y="824" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#b6c8d6" text-anchor="start">Excludes channel setup, liquidity, labor and hosting. Synthetic jurors, no mainnet funds.</text>
+</svg>

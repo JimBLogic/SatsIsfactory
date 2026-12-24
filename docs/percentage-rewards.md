@@ -71,11 +71,77 @@ payment. The ten-recipient profile needs more memory than the original. Each
 case writes `results/budget-<scenario>-ledger/report.json`. Preserve previous
 Phase 5 evidence and Windows queues.
 
-## Verification
+## Actual native Linux verification — 24 December 2026
 
-The four plans and linked signed escrow templates were checked offline using
-both the reference implementation and the Rust release binary. The actual
-state of native Linux/Windows-Docker execution will be recorded separately in
-the evidence section. Offline signatures alone do not prove a Bitcoin Core
-confirmation or Lightning payment. See [visual explanations of the earlier
-experiments](visual-walkthrough.md).
+![Four actual reward-budget scenarios: paid seats and unused budget](../assets/diagrams/percentage-rewards.svg)
+
+All four scenarios **PASS actual Regtest** on official checksum-matched Bitcoin
+Core 32.1 and LND v0.21.8-beta loopback processes. Each ran on a fresh isolated
+chain with distinct public node keys. The local native adapter used Bitcoin RPC
+polling, explicit loopback TLS addresses and, for the later trials, a shorter
+local gossip interval. It did not use Docker or change consensus rules.
+
+| Scenario | Confirmed principal outputs (sats) | Paid jurors | Rewards paid (sats) | Unspent (sats) | Routing (msat) | Direct test cost (sats)* |
+|---|---|---:|---:|---:|---:|---:|
+| `50m-seller-win` | 50,000,000 | 7 | 49,994 | 6 | 7,049 | 52,331.049 |
+| `1btc-seller-win` | 100,000,000 | 10 | 100,000 | 0 | 10,100 | 102,340.100 |
+| `50m-no-quorum` | 25,000,000 + 25,000,000 | 4 | 28,568 | 21,432 | 4,028 | 30,902.028 |
+| `1btc-no-quorum` | 50,000,000 + 50,000,000 | 6 | 60,000 | 40,000 | 6,060 | 62,336.060 |
+
+*Direct test cost adds the actual escrow funding fee (330 sats), the confirmed
+settlement fee (2,000 sats), the actual juror remuneration and exact routing
+fees. It excludes Lightning channel establishment/closure, liquidity costs,
+capital lockup, human review labor, taxes, hosting and any other operator fee.
+The settlement transaction used a fixed fee in these tests, not today's market
+feerate.
+
+All 27 eligible recipients across the four separate cases received their exact
+amounts, with distinct settled payment hashes. Six- and four-vote panels did not
+reach quorum: early recovery was rejected; the pre-agreed equal split was
+confirmed after six blocks. All seven missing juror slots across those two
+runs were unchanged and not redistributed. Twelve proof mutations and three
+live invoice mismatch checks per case were rejected before payment, as was the
+duplicate payout claim. Five forbidden spend candidates per case were rejected.
+Saved Rust beneficiary proofs and balances were reverified independently;
+SQLite claims and confirmed reservations were read back without mutating the
+ledger. A first native startup stopped before any funding when automatic LND
+TLS interface enumeration was unavailable; its journal was retained and a
+fresh separately scoped startup-corrected run passed.
+
+[Sanitized evidence and original report digests](evidence/percentage-rewards-native-aggregate.json).
+Offline regression: 1,623 Rust parity PASS; 384 offline checks PASS, zero failures
+or skips, 14 optional network checks NOT TESTED in that offline invocation. The
+actual live native runs are separate. The checksum-matched official Docker
+Compose v2.39.4 parser and strict safety guard passed all seven configured
+profiles. Windows/Docker execution itself is still NOT TESTED. Neither the
+synthetic payout nor the percentages demonstrate commercial viability, human
+independence or mainnet safety.
+
+## Five on-chain fee-rate scenarios (1–5 sat/vB)
+
+Bitcoin Core subsequently read back the exact confirmed funding and payout
+transaction virtual sizes, with the wallet disabled and unchanged chain tip.
+All funding transactions were 165 vB; seller verdict payouts were 336 vB (5/7)
+and 398 vB (7/10). Delayed recovery payouts were 276 and 301 vB, respectively.
+The numbers below **model** the same virtual sizes at five different feerates;
+they do not claim five additional live transfers. Keep the observed routing
+fees unchanged and reserve the full nominal 0.1% jury budget (conservatively
+including the 6-sat rounding residue for the 50m case).
+
+`total_msat = (principal_sat // 1000 + fee_rate_sat_vb * (funding_vsize + payout_vsize)) * 1000 + routing_fee_msat`
+
+| sat/vB | 50m seller: on-chain fee (sats) | Total cost (sats) | % of 50m | 1 BTC seller: on-chain fee (sats) | Total cost (sats) | % of 1 BTC |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 501 | 50,508.049 | 0.101016% | 563 | 100,573.100 | 0.100573% |
+| 2 | 1,002 | 51,009.049 | 0.102018% | 1,126 | 101,136.100 | 0.101136% |
+| 3 | 1,503 | 51,510.049 | 0.103020% | 1,689 | 101,699.100 | 0.101699% |
+| 4 | 2,004 | 52,011.049 | 0.104022% | 2,252 | 102,262.100 | 0.102262% |
+| 5 | 2,505 | 52,512.049 | 0.105024% | 2,815 | 102,825.100 | 0.102825% |
+
+For the no-quorum cases, the bar chart uses the actual paid fraction (four of
+seven or six of ten seats); the full budget is not charged to the remaining
+jurors. The same 1–5 sat/vB calculations for all four shapes, both nominal
+budget and actual eligible rewards, are available in the machine-readable
+aggregate above. Actual public-network fees and transaction sizes can differ
+with wallet inputs, script, change outputs, fee policy and routing liquidity.
+Channel opening/closing costs are not included. No fiat conversion is used.
