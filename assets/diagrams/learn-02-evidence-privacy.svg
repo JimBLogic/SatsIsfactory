@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc"><title id="title">A signed receipt is not acceptance</title><desc id="desc">Two evidence sources form a redacted review dossier; hash and signature do not establish physical truth. No real data.</desc><defs><marker id="arr79bfff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#79bfff"/></marker><marker id="arrffb04e" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb04e"/></marker><marker id="arr6de0aa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#6de0aa"/></marker><marker id="arra5afba" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#a5afba"/></marker><marker id="arrbba5ff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#bba5ff"/></marker></defs>
+<rect x="0" y="0" width="1000" height="650" rx="0" fill="#131c27"/>
+<text x="28" y="36" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#ffb04e">SATSISFACTORY  /  VISUAL LEARNING 01</text>
+<text x="28" y="78" font-family="DejaVu Sans,Arial,sans-serif" font-size="31" font-weight="700" text-anchor="start" fill="#f2f5f8">A signed receipt is not acceptance</text>
+<text x="28" y="105" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#b6c8d6">Evidence design • proposals about handling physical delivery; no authentic shipment verified.</text>
+<rect x="28" y="137" width="450" height="120" rx="12" fill="#1e2b38" stroke="#79bfff" stroke-width="2"/>
+<text x="44" y="169" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#79bfff">Seller: original receipt</text>
+<text x="44" y="199" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Carrier record or signed acknowledgement</text>
+<text x="44" y="223" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Shows delivery claim, not item condition</text>
+<rect x="522" y="137" width="450" height="120" rx="12" fill="#1e2b38" stroke="#79bfff" stroke-width="2"/>
+<text x="538" y="169" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#79bfff">Buyer: opening video</text>
+<text x="538" y="199" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Package and item, continuous recording</text>
+<text x="538" y="223" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">May still be staged or modified</text>
+<path d="M253 257 V280 H500 V306" fill="none" stroke="#79bfff" stroke-width="3" marker-end="url(#arr79bfff)"/>
+<path d="M747 257 V280 H500" fill="none" stroke="#79bfff" stroke-width="3"/>
+<rect x="180" y="310" width="640" height="120" rx="12" fill="#1e2b38" stroke="#bba5ff" stroke-width="2"/>
+<text x="196" y="342" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#bba5ff">Private originals + separate redacted copy</text>
+<text x="196" y="372" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Commit hashes; restrict access to necessary evidence.</text>
+<text x="196" y="396" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">A hash proves byte consistency, not truth.</text>
+<path d="M500 430 V457" fill="none" stroke="#bba5ff" stroke-width="3" marker-end="url(#arrbba5ff)"/>
+<rect x="180" y="461" width="640" height="117" rx="12" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="196" y="493" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#ffb04e">Reviewers receive the redacted dossier</text>
+<text x="196" y="523" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Do not disclose unnecessary addresses or identifiers.</text>
+<text x="196" y="547" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">If the evidence is insufficient: pause or refer.</text>
+<text x="28" y="630" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#b6c8d6">Privacy design only • recipient retention and relay metadata risks remain.</text>
+</svg>

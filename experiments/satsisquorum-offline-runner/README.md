@@ -4,6 +4,10 @@ One Rust orchestrator; two thin platform launchers. Both use the same seven lock
 
 ## Start here
 
+[![Windows CMD and Linux or WSL2 wrappers lead to a guided setup and the same locked suite. Linux verified; native Windows pending.](../../assets/diagrams/learn-06-test-path.svg)](../../assets/diagrams/learn-06-test-path.svg)
+
+*The common runner is offline; Python/Docker/WSL are optional for other paths. Select the diagram to zoom.*
+
 From the repository root:
 
 **Windows CMD**

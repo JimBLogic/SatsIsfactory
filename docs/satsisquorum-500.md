@@ -85,6 +85,10 @@ Lightning batch atomicity. No monetary issuer was added by forwarding fees.
 
 ## Real Lightning transport scaling (separate ledgers)
 
+[![500 actual coinbases in one wallet and 500 fixture keys; separate 20 and 30 actual channels versus 500 and 1,500 modeled channels. 500 simultaneous actual channels remain untested.](../assets/diagrams/learn-03-scale-evidence.svg)](../assets/diagrams/learn-03-scale-evidence.svg)
+
+*Evidence scopes and units are deliberately separate. Select the diagram to zoom.*
+
 The native loopback transport has now independently verified 20 and 30 actors,
 plus one router and Core. Every actor sent and received 10,000 fictional sats
 through a two-hop route, with confirmed funding outpoints and distinct settled

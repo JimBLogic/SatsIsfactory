@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-labelledby="title desc"><title id="title">What counts as a directional quorum?</title><desc id="desc">5 seller/2 buyer and 7 seller/1 buyer/1 split/1 inconclusive reach recommendation. 4 seller/3 buyer and 6 seller/2 buyer/1 split/1 inconclusive do not reach quorum. All ballots synthetic.</desc><defs><marker id="arr79bfff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#79bfff"/></marker><marker id="arrffb04e" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb04e"/></marker><marker id="arr6de0aa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#6de0aa"/></marker><marker id="arra5afba" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#a5afba"/></marker><marker id="arrbba5ff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#bba5ff"/></marker></defs>
+<rect x="0" y="0" width="1000" height="610" rx="0" fill="#131c27"/>
+<text x="28" y="36" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#ffb04e">SATSISFACTORY  /  VISUAL LEARNING 01</text>
+<text x="28" y="78" font-family="DejaVu Sans,Arial,sans-serif" font-size="31" font-weight="700" text-anchor="start" fill="#f2f5f8">What counts as a directional quorum?</text>
+<text x="28" y="105" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#b6c8d6">Offline signed ballots • every circle is a fixture ballot, not a human juror.</text>
+<rect x="28" y="145" width="455" height="161" rx="12" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="44" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#f2f5f8">5/7 threshold</text>
+<text x="467" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#6de0aa">RECOMMENDATION</text>
+<circle cx="61" cy="222" r="16" fill="#ffb04e"/>
+<text x="61" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="104" cy="222" r="16" fill="#ffb04e"/>
+<text x="104" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="147" cy="222" r="16" fill="#ffb04e"/>
+<text x="147" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="190" cy="222" r="16" fill="#ffb04e"/>
+<text x="190" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="233" cy="222" r="16" fill="#ffb04e"/>
+<text x="233" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="276" cy="222" r="16" fill="#79bfff"/>
+<text x="276" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">B</text>
+<circle cx="319" cy="222" r="16" fill="#79bfff"/>
+<text x="319" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">B</text>
+<text x="44" y="273" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#f2f5f8">5 S · 2 B</text>
+<text x="467" y="273" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#b6c8d6">Threshold met</text>
+<rect x="517" y="145" width="455" height="161" rx="12" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="533" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#f2f5f8">5/7 threshold</text>
+<text x="956" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#ffb04e">NO QUORUM</text>
+<circle cx="550" cy="222" r="16" fill="#ffb04e"/>
+<text x="550" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="593" cy="222" r="16" fill="#ffb04e"/>
+<text x="593" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="636" cy="222" r="16" fill="#ffb04e"/>
+<text x="636" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="679" cy="222" r="16" fill="#ffb04e"/>
+<text x="679" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="722" cy="222" r="16" fill="#79bfff"/>
+<text x="722" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">B</text>
+<circle cx="765" cy="222" r="16" fill="#79bfff"/>
+<text x="765" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">B</text>
+<circle cx="808" cy="222" r="16" fill="#79bfff"/>
+<text x="808" y="228" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">B</text>
+<text x="533" y="273" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#f2f5f8">4 S · 3 B</text>
+<text x="956" y="273" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#b6c8d6">Refer / hold</text>
+<rect x="28" y="328" width="455" height="161" rx="12" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="44" y="360" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#f2f5f8">7/10 threshold</text>
+<text x="467" y="360" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#6de0aa">RECOMMENDATION</text>
+<circle cx="61" cy="405" r="16" fill="#ffb04e"/>
+<text x="61" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="104" cy="405" r="16" fill="#ffb04e"/>
+<text x="104" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="147" cy="405" r="16" fill="#ffb04e"/>
+<text x="147" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="190" cy="405" r="16" fill="#ffb04e"/>
+<text x="190" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="233" cy="405" r="16" fill="#ffb04e"/>
+<text x="233" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="276" cy="405" r="16" fill="#ffb04e"/>
+<text x="276" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="319" cy="405" r="16" fill="#ffb04e"/>
+<text x="319" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="362" cy="405" r="16" fill="#79bfff"/>
+<text x="362" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">B</text>
+<circle cx="405" cy="405" r="16" fill="#bba5ff"/>
+<text x="405" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">X</text>
+<circle cx="448" cy="405" r="16" fill="#a5afba"/>
+<text x="448" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">?</text>
+<text x="44" y="456" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#f2f5f8">7 S · 1 B · 1 X · 1 ?</text>
+<text x="467" y="456" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#b6c8d6">Threshold met</text>
+<rect x="517" y="328" width="455" height="161" rx="12" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="533" y="360" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#f2f5f8">7/10 threshold</text>
+<text x="956" y="360" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#ffb04e">NO QUORUM</text>
+<circle cx="550" cy="405" r="16" fill="#ffb04e"/>
+<text x="550" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="593" cy="405" r="16" fill="#ffb04e"/>
+<text x="593" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="636" cy="405" r="16" fill="#ffb04e"/>
+<text x="636" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="679" cy="405" r="16" fill="#ffb04e"/>
+<text x="679" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="722" cy="405" r="16" fill="#ffb04e"/>
+<text x="722" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="765" cy="405" r="16" fill="#ffb04e"/>
+<text x="765" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">S</text>
+<circle cx="808" cy="405" r="16" fill="#79bfff"/>
+<text x="808" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">B</text>
+<circle cx="851" cy="405" r="16" fill="#79bfff"/>
+<text x="851" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">B</text>
+<circle cx="894" cy="405" r="16" fill="#bba5ff"/>
+<text x="894" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">X</text>
+<circle cx="937" cy="405" r="16" fill="#a5afba"/>
+<text x="937" y="411" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#131c27">?</text>
+<text x="533" y="456" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#f2f5f8">6 S · 2 B · 1 X · 1 ?</text>
+<text x="956" y="456" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#b6c8d6">Refer / hold</text>
+<text x="28" y="520" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#b6c8d6">S = seller    B = buyer    X = split    ? = inconclusive</text>
+<rect x="28" y="535" width="944" height="39" rx="6" fill="#1e2b38"/>
+<text x="44" y="562" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Dissent can be eligible for compensation. No verdict is spend authority; no payment executed.</text>
+<text x="28" y="590" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#b6c8d6">Source: signed receipt fixture and review-gate report. Split and inconclusive are separate.</text>
+</svg>

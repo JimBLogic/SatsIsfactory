@@ -34,6 +34,10 @@ destinations (neutral hold, voter redistribution, refund to origin).
 This is a fixed trace replay, not an updated choice model: affordability
 filters the original voter roster; replacement behavior is not inferred.
 
+[![Neutral hold with 1,000 initial sats per actor: retained quorums 250, 226, 209, 203 of 250; human-label net losses 0, 32,207, 59,235, 117,760 sats for 0%, 25%, 50%, 100% penalties respectively.](../assets/diagrams/learn-04-finite-balances.svg)](../assets/diagrams/learn-04-finite-balances.svg)
+
+*Fixed-trace arithmetic only: higher penalties reduced retained original quorums here, not measured human behavior. Select the diagram to zoom.*
+
 | Uniform initial stake budget 1,000 sats per actor; neutral hold | Balance denials | Retained original quorums | Human-label net loss |
 |---|---:|---:|---:|
 | Refund/0% | 0 | 250/250 | 0 |
