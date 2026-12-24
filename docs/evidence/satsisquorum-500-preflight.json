@@ -1,0 +1,23 @@
+{
+  "status": "BLOCKED_RESOURCE_PREFLIGHT",
+  "target_participant_nodes": 500,
+  "target_router_nodes": 1,
+  "target_core_nodes": 1,
+  "target_active_channels": 500,
+  "network": "regtest",
+  "actual_500_nodes_started": 0,
+  "actual_500_channels_opened": 0,
+  "real_funds": false,
+  "memory_total_bytes": 10451402752,
+  "memory_available_bytes": 5787516928,
+  "available_for_lab_after_30_percent_reserve_bytes": 2652096102,
+  "planned_incremental_ram_bytes": 74625056768,
+  "disk_free_bytes": 1671331840,
+  "open_file_limit": 16384,
+  "checks": {
+    "memory": false,
+    "disk": false,
+    "nofile": true
+  },
+  "scope": "resource-only: no runtime results"
+}
