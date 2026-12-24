@@ -10,9 +10,9 @@ protection are design goals, not deployed features. [Open commerce and trust](do
 > **Experimental software. Bitcoin Regtest only.** Synthetic identities, evidence
 > and funds. This is not a wallet, exchange, production escrow or financial service.
 
-[![SatsIsfactory research presentation – current B1 research snapshot](docs/presentation/SatsIsfactory-research-B1-cover.png)](docs/presentation/SatsIsfactory-research-B1-preview.pdf)
+[![SatsIsfactory research presentation – current B1 research snapshot](docs/presentation/SatsIsfactory-research-B1-cover.png)](docs/presentation/B1-gallery.md)
 
-**[Open the presentation (PDF)](docs/presentation/SatsIsfactory-research-B1-preview.pdf)** ·
+**[Open the presentation (mobile-friendly)](docs/presentation/B1-gallery.md)** · [PDF](docs/presentation/SatsIsfactory-research-B1-preview.pdf) ·
 **[Download the editable PowerPoint](docs/presentation/SatsIsfactory-research-B1.pptx)** ·
 **[Follow the research history](docs/history/README.md)**
 
