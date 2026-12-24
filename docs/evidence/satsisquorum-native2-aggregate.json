@@ -1,0 +1,55 @@
+{
+  "actor_final_rss_kib_mean": 102830,
+  "actor_peak_rss_kib_mean": 330192,
+  "all_child_processes_stopped": true,
+  "channel_capacity_total_sat": 200000,
+  "confirmed_funding_points": 2,
+  "core_cpu_seconds": 1.19,
+  "core_version": "/Satoshi:32.1.0/",
+  "distinct_node_count": 3,
+  "distinct_payment_hashes": 2,
+  "elapsed_seconds": 15.099,
+  "lnd_cpu_seconds_sum": 15.370000000000001,
+  "lnd_versions": [
+    "0.21.8-beta commit=v0.21.8-beta"
+  ],
+  "min_disk_available_bytes": 2236080128,
+  "min_memory_available_kib": 5434384,
+  "minimum_confirmations": 10,
+  "native_lnd_ready": 3,
+  "native_loopback_verified": true,
+  "network": "regtest",
+  "payments_verified": 2,
+  "peak_aggregate_owned_rss_kib": 1042264,
+  "peak_system_used_fraction": 0.46755,
+  "per_process": {
+    "actor01": {
+      "cpu_seconds": 5.17,
+      "peak_rss_kib": 330308,
+      "rss_last_kib": 104312
+    },
+    "actor02": {
+      "cpu_seconds": 4.99,
+      "peak_rss_kib": 330076,
+      "rss_last_kib": 101348
+    },
+    "bitcoin": {
+      "cpu_seconds": 1.19,
+      "peak_rss_kib": 62764,
+      "rss_last_kib": 62764
+    },
+    "router": {
+      "cpu_seconds": 5.21,
+      "peak_rss_kib": 331296,
+      "rss_last_kib": 101796
+    }
+  },
+  "real_funds": false,
+  "report_sha256": "00d0dbc9f24b0137fa2bc46787f97030616487ec48b27c1d5b01d95c909118c7",
+  "resource_samples": 359,
+  "status": "PASS_REGTEST_2_ACTOR_TRANSPORT_RING",
+  "total_actor_net_debit_sat": 4,
+  "total_recipient_delta_sat": 20000,
+  "total_routing_fee_msat": 2020,
+  "wallet_funding_sat": 300000
+}

@@ -62,6 +62,7 @@ logical jury model, actual 20- and 30-actor Lightning transport, and an isolated
 [Independent roundtable](docs/satsisquorum-roundtable.md) ·
 [Fairness, finite balances and 500-node scale decision](docs/satsisquorum-policy-comparison.md) ·
 [Review gates, signed receipts and outage comparison](docs/satsisquorum-review-gates.md) ·
+[Signed case and finite accounting integration boundary](docs/satsisquorum-case-integration.md) ·
 [Windows/Docker continuity and limits](docs/satsisquorum-lab.md#windows-11-reproduction-queue).
 No public accounts, artificial followers, live 500-node network or real funds.
 

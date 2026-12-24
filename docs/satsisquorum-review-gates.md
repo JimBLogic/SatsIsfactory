@@ -143,3 +143,5 @@ refund/no-quorum/appeal semantics. Do not equate signed assertions or
 simulation balances to settlement. Actual human workflow and independent
 appeal evidence remain unverified. No actual 500-node channels have been
 opened; see [LDK architecture target](satsisquorum-ldk-scale-plan.md).
+
+Next: [signed case intent, accounting cross-check and actual transport](satsisquorum-case-integration.md).
