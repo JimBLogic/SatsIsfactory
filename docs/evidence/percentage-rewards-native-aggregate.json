@@ -1,0 +1,349 @@
+{
+  "schema": "satsisfactory-budget-native-aggregate-v1",
+  "date_utc": "2026-12-24",
+  "real_funds": false,
+  "research_only": true,
+  "native_transport": "Official Bitcoin Core 32.1 and LND v0.21.8-beta loopback processes; polling adapter, not Docker",
+  "tests": {
+    "rust_parity_passed": 1623,
+    "python_offline_passed": 384,
+    "fail": 0,
+    "optional_network_not_tested": 14,
+    "compose_parser_all_profiles": "PASS"
+  },
+  "scenarios": [
+    {
+      "scenario": "50m-seller-win",
+      "status": "PASS_REGTEST_BUDGET_LINKED",
+      "principal_sat": 50000000,
+      "jury_size": 7,
+      "quorum": 5,
+      "eligible_jurors": 7,
+      "reward_budget_sat": 50000,
+      "reward_per_seat_sat": 7142,
+      "reward_paid_sat": 49994,
+      "unspent_budget_sat": 6,
+      "reward_rate_basis_points_max": 10,
+      "payout_outputs_sat": [
+        50000000
+      ],
+      "payout_confirmations": 1,
+      "distinct_lnd_nodes": 9,
+      "confirmed_channel_outpoints": 8,
+      "distinct_settled_invoice_hashes": 7,
+      "absent_unpaid": 0,
+      "actual_payer_delta_sat": 50002,
+      "lightning_routing_fee_msat": 7049,
+      "escrow_funding_fee_sat": 330,
+      "escrow_payout_fee_sat": 2000,
+      "direct_trade_cost_msat_excluding_channel_setup": 52331049,
+      "negative_proof_checks": 12,
+      "negative_live_invoice_checks": 3,
+      "duplicate_payout_claim_rejected": true,
+      "sqlite_reward_claims": 1,
+      "sqlite_confirmed_attempts": 7,
+      "rust_proof_and_saved_balance_reverified": true,
+      "core_negative_rejected": 5,
+      "original_report_sha256": "834caeeb2b94c68bbf52c55072d18c0667707c6e5235acc50643bdd3a632e258",
+      "original_escrow_sha256": "d43cdb2378479111f52c07247af47f0b2dfc15a6009dc57623a3540da629496a",
+      "delayed_recovery_rejected_before_delay": true,
+      "delayed_recovery_after_delay": null,
+      "channel_capacity_sat": 550000,
+      "wallet_funding_sat": 860000,
+      "dual_key_signatures_verified": 7,
+      "official_archive_sha256": {
+        "core": "61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963",
+        "lnd": "4910a14801e10164ca2ea67f5935e2486874331d56bbd0638a68c6158a8e82c9"
+      },
+      "funding_vsize": 165,
+      "payout_vsize": 336,
+      "total_onchain_vsize": 501,
+      "core_vsize_readback": "PASS_READ_ONLY_WALLET_DISABLED_CHAIN_TIP_UNCHANGED",
+      "fee_rate_models": [
+        {
+          "sat_per_vbyte": 1,
+          "modeled_onchain_fee_sat": 501,
+          "modeled_total_full_budget_msat": 50508049,
+          "modeled_total_actual_paid_rewards_msat": 50502049
+        },
+        {
+          "sat_per_vbyte": 2,
+          "modeled_onchain_fee_sat": 1002,
+          "modeled_total_full_budget_msat": 51009049,
+          "modeled_total_actual_paid_rewards_msat": 51003049
+        },
+        {
+          "sat_per_vbyte": 3,
+          "modeled_onchain_fee_sat": 1503,
+          "modeled_total_full_budget_msat": 51510049,
+          "modeled_total_actual_paid_rewards_msat": 51504049
+        },
+        {
+          "sat_per_vbyte": 4,
+          "modeled_onchain_fee_sat": 2004,
+          "modeled_total_full_budget_msat": 52011049,
+          "modeled_total_actual_paid_rewards_msat": 52005049
+        },
+        {
+          "sat_per_vbyte": 5,
+          "modeled_onchain_fee_sat": 2505,
+          "modeled_total_full_budget_msat": 52512049,
+          "modeled_total_actual_paid_rewards_msat": 52506049
+        }
+      ]
+    },
+    {
+      "scenario": "1btc-seller-win",
+      "status": "PASS_REGTEST_BUDGET_LINKED",
+      "principal_sat": 100000000,
+      "jury_size": 10,
+      "quorum": 7,
+      "eligible_jurors": 10,
+      "reward_budget_sat": 100000,
+      "reward_per_seat_sat": 10000,
+      "reward_paid_sat": 100000,
+      "unspent_budget_sat": 0,
+      "reward_rate_basis_points_max": 10,
+      "payout_outputs_sat": [
+        100000000
+      ],
+      "payout_confirmations": 1,
+      "distinct_lnd_nodes": 12,
+      "confirmed_channel_outpoints": 11,
+      "distinct_settled_invoice_hashes": 10,
+      "absent_unpaid": 0,
+      "actual_payer_delta_sat": 100011,
+      "lightning_routing_fee_msat": 10100,
+      "escrow_funding_fee_sat": 330,
+      "escrow_payout_fee_sat": 2000,
+      "direct_trade_cost_msat_excluding_channel_setup": 102340100,
+      "negative_proof_checks": 12,
+      "negative_live_invoice_checks": 3,
+      "duplicate_payout_claim_rejected": true,
+      "sqlite_reward_claims": 1,
+      "sqlite_confirmed_attempts": 10,
+      "rust_proof_and_saved_balance_reverified": true,
+      "core_negative_rejected": 5,
+      "original_report_sha256": "31a8391a583493b1161524fed183e274ec0c467f16c12527ece6e3a42f894649",
+      "original_escrow_sha256": "530700a77adda506a06ec8f97925ccaaf58825ec4491ef31811a063c3d3224d7",
+      "delayed_recovery_rejected_before_delay": true,
+      "delayed_recovery_after_delay": null,
+      "channel_capacity_sat": 700000,
+      "wallet_funding_sat": 1100000,
+      "dual_key_signatures_verified": 10,
+      "official_archive_sha256": {
+        "core": "61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963",
+        "lnd": "4910a14801e10164ca2ea67f5935e2486874331d56bbd0638a68c6158a8e82c9"
+      },
+      "funding_vsize": 165,
+      "payout_vsize": 398,
+      "total_onchain_vsize": 563,
+      "core_vsize_readback": "PASS_READ_ONLY_WALLET_DISABLED_CHAIN_TIP_UNCHANGED",
+      "fee_rate_models": [
+        {
+          "sat_per_vbyte": 1,
+          "modeled_onchain_fee_sat": 563,
+          "modeled_total_full_budget_msat": 100573100,
+          "modeled_total_actual_paid_rewards_msat": 100573100
+        },
+        {
+          "sat_per_vbyte": 2,
+          "modeled_onchain_fee_sat": 1126,
+          "modeled_total_full_budget_msat": 101136100,
+          "modeled_total_actual_paid_rewards_msat": 101136100
+        },
+        {
+          "sat_per_vbyte": 3,
+          "modeled_onchain_fee_sat": 1689,
+          "modeled_total_full_budget_msat": 101699100,
+          "modeled_total_actual_paid_rewards_msat": 101699100
+        },
+        {
+          "sat_per_vbyte": 4,
+          "modeled_onchain_fee_sat": 2252,
+          "modeled_total_full_budget_msat": 102262100,
+          "modeled_total_actual_paid_rewards_msat": 102262100
+        },
+        {
+          "sat_per_vbyte": 5,
+          "modeled_onchain_fee_sat": 2815,
+          "modeled_total_full_budget_msat": 102825100,
+          "modeled_total_actual_paid_rewards_msat": 102825100
+        }
+      ]
+    },
+    {
+      "scenario": "50m-no-quorum",
+      "status": "PASS_REGTEST_BUDGET_NO_QUORUM",
+      "principal_sat": 50000000,
+      "jury_size": 7,
+      "quorum": 5,
+      "eligible_jurors": 4,
+      "reward_budget_sat": 50000,
+      "reward_per_seat_sat": 7142,
+      "reward_paid_sat": 28568,
+      "unspent_budget_sat": 21432,
+      "reward_rate_basis_points_max": 10,
+      "payout_outputs_sat": [
+        25000000,
+        25000000
+      ],
+      "payout_confirmations": 1,
+      "distinct_lnd_nodes": 9,
+      "confirmed_channel_outpoints": 8,
+      "distinct_settled_invoice_hashes": 4,
+      "absent_unpaid": 3,
+      "actual_payer_delta_sat": 28573,
+      "lightning_routing_fee_msat": 4028,
+      "escrow_funding_fee_sat": 330,
+      "escrow_payout_fee_sat": 2000,
+      "direct_trade_cost_msat_excluding_channel_setup": 30902028,
+      "negative_proof_checks": 12,
+      "negative_live_invoice_checks": 3,
+      "duplicate_payout_claim_rejected": true,
+      "sqlite_reward_claims": 1,
+      "sqlite_confirmed_attempts": 4,
+      "rust_proof_and_saved_balance_reverified": true,
+      "core_negative_rejected": 5,
+      "original_report_sha256": "a8c49f8aac72520b5b4bcb8ab89dfa9bb614174ea97da3732cadbef2ad083c88",
+      "original_escrow_sha256": "c622e10d96829e2e01cf2fec2d445e10942b59c9e6bb47e93e230fcd9808c3fe",
+      "delayed_recovery_rejected_before_delay": true,
+      "delayed_recovery_after_delay": true,
+      "channel_capacity_sat": 550000,
+      "wallet_funding_sat": 860000,
+      "dual_key_signatures_verified": 4,
+      "official_archive_sha256": {
+        "core": "61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963",
+        "lnd": "4910a14801e10164ca2ea67f5935e2486874331d56bbd0638a68c6158a8e82c9"
+      },
+      "funding_vsize": 165,
+      "payout_vsize": 276,
+      "total_onchain_vsize": 441,
+      "core_vsize_readback": "PASS_READ_ONLY_WALLET_DISABLED_CHAIN_TIP_UNCHANGED",
+      "fee_rate_models": [
+        {
+          "sat_per_vbyte": 1,
+          "modeled_onchain_fee_sat": 441,
+          "modeled_total_full_budget_msat": 50445028,
+          "modeled_total_actual_paid_rewards_msat": 29013028
+        },
+        {
+          "sat_per_vbyte": 2,
+          "modeled_onchain_fee_sat": 882,
+          "modeled_total_full_budget_msat": 50886028,
+          "modeled_total_actual_paid_rewards_msat": 29454028
+        },
+        {
+          "sat_per_vbyte": 3,
+          "modeled_onchain_fee_sat": 1323,
+          "modeled_total_full_budget_msat": 51327028,
+          "modeled_total_actual_paid_rewards_msat": 29895028
+        },
+        {
+          "sat_per_vbyte": 4,
+          "modeled_onchain_fee_sat": 1764,
+          "modeled_total_full_budget_msat": 51768028,
+          "modeled_total_actual_paid_rewards_msat": 30336028
+        },
+        {
+          "sat_per_vbyte": 5,
+          "modeled_onchain_fee_sat": 2205,
+          "modeled_total_full_budget_msat": 52209028,
+          "modeled_total_actual_paid_rewards_msat": 30777028
+        }
+      ]
+    },
+    {
+      "scenario": "1btc-no-quorum",
+      "status": "PASS_REGTEST_BUDGET_NO_QUORUM",
+      "principal_sat": 100000000,
+      "jury_size": 10,
+      "quorum": 7,
+      "eligible_jurors": 6,
+      "reward_budget_sat": 100000,
+      "reward_per_seat_sat": 10000,
+      "reward_paid_sat": 60000,
+      "unspent_budget_sat": 40000,
+      "reward_rate_basis_points_max": 10,
+      "payout_outputs_sat": [
+        50000000,
+        50000000
+      ],
+      "payout_confirmations": 1,
+      "distinct_lnd_nodes": 12,
+      "confirmed_channel_outpoints": 11,
+      "distinct_settled_invoice_hashes": 6,
+      "absent_unpaid": 4,
+      "actual_payer_delta_sat": 60007,
+      "lightning_routing_fee_msat": 6060,
+      "escrow_funding_fee_sat": 330,
+      "escrow_payout_fee_sat": 2000,
+      "direct_trade_cost_msat_excluding_channel_setup": 62336060,
+      "negative_proof_checks": 12,
+      "negative_live_invoice_checks": 3,
+      "duplicate_payout_claim_rejected": true,
+      "sqlite_reward_claims": 1,
+      "sqlite_confirmed_attempts": 6,
+      "rust_proof_and_saved_balance_reverified": true,
+      "core_negative_rejected": 5,
+      "original_report_sha256": "2fff1f08a9363182b7127d6c7d2618dd5a4df5338f4c97b92ea0f6df02844184",
+      "original_escrow_sha256": "bec3dfdffaea2fd8ca9588eaabe728d1ebef36ee89c76afc7af4a943d5398e24",
+      "delayed_recovery_rejected_before_delay": true,
+      "delayed_recovery_after_delay": true,
+      "channel_capacity_sat": 700000,
+      "wallet_funding_sat": 1100000,
+      "dual_key_signatures_verified": 6,
+      "official_archive_sha256": {
+        "core": "61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963",
+        "lnd": "4910a14801e10164ca2ea67f5935e2486874331d56bbd0638a68c6158a8e82c9"
+      },
+      "funding_vsize": 165,
+      "payout_vsize": 301,
+      "total_onchain_vsize": 466,
+      "core_vsize_readback": "PASS_READ_ONLY_WALLET_DISABLED_CHAIN_TIP_UNCHANGED",
+      "fee_rate_models": [
+        {
+          "sat_per_vbyte": 1,
+          "modeled_onchain_fee_sat": 466,
+          "modeled_total_full_budget_msat": 100472060,
+          "modeled_total_actual_paid_rewards_msat": 60472060
+        },
+        {
+          "sat_per_vbyte": 2,
+          "modeled_onchain_fee_sat": 932,
+          "modeled_total_full_budget_msat": 100938060,
+          "modeled_total_actual_paid_rewards_msat": 60938060
+        },
+        {
+          "sat_per_vbyte": 3,
+          "modeled_onchain_fee_sat": 1398,
+          "modeled_total_full_budget_msat": 101404060,
+          "modeled_total_actual_paid_rewards_msat": 61404060
+        },
+        {
+          "sat_per_vbyte": 4,
+          "modeled_onchain_fee_sat": 1864,
+          "modeled_total_full_budget_msat": 101870060,
+          "modeled_total_actual_paid_rewards_msat": 61870060
+        },
+        {
+          "sat_per_vbyte": 5,
+          "modeled_onchain_fee_sat": 2330,
+          "modeled_total_full_budget_msat": 102336060,
+          "modeled_total_actual_paid_rewards_msat": 62336060
+        }
+      ]
+    }
+  ],
+  "stopped_pre_funding_attempts": [
+    {
+      "scenario": "50m-seller-win",
+      "stage": "start_network",
+      "payment_attempts": 0,
+      "status": "STOP_NO_RETRY",
+      "original_report_sha256": "ebb4ad5c3e303f7675b23ffad8b6728f635b8f46b19fa9c55bba29dc5010f323",
+      "reason": "Native LND TLS auto-interface discovery failed before any wallet funding, channels or payment; original journal retained. Fresh corrected native profile separately scoped."
+    }
+  ],
+  "limitations": "Sanitized aggregates; original hashes bind private local reports, not public-chain proof. No public raw reports, credentials, invoice strings, keys or TXIDs. All keys/actors synthetic, no independent humans or live Nostr. Actual Windows/Docker execution not tested. Direct trade cost includes principal-related funding and settlement fees plus rewards and routing, not channel setup, liquidity, labor or hosting."
+}

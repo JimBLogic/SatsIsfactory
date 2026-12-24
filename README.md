@@ -52,6 +52,10 @@ reward group. Never real funds. See the [phase 3 guide](docs/rust-phase3.md).
 
 [Detailed milestone diagram](assets/diagrams/phase5-ladder.svg).
 
+## Percentage-based reward budget — four actual Regtest cases
+
+[50 million and 100 million sats research profiles](docs/percentage-rewards.md) use a maximum total budget of 0.1% rather than the historical fixed test rewards. The 1 BTC profile preserves the signed 7-of-10 rule. All four native Linux scenarios passed, including no-quorum recovery with unpaid absent seats. [See the measured costs and five fee-rate scenarios](docs/percentage-rewards.md).
+
 ## Independent Lightning receiver experiment
 
 Seven actual distinct receiver processes were verified in a separate native

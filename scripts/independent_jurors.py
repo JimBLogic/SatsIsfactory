@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Separate, disposable Regtest-only Lightning reward topology experiment.
 
-This is not a continuation of an already paid escrow. It uses nine synthetic
-LND processes and its own Bitcoin chain, volumes and one-attempt journal.
+The standalone CLI is not a continuation of an already paid escrow. It uses
+nine synthetic LND processes and its own Bitcoin chain, volumes and one-attempt
+journal. The linked runner may select a separate fixed ten-recipient profile.
 """
 from __future__ import annotations
 
@@ -12,6 +13,8 @@ import os
 import re
 import sys
 import subprocess
+import threading
+from contextlib import contextmanager
 from pathlib import Path
 
 try:
@@ -22,7 +25,8 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = "satsisfactory-jurors-regtest"
-COMPOSE = ["docker", "compose", "-p", PROJECT, "-f", str(ROOT / "compose.jurors.yaml")]
+COMPOSE_FILE = ROOT / "compose.jurors.yaml"
+COMPOSE = ["docker", "compose", "-p", PROJECT, "-f", str(COMPOSE_FILE)]
 JURORS = tuple(f"juror{i:02d}" for i in range(1, 8))
 NODES = ("buyer", "router", *JURORS)
 IMAGES = {"bitcoin": "bitcoin/bitcoin:32.1", **{n: "lightninglabs/lnd:v0.21.8-beta" for n in NODES}}
@@ -31,6 +35,8 @@ AMOUNT = 10_000
 FEE_LIMIT = 100
 CHANNELS = {p: (200_000 if p[0] == "buyer" else 50_000) for p in PAIRS}
 TOTAL_FUNDING_SAT = 860_000
+WALLET_FUNDING = (("buyer", "0.003", 1), ("router", "0.0008", 7))
+_TOPOLOGY_SCOPE_LOCK = threading.Lock()
 WALLET = "satsisfactory-jurors-miner"
 PUBKEY = re.compile(r"0[23][a-f0-9]{64}")
 TXID = re.compile(r"[a-f0-9]{64}")
@@ -45,6 +51,43 @@ class JurorLabError(RuntimeError):
 def require(condition, reason):
     if not condition:
         raise JurorLabError(reason)
+
+
+@contextmanager
+def topology_scope(jury_size, amount_sat):
+    """Select a fixed, bounded test topology without accepting arbitrary budgets.
+
+    This is internal to the linked runner. Its caller owns the separately
+    guarded project, Compose invocation, wallet, and attempt journal; it must
+    use COMPOSE_FILE within the scope. It must not be used concurrently.
+    No daemon call or funding is performed here. The standalone CLI remains
+    the original seven-recipient 10,000-sat experiment.
+    """
+    global JURORS, NODES, IMAGES, PAIRS, AMOUNT, CHANNELS, TOTAL_FUNDING_SAT
+    global WALLET_FUNDING, COMPOSE_FILE
+    require(type(jury_size) is int and type(amount_sat) is int
+            and (jury_size, amount_sat) in ((7, 10_000), (7, 7_142), (10, 10_000)),
+            "Unsupported fixed Regtest reward topology")
+    require(_TOPOLOGY_SCOPE_LOCK.acquire(blocking=False), "Nested or concurrent topology scope refused")
+    old = (JURORS, NODES, IMAGES, PAIRS, AMOUNT, CHANNELS,
+           TOTAL_FUNDING_SAT, WALLET_FUNDING, COMPOSE_FILE)
+    try:
+        JURORS = tuple(f"juror{i:02d}" for i in range(1, jury_size + 1))
+        NODES = ("buyer", "router", *JURORS)
+        IMAGES = {"bitcoin": "bitcoin/bitcoin:32.1",
+                  **{n: "lightninglabs/lnd:v0.21.8-beta" for n in NODES}}
+        PAIRS = (("buyer", "router"), *(("router", j) for j in JURORS))
+        AMOUNT = amount_sat
+        CHANNELS = {p: (200_000 if p[0] == "buyer" else 50_000) for p in PAIRS}
+        # One buyer UTXO and one router UTXO for every dedicated channel.
+        WALLET_FUNDING = (("buyer", "0.003", 1), ("router", "0.0008", jury_size))
+        TOTAL_FUNDING_SAT = 300_000 + 80_000 * jury_size
+        COMPOSE_FILE = ROOT / ("compose.jurors-10.yaml" if jury_size == 10 else "compose.jurors.yaml")
+        yield
+    finally:
+        (JURORS, NODES, IMAGES, PAIRS, AMOUNT, CHANNELS,
+         TOTAL_FUNDING_SAT, WALLET_FUNDING, COMPOSE_FILE) = old
+        _TOPOLOGY_SCOPE_LOCK.release()
 
 
 def dc(*args, timeout=90):
@@ -300,9 +343,9 @@ def setup_fresh(config, report, persist):
     mine(105)
     for n in NODES:
         lab.wait_for(f"{n} chain sync", lambda n=n: node_info(n).get("synced_to_chain"))
-    # Fixed cap, no argument can increase funding. Seven router UTXOs avoid relying on pending change.
+    # Fixed topology cap; one router UTXO per recipient avoids relying on pending change.
     funding = []
-    for n, amount, count in (("buyer","0.003",1),("router","0.0008",7)):
+    for n, amount, count in WALLET_FUNDING:
         report["stage"] = f"fund_{n}"
         persist()
         for _ in range(count):

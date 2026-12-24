@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One linked 5/7 Regtest experiment; fixed local synthetic network only.
+"""Linked 5/7 and 7/10 Regtest experiments; fixed local synthetic networks only.
 No external endpoints, real funds, historical payout replay or automatic retries.
 """
 from __future__ import annotations
@@ -25,6 +25,16 @@ PROJECT="satsisfactory-phase5-regtest"
 SCENARIOS={"seller-win":{"project":PROJECT,"journal":"phase5-linked-ledger","marker":"phase5-linked-v1","outcome":"seller","completed":7,"verdict":"seller_100","status":"PASS_REGTEST_LINKED_5_OF_7"},
            "no-quorum":{"project":"satsisfactory-phase5-noquorum-regtest","journal":"phase5-noquorum-ledger","marker":"phase5-noquorum-v1","outcome":"recovery","completed":4,"verdict":None,"status":"PASS_REGTEST_LINKED_NO_QUORUM"},
            "invalid-proof":{"project":"satsisfactory-phase5-invalid-proof-regtest","journal":"phase5-invalid-proof-ledger","marker":"phase5-invalid-proof-v1","outcome":"seller","completed":7,"verdict":"seller_100","status":"PASS_STOPPED_INVALID_PROOF","escrow_scenario":"seller-win"}}
+# Fixed research profiles, not an arbitrary production payment surface.
+# 10 basis points = 0.1% of the principal. A fixed per-seat integer amount
+# leaves the rounding residue and absent seats unspent, never redistributed.
+for prefix,amount,jury_size,quorum in (("50m",50_000_000,7,5),("1btc",100_000_000,10,7)):
+    for variant,completed,verdict,outcome in (("seller-win",jury_size,"seller_100","seller"),("no-quorum",quorum-1,None,"recovery")):
+        name=f"{prefix}-{variant}"
+        SCENARIOS[name]={"project":f"satsisfactory-budget-{name}-regtest","journal":f"budget-{name}-ledger",
+            "marker":f"budget-{name}-v1","outcome":outcome,"completed":completed,"verdict":verdict,
+            "status":"PASS_REGTEST_BUDGET_LINKED" if verdict else "PASS_REGTEST_BUDGET_NO_QUORUM",
+            "escrow_scenario":variant,"principal_sat":amount,"jury_size":jury_size,"quorum":quorum,"reward_basis_points":10}
 SCHEMA="satsisfactory-phase5-linked-v1"
 PROOF_PREFIX="SatsIsfactory synthetic Regtest reward proof v1: "
 
@@ -33,12 +43,28 @@ def require(ok,msg):
     if not ok: raise lnlab.JurorLabError(msg)
 
 
-def plan(scenario="seller-win"):
+def profile(scenario):
     cfg=SCENARIOS[scenario]
+    principal=cfg.get("principal_sat",100_000)
+    q,n,_=jury.rules(principal)
+    require(q==cfg.get("quorum",5) and n==cfg.get("jury_size",7),"profile violates signed-jury threshold")
+    bp=cfg.get("reward_basis_points")
+    budget=principal*bp//10_000 if bp is not None else 100_000
+    per_seat=budget//n if bp is not None else 10_000
+    require(0<per_seat and per_seat*n<=budget<=100_000,"budget exceeds synthetic verifier ceiling")
+    return principal,n,q,budget,per_seat,bp
+
+
+def plan(scenario="seller-win"):
+    cfg=SCENARIOS[scenario];principal,n,q,budget,per_seat,bp=profile(scenario)
+    expected=cfg["completed"]*per_seat
     return {"schema":SCHEMA,"target_network":"regtest","real_funds":False,"status":"OFFLINE_PLAN_ONLY",
-            "project":cfg["project"],"principal_sat":100_000,"escrow_fee_sat":2000,"quorum":5,"jury_size":7,
-            "scenario":scenario,"expected_reward_sat":cfg["completed"]*10000,"receiver_count":cfg["completed"],"expected_actual_payments":0 if scenario=="invalid-proof" else cfg["completed"],
-            "limit":"Synthetic signed jury votes generated in one test process, not real delivery, independent humans or atomic onchain/Lightning payment"}
+            "project":cfg["project"],"principal_sat":principal,"escrow_fee_sat":2000,"quorum":q,"jury_size":n,
+            "scenario":scenario,"reward_basis_points":bp,"reward_budget_sat":budget,"reward_per_seat_sat":per_seat,
+            "rounding_residue_sat":budget-per_seat*n if bp is not None else None,
+            "expected_reward_sat":expected,"expected_unspent_budget_sat":budget-expected,
+            "receiver_count":cfg["completed"],"expected_actual_payments":0 if scenario=="invalid-proof" else cfg["completed"],
+            "limit":"Synthetic signed jury votes generated in one test process, not real delivery, independent humans or atomic onchain/Lightning payment; network fees are separate"}
 
 
 def paths(scenario="seller-win"):
@@ -51,18 +77,20 @@ def paths(scenario="seller-win"):
 @contextmanager
 def docker_scope(scenario="seller-win"):
     # Fixed independent project; no externally selectable daemon, paths, or port.
-    old=(lnlab.PROJECT,lnlab.COMPOSE,lnlab.WALLET,lnlab.journal_paths)
-    lnlab.PROJECT=SCENARIOS[scenario]["project"]
-    lnlab.COMPOSE=["docker","compose","-p",lnlab.PROJECT,"-f",str(ROOT/"compose.jurors.yaml")]
-    lnlab.WALLET="satsisfactory-phase5-miner"
-    lnlab.journal_paths=lambda:paths(scenario)
-    try:yield
-    finally:lnlab.PROJECT,lnlab.COMPOSE,lnlab.WALLET,lnlab.journal_paths=old
+    _,n,_,_,per_seat,_=profile(scenario)
+    with lnlab.topology_scope(n,per_seat):
+        old=(lnlab.PROJECT,lnlab.COMPOSE,lnlab.WALLET,lnlab.journal_paths)
+        lnlab.PROJECT=SCENARIOS[scenario]["project"]
+        lnlab.COMPOSE=["docker","compose","-p",lnlab.PROJECT,"-f",str(lnlab.COMPOSE_FILE)]
+        lnlab.WALLET="satsisfactory-phase5-miner"
+        lnlab.journal_paths=lambda:paths(scenario)
+        try:yield
+        finally:lnlab.PROJECT,lnlab.COMPOSE,lnlab.WALLET,lnlab.journal_paths=old
 
 
 @contextmanager
 def core_scope(config):
-    # Reuse the already verified escrow code, but only on the same nine-node
+    # Reuse the already verified escrow code, but only on the same scoped
     # experiment's guarded Core. Never select the old five-container ledger.
     old=(lab.btc,lab.preflight,lab.verify_runtime_network,lab.WALLET)
     lab.btc=lnlab.btc; lab.preflight=lambda:lnlab.verify_runtime(config)
@@ -71,7 +99,7 @@ def core_scope(config):
     finally:lab.btc,lab.preflight,lab.verify_runtime_network,lab.WALLET=old
 
 
-def verify_bundle(context,events,proofs,*,accepted=True,expected_count=7):
+def verify_bundle(context,events,proofs,*,accepted=True,expected_count=7,per_seat=10000):
     # Only public synthetic event/identity evidence is written to temporary files.
     # Context is constructed independently from decoded invoices and the verified jury.
     with tempfile.TemporaryDirectory(prefix="sats-phase5-bundle-") as temp:
@@ -85,13 +113,13 @@ def verify_bundle(context,events,proofs,*,accepted=True,expected_count=7):
         require(res.returncode==0,"Rust rejected beneficiary batch")
         result=json.loads(res.stdout)
         require(result.get("status")=="PASS_SYNTHETIC_DUAL_KEY_BINDING" and result.get("payment_authority") is False
-                and result.get("funds_moved") is False and result.get("recipient_count")==expected_count and result.get("total_reward_sat")==10000*expected_count
+                and result.get("funds_moved") is False and result.get("recipient_count")==expected_count and result.get("total_reward_sat")==per_seat*expected_count
                 and result.get("nostr_signatures_verified")==expected_count and result.get("lnd_key_signatures_verified")==expected_count,
                 "Incomplete Rust beneficiary result")
         return result
 
 
-def mutation_checks(context,events,proofs,expected_count=7):
+def mutation_checks(context,events,proofs,expected_count=7,per_seat=10000):
     checks={}
     for name in ("changed_invoice_hash","changed_amount","changed_outpoint","changed_payout","replayed_payout","replayed_outpoint", "expired_context","missing_event","wrong_nostr_signature","missing_proof","swapped_lnd_signature","duplicate_proof"):
         c,e,p=copy.deepcopy((context,events,proofs))
@@ -107,7 +135,7 @@ def mutation_checks(context,events,proofs,expected_count=7):
         elif name=="missing_proof":p.pop()
         elif name=="swapped_lnd_signature":p[0]["signature"]=p[1]["signature"]
         elif name=="duplicate_proof":p[1]=p[0]
-        require(verify_bundle(c,e,p,accepted=False,expected_count=expected_count),"negative proof gate failed")
+        require(verify_bundle(c,e,p,accepted=False,expected_count=expected_count,per_seat=per_seat),"negative proof gate failed")
         checks[name]="REJECTED_BEFORE_PAYMENT"
     return checks
 
@@ -121,18 +149,18 @@ def open_invoice(node,invoice,expected_hash,key,amount):
             "invoice not open/unpaid; stop without retry")
 
 
-def verify_selected_balances(keys,before,after,payments,selected):
+def verify_selected_balances(keys,before,after,payments,selected,per_seat=10000):
     require([p["node"] for p in payments]==list(selected) and len({p["payment_hash"] for p in payments})==len(selected)
             and len({p["recipient_pubkey"] for p in payments})==len(selected)
             and all(p["recipient_pubkey"]==keys[p["node"]] and lnlab.TXID.fullmatch(p["payment_hash"])
-                    and p["sender_state"]=="SUCCEEDED" and p["receiver_state"]=="SETTLED" and p["amount_sat"]==10000
+                    and p["sender_state"]=="SUCCEEDED" and p["receiver_state"]=="SETTLED" and p["amount_sat"]==per_seat
                     and 0<=p["fee_msat"]<=100000 and p["fee_sat"]==p["fee_msat"]//1000 for p in payments),"Incorrect selected recipient payments")
     a,b=lnlab.channel_map(keys,before),lnlab.channel_map(keys,after)
     require(all(a[p][0]["channel_point"]==b[p][0]["channel_point"] for p in lnlab.PAIRS),"Channel point changed")
     def bal(c):return rewards.rpc_uint(c["local_balance"],"balance")
     for node in lnlab.JURORS:
-        require(bal(b[("router",node)][1])-bal(a[("router",node)][1])==(10000 if node in selected else 0),"Absent or selected juror balance differs")
-    fees=sum(p["fee_msat"] for p in payments);amount=10000*len(selected)
+        require(bal(b[("router",node)][1])-bal(a[("router",node)][1])==(per_seat if node in selected else 0),"Absent or selected juror balance differs")
+    fees=sum(p["fee_msat"] for p in payments);amount=per_seat*len(selected)
     payer=bal(a[("buyer","router")][0])-bal(b[("buyer","router")][0])
     require(amount+fees//1000<=payer<=amount+(fees+999)//1000,"Payer balance delta differs")
     return {"verified_recipient_delta_sat":amount,"verified_payer_delta_sat":payer,"total_fee_msat":fees,
@@ -141,14 +169,16 @@ def verify_selected_balances(keys,before,after,payments,selected):
 
 def execute(config,report,directory,persist,scenario="seller-win"):
     cfg=SCENARIOS[scenario];expected_count=cfg["completed"];escrow_scenario=cfg.get("escrow_scenario",scenario)
+    principal,n,q,budget,per_seat,bp=profile(scenario)
+    require(len(lnlab.JURORS)==n and lnlab.AMOUNT==per_seat,"wrong isolated transport profile")
     keys=lnlab.setup_fresh(config,report,persist)
     report["stage"]="rust_escrow"
     persist()
     signers=[]
-    args=argparse.Namespace(amount_sat=100000,fee_sat=2000,jury=7,delay_blocks=6,link_jury=True,
+    args=argparse.Namespace(amount_sat=principal,fee_sat=2000,jury=n,delay_blocks=6,link_jury=True,juror_fee_sat=per_seat,
                             scenario=escrow_scenario,reward_signer_sink=signers.append)
     er={"schema":"cypherlab-escrow-v2","network":"regtest","status":"NOT_STARTED","scenario":escrow_scenario,
-        "amount_sat":100000,"fee_sat":2000,"jury_size":7,"quorum":5,"delay_blocks":6,
+        "amount_sat":principal,"fee_sat":2000,"jury_size":n,"quorum":q,"delay_blocks":6,
         "synthetic_only":True,"crypto_backend":"rust-bitcoin/libsecp256k1","settlement_engine":"RUST_BITCOIN_FIXTURE","production_ready":False}
     erpath=directory/"escrow.json"; escrow.record(erpath,er)
     rust.CALLS.clear();rust.RustSpend.txid_hex.cache_clear();rust.RustSpend.digest.cache_clear()
@@ -162,29 +192,30 @@ def execute(config,report,directory,persist,scenario="seller-win"):
     checked=escrow.verify_saved_report(er)
     transcript,bound=rewards.load_linked_jury(er,None,False,lambda _:checked)
     verdict=jury.verify_report(transcript)
-    reward_plan=rewards.plan(er,transcript,verdict,100000,binding_verified=bound)
+    require(transcript["policy"]["fee_per_completed_sat_modelled"]==per_seat,"signed policy reward differs")
+    reward_plan=rewards.plan(er,transcript,verdict,budget,binding_verified=bound)
     require(reward_plan["binding"]=="FIXED_SYNTHETIC_NOSTR_ECDSA_PANEL_BOUND_TO_ESCROW_TEMPLATE" and len(reward_plan["recipients"])==expected_count
-            and all(r["amount_sat"]==10000 for r in reward_plan["recipients"]) and reward_plan["total_reward_sat"]==10000*expected_count,"unexpected eligible roster or budget")
+            and all(r["amount_sat"]==per_seat for r in reward_plan["recipients"]) and reward_plan["total_reward_sat"]==per_seat*expected_count,"unexpected eligible roster or budget")
     report.update(stage="confirmed_escrow",settlement=settlement,verdict=verdict["verdict"],
                   rust_calls=dict(rust.CALLS),core_checks=er["checks"],eligible_jurors=expected_count,escrow_fixture_id=er["contract_hash"])
     persist()
-    # The seven known test LND keys are mapped only to those seven verified juror keys.
+    # The scoped test LND keys map only to the verified juror roster.
     # All invoices must be open and the complete dual-signature batch valid BEFORE payment.
     invoices={};recipients=[]; roster={}
     require(verdict["verdict"]==cfg["verdict"],"Unexpected signed verdict")
     eligible={r["test_pubkey"]:r for r in reward_plan["recipients"]}
     panel=sorted(transcript["panel"]["selected"])
-    require(len(panel)==7 and set(eligible)<=set(panel),"Invalid panel roster")
+    require(len(panel)==n and set(eligible)<=set(panel),"Invalid panel roster")
     report["panel_mapping"]=dict(zip(lnlab.JURORS,panel))
     for node,pk in report["panel_mapping"].items():
         if pk not in eligible:continue
         row=eligible[pk]
         report["stage"]="create_invoice_"+node;persist()
-        invoice=lnlab.lj(node,"addinvoice","--amt=10000","--memo=SatsIsfactory-phase5-linked-synthetic")["payment_request"]
-        decoded=lnlab.lj("buyer","decodepayreq",invoice);h=rewards.check_invoice(invoice,decoded,keys[node],10000)
+        invoice=lnlab.lj(node,"addinvoice",f"--amt={per_seat}","--memo=SatsIsfactory-phase5-linked-synthetic")["payment_request"]
+        decoded=lnlab.lj("buyer","decodepayreq",invoice);h=rewards.check_invoice(invoice,decoded,keys[node],per_seat)
         require(h not in {r["payment_hash"] for r in recipients},"duplicate invoice hash")
-        open_invoice(node,invoice,h,keys[node],10000)
-        rec={"juror_pubkey":row["test_pubkey"],"lnd_pubkey":keys[node],"payment_hash":h,"amount_sat":10000}
+        open_invoice(node,invoice,h,keys[node],per_seat)
+        rec={"juror_pubkey":row["test_pubkey"],"lnd_pubkey":keys[node],"payment_hash":h,"amount_sat":per_seat}
         recipients.append(rec);invoices[node]=invoice;roster[node]=rec
     now=int(time.time())
     context={"schema":"satsisfactory-reward-binding-v1","network":"OFFLINE_SYNTHETIC","session_id":secrets.token_hex(32),
@@ -207,13 +238,13 @@ def execute(config,report,directory,persist,scenario="seller-win"):
         # The valid escrow has already confirmed, but an invalid beneficiary
         # batch MUST NOT be converted into a partial or substitute payment.
         broken=copy.deepcopy(proofs);broken[0]["signature"]=broken[1]["signature"]
-        require(verify_bundle(context,events,broken,accepted=False,expected_count=expected_count),"invalid proof was accepted")
+        require(verify_bundle(context,events,broken,accepted=False,expected_count=expected_count,per_seat=per_seat),"invalid proof was accepted")
         # Confirm actual nodes, invoices and sender state, not just zero loop count.
         lnlab.verify_runtime(config)
-        for node,rec in roster.items():open_invoice(node,invoices[node],rec["payment_hash"],keys[node],10000)
+        for node,rec in roster.items():open_invoice(node,invoices[node],rec["payment_hash"],keys[node],per_seat)
         require(lnlab.lj("buyer","listpayments").get("payments")==[],"payment present after invalid proof")
         after=lnlab.snapshot();before=report["before_channels"]
-        balance=verify_selected_balances(keys,before,after,[],{})
+        balance=verify_selected_balances(keys,before,after,[],{},per_seat)
         with core_scope(config):final_proof=rewards.verify_settlement(er)
         require(final_proof["payout_txid"]==settlement["payout_txid"],"escrow unexpectedly changed")
         # There was no reward claim or send: retain permanent test reservation
@@ -225,15 +256,15 @@ def execute(config,report,directory,persist,scenario="seller-win"):
         for name,obj in (("context",context),("events",events),("broken-proofs",broken)):
             (directory/(name+".json")).write_text(jury.canonical(obj),encoding="utf-8")
         persist();return
-    result=verify_bundle(context,events,proofs,expected_count=expected_count)
-    report["negative_proof_checks"]=mutation_checks(context,events,proofs,expected_count=expected_count)
+    result=verify_bundle(context,events,proofs,expected_count=expected_count,per_seat=per_seat)
+    report["negative_proof_checks"]=mutation_checks(context,events,proofs,expected_count=expected_count,per_seat=per_seat)
     report["beneficiary_verification"]=result
     # Test the actual local invoice guard with mismatched expectations only.
     # These are read-only negative checks, not attempted transfers.
     first=next(iter(roster));rec=roster[first]; live_checks={}
-    for name,h,key,amount in (("wrong_hash","aa"*32,keys[first],10000),
-                              ("wrong_receiver",rec["payment_hash"],keys["router"],10000),
-                              ("wrong_amount",rec["payment_hash"],keys[first],9999)):
+    for name,h,key,amount in (("wrong_hash","aa"*32,keys[first],per_seat),
+                              ("wrong_receiver",rec["payment_hash"],keys["router"],per_seat),
+                              ("wrong_amount",rec["payment_hash"],keys[first],per_seat-1)):
         try:open_invoice(first,invoices[first],h,key,amount)
         except (rewards.RewardError,lnlab.JurorLabError):live_checks[name]="REJECTED_BEFORE_PAYMENT"
         else:raise lnlab.JurorLabError("live invoice mismatch accepted")
@@ -246,8 +277,8 @@ def execute(config,report,directory,persist,scenario="seller-win"):
     lnlab.verify_runtime(config)
     before=lnlab.snapshot();lnlab.liquidity(lnlab.channel_map(keys,before))
     for node,rec in roster.items():
-        open_invoice(node,invoices[node],rec["payment_hash"],keys[node],10000)
-        require(lnlab.lj("buyer","queryroutes",keys[node],10000).get("routes"),"missing route before any payment")
+        open_invoice(node,invoices[node],rec["payment_hash"],keys[node],per_seat)
+        require(lnlab.lj("buyer","queryroutes",keys[node],per_seat).get("routes"),"missing route before any payment")
     with core_scope(config):
         require(rewards.verify_settlement(er)["payout_txid"]==settlement["payout_txid"],"settlement changed")
     db=rewards.shared_ledger_path();digest=rewards.plan_digest({"context":context,"events":events,"proofs":proofs,"settlement":settlement})
@@ -260,18 +291,19 @@ def execute(config,report,directory,persist,scenario="seller-win"):
     else:raise lnlab.JurorLabError("duplicate payout claim accepted")
     for node,rec in roster.items():
         require(int(time.time())<=context["valid_until"],"reward proof expired; no retry")
-        h=rec["payment_hash"];open_invoice(node,invoices[node],h,keys[node],10000)
+        h=rec["payment_hash"];open_invoice(node,invoices[node],h,keys[node],per_seat)
         with core_scope(config):rewards.verify_settlement(er)
-        rewards.reserve_shared_payment(db,genesis,settlement,owner,rec["juror_pubkey"],h,10000)
-        entry={"node":node,"juror_pubkey":rec["juror_pubkey"],"recipient_pubkey":keys[node],"payment_hash":h,"amount_sat":10000,"status":"PAYMENT_ATTEMPT_RESERVED"}
+        rewards.reserve_shared_payment(db,genesis,settlement,owner,rec["juror_pubkey"],h,per_seat)
+        entry={"node":node,"juror_pubkey":rec["juror_pubkey"],"recipient_pubkey":keys[node],"payment_hash":h,"amount_sat":per_seat,"status":"PAYMENT_ATTEMPT_RESERVED"}
         report["payments"].append(entry);report["payment_attempts"]+=1;report["stage"]="pay_"+node;persist()
         try:lnlab.ln("buyer","payinvoice","--force","--fee_limit=100","--timeout=45s","--json",invoices[node])
         except Exception:entry["command_returned_exception"]=True;persist()
         entry.update(lnlab.payment_evidence(node,h,keys))
-        rewards.confirm_shared_payment(db,genesis,settlement,owner,rec["juror_pubkey"],h,10000)
+        rewards.confirm_shared_payment(db,genesis,settlement,owner,rec["juror_pubkey"],h,per_seat)
         entry["status"]="PASS";persist()
-    after=lnlab.snapshot();report["after_channels"]=after;report.update(verify_selected_balances(keys,before,after,report["payments"],roster))
+    after=lnlab.snapshot();report["after_channels"]=after;report.update(verify_selected_balances(keys,before,after,report["payments"],roster,per_seat))
     report.update(stage="complete",status=cfg["status"],finished_at=rewards.now(),
+                  reward_budget_unused_sat=budget-report["verified_recipient_delta_sat"],
                   limitations=["Synthetic locally selected jury; votes modelled before funding, not real delivery", "Nostr public relay not used", "One local operator controls independent LND processes", "Separate Bitcoin and Lightning settlements, not atomic", "No real funds"])
     persist()
 
