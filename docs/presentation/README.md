@@ -1,32 +1,20 @@
 # SatsIsfactory research presentation
 
-**Current snapshot:** 24 December 2026, [N01 actual local case](../satsisquorum-n01.md),
-[N02-A synthetic media privacy gate](../satsisquorum-n02-redaction.md) and [N02-B local continuity/envelopes](../satsisquorum-n02b-continuity.md).
-Click the cover to read all 17 slides in GitHub.
+**Current snapshot:** 24 December 2026, through B1. [Research status and test plan](../research-status-2026-12-24.md).
 
-[![Open the current research presentation](SatsIsfactory-research-N02B-cover.png)](SatsIsfactory-research-N02B-preview.pdf)
+[![Open the current 11-slide research presentation](SatsIsfactory-research-B1-cover.png)](SatsIsfactory-research-B1-preview.pdf)
 
-- [Open the PDF preview](SatsIsfactory-research-N02B-preview.pdf) (16 linked evidence footers).
-- [Download the editable PowerPoint](SatsIsfactory-research-N02B.pptx) (native text, diagram shapes, two native tables and presenter notes).
+- [PDF preview](SatsIsfactory-research-B1-preview.pdf) (10 linked evidence footers).
+- [Editable PowerPoint](SatsIsfactory-research-B1.pptx) (native text, shapes and three native tables).
 - [Chronological evidence history](../history/README.md).
 
-[N02-B results](../satsisquorum-n02b-continuity.md) are local fixture checks, not a live implementation. The dated deck is supplemented by [N02-C local policy and journal visual](../satsisquorum-n02c-handoff.md) and [A1: portable agreement fixture](../portable-agreement-a.md) and [A2: local coordinator interruption](../portable-handoff-a2.md) and [A3: scoped encrypted evidence](../portable-evidence-a3.md) and [B1: standby market](../standby-market-b1.md).
+The new deck distinguishes actual local protocol results, local fixture evidence and B1 synthetic economics; B2 remains pending at this dated snapshot. All 11 slides were rendered and the artifact package validated. Native PowerPoint execution remains NOT TESTED. All amounts are synthetic; no production assurances.
 
-The new snapshot updates the historical overview to distinguish the one actual
-N01 linked synthetic case, N02 coordination/privacy design, and separately
-verified N02-A media controls and N02-B private-envelope/continuity fixtures. All 17 slides were rendered and compared or
-reviewed, and package/layout checks and artifact import passed. The native
-PowerPoint application remains NOT TESTED. The linked PDF is a rendered
-presentation preview, not editable source. The existing M14 files remain as
-historical artifacts, unchanged:
+## Previous snapshots
 
-- [Previous N02-A PDF](SatsIsfactory-research-N02A-preview.pdf) · [editable deck](SatsIsfactory-research-N02A.pptx) · [cover](SatsIsfactory-research-N02A-cover.png)
-- [Previous presentation PDF](SatsIsfactory-research-M14-preview.pdf)
-- [Previous editable PowerPoint](SatsIsfactory-research-M14.pptx)
-- [Previous cover](SatsIsfactory-research-cover.png)
-
-All monetary amounts are synthetic; no production assurances, private
-records, real human identity or live commercial dispute verification.
+- [N02-B PDF](SatsIsfactory-research-N02B-preview.pdf) · [editable deck](SatsIsfactory-research-N02B.pptx) · [cover](SatsIsfactory-research-N02B-cover.png)
+- [N02-A PDF](SatsIsfactory-research-N02A-preview.pdf) · [editable deck](SatsIsfactory-research-N02A.pptx) · [cover](SatsIsfactory-research-N02A-cover.png)
+- [M14 PDF](SatsIsfactory-research-M14-preview.pdf) · [editable deck](SatsIsfactory-research-M14.pptx) · [cover](SatsIsfactory-research-cover.png)
 
 ## Keeping the overview current
 
