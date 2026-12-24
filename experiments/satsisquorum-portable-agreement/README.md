@@ -50,3 +50,29 @@ read by a separate verifier process, not another host. Repeated read-only
 verification is safe; it is not replay protection for state mutations.
 
 See [measured result and limitations](../../docs/portable-agreement-a.md).
+
+## A2 — Separate local coordinator processes
+
+Run from the same crate after locked dependency setup. No Docker or services
+required. Identical commands on Windows CMD and Linux:
+
+```text
+cargo test --locked --offline
+cargo test --release --locked --offline
+cargo run --release --locked --offline -- handoff "a2 example"
+cargo run --release --locked --offline -- verify-handoff "a2 example"
+```
+
+The first handoff command creates a new run directory; do not reuse it.
+It records the controller report as `report.json`, with synthetic public
+records, retained export and both completed and expected-stop scenarios.
+The verifier returns `VERIFIED_SYNTHETIC_HANDOFF` and
+`AWAITING_SYNTHETIC_EVIDENCE`; it checks public records only. Readback is
+read-only and can be repeated without reissuing an import or a continuation.
+Do not use the internal worker entry point for real data.
+
+The controller owns and terminates only the subprocesses it created. Keys
+are ephemeral in their respective processes. This is not a networked
+service or independently authenticated external anchor. The fixture
+does not recover a lost secret key, reconcile real concurrent operators or
+authorize payments. Windows remains NOT TESTED. See [A2 evidence](../../docs/portable-handoff-a2.md).

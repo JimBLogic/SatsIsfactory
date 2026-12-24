@@ -3,6 +3,8 @@ use nostr::{Event, EventBuilder, Keys, Kind, Tag};
 use serde_json::{json, Value};
 use std::{error::Error, fs, io::Read, path::Path};
 
+mod handoff;
+
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 const DOMAIN: &str = "satsisfactory/portable-agreement/synthetic/v1";
 const AMOUNT: u64 = 50_000_000;
@@ -207,7 +209,12 @@ fn run() -> Result<()> {
             let result = verify(&read(Path::new(anchor))?, &read(Path::new(bundle))?)?;
             println!("{}", serde_json::to_string_pretty(&result)?);
         }
-        _ => return Err("usage: export NEW_DIRECTORY | verify ANCHOR_JSON BUNDLE_JSON".into()),
+        [cmd, dir] if cmd == "handoff" => handoff::run(Path::new(dir))?,
+        [cmd, dir] if cmd == "verify-handoff" => handoff::readback(Path::new(dir))?,
+        [cmd, role, dir] if cmd == "--synthetic-worker" => {
+            handoff::worker(role.to_str().ok_or("role")?,Path::new(dir))?
+        }
+        _ => return Err("usage: export NEW_DIRECTORY | verify ANCHOR_JSON BUNDLE_JSON | handoff NEW_DIRECTORY | verify-handoff DIRECTORY".into()),
     }
     Ok(())
 }
