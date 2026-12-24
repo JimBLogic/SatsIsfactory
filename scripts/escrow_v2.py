@@ -376,7 +376,8 @@ def make_linker(args):
                 links.append({"event": event, "onchain_pub": p, "ecdsa_sig_hex": proof})
             check(j.verify_key_links(policy, panel, links) is True, "key link invalid")
 
-        report = j.demo(fixture_scenario, amount_sat=args.amount_sat, link_callback=cb,
+        report = j.demo(fixture_scenario, amount_sat=args.amount_sat,
+                        fee_sat=getattr(args, "juror_fee_sat", 10_000), link_callback=cb,
                         reward_signer_sink=getattr(args,"reward_signer_sink",None))
         verified = j.verify_report(report)
         check(j.verify_key_links(report["policy"], report["panel"], links) is True, "linked jury read-back invalid")

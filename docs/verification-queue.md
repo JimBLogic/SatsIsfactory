@@ -90,3 +90,7 @@ For each Linux-verified increment append corresponding Windows checkpoints
 with their recorded commit, command, expected result and report location.
 Keep unimplemented or untested behavior clearly labeled. No new automation
 or GitHub Actions is necessary for this queue.
+
+## Percentage-budget follow-up (50 million / 100 million sats)
+
+After the Phase 5 queue, run the four fixed [percentage-budget profiles](percentage-rewards.md) one at a time: `50m-seller-win`, `1btc-seller-win`, `50m-no-quorum`, `1btc-no-quorum`. First inspect each offline plan and use `--regtest --yes-regtest` only when explicitly ready. Each profile has a distinct project and marker. Windows/Docker execution NOT TESTED. Do not retry an uncertain payment or reset an existing ledger.
