@@ -1,0 +1,36 @@
+{
+  "actual_remote_relay": false,
+  "actual_stream": false,
+  "commit": "2cedaa239edfe0c983d6d35b463eb8c3ad2dd37a",
+  "format": "PASS",
+  "n02a": {
+    "correct_frames": 48,
+    "incomplete_frames_with_planted_region_exposure": 44,
+    "report_sha256": "d0b35672d27963880b3aacde6d2203b9254d6b135a59c263ce4d5fa265f8ad5a"
+  },
+  "n02b": {
+    "checks": 45,
+    "failures": 0,
+    "local_selected_decryptions": 7,
+    "local_unselected_rejections": 7,
+    "recorded_readback": {
+      "assertions_sha256": "9b9873bc3dcce05d458c4c8665837e65b8ec42806b23d1b3d0cf1e1399612cb1",
+      "decoded_frames": 48,
+      "envelopes_replayed": false,
+      "live_stream": false,
+      "real_human_witness": false,
+      "status": "PASS_RECORDED_SYNTHETIC_ASSERTIONS_ONLY",
+      "verified_manifest": 1,
+      "verified_simulated_receipts": 4
+    },
+    "report_sha256": "70bf2a06985e8f5b9c88c4f241d398d83455efab6ac22b5e32ac79bea58bbe64"
+  },
+  "platform": "Linux x86_64, Rust 1.100.1",
+  "real_funds": false,
+  "rust_unit_tests": 2,
+  "separate_fresh_synthetic_outputs": true,
+  "source_checkout_clean": true,
+  "status": "PASS_EXACT_PUBLISHED_MAIN_REPRODUCTION",
+  "strict_clippy": "PASS",
+  "windows_tested": false
+}
