@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="622" viewBox="0 0 1000 622" role="img" aria-labelledby="title desc"><title id="title">Payment guard and stop boundary</title><desc id="desc">Signed jury and P2WSH settlement, confirmed on Bitcoin Core. Actual unpaid invoices and exact Nostr plus LND signatures are verified as a full batch. A failed proof stops before claim, with no Lightning payment. A valid batch is reserved in SQLite prior to payments. Each payment is verified by sender and receiver; ambiguous result is stopped without retry.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffac4a"/></marker></defs><rect width="100%" height="100%" rx="19" fill="#10151c"/>
+<text x="32" y="38" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="start">STATE MACHINE  /  REGTEST ONLY</text>
+<text x="32" y="80" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" text-anchor="start">Where the payment gate can stop</text>
+<rect x="35" y="120" width="930" height="74" rx="12" fill="#1a222d" stroke="#ffac4a" stroke-width="2"/>
+<text x="55" y="151" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="start">CORE CONFIRMED</text>
+<text x="55" y="178" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" text-anchor="start">Exact payout and funding outpoint checked.</text>
+<path d="M500 195L500 223" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="35" y="227" width="930" height="81" rx="12" fill="#1a222d" stroke="#374656" stroke-width="2"/>
+<text x="55" y="258" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="start">COMPLETE BENEFICIARY BATCH</text>
+<text x="55" y="286" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" text-anchor="start">Decode invoices  →  Nostr+BIP340  →  LND key proof  →  Rust verification</text>
+<path d="M260 309L260 338" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M740 309L740 338" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="35" y="342" width="445" height="93" rx="12" fill="#1a222d" stroke="#59d7a3" stroke-width="2"/>
+<text x="55" y="374" fill="#59d7a3" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="start">VALID</text>
+<text x="55" y="405" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" text-anchor="start">Reserve payout + plan; hash per payment.</text>
+<rect x="520" y="342" width="445" height="93" rx="12" fill="#1a222d" stroke="#ff8383" stroke-width="2"/>
+<text x="540" y="374" fill="#ff8383" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="start">INVALID OR MISSING PROOF</text>
+<text x="540" y="405" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" text-anchor="start">STOP • no reward claim or payment.</text>
+<path d="M260 436L260 465" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="35" y="469" width="445" height="96" rx="12" fill="#1a222d" stroke="#59d7a3" stroke-width="2"/>
+<text x="55" y="501" fill="#59d7a3" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="start">ATTEMPT ONCE</text>
+<text x="55" y="530" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" text-anchor="start">Verify sender, receiver and exact msats.</text>
+<text x="55" y="553" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" text-anchor="start">Uncertain result? Preserve original hash.</text>
+<path d="M740 436L740 465" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="520" y="469" width="445" height="96" rx="12" fill="#1a222d" stroke="#ff8383" stroke-width="2"/>
+<text x="540" y="501" fill="#ff8383" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">SETTLEMENT IS STILL CONFIRMED</text>
+<text x="540" y="530" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" text-anchor="start">No automatic replacement or retry.</text>
+<text x="540" y="553" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" text-anchor="start">Liveness/recovery remains open research.</text>
+<text x="35" y="596" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="start">Test evidence: actual swapped LND proof → 7 invoices OPEN, 0 payment attempts.</text>
+</svg>

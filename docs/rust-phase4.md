@@ -65,6 +65,8 @@ enables its upstream `secp-recovery` feature for the LND message proof.
 
 ## 3. Seven independent Lightning receiver processes
 
+![Phase 4 independent LND transport topology](../assets/diagrams/phase4-transport.svg)
+
 The new [standalone independent-juror experiment](independent-jurors.md)
 creates a separate local Regtest project rather than changing the Phase 3
 ledger. It opens 8 channels across 9 LND processes, validates seven distinct

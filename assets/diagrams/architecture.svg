@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="790" viewBox="0 0 1000 790" role="img" aria-labelledby="title desc"><title id="title">SatsIsfactory: test architecture</title><desc id="desc">Buyer and seller agree. Seven synthetic jurors sign Nostr-style votes. Bitcoin Core confirms a Rust-built P2WSH settlement. The verified eligible jurors bind individual invoices and LND keys. A durable local guard permits one payment attempt for each recipient on isolated Regtest. Real-world independence is unproven.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffac4a"/></marker></defs><rect width="100%" height="100%" rx="19" fill="#10151c"/>
+<text x="32" y="38" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" text-anchor="start">SATSISFACTORY  /  PROTOCOL LAB</text>
+<text x="32" y="80" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" text-anchor="start">One agreement, two settlement layers</text>
+<text x="32" y="110" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="start">Phase 5 • actual Regtest proof • no real funds</text>
+<rect x="32" y="144" width="936" height="94" rx="12" fill="#1a222d" stroke="#374656" stroke-width="2"/>
+<text x="52" y="176" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">01  BUYER + SELLER</text>
+<text x="52" y="207" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="400" text-anchor="start">Pre-authorise the permitted payout templates in sats.</text>
+<path d="M500 239L500 266" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="270" width="936" height="104" rx="12" fill="#1a222d" stroke="#374656" stroke-width="2"/>
+<text x="52" y="304" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">02  SYNTHETIC JURY  /  NOSTR + RUST</text>
+<text x="52" y="335" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" text-anchor="start">7 selected  •  threshold 5 matching votes</text>
+<text x="52" y="359" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" text-anchor="start">Signed verdicts, distinct ECDSA witness keys; local test selection.</text>
+<path d="M252 375L252 400" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="404" width="446" height="150" rx="12" fill="#1a222d" stroke="#ffac4a" stroke-width="2"/>
+<text x="52" y="438" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">03  BITCOIN CORE</text>
+<text x="52" y="470" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" text-anchor="start">P2WSH escrow</text>
+<text x="52" y="498" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" text-anchor="start">Valid spend is confirmed.</text>
+<text x="52" y="527" fill="#59d7a3" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="400" text-anchor="start">Invalid witness is rejected.</text>
+<path d="M479 479L516 479" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="520" y="404" width="448" height="150" rx="12" fill="#1a222d" stroke="#ffac4a" stroke-width="2"/>
+<text x="540" y="438" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">04  BENEFICIARY GATE</text>
+<text x="540" y="470" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" text-anchor="start">Nostr + LND signatures</text>
+<text x="540" y="498" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="start">Bound to payout, invoice and sats.</text>
+<text x="540" y="527" fill="#59d7a3" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="start">Local persistent replay guard.</text>
+<path d="M744 556L744 582" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="32" y="586" width="936" height="129" rx="12" fill="#1a222d" stroke="#374656" stroke-width="2"/>
+<text x="52" y="620" fill="#ffac4a" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" text-anchor="start">05  LIGHTNING  /  DISTINCT RECEIVERS</text>
+<text x="52" y="656" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" text-anchor="start">Buyer</text>
+<path d="M134 649L233 649" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="248" y="656" fill="#e8f0f7" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" text-anchor="start">Router</text>
+<path d="M336 649L441 649" stroke="#ffac4a" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="458" y="631" width="52" height="43" rx="8" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="484" y="658" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="middle">1</text>
+<rect x="527" y="631" width="52" height="43" rx="8" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="553" y="658" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="middle">2</text>
+<rect x="596" y="631" width="52" height="43" rx="8" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="622" y="658" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="middle">3</text>
+<rect x="665" y="631" width="52" height="43" rx="8" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="691" y="658" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="middle">4</text>
+<rect x="734" y="631" width="52" height="43" rx="8" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="760" y="658" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="middle">5</text>
+<rect x="803" y="631" width="52" height="43" rx="8" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="829" y="658" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="middle">6</text>
+<rect x="872" y="631" width="52" height="43" rx="8" fill="#233044" stroke="#7bc1ff" stroke-width="2"/>
+<text x="898" y="658" fill="#7bc1ff" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" text-anchor="middle">7</text>
+<text x="52" y="699" fill="#a8b7c8" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" text-anchor="start">7 separately running LND nodes; not proof of 7 independent humans.</text>
+<text x="32" y="760" fill="#ff8383" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="start">Boundary: on-chain payout and Lightning rewards are separate, not atomic.</text>
+</svg>
