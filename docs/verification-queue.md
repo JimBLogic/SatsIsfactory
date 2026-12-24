@@ -96,3 +96,7 @@ After the Phase 5 queue, run the four fixed [percentage-budget profiles](percent
 ## SatsIsquorum local laboratory — Windows follow-up
 
 Use the [Windows queue](satsisquorum-lab.md#windows-11-reproduction-queue): `Run-SatsIsquorum.cmd`, then `--wire`, then the isolated [native Linux/WSL2 experiments](../experiments/satsisquorum-native/README.md) and [mining500](../experiments/satsisquorum-native/mining500.md). Preserve earlier results. The [Docker continuity profiles](../experiments/satsisquorum-docker/README.md) have static config evidence only; real start/resume and payment/mining adapters remain pending. No new public Nostr activity, actual 500 LND or real funds.
+
+## Common current offline runner (Windows/Linux)
+
+Use the [guided, locked offline runner](../experiments/satsisquorum-offline-runner/README.md) before new local verification. The seven current SatsIsquorum suites passed on Linux; the Windows CMD entry point remains a queued native reproduction, not an actual Windows test. The runner reports optional Python, pip, WSL and Docker prerequisites without requiring them for offline tests. Execute Regtest separately with explicit scope and original attempt journals.
