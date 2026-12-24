@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650">
+<rect width="1000" height="650" rx="18" fill="#12161d"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#f3f5f7">
+<text x="44" y="55" font-size="32" font-weight="bold">B5 | Queue instead of rejection</text>
+<text x="44" y="88" font-size="17" fill="#a9b5c3">Synthetic 500-person pool · 7 reviewers + 2 reserves · 4 arrivals per slot</text>
+<rect x="44" y="118" width="912" height="196" rx="12" fill="#202731"/>
+<text x="68" y="152" font-size="20" font-weight="bold">Same 1,200 requests, no assumed cancellations</text>
+<text x="68" y="193" font-size="17">Immediate</text><rect x="230" y="171" width="650" height="34" rx="5" fill="#384350"/><rect x="230" y="171" width="330.4" height="34" rx="5" fill="#8196aa"/>
+<text x="575" y="194" font-size="18" font-weight="bold">610 / 1,200</text>
+<text x="68" y="243" font-size="17">FIFO + 2 slots</text><rect x="230" y="221" width="650" height="34" rx="5" fill="#384350"/><rect x="230" y="221" width="330.4" height="34" rx="5" fill="#f49435"/><rect x="560.4" y="221" width="108.9" height="34" fill="#ffd193"/>
+<text x="685" y="244" font-size="18" font-weight="bold">811 / 1,200</text>
+<text x="68" y="286" font-size="16" fill="#ffce96">201 extra admissions occur during the two extra drain slots; no same-window gain.</text>
+<rect x="44" y="338" width="912" height="237" rx="12" fill="#202731"/>
+<text x="68" y="376" font-size="21" font-weight="bold">Actual local subprocess test</text>
+<rect x="68" y="400" width="230" height="65" rx="8" fill="#35414e"/><text x="90" y="427" font-size="18">Coordinator A</text><text x="90" y="450" font-size="15">Case 1 · seats 1, 2</text>
+<rect x="68" y="482" width="230" height="65" rx="8" fill="#35414e"/><text x="90" y="509" font-size="18">Coordinator B</text><text x="90" y="532" font-size="15">Case 2 · seats 2, 3</text>
+<path d="M298 432 L378 469 M298 515 L378 469" stroke="#f49435" stroke-width="3" fill="none"/>
+<rect x="378" y="429" width="248" height="80" rx="8" fill="#86501f"/><text x="400" y="460" font-size="18" font-weight="bold">Shared local registry</text><text x="400" y="485" font-size="15">One atomic writer lock</text>
+<path d="M626 469 H690" stroke="#f49435" stroke-width="3"/><rect x="690" y="429" width="240" height="80" rx="8" fill="#254238"/><text x="706" y="460" font-size="17" font-weight="bold">32/32: single commit</text><text x="706" y="485" font-size="15">Other: Busy or Conflict</text>
+<text x="44" y="619" font-size="17" fill="#a9b5c3">244,800 synthetic rows · 15 tests · no funds · not distributed consensus</text>
+</g></svg>

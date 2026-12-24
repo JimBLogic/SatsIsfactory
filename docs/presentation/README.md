@@ -15,6 +15,8 @@ The new deck distinguishes actual local protocol results, local fixture evidence
 
 **B3 visual supplement:** [dynamic enrollment and readiness](../dynamic-standby-b3.md).
 
+**B5 visual supplement:** [bounded FIFO and local reservation registry](../fair-queue-b5.md).
+
 **B4 visual supplement:** [availability slots and competing cases](../availability-slots-b4.md).
 
 ## Previous snapshots

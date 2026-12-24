@@ -192,3 +192,7 @@ From `experiments/satsisquorum-availability-slots` follow the
 Expect 16/16 tests per build profile, clean fmt/Clippy and 244,800 synthetic
 records; compare both hashes to the [Linux receipt](evidence/availability-slots-b4-receipt.json).
 No Docker or payment execution is involved.
+
+### B5 offline Windows checkpoint (pending)
+
+Follow the [standalone Rust runner](../experiments/satsisquorum-fair-queue/README.md); preserve CSV and subprocess test output. Compare the CSV SHA-256 to the [Linux receipt](evidence/fair-queue-b5-receipt.json). Race winners may differ but exactly one commit must hold. No Docker or funds.

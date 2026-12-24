@@ -1,0 +1,26 @@
+# B5 — fair queue and local registry
+
+Standalone, dependency-free Rust research. No Docker, Python, network,
+Nostr accounts or funds required. Run only on a fresh synthetic output path.
+
+Install Rust using [rustup](https://rustup.rs/) if absent; on Windows use
+the MSVC toolchain and official Visual Studio C++ Build Tools as required.
+The repository pins the toolchain. When it is installed, from this directory
+the same commands work in Windows PowerShell or Linux:
+
+```text
+cargo fmt --check
+cargo test --locked --offline
+cargo clippy --locked --offline --all-targets -- -D warnings
+cargo test --release --locked --offline -- --nocapture
+cargo run --release --locked --offline -- simulate results/b5
+```
+
+Compare SHA-256 of `results/b5/cases.csv` with the [Linux receipt](../../docs/evidence/fair-queue-b5-receipt.json).
+Windows PowerShell: `Get-FileHash results/b5/cases.csv -Algorithm SHA256`.
+Linux: `sha256sum results/b5/cases.csv`.
+Race winner and Busy/Conflict counts may vary; exactly one commit must hold.
+Do not retry an uncertain registry write or remove a stale lock automatically.
+The registry is a same-host test, not a financial or distributed service.
+
+[Results and interpretation](../../docs/fair-queue-b5.md).
