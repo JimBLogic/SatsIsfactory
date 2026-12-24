@@ -1,0 +1,66 @@
+{
+  "scope": "synthetic local fixtures only",
+  "base_commit": "27ebfd79ce1921fda2f2cd3b17012f1ae906af79",
+  "platform": "Linux x86_64",
+  "rust": "1.100.1",
+  "new_unit_tests_passed": 17,
+  "prior_regression_unit_tests_passed": 14,
+  "format": "PASS",
+  "clippy_strict": "PASS",
+  "build": "PASS",
+  "separate_process_import": "PASS",
+  "identical_report_bytes": true,
+  "bundle_sha256": "2eaa7fde12fcad8ebcd368f55a51454c2c1f5f6d6ec87b0b8ee2a6d06043da93",
+  "bundle_size_bytes": 7035,
+  "original_bytes_unchanged": true,
+  "negative_cli_checks": [
+    {
+      "name": "modified-budget",
+      "expected_stop": true,
+      "observed": "STOP: exact trusted terms"
+    },
+    {
+      "name": "different-price",
+      "expected_stop": true,
+      "observed": "STOP: exact trusted terms"
+    },
+    {
+      "name": "duplicate-json",
+      "expected_stop": true,
+      "observed": "STOP: noncanonical export"
+    },
+    {
+      "name": "existing-output-refused",
+      "expected_stop": true,
+      "observed": "STOP: File exists (os error 17)"
+    }
+  ],
+  "fixture_terms": {
+    "acceptance": "synthetic-evidence-only",
+    "buyer_bond_sats": 100000,
+    "case_id": "synthetic-case-001",
+    "currency": "SAT",
+    "domain": "satsisfactory/portable-agreement/synthetic/v1",
+    "expires_tick": 100,
+    "fee_cap_sats": 3000,
+    "funding_authorized": false,
+    "jurors": 7,
+    "listing_id": "bb88c6db3638b534e831630ad9cac7ff37743437ab4dd7004acf112fcc3577ed",
+    "price_sats": 50000000,
+    "recovery": "refer-no-quorum-no-spend",
+    "review_budget_sats": 50000,
+    "review_window_hours": 24,
+    "seller_bond_sats": 100000,
+    "threshold": 5,
+    "valid_from_tick": 10
+  },
+  "funds_moved": false,
+  "public_relay": false,
+  "payment_authority": false,
+  "windows": "NOT TESTED",
+  "independent_hosts": "NOT TESTED",
+  "source_sha256": {
+    "experiments/satsisquorum-portable-agreement/src/main.rs": "ab418d7116837928d1e7770d9421da7201c66fc2f6d2577094d74b1f0d6a5a4c",
+    "experiments/satsisquorum-portable-agreement/Cargo.lock": "7d1702075daa0eaf8fa29444bf267e65dd6af62d380fa211e11e65cf47f0b3f1"
+  }
+}

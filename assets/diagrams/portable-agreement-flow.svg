@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="455" viewBox="0 0 1000 455" role="img" aria-labelledby="title desc">
+<title id="title">From discoverable listing to portable agreement</title>
+<desc id="desc">The seller signs an exact listing. Buyer and seller independently sign the same terms. A local coordinator exports the signed bundle; another reads it and checks the signatures. Payments are outside this experiment.</desc>
+<rect width="1000" height="455" rx="22" fill="#121821"/>
+<g font-family="system-ui, sans-serif" fill="#f3f4f6">
+<text x="34" y="46" font-size="26" font-weight="700">A · A listing is not a contract</text>
+<text x="34" y="75" font-size="15" fill="#aab8ca">Local synthetic research · Nostr signature verification · no funds or public network</text>
+<rect x="34" y="110" width="210" height="136" rx="12" fill="#222e3d" stroke="#fd9f34" stroke-width="2"/>
+<text x="51" y="139" font-size="19" font-weight="700" fill="#fd9f34">1. Seller</text>
+<text x="51" y="165" font-size="15">Signed NIP-99 listing</text>
+<text x="51" y="190" font-size="15">Exact event ID</text><text x="51" y="215" font-size="15">No acceptance implied</text>
+<path d="M244 179 H274" stroke="#fd9f34" stroke-width="2"/><path d="M274 179 l-8 -5 v10z" fill="#fd9f34"/>
+<rect x="275" y="110" width="228" height="136" rx="12" fill="#222e3d" stroke="#fd9f34" stroke-width="2"/>
+<text x="292" y="139" font-size="19" font-weight="700" fill="#fd9f34">2. Both parties</text>
+<text x="292" y="165" font-size="15">Same exact terms</text><text x="292" y="190" font-size="15">Amounts in integer sats</text><text x="292" y="215" font-size="15">Separate signatures</text>
+<path d="M503 179 H533" stroke="#fd9f34" stroke-width="2"/><path d="M533 179 l-8 -5 v10z" fill="#fd9f34"/>
+<rect x="534" y="110" width="200" height="136" rx="12" fill="#222e3d" stroke="#90c2ec" stroke-width="2"/>
+<text x="551" y="139" font-size="19" font-weight="700" fill="#90c2ec">3. Coordinator A</text>
+<text x="551" y="165" font-size="15">Export signed bundle</text><text x="551" y="190" font-size="15">No payment authority</text><text x="551" y="215" font-size="15">Keep original bytes</text>
+<path d="M734 179 H764" stroke="#90c2ec" stroke-width="2"/><path d="M764 179 l-8 -5 v10z" fill="#90c2ec"/>
+<rect x="765" y="110" width="201" height="136" rx="12" fill="#222e3d" stroke="#90c2ec" stroke-width="2"/>
+<text x="782" y="139" font-size="19" font-weight="700" fill="#90c2ec">4. Coordinator B</text>
+<text x="782" y="165" font-size="15">Read signed bundle</text><text x="782" y="190" font-size="15">Verify five signatures</text><text x="782" y="215" font-size="15">Reject inconsistent terms</text>
+<rect x="34" y="273" width="932" height="65" rx="10" fill="#173127" stroke="#42bf86"/>
+<text x="51" y="299" font-size="17" font-weight="700" fill="#8ce7b6">Meaning of a successful local check</text>
+<text x="51" y="322" font-size="15">The agreement is independently readable without asking coordinator A to reinterpret it.</text>
+<rect x="34" y="352" width="932" height="67" rx="10" fill="#332920" stroke="#c6905c"/>
+<text x="51" y="379" font-size="17" font-weight="700" fill="#f5c382">Not established by this check</text>
+<text x="51" y="402" font-size="15">Live relay availability, real human identity, privacy of transport, physical delivery or spend authority.</text>
+</g></svg>
