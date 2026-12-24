@@ -10,6 +10,8 @@ Click the cover to read all 16 slides in GitHub.
 - [Download the editable PowerPoint](SatsIsfactory-research-N02A.pptx) (native text, diagram shapes, two native tables and presenter notes).
 - [Chronological evidence history](../history/README.md).
 
+[Latest N02-B supplement](../satsisquorum-n02b-continuity.md): local fixture tests only; this N02-A deck remains its dated snapshot.
+
 The new snapshot updates the historical overview to distinguish the one actual
 N01 linked synthetic case, N02 coordination/privacy design, and separately
 verified N02-A media controls. All 16 slides were rendered and compared or
