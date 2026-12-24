@@ -71,6 +71,8 @@ evidence and the exact code revision.
 
 | [B2 / M32](2026-12-24.md#b2--standby-sensitivity-and-bounded-reoffers) | Dec 24 | 96,000 synthetic case records, multiple reward profiles and reoffers | Offline Linux repeat and readback PASS |
 
+| [B3 / M33](2026-12-24.md#b3--dynamic-standby-enrollment-and-causal-freeze) | Dec 24 | 64,000 logical-time synthetic case records | Offline Linux repeat and readback PASS |
+
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
@@ -89,6 +91,7 @@ not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
 | A3: scoped encrypted evidence | Fresh B-specific grant following A interruption, exact unchanged contract and signed receipt | PASS small synthetic NIP-44 fixture; media, remote transport and independent operators pending |
 | B1: standby market | Synthetic availability, activation, substitutions and sponsor accounting | PASS offline; slider quote-only, actual volunteer demand unverified |
 | B2: standby sensitivity | Paired thresholds, quote cap, exact payer splits and reoffers | PASS synthetic Linux; human and Regtest gates pending |
+| B3: causal enrollment | Real event order inside synthetic clock, variable admission/response windows | PASS offline; roster readiness bottleneck and human behavior unproven |
 | N03: integrated 7/10, independent substitutes | Same invariants with larger panel, standby eligibility and exact fees; no duplicate claims | Pending |
 | N04: Windows/Docker reproducibility | Follow the [chronological queue](../verification-queue.md); preserve original reports and avoid repeating uncertain payments | Pending |
 | N05: resource scaling | Recommended 20 participants per run on current Linux when preflight passes; Windows 30 then 50 as candidate; 500 simultaneous real channels still an explicit independent [LDK research goal](../satsisquorum-ldk-scale-plan.md) | Pending |

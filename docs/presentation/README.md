@@ -13,6 +13,8 @@ The new deck distinguishes actual local protocol results, local fixture evidence
 
 **New B2 visual supplement:** [standby sensitivity and bounded reoffers](../standby-market-b2.md). The B1 deck remains a dated snapshot.
 
+**B3 visual supplement:** [dynamic enrollment and readiness](../dynamic-standby-b3.md).
+
 ## Previous snapshots
 
 - [N02-B PDF](SatsIsfactory-research-N02B-preview.pdf) · [editable deck](SatsIsfactory-research-N02B.pptx) · [cover](SatsIsfactory-research-N02B-cover.png)
