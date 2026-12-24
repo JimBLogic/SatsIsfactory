@@ -16,7 +16,7 @@ protection are design goals, not deployed features. [Open commerce and trust](do
 **[Download the editable PowerPoint](docs/presentation/SatsIsfactory-research-B1.pptx)** ·
 **[Follow the research history](docs/history/README.md)**
 
-[Research status, hypotheses and next tests](docs/research-status-2026-12-24.md) · [Latest B4: scheduled availability and competing cases](docs/availability-slots-b4.md) · [B3: dynamic enrollment and standby readiness](docs/dynamic-standby-b3.md) · [B2: standby sensitivity and reoffers](docs/standby-market-b2.md) · [B1: standby market and sponsor splits](docs/standby-market-b1.md) · [A3: scoped encrypted evidence](docs/portable-evidence-a3.md) · [A2: local coordinator interruption](docs/portable-handoff-a2.md) · [A1: portable signed agreement (local fixture)](docs/portable-agreement-a.md) · [Latest N02-C results and diagram](docs/satsisquorum-n02c-handoff.md) · [N02-B results](docs/satsisquorum-n02b-continuity.md) · [Fresh exact-published Linux reproduction](docs/evidence/satsisquorum-n02-published-reproduction.json).
+[Research status, hypotheses and next tests](docs/research-status-2026-12-24.md) · [Latest B5: bounded queue and local reservations](docs/fair-queue-b5.md) · [B4: scheduled availability and competing cases](docs/availability-slots-b4.md) · [B3: dynamic enrollment and standby readiness](docs/dynamic-standby-b3.md) · [B2: standby sensitivity and reoffers](docs/standby-market-b2.md) · [B1: standby market and sponsor splits](docs/standby-market-b1.md) · [A3: scoped encrypted evidence](docs/portable-evidence-a3.md) · [A2: local coordinator interruption](docs/portable-handoff-a2.md) · [A1: portable signed agreement (local fixture)](docs/portable-agreement-a.md) · [Latest N02-C results and diagram](docs/satsisquorum-n02c-handoff.md) · [N02-B results](docs/satsisquorum-n02b-continuity.md) · [Fresh exact-published Linux reproduction](docs/evidence/satsisquorum-n02-published-reproduction.json).
 
 ## Start here
 
@@ -52,7 +52,7 @@ Can strangers trade in sats with a credible, inexpensive path for disputes?
 
 ## Current evidence and limitations
 
-Snapshot through **24 December 2026, N01, N02-C, A3 and B1/B2/B3/B4**. These are distinct experiments;
+Snapshot through **24 December 2026, N01, N02-C, A3 and B1/B2/B3/B4/B5**. These are distinct experiments;
 do not add counts or combine them into a single claimed end-to-end result.
 
 | Verified layer | What the evidence supports |
@@ -69,6 +69,7 @@ do not add counts or combine them into a single claimed end-to-end result.
 | Standby market B1 | 8,000 seeded policy/economic trajectories, inclusive review credits, exact buyer/seller contributions and unused balances. [B1 evidence](docs/standby-market-b1.md) |
 | Standby sensitivity B2 | 96,000 paired synthetic trajectories, 384 accounting configurations, bounded reoffer scenarios; no human participation. [B2](docs/standby-market-b2.md) |
 | Dynamic standby B3 | 64,000 synthetic logical-time trajectories; explicit enrollment, pre-freeze replacements and bounded review. [B3](docs/dynamic-standby-b3.md) |
+| Fair queue B5 | 244,800 paired synthetic attempts and 32 actual local subprocess overlap races. [B5](docs/fair-queue-b5.md) |
 | Scheduled availability B4 | 244,800 synthetic attempts, exclusive logical reservations and capacity comparison. [B4](docs/availability-slots-b4.md) |
 | Offline incentive and lifecycle research | 250 lottery cases plus different finite-balance, policy, appeal and common-outage experiments. [Comparisons](docs/satsisquorum-policy-comparison.md) · [Review gates](docs/satsisquorum-review-gates.md) |
 | Latest integrated case | One 50m-sat synthetic 5/7 case linked from signed terms through confirmed Core payout to seven distinct LND reward receipts. 49,994 sats paid; direct measured cost 0.104662098% (excludes channel setup and other costs). [N01 evidence](docs/satsisquorum-n01.md) · [Historical M14](docs/satsisquorum-case-integration.md) |

@@ -75,6 +75,8 @@ evidence and the exact code revision.
 
 | [B4 / M34](2026-12-24.md#b4--availability-slots-and-competing-cases) | Dec 24 | 244,800 synthetic attempts, overlap prevention and capacity | Offline Linux repeat and readback PASS |
 
+| [B5 / M35](2026-12-24.md#b5--fair-queue-and-local-persistence) | Dec 24 | 244,800 rows, FIFO rebooking and same-host registry | Offline Linux repeat and local subprocess tests PASS |
+
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
@@ -94,7 +96,8 @@ not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
 | B1: standby market | Synthetic availability, activation, substitutions and sponsor accounting | PASS offline; slider quote-only, actual volunteer demand unverified |
 | B2: standby sensitivity | Paired thresholds, quote cap, exact payer splits and reoffers | PASS synthetic Linux; human and Regtest gates pending |
 | B3: causal enrollment | Real event order inside synthetic clock, variable admission/response windows | PASS offline; roster readiness bottleneck and human behavior unproven |
-| B4: scheduled availability | Pre-confirmation, exclusive logical time reservations, competing cases | PASS offline; fair queue and distributed state unverified |
+| B4: scheduled availability | Pre-confirmation, exclusive logical time reservations, competing cases | PASS offline; fair queue tested separately in B5; distributed state unverified |
+| B5: fair queue and local persistence | Bounded FIFO, cancellation, actual local subprocess overlap and restart readback | PASS Linux, shared local registry only; independent operators pending |
 | N03: integrated 7/10, independent substitutes | Same invariants with larger panel, standby eligibility and exact fees; no duplicate claims | Pending |
 | N04: Windows/Docker reproducibility | Follow the [chronological queue](../verification-queue.md); preserve original reports and avoid repeating uncertain payments | Pending |
 | N05: resource scaling | Recommended 20 participants per run on current Linux when preflight passes; Windows 30 then 50 as candidate; 500 simultaneous real channels still an explicit independent [LDK research goal](../satsisquorum-ldk-scale-plan.md) | Pending |
