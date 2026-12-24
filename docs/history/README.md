@@ -67,6 +67,8 @@ evidence and the exact code revision.
 
 | [B1 / M30](2026-12-24.md#b1--standby-market-and-negotiated-sponsorship) | Dec 24 | Seeded reviewer selection, inclusive credit and exact payer splits | Offline Linux with 8,000 case readback |
 
+| [M31](2026-12-24.md#m31--research-formalization-and-b1-presentation) | Dec 24 | Consolidated assumptions, visual findings and next gates | Documentation and validated presentation only |
+
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).

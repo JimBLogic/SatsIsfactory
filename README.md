@@ -10,13 +10,13 @@ protection are design goals, not deployed features. [Open commerce and trust](do
 > **Experimental software. Bitcoin Regtest only.** Synthetic identities, evidence
 > and funds. This is not a wallet, exchange, production escrow or financial service.
 
-[![SatsIsfactory research presentation – current N01 and N02-A/B snapshot](docs/presentation/SatsIsfactory-research-N02B-cover.png)](docs/presentation/SatsIsfactory-research-N02B-preview.pdf)
+[![SatsIsfactory research presentation – current B1 research snapshot](docs/presentation/SatsIsfactory-research-B1-cover.png)](docs/presentation/SatsIsfactory-research-B1-preview.pdf)
 
-**[Open the presentation (PDF)](docs/presentation/SatsIsfactory-research-N02B-preview.pdf)** ·
-**[Download the editable PowerPoint](docs/presentation/SatsIsfactory-research-N02B.pptx)** ·
+**[Open the presentation (PDF)](docs/presentation/SatsIsfactory-research-B1-preview.pdf)** ·
+**[Download the editable PowerPoint](docs/presentation/SatsIsfactory-research-B1.pptx)** ·
 **[Follow the research history](docs/history/README.md)**
 
-[Latest B1: standby market and sponsor splits](docs/standby-market-b1.md) · [A3: scoped encrypted evidence](docs/portable-evidence-a3.md) · [A2: local coordinator interruption](docs/portable-handoff-a2.md) · [A1: portable signed agreement (local fixture)](docs/portable-agreement-a.md) · [Latest N02-C results and diagram](docs/satsisquorum-n02c-handoff.md) · [N02-B results](docs/satsisquorum-n02b-continuity.md) · [Fresh exact-published Linux reproduction](docs/evidence/satsisquorum-n02-published-reproduction.json).
+[Research status, hypotheses and next tests](docs/research-status-2026-12-24.md) · [Latest B1: standby market and sponsor splits](docs/standby-market-b1.md) · [A3: scoped encrypted evidence](docs/portable-evidence-a3.md) · [A2: local coordinator interruption](docs/portable-handoff-a2.md) · [A1: portable signed agreement (local fixture)](docs/portable-agreement-a.md) · [Latest N02-C results and diagram](docs/satsisquorum-n02c-handoff.md) · [N02-B results](docs/satsisquorum-n02b-continuity.md) · [Fresh exact-published Linux reproduction](docs/evidence/satsisquorum-n02-published-reproduction.json).
 
 ## Start here
 
