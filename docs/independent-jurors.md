@@ -38,6 +38,20 @@ Python 3.12 and Docker Desktop (local daemon) are sufficient. This separate
 test uses the existing standard-library Python RPC glue while Rust migration
 continues. Rust phase 3's existing commands remain unchanged.
 
+### Keep one working checkout on Windows
+
+If you previously used ZIP downloads, the public repository can instead be cloned once (Git for Windows installed). This does not require authenticating to clone, does not overwrite your old folders, and does not migrate or delete any previous result:
+
+```cmd
+cd /d "%USERPROFILE%\Desktop"
+git clone https://github.com/JimBLogic/SatsIsfactory.git SatsIsfactory-git
+cd /d "%USERPROFILE%\Desktop\SatsIsfactory-git"
+```
+
+For subsequent updates, enter that same checkout and use `git pull --ff-only`. If there are conflicting local edits or history, stop rather than force the update. Keep old results and any shared local replay guard intact. Docker volumes are scoped to their named Compose projects, not the new folder.
+
+For the first Phase 4 Windows transport reproduction, use the *separate* independent-juror experiment below. It does not depend on remaining liquidity in the existing Phase 3 buyer/router channels. Do not retry an earlier funded payout or reset old volumes to create balance. If the original five-container lab is idle, it can be stopped in Docker Desktop without deleting it to conserve RAM before starting the ten-container experiment.
+
 From the repository folder in CMD:
 
 ```cmd
