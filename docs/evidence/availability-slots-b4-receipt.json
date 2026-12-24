@@ -1,0 +1,17 @@
+{
+  "cases": 244800,
+  "configurations": 144,
+  "sponsor_split_checks": 979200,
+  "rust_tests_debug": 16,
+  "rust_tests_release": 16,
+  "fmt": "PASS",
+  "clippy": "PASS",
+  "byte_identical_repeat": true,
+  "independent_readback": "PASS",
+  "overlapping_committed_ids": 0,
+  "scope": "Linux Rust 1.100.1, offline locked synthetic logical slots",
+  "sha256": {
+    "aggregate.json": "c3b15913be8db263be0733c65b9d65ab09c937ad09ff2b976602dfa29009d3b4",
+    "cases.jsonl": "817776408a8930b70ccce2feac3e601d587a951af875b81c69596e34ec25b83e"
+  }
+}

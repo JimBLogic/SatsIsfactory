@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc"><title id="title">B4 exclusive availability slots</title><desc id="desc">Synthetic comparison of select-then-check and filter-then-select, with competing cases and fixed availability.</desc><rect width="1000" height="650" rx="18" fill="#121821"/>
+<text x="32" y="44" font-family="Arial,sans-serif" font-size="30" fill="#ff9b37" font-weight="700">B4 | Book time before committing funds</text>
+<text x="32" y="76" font-family="Arial,sans-serif" font-size="17" fill="#edf2f7" font-weight="400">244,800 synthetic case records · 144 configurations · no real payments</text>
+<rect x="32" y="105" width="222" height="100" rx="7" fill="#253341"/>
+<text x="44" y="135" font-family="Arial,sans-serif" font-size="21" fill="#ff9b37" font-weight="700">1. Declare</text>
+<text x="44" y="164" font-family="Arial,sans-serif" font-size="19" fill="#edf2f7" font-weight="400">Time window</text>
+<text x="44" y="188" font-family="Arial,sans-serif" font-size="15" fill="#aebccc" font-weight="400">No credit yet</text>
+<rect x="270" y="105" width="222" height="100" rx="7" fill="#253341"/>
+<text x="282" y="135" font-family="Arial,sans-serif" font-size="21" fill="#ff9b37" font-weight="700">2. Confirm</text>
+<text x="282" y="164" font-family="Arial,sans-serif" font-size="19" fill="#edf2f7" font-weight="400">Ready candidates</text>
+<text x="282" y="188" font-family="Arial,sans-serif" font-size="15" fill="#aebccc" font-weight="400">Check compatibility</text>
+<rect x="508" y="105" width="222" height="100" rx="7" fill="#253341"/>
+<text x="520" y="135" font-family="Arial,sans-serif" font-size="21" fill="#ff9b37" font-weight="700">3. Reserve</text>
+<text x="520" y="164" font-family="Arial,sans-serif" font-size="19" fill="#edf2f7" font-weight="400">All seats or none</text>
+<text x="520" y="188" font-family="Arial,sans-serif" font-size="15" fill="#aebccc" font-weight="400">No overlapping IDs</text>
+<rect x="746" y="105" width="222" height="100" rx="7" fill="#253341"/>
+<text x="758" y="135" font-family="Arial,sans-serif" font-size="21" fill="#ff9b37" font-weight="700">4. Review</text>
+<text x="758" y="164" font-family="Arial,sans-serif" font-size="19" fill="#edf2f7" font-weight="400">Admitted case only</text>
+<text x="758" y="188" font-family="Arial,sans-serif" font-size="15" fill="#aebccc" font-weight="400">Or refer; no verdict</text>
+<text x="32" y="252" font-family="Arial,sans-serif" font-size="22" fill="#edf2f7" font-weight="700">Strict 7+2 · 5% declared availability · 90% confirmation</text>
+<text x="32" y="279" font-family="Arial,sans-serif" font-size="17" fill="#aebccc" font-weight="400">Four parallel cases per slot; 1,200 attempts over shared fixtures.</text>
+<text x="32" y="335" font-family="Arial,sans-serif" font-size="18" fill="#edf2f7" font-weight="400">Select first, reject conflicts</text>
+<rect x="385" y="311" width="500" height="35" rx="7" fill="#293443"/>
+<rect x="385" y="311" width="125.83333333333333" height="35" rx="7" fill="#57b8cc"/>
+<text x="895" y="335" font-family="Arial,sans-serif" font-size="18" fill="#edf2f7" font-weight="400">302</text>
+<text x="32" y="400" font-family="Arial,sans-serif" font-size="18" fill="#edf2f7" font-weight="400">Exclude booked candidates first</text>
+<rect x="385" y="376" width="500" height="35" rx="7" fill="#293443"/>
+<rect x="385" y="376" width="266.6666666666667" height="35" rx="7" fill="#ff9b37"/>
+<text x="895" y="400" font-family="Arial,sans-serif" font-size="18" fill="#edf2f7" font-weight="400">640</text>
+<text x="32" y="466" font-family="Arial,sans-serif" font-size="22" fill="#edf2f7" font-weight="700">Zero overlapping committed IDs in both policies.</text>
+<text x="32" y="505" font-family="Arial,sans-serif" font-size="19" fill="#edf2f7" font-weight="400">But 4 × 9 seats need 36 confirmed people; expected pool = 22.5.</text>
+<text x="32" y="545" font-family="Arial,sans-serif" font-size="22" fill="#ff9b37" font-weight="700">Do not oversell capacity. Offer another slot instead.</text>
+<text x="32" y="583" font-family="Arial,sans-serif" font-size="17" fill="#aebccc" font-weight="400">In-memory logical reservation only; no distributed locking or human SLA.</text>
+<text x="32" y="615" font-family="Arial,sans-serif" font-size="17" fill="#aebccc" font-weight="400">Completion threshold ≠ verdict ≠ Bitcoin authorization.</text>
+</svg>
