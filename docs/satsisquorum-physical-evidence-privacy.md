@@ -191,3 +191,52 @@ and consistent signed roster replay. No public social accounts, fabricated
 engagement, real identity documents, or funds. The ability to replace a
 coordinator remains a testable hypothesis; open source by itself does not
 prove decentralization.
+
+**Subsequent N02-A evidence:** [Synthetic media redaction](satsisquorum-n02-redaction.md) passed known opaque masks, EXIF/GPS controls, 48 video frames and strict stream checks on Linux. No automatic detection, actual transport or real-world privacy proved.
+
+## Optional witness-assisted live opening and immutable VOD reference
+
+**Proposed (not a streaming test).** Before a live session, the buyer covers
+private labels, faces, addresses, barcodes, incidental background and
+identifying audio physically where practical. Show the agreed parcel
+reference and seal, all relevant sides and the item opening in one
+continuous session; use a random contract reference instead of exposing a
+full shipping/tracking code to a whole jury. If carrier verification needs
+the full tracking number, disclose only to an authorized verification
+role and keep it separate from the public record.
+
+A consenting reviewer may witness the opening and request a relevant check
+during the session. Preserve a local recording and, where allowed, a
+complete recording received by an authorized endpoint, each with its own
+hash, provenance and access decision. Other selected jurors may review
+afterward. A dropped connection or missing portion is explicitly logged;
+it is not treated as guilt or silently edited into continuous evidence.
+A live session is stronger contextual evidence, but video and signatures
+alone cannot prove the parcel had never been opened or that its visible
+contents represent all relevant facts.
+
+- [NIP-53](https://github.com/nostr-protocol/nips/blob/master/53.md) carries
+  live event metadata and can reference a recording. It is not a private
+  media transport or authenticity guarantee. [Zap.stream core](https://github.com/v0l/zap-stream-core)
+  is a Nostr-native candidate; current public API documentation did not
+  establish individual private VOD access, end-to-end media encryption
+  and immutable recording. These remain unverified, not presumed absent.
+- [LiveKit](https://github.com/livekit/livekit) is an open-source WebRTC
+  alternative with room authorization and an
+  [E2EE option](https://docs.livekit.io/transport/encryption/). It is not
+  a Nostr-native streaming protocol; Nostr can deliver scoped invitations.
+  Capture at an authorized endpoint if relying on end-to-end confidentiality;
+  server recording entails a separate trust/consent boundary. Hosted
+  service still entails infrastructure, availability and metadata exposure.
+- [YouTube's no-listing setting](https://support.google.com/youtube/answer/157177)
+  allows anyone holding a link to view/share; [automatic archive](https://support.google.com/youtube/answer/6247592)
+  is available for streams under 12 hours. Useful for entirely synthetic
+  demonstrations, but not a confidentiality control for real buyer
+  information and not decentralized or end-to-end private.
+
+For N02-B, test a local fictional opening session and recorded frame
+sequence, authorized vs unauthorized replay, interruption and missing
+segment referral. No public live broadcast, real identities, external
+uploads, actual financial settlement, or proof of authentic shipping.
+A link alone is not proof of authorized access. Recipient copies cannot
+be recalled; follow explicit retention and disclosure rules.

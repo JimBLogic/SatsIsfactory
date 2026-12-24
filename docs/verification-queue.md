@@ -111,3 +111,7 @@ readback. This was not a Windows or new Regtest result at that time. [N01 subseq
 ## N01 cross-platform follow-up
 
 Native Windows/Docker: NOT TESTED. First reproduce the eight-suite offline launcher from the N01 revision, including the nominal and referral case fixtures. Preserve distinct logs and do not replay payments from earlier attempts. The N01 native runner is Linux-only at present; a Windows/Docker adapter is still pending. Original recorded private evidence may be checked separately, without making payments. [N01 scope and readback](satsisquorum-n01.md).
+
+## N02-A media test (optional Windows/Linux check)
+
+The [independent synthetic media gate](../experiments/satsisquorum-media-redaction/README.md) passed on Linux with 48/48 frames and separate image/metadata controls. Native Windows and mobile applications remain NOT TESTED. Prepare official ImageMagick, FFmpeg and font dependencies explicitly; use a fresh directory. This does not start Docker or make payments.

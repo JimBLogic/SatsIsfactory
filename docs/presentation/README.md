@@ -1,25 +1,29 @@
 # SatsIsfactory research presentation
 
-**Snapshot:** 24 December 2026, through [M14](../history/2026-12-24.md#m14--signed-case-and-accounting-boundary).
-Click the cover to read all 14 slides in GitHub.
+**Current snapshot:** 24 December 2026, [N01 actual local case](../satsisquorum-n01.md)
+and [N02-A synthetic media privacy gate](../satsisquorum-n02-redaction.md).
+Click the cover to read all 16 slides in GitHub.
 
-[![Open the research presentation](SatsIsfactory-research-cover.png)](SatsIsfactory-research-M14-preview.pdf)
+[![Open the current research presentation](SatsIsfactory-research-N02A-cover.png)](SatsIsfactory-research-N02A-preview.pdf)
 
-- [Open the PDF preview](SatsIsfactory-research-M14-preview.pdf) (with linked evidence footers).
-- [Download the editable PowerPoint](SatsIsfactory-research-M14.pptx) (native text, diagram shapes, tables and presenter notes).
+- [Open the PDF preview](SatsIsfactory-research-N02A-preview.pdf) (15 linked evidence footers).
+- [Download the editable PowerPoint](SatsIsfactory-research-N02A.pptx) (native text, diagram shapes, two native tables and presenter notes).
 - [Chronological evidence history](../history/README.md).
 
-The slides connect the original premise to the verified Rust and Regtest work,
-larger-principal reward experiments, fairness findings, scale limits, and
-the next signed-case integration checkpoint. A later milestone can update
-this snapshot without rewriting its historical test claims. The PowerPoint
-copy was reconstructed from the verified editable presentation geometry;
-14 slides and 2 native tables passed package/layout and artifact-import checks.
-Native PowerPoint execution itself was not tested. No external runtime
-claims added.
+The new snapshot updates the historical overview to distinguish the one actual
+N01 linked synthetic case, N02 coordination/privacy design, and separately
+verified N02-A media controls. All 16 slides were rendered and compared or
+reviewed, and package/layout checks and artifact import passed. The native
+PowerPoint application remains NOT TESTED. The linked PDF is a rendered
+presentation preview, not editable source. The existing M14 files remain as
+historical artifacts, unchanged:
 
-All amounts are synthetic and all actual Bitcoin/Lightning runs are private
-Regtest. No secrets, real funds, or production assurances are included.
+- [Previous presentation PDF](SatsIsfactory-research-M14-preview.pdf)
+- [Previous editable PowerPoint](SatsIsfactory-research-M14.pptx)
+- [Previous cover](SatsIsfactory-research-cover.png)
+
+All monetary amounts are synthetic; no production assurances, private
+records, real human identity or live commercial dispute verification.
 
 ## Keeping the overview current
 
