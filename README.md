@@ -7,6 +7,14 @@ Open research laboratory for Bitcoin Core, Lightning and signed Nostr-style cont
 
 > ⚠️ Experimental software. Bitcoin Regtest only. Synthetic identities and funds. Not an exchange, wallet, production escrow or financial service. No real money. No claim of production security.
 
+## Research history and verification status
+
+[Chronological milestone index](docs/history/README.md) tracks each published
+increment, what changed, actual versus modeled results, failures, fixes and
+the next verification gates. [23 December](docs/history/2026-12-23.md) ·
+[24 December](docs/history/2026-12-24.md). This is an evidence index, not a
+claim that every milestone is one integrated end-to-end result.
+
 ## Follow the sats: what we actually tested
 
 Four actual Regtest experiments followed **50 million and 100 million sats**

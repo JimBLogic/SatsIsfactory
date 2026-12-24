@@ -1,0 +1,75 @@
+# SatsIsfactory research history
+
+**Start here for chronological progress.** Baseline through 24 December 2026,
+09:05 UTC ([PR 14](https://github.com/JimBLogic/SatsIsfactory/pull/14), commit
+[`cdcd602`](https://github.com/JimBLogic/SatsIsfactory/commit/cdcd602a904e4b72ca4f734cf82b6301e1900811)).
+All monetary amounts are synthetic Regtest sats or offline modeled sats.
+No real funds, live commercial disputes, public account automation or
+production readiness. This index does not replace the original reports.
+
+## Evidence classes
+
+- **ACTUAL REGTEST:** upstream Core or LND observed a real operation on a private test chain.
+- **OFFLINE VERIFIED:** reproducible math, state-machine or signature fixture, with no network transfer.
+- **LOCAL WIRE:** authenticated messaging over a private loopback fixture; not a public Nostr network.
+- **STATIC / DOCS:** configuration analysis or explanation only; no new runtime proof.
+- **BLOCKED / PENDING:** an actual test was not performed, failed a prerequisite or awaits reproduction.
+
+Test counts overlap between milestones or are different units. Never add
+checks, simulated scenarios, signed assertions, coinbases and network payments
+into a single security or coverage score.
+
+## Chronological index
+
+IDs follow merged pull request numbers where available, with M00 marking the
+initial research release. Dates and times in UTC; follow links to the original
+evidence and the exact code revision.
+
+| Milestone | UTC | Main change | Evidence |
+|---|---|---|---|
+| [M00](2026-12-23.md#m00--research-alpha) | Dec 23 17:36 | MIT alpha, exact economics, original Python laboratory | Offline + historical actual Windows Regtest |
+| [M01](2026-12-23.md#m01--rust-policy-core) | Dec 23 18:28 | Rust policy parity | Offline |
+| [M02](2026-12-23.md#m02--signed-jury-transcripts) | Dec 23 19:45 | Signed synthetic jury verification | Offline, Linux and Windows |
+| [M03](2026-12-23.md#m03--rust-built-settlement) | Dec 23 20:04 | Actual Rust escrow and LN reference | Actual native Regtest |
+| [M04](2026-12-23.md#m04--windows-resume-repair) | Dec 23 20:24 | Reconnect funded channels after restart | Actual Windows Regtest after repair |
+| [M05](2026-12-24.md#m05--independent-beneficiaries) | Dec 24 06:26 | Separate recipients, replay guard and dual-key binding | Actual native Regtest + offline |
+| [M06](2026-12-24.md#m06--linked-escrow-and-rewards) | Dec 24 07:19 | Escrow linked to verified juror recipients, recovery and invalid-proof stop | Actual native Regtest |
+| [M07](2026-12-24.md#m07--english-documentation) | Dec 24 07:23 | English docs/prompts | Docs |
+| [M08](2026-12-24.md#m08--visual-money-flows) | Dec 24 07:31 | Participants, escrow and LN diagrams | Docs, historical evidence |
+| [M09](2026-12-24.md#m09--percentage-based-rewards) | Dec 24 07:48 | 0.1% total rewards, 50m/100m | Four actual native Regtest cases |
+| [M10](2026-12-24.md#m10--large-principal-visual-walkthrough) | Dec 24 07:54 | Replace stress amounts in main visual guide | Docs, historical evidence |
+| [M11](2026-12-24.md#m11--private-satsisquorum-lab) | Dec 24 08:40 | Nostr local, 20/30 real LN actors, 500 coinbases, 250 jury cases | Actual Regtest + local wire + offline |
+| [M12](2026-12-24.md#m12--fairness-and-finite-balances) | Dec 24 08:49 | Refund/penalty contrasts, finite balances, explicit commitment | Offline; 500-node run blocked |
+| [M13](2026-12-24.md#m13--review-and-appeal-gates) | Dec 24 08:56 | Signed review and ballot, grace/appeal bug fix, outages | Offline |
+| [M14](2026-12-24.md#m14--signed-case-and-accounting-boundary) | Dec 24 09:05 | Signed case intent, terminal closure guard, matching report arithmetic, fresh transport | Offline + separate actual Regtest |
+
+## Current frontier
+
+**The next genuine integration milestone is not another commodity transport
+smoke.** Join the latest signed case and explicit closed review snapshot to
+a fresh actual Bitcoin escrow/spend, independently verify funding and payout,
+and bind each eligible recipient's actual local Lightning proof and payment.
+The earlier M06–M09 ceremonies are valid under their historical contract
+policy; they are not evidence of this newer case workflow. The latest M14
+fixture reports match, but are not an execution adapter.
+
+| Next checkpoint | Required evidence | Status |
+|---|---|---|
+| N01: integrated 5/7 case | Latest signed case, closed review, exact confirmed Core payout and independent LND receipts with case binding; one-attempt journal | Pending |
+| N02: no-quorum / inconclusive | Pre-agreed referral or recovery, no unsupported principal disposition; earned review compensation and appeal separately reconciled | Pending |
+| N03: integrated 7/10, independent substitutes | Same invariants with larger panel, standby eligibility and exact fees; no duplicate claims | Pending |
+| N04: Windows/Docker reproducibility | Follow the [chronological queue](../verification-queue.md); preserve original reports and avoid repeating uncertain payments | Pending |
+| N05: resource scaling | Recommended 20 participants per run on current Linux when preflight passes; Windows 30 then 50 as candidate; 500 simultaneous real channels still an explicit independent [LDK research goal](../satsisquorum-ldk-scale-plan.md) | Pending |
+| N06: human/economic validity | Consented accessibility/review study, calibrated behavior, fair appeal, privacy and independent audit | Unverified research |
+
+## Append-only practice
+
+For each new milestone add a dated entry with its stable ID, merged PR/commit,
+hypothesis, what changed, test environment, exact outcome (including expected
+stops), interpretation, limits, and next gate. Link the original aggregate
+and reproduction directions. When a later test fixes an earlier defect,
+cross-link both, do not erase the failed attempt. Do not copy real data or
+private state to this history. A changed doc or source is not a new verification
+unless it was actually exercised.
+
+See the [milestone entry template](template.md).

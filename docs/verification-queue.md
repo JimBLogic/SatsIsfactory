@@ -83,9 +83,7 @@ its own unique project and journal have not been reserved.
 | W5-05 | Mutating, isolated once | Same command with `--scenario invalid-proof` | Expected stop: actual escrow preserved, seven invoices open, zero payments |
 | W5-06 | Read-only | Each scenario's `--status`; keep and privately share its original report | Expected PASS or PASS_STOPPED_INVALID_PROOF, no repeated payment |
 
-The next level is planned, not complete. Follow [integration and acceptance gates](phase5-integration.md):
-first one actual fresh 5/7 escrow linked to its independently verified
-beneficiaries, then the 7/10 case, negative evidence and failure/recovery cases.
+Historical phase 5 acceptance gates are documented in [integration and acceptance gates](phase5-integration.md); the subsequent native percentage-budget M09 cases verified 5/7 and 7/10 under their own historical contract policy. The newer M14 signed-case integration is a separate pending gate. See the [chronological history and current frontier](history/README.md#current-frontier).
 For each Linux-verified increment append corresponding Windows checkpoints
 with their recorded commit, command, expected result and report location.
 Keep unimplemented or untested behavior clearly labeled. No new automation
