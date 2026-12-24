@@ -100,3 +100,10 @@ Use the [Windows queue](satsisquorum-lab.md#windows-11-reproduction-queue): `Run
 ## Common current offline runner (Windows/Linux)
 
 Use the [guided, locked offline runner](../experiments/satsisquorum-offline-runner/README.md) before new local verification. The seven current SatsIsquorum suites passed on Linux; the Windows CMD entry point remains a queued native reproduction, not an actual Windows test. The runner reports optional Python, pip, WSL and Docker prerequisites without requiring them for offline tests. Execute Regtest separately with explicit scope and original attempt journals.
+
+## Latest expert roundtable (24 December)
+
+Before the historical Windows queue, reproduce the current common offline
+runner once with `--check` then `--guided`. The [roundtable and next gates](satsisfactory-roundtable-2026-12-24.md)
+record seven clean Linux launcher preflight checks and independent arithmetic
+readback. This is not a Windows or new Regtest result; N01 remains pending.

@@ -47,6 +47,8 @@ evidence and the exact code revision.
 
 ## Current frontier
 
+[Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
+
 **The next genuine integration milestone is not another commodity transport
 smoke.** Join the latest signed case and explicit closed review snapshot to
 a fresh actual Bitcoin escrow/spend, independently verify funding and payout,
