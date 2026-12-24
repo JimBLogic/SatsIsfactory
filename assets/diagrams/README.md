@@ -60,3 +60,5 @@ actual test evidence here is local native Regtest only. Windows/Docker Phase
 selected jurors are synthetic and controlled by one lab operator. Do not infer
 independent humans, real-market incentives, atomic transfer across layers or
 mainnet readiness from any of the diagrams.
+
+The three PNGs in [n02-synthetic-preview](n02-synthetic-preview/) contain only planted fictional media, extracted from frame 20 of [N02-A actual local offline test](../../docs/satsisquorum-n02-redaction.md). Metadata-free explanatory copies, not the original hashed media.

@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "format": "PASS",
+    "fresh_output_refusal_exit": 1,
+    "prior_report_unchanged": true,
+    "rust_unit_tests": 1,
+    "strict_clippy": "PASS",
+    "visual_preview_frames_inspected": [
+      20
+    ]
+  },
+  "executed_binary_sha256": "d4bbea852281e9cbe067d6415d61b1c58abf2370cb45008b8bf7da59bce9ae71",
+  "executed_lock_sha256": "0237e0fa8cab1aa3d6320305408e8d87d9d6d63ea25339efced540a0d1f37d3c",
+  "executed_source_sha256": "c112b691afbcb6f7c4bacc16bd8a2c2a86888e6a21b2506090d47b604bb72424",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "limitations": [
+    "Known synthetic rectangles, not automatic detection.",
+    "Lossless RGB export and exact pixel comparison; ordinary lossy phone exports may require a different verification policy.",
+    "No actual PII, face recognition, audible speech, real GPS location, real shipping records or private file distribution tested.",
+    "Passing these fixtures does not prove anonymity or authentic continuous delivery."
+  ],
+  "magick": "Version: ImageMagick 7.1.1-43 Q16 x86_64 22550 https://imagemagick.org",
+  "original_report_sha256": "bdb8dd9af28223318dbea346462c1c8998915bd7286c5d6dc855949f45291f8d",
+  "run_environment": "Linux x86_64, Rust 1.100.1, local tool processes, no designed network operations",
+  "scope": "synthetic fixed known regions only; no real media, generic redaction or human identity tested",
+  "status": "PASS_SYNTHETIC_OFFLINE_MEDIA_REDACTION",
+  "stills": {
+    "correct_pass": true,
+    "derivative_sha256": "3708a9932a2d7f5014599a3a4b310993dcdb4f07e47762712b0fd7693d9762d3",
+    "exif_derivative_sha256": "ae8b8d83a8b5f4d529325b9e4465ba25c8867598ce50504912698a301196d0f2",
+    "exif_gps_control_removed": true,
+    "exif_original_sha256": "640baf51483e9661ff45db48a01ac253e947f5b977a26961204129b3e9abfea8",
+    "incomplete_rejected": true,
+    "metadata_canary_removed": true,
+    "mosaic_rejected_under_opaque_policy": true,
+    "original_sha256": "f69d7da4e02c516e2849235df5c2485b68cc05ca7574248d53962b485b48311f",
+    "source_unchanged": true,
+    "strict_png_chunks_only": true
+  },
+  "video": {
+    "all_unmasked_pixels_unchanged": true,
+    "correct_frames": 48,
+    "derivative_sha256": "a143ab0b8a2ea90572203f3513430a8dab3a20cd527a6e597aa5f976f4f27c0d",
+    "duration_seconds": 4.0,
+    "fps": 12,
+    "frames_total": 48,
+    "incomplete_frames_passing": 0,
+    "incomplete_frames_with_planted_region_exposure": 44,
+    "input_tracks": 4,
+    "metadata_caption_attachment_chapter_canaries_removed": true,
+    "original_sha256": "e584318ef818096853950cb30f0b684404a701867f1ec2bb2919de8b09efb419",
+    "output_metadata_tag_allowlist": true,
+    "output_tracks": 1,
+    "silent_audio_track_removed": true,
+    "source_unchanged": true
+  }
+}
