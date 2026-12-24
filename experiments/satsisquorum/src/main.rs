@@ -21,6 +21,8 @@ fn run() -> Result<Value, &'static str> {
         satsisquorum::mined_identities::run().map_err(|_| "500 identity fixture check failed")?;
     let peer_mesh =
         satsisquorum::peer_mesh_model::run().map_err(|_| "peer mesh model check failed")?;
+    let lottery250 =
+        satsisquorum::lottery250_model::run().map_err(|_| "250-case lottery model check failed")?;
     Ok(json!({
         "schema": "satsisquorum-offline-lab-v1",
         "synthetic_only": true,
@@ -36,6 +38,7 @@ fn run() -> Result<Value, &'static str> {
         "mined_economy_model": mined_economy,
         "mined_identities": mined_identities,
         "peer_mesh_model": peer_mesh,
+        "lottery250_model": lottery250,
         "scope": "Independent offline test modules plus one authenticated local receipt transition; no integrated live network, encrypted full-case flow, settlement or human adjudication proof"
     }))
 }

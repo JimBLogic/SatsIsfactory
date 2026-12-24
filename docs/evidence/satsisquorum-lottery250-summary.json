@@ -1,0 +1,133 @@
+{
+  "actual_captcha_or_identity_verification": false,
+  "amount_case_counts": {
+    "10000000": 86,
+    "100000000": 77,
+    "50000000": 87
+  },
+  "assumptions": {
+    "amounts_uniform_sats": [
+      10000000,
+      50000000,
+      100000000
+    ],
+    "case_bot_activity_probability_percent": 35,
+    "checkpoint_draws_are_hypothetical_not_validation": true,
+    "cooldown_blocks_after_second_failed_attempt_same_application": 144,
+    "cross_case_concurrent_slot_capacity_modeled": false,
+    "eligible_bot_opt_in_percent_when_active_uniform_inclusive": [
+      0,
+      50
+    ],
+    "eligible_human_volunteer_percent_uniform_inclusive": [
+      25,
+      100
+    ],
+    "first_failure_withdraw_releases_stake": true,
+    "incentive_limit": "selected jurors may benefit if others fail; cannot infer fairness or truthful voting from this model",
+    "logical_blocks_per_case_uniform_inclusive": [
+      1,
+      6
+    ],
+    "modeled_vote_event_probability_percent_after_ready": 95,
+    "no_real_ln_invoice_or_penalty": true,
+    "penalty_pool_rule": "same-case equal shares to all modeled valid voters, irrespective of outcome or quorum; exact unallocated residue retained; separate from 0.1% buyer reward",
+    "retry_choice_probability_percent_human_then_bot": [
+      50,
+      80
+    ],
+    "selection": "freeze eligible roster; draw fixed primary and ordered backups without replacement; replace only before any modeled vote",
+    "shared_cooldown_state_across_cases": true,
+    "stable_fixture_bot_labels": 150,
+    "stable_fixture_human_labels": 350,
+    "stake_per_applicant_formula": "max(1,floor(floor(principal_sat/1000)/primary_jury_size/10))",
+    "synthetic_checkpoint_pass_rates_percent_human_then_bot": {
+      "check_in": [
+        93,
+        35
+      ],
+      "enrollment": [
+        95,
+        25
+      ],
+      "pre_vote": [
+        97,
+        20
+      ]
+    }
+  },
+  "case_count": 250,
+  "cases_with_bot_activity_draw": 87,
+  "compact_csv_sha256": "60b96087a941bb73be06a0d6ac04bba200af541bbd395a184cc658a53c07bd95",
+  "compact_trace_rows": 250,
+  "fixture_actor_count": 500,
+  "full_offline_report_sha256": "b9c23eee5c1bea444ab8d9242c8619307376db89982f7823b89f3addb7fd4967",
+  "full_trace_reproduction": "Run-SatsIsquorum.cmd or cargo run --locked --offline; raw report contains full frozen rosters, per-checkpoint events and cooldown history; compact CSV includes inputs/counts/selected indices/stakes per case.",
+  "funds_authorized": false,
+  "generator": "SplitMix64 with rejection-sampled range + Fisher-Yates without replacement",
+  "limits": [
+    "Hypothetical pass rates are not measurements of humans, bots, CAPTCHAs or actual defenses.",
+    "Actor labels are generated solely for local modeling; real identity and Sybil resistance are unverified.",
+    "Readiness counts and synthetic participation events do not prove signed votes, honesty, arbitration or a predicted outcome.",
+    "No real CAPTCHA challenge, solving, bypass, automation, accounts or network.",
+    "No real financial action or verdict; capacity across concurrent cases is not modeled."
+  ],
+  "mode": "OFFLINE_HYPOTHETICAL_MODEL_NOT_EMPIRICAL",
+  "modeled_abstention_total": 96,
+  "modeled_valid_vote_quorum_cases": 250,
+  "modeled_valid_vote_total": 1885,
+  "seed_hex": "5361747332353021",
+  "summary": {
+    "any_bot_label_in_ready_panel_cases": 3,
+    "attendance_quorum_possible_cases": 250,
+    "bot_label_checkpoint_failures": 1658,
+    "bot_labels_numerically_sufficient_for_quorum_cases": 0,
+    "checkpoint_checkin": {
+      "bot_label_input": 559,
+      "bot_label_pass": 181,
+      "bot_label_reject": 378,
+      "human_label_input": 48603,
+      "human_label_pass": 45272,
+      "human_label_reject": 3331
+    },
+    "checkpoint_enrollment": {
+      "bot_label_input": 1692,
+      "bot_label_pass": 419,
+      "bot_label_reject": 1273,
+      "human_label_input": 49408,
+      "human_label_pass": 47028,
+      "human_label_reject": 2380
+    },
+    "checkpoint_prevote": {
+      "bot_label_input": 10,
+      "bot_label_pass": 3,
+      "bot_label_reject": 7,
+      "human_label_input": 2043,
+      "human_label_pass": 1978,
+      "human_label_reject": 65
+    },
+    "complete_roster_lottery_cases": 250,
+    "cooldown_exclusions_across_case_slots": 33495,
+    "cooldown_reentries": 754,
+    "cooldown_starts": 938,
+    "human_false_reject_fixture_count": 5776,
+    "hypothetical_stake_totals": {
+      "conserved": true,
+      "distribution_conserved": true,
+      "first_failures_bot": 969,
+      "first_failures_human": 5527,
+      "operator_commission_sat": 0,
+      "penalty_pool_distributed_sat": 524778,
+      "penalty_pool_retained_residue_sat": 238,
+      "penalty_pool_sat": 525016,
+      "released_sat": 29238460,
+      "reserved_sat": 29763476,
+      "second_failures_bot": 689,
+      "second_failures_human": 249,
+      "withdrawals_bot": 184,
+      "withdrawals_human": 2765
+    },
+    "insufficient_roster_referrals": 0,
+    "selected_cases_without_attendance_quorum": 0
+  }
+}

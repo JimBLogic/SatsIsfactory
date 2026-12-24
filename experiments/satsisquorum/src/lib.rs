@@ -3,6 +3,7 @@
 
 pub mod case_flow;
 pub mod channel_model;
+pub mod lottery250_model;
 pub mod mined_economy_model;
 pub mod mined_identities;
 pub mod nostr_lab;

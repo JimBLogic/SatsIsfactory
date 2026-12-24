@@ -110,7 +110,7 @@ The separate 0.1% reward scenarios remain the financial test baseline; no fiat.
 
 ## Actual results in this research block
 
-- **Offline Rust:** 46 tests PASS, zero failures, fmt and strict Clippy PASS.
+- **Offline Rust:** 53 tests PASS (46 baseline + 7 lottery checks), zero failures, fmt and strict Clippy PASS.
   200 synthetic participants + one coordinator, 201 signed profiles, 74
   private messages / 148 sender-recipient encrypted gift wraps; wrong-key
   and modified proof rejection. The synthetic jury states include missing
@@ -157,6 +157,10 @@ found no known active vulnerability/unsound matches; `instant 0.1.13` has a
 WASM-only maintenance advisory and is excluded from native Linux builds.
 No WASM support claim. Registry checksum and yanking snapshot checks passed.
 This is not a formal dependency or runtime security audit.
+
+## 250-case lottery and stake hypothesis
+
+[250 per-case lottery traces, two-failure eligibility rule, temporary cooldown and separate penalty-pool accounting](satsisquorum-lottery250.md). This is an offline probability fixture, not real CAPTCHA efficacy or actual LN stake settlement. The observed false-reject loss and redistribution incentives require further tests.
 
 ## Larger monetary population
 
