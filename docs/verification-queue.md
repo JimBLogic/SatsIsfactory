@@ -165,3 +165,12 @@ Linux debug/release: 15 unit tests, one integration test, and separate
 `cases.jsonl` (~12 MB) and `report.json`, then repeat read-only `verify`.
 Expected `VERIFIED_SYNTHETIC_STANDBY_LEDGER: 8000 cases`. Windows remains
 NOT TESTED. No Docker or actual funds.
+
+
+### B2 offline Windows checkpoint (pending)
+
+From `experiments/satsisquorum-standby-sensitivity`, follow the
+[standalone instructions](../experiments/satsisquorum-standby-sensitivity/README.md).
+Expect 15/15 tests per build profile, clean fmt/Clippy and 96,000 synthetic
+records; compare both hashes to the [Linux receipt](evidence/standby-b2-receipt.json).
+No Docker or payment execution is involved.

@@ -10,6 +10,8 @@
 
 The new deck distinguishes actual local protocol results, local fixture evidence and B1 synthetic economics; B2 remains pending at this dated snapshot. All 11 slides were rendered and the artifact package validated. Native PowerPoint execution remains NOT TESTED. All amounts are synthetic; no production assurances.
 
+**New B2 visual supplement:** [standby sensitivity and bounded reoffers](../standby-market-b2.md). The B1 deck remains a dated snapshot.
+
 ## Previous snapshots
 
 - [N02-B PDF](SatsIsfactory-research-N02B-preview.pdf) · [editable deck](SatsIsfactory-research-N02B.pptx) · [cover](SatsIsfactory-research-N02B-cover.png)
