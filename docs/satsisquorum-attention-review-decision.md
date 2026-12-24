@@ -1,0 +1,35 @@
+# Independent decision record — reviewer attention checks
+
+**Status: conditional laboratory approval only.** Continue with synthetic, accessible review-workflow checks, not a live anti-bot or stake-forfeiture policy. No real CAPTCHA, human verification, funds, accounts or public endpoints. A checkpoint cannot prove attention, reasoning, honesty or human identity merely because the model assigns labels and pass rates.
+
+## Evidence available
+
+- The original 250-case sequential fixture had 250 modeled participation quorums, 96 modeled abstentions, 3 cases with bot-labeled ready panelists, and zero bot-labeled numerical quorums. It assigned the human/bot checkpoint probabilities rather than measuring them. The 249 human-labeled second failures cost 143,180 sats, 27.27% of all 525,016 forfeits. Those are synthetic event counts, not people or empirical risks.
+- The later 9,000 evaluations (four fixed seeds, three human pass-rate assumptions, three policies) held generated case inputs fixed. Refund+pause eliminated checkpoint losses and had identical quorum counts to forfeit+pause **by construction** because their eligibility rules were shared. This supports a narrower accounting conclusion, not a claim that incentives have no behavioral effects. At the 95% illustrative pass rate, both yielded 997/1,000 quorums, while forfeiture cost the human-label group 502,574 sats.
+- The finite-balance replay retains original roster behavior. With 1,000 sats initial stake budget and neutral disposition, refund/0% retained 250/250 original quorums; 100% forfeiture retained 203/250 with 117,760 sats human-label net loss. Group net benefit under redistribution concealed 66 losing humans in the high-budget scenario. This supports individual affordability/fairness analysis, not a real-world recommendation.
+- The commitment model's exact arithmetic is useful for price sensitivities, but assumes work success probabilities and time cost; it cannot establish that an attention signal measures work. The native transport and signed-receipt milestones have separate scope; neither proves evidence provenance, actual independent review, a correct verdict, or integrated reward settlement.
+
+## Candidate policy to evaluate
+
+1. **Before acceptance:** explain dossier, time window, pay, privacy, accessibility and recusal. Offer an equivalent low-bandwidth/nonvisual workflow; allow pause, retry or withdrawal without loss. No mandatory random interruption merely to show presence.
+2. **After acceptance:** verify a case-bound review artifact against a preannounced rubric: acknowledgement of access; references to specific permitted evidence items; brief rationale distinguishing observation, uncertainty and verdict; valid signature; completion within a documented window or allowed extension. No payment for duplicate/absent/incomplete work. Sincere dissent, an inconclusive finding or a request for clarification are valid outcomes when the rubric is satisfied. Do not equate superficial response correctness with actual attention.
+3. An inaccessible or ambiguous prompt, interrupted upload, missing evidence, network failure or disagreement is **not objective breach**. Record uncertainty, refund the reserved stake, preserve review credit if already earned, and allow standby substitution or referral. A narrow, optional breach candidate requires explicit commitment, documented service availability, grace period, attributable omission, notice, and independent appeal. If any element is missing, no deduction. No reviewer receives another reviewer's penalty as a bounty. No funds released automatically on the coordinator's assertion.
+4. **Common outage:** freeze deadlines and adverse actions; extend proportionately and recheck availability. Test correlated disruptions to 25/50/100% of synthetic reviewers and simultaneous coordinator outage, rather than only independent Bernoulli failures. Do not infer wrongdoing from unavailable evidence; if quorum cannot be restored, use the preagreed exit or appeal. Measure time-to-recovery and affected reviewers' retained eligibility and payments.
+5. **Appeal:** a reviewer can challenge the evidence, inaccessible workflow or clock, with a bounded nonpunitive window; an independent reviewer who does not benefit financially checks the audit record. Log state reversals and residual rounding. A verified appeal must restore the balance exactly. For uncertain or missing evidence, retain undecided status rather than invent a verdict.
+
+## Preregistered next validation
+
+These are proposed engineering gates, not measured human performance or security guarantees:
+
+| Metric | Proposed laboratory gate |
+|---|---|
+| Eligible completion and accessibility | Same task outcome and reward for every valid review path; zero modeled financial penalties for accessibility, ambiguity, correlated outage or pre-commitment withdrawal. Later consenting user study: completion/time/withdrawal and appeal rates by access pathway, report uncertainty intervals; no empirical claims until measured. |
+| Objective breach vs uncertainty | 100% separation in fixed labeled fixture set; each penalty candidate must have independently verifiable commitment, availability, grace, evidence and appeal state. Zero actual deductions in this block. |
+| Reviewer pay | 100% of independently judged rubric-compliant signed fixtures receive one modeled reward, including dissent and uncertainty; zero modeled double rewards, invalid/absent submissions, or penalty bounties; no actual transfer. |
+| Outage and liveness | In 25/50/100% common-mode disruptions, no adverse inference or premature release. Test all panel configurations (5/7 and 7/10) and explicit no-quorum exit; preserve recovery/referral state and audit trace. |
+| Accountability | Aggregate and unique-actor denominators; completion time quantiles, abstentions, false-reject/reversal rates, net loss quantiles, retained funds, minimum and median affordability; 100% integer-sat reconciliation, no phantom value. |
+| Robustness | Run predefined alternative assumptions across multiple seeds and finite balances; report worst case and paired policy differences. Avoid fitting pass-rate labels to a desired bot result. Synthetic rates do not validate actual CAPTCHA or Sybil resistance. |
+
+**Promotion rule:** only call this a *verified synthetic attention/workflow policy* after all deterministic invariants pass and the evidence/metrics are reproducible. If an inaccessible or uncertain case is penalized, if a valid dissent is unpaid solely because of outcome, or if an appeal cannot restore the balance, reject the candidate. Keep physical evidence authenticity, genuine human attention, independent selection fairness, real-world economics and on-chain/Lightning integration explicitly unverified.
+
+Evidence references: `docs/satsisquorum-lottery250.md`, `docs/satsisquorum-policy-comparison.md`, `docs/satsisquorum-lab.md`, and their linked aggregate evidence and reproducibility records. Reviewed read-only, 2026-12-24.

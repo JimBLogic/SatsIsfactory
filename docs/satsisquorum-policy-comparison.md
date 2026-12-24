@@ -119,3 +119,5 @@ runtime is not independent operator security. The 501-node target includes
 Verification: three Rust policy suites (14 tests total), strict formatting and
 Clippy, exact aggregate JSON reproduction, plus five Rust resource guard
 unit tests. No changes to the earlier laboratory policy or production behavior.
+
+Next experiments: [review gates, signed receipts, appeal and common-outage comparison](satsisquorum-review-gates.md).
