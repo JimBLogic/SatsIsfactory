@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="590" viewBox="0 0 1000 590" role="img" aria-labelledby="title desc"><title id="title">Why bigger penalties are not automatically safer</title><desc id="desc">Refund retained 250 original quorums with zero human-label net loss, penalties 25, 50 and 100 percent retained 226, 209, 203 and losses 32207, 59235, 117760 synthetic sats.</desc><defs><marker id="arr79bfff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#79bfff"/></marker><marker id="arrffb04e" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb04e"/></marker><marker id="arr6de0aa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#6de0aa"/></marker><marker id="arra5afba" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#a5afba"/></marker><marker id="arrbba5ff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#bba5ff"/></marker></defs>
+<rect x="0" y="0" width="1000" height="590" rx="0" fill="#131c27"/>
+<text x="28" y="36" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#ffb04e">SATSISFACTORY  /  VISUAL LEARNING 01</text>
+<text x="28" y="78" font-family="DejaVu Sans,Arial,sans-serif" font-size="31" font-weight="700" text-anchor="start" fill="#f2f5f8">Why bigger penalties are not automatically safer</text>
+<text x="28" y="105" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#b6c8d6">Synthetic finite ledger • 1,000 sats initial stake budget per actor, same frozen 250-case trace.</text>
+<text x="28" y="188" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#f2f5f8">Refund / 0%</text>
+<rect x="235" y="168" width="440" height="28" rx="5" fill="#344552"/>
+<rect x="235" y="168" width="440.0" height="28" rx="5" fill="#6de0aa"/>
+<text x="690" y="189" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#f2f5f8">250/250</text>
+<text x="960" y="189" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#f2f5f8">0 sats</text>
+<text x="28" y="270" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#f2f5f8">25% penalty</text>
+<rect x="235" y="250" width="440" height="28" rx="5" fill="#344552"/>
+<rect x="235" y="250" width="397.76" height="28" rx="5" fill="#ffb04e"/>
+<text x="690" y="271" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#f2f5f8">226/250</text>
+<text x="960" y="271" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#f2f5f8">32,207 sats</text>
+<text x="28" y="352" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#f2f5f8">50% penalty</text>
+<rect x="235" y="332" width="440" height="28" rx="5" fill="#344552"/>
+<rect x="235" y="332" width="367.84" height="28" rx="5" fill="#ffb04e"/>
+<text x="690" y="353" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#f2f5f8">209/250</text>
+<text x="960" y="353" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#f2f5f8">59,235 sats</text>
+<text x="28" y="434" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#f2f5f8">100% penalty</text>
+<rect x="235" y="414" width="440" height="28" rx="5" fill="#344552"/>
+<rect x="235" y="414" width="357.28" height="28" rx="5" fill="#ffb04e"/>
+<text x="690" y="435" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#f2f5f8">203/250</text>
+<text x="960" y="435" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#f2f5f8">117,760 sats</text>
+<text x="235" y="151" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#b6c8d6">Retained original quorums</text>
+<text x="960" y="151" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="end" fill="#b6c8d6">Human-label net loss</text>
+<rect x="28" y="501" width="944" height="38" rx="6" fill="#1e2b38"/>
+<text x="44" y="526" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#b6c8d6">Fixed roster and draws: affordability changed; real human behavior was not measured.</text>
+<text x="28" y="570" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#b6c8d6">Source: finite-ledger report, neutral-hold destination. No sats actually forfeited.</text>
+</svg>

@@ -40,6 +40,10 @@ trade; the initial test hypothesis is a 24-hour submission window and a separate
 
 ## Privacy and evidence quality
 
+[![Seller receipt and buyer opening video feed a private evidence dossier; only necessary redacted evidence is proposed for review. Neither signature nor hash proves physical truth.](../assets/diagrams/learn-02-evidence-privacy.svg)](../assets/diagrams/learn-02-evidence-privacy.svg)
+
+*Proposed privacy boundary. Actual human evidence handling is not verified. Select the diagram to zoom.*
+
 - Prefer the original authenticated carrier receipt or signed digital record
   to a screenshot. A photo/PDF without a verifiable source is an assertion;
   it cannot become trustworthy merely by hashing it.

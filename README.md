@@ -20,11 +20,15 @@ principal and resolve disputes without depending on a single intermediary.
 |---|---|
 | Understand the idea and its limits | [Research brief](docs/research-brief.md) · [Presentation](docs/presentation/README.md) |
 | See the actual experiments | [Verified settlement and reward walkthrough](docs/visual-walkthrough.md) · [Historical stress tests](docs/visual-walkthrough-legacy.md) |
-| Follow each milestone, fix and next gate | [Chronological M00–M14 evidence history](docs/history/README.md) |
+| Follow each milestone, fix and next gate | [Chronological evidence and milestone history](docs/history/README.md) |
 | Run tests on Windows or Linux | [Guided offline runner](experiments/satsisquorum-offline-runner/README.md) · [Cross-platform verification queue](docs/verification-queue.md) |
 | Help improve the research | [Contributing](CONTRIBUTING.md) · [Current frontier](docs/history/README.md#current-frontier) · [Security scope](SECURITY.md) |
 
 ## The research question
+
+[![Three roles and three separate layers: Nostr information, Bitcoin principal and Lightning compensation.](assets/diagrams/learn-01-three-layers.svg)](assets/diagrams/learn-01-three-layers.svg)
+
+*Conceptual map, not proof of the complete workflow. Select the diagram to zoom.*
 
 Can strangers trade in sats with a credible, inexpensive path for disputes?
 

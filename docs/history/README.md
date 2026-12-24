@@ -43,6 +43,7 @@ evidence and the exact code revision.
 | [M15](2026-12-24.md#m15--chronological-research-index) | Dec 24 09:11 | Evidence index and verification queue | Docs |
 | [M16](2026-12-24.md#m16--portfolio-presentation-and-readme) | Dec 24 09:26 | Clickable 14-slide presentation, README navigation | Docs, validated presentation artifacts |
 | [M17](2026-12-24.md#m17--common-offline-runner) | Dec 24 09:29 (validation) | Guided prerequisites, one Windows/Linux offline entry point | Linux offline verified; Windows pending |
+| [M18](2026-12-24.md#m18--visual-learning-round-1) | Dec 24 09:37 (validation) | Seven contextual learning diagrams | Documentation only |
 
 ## Current frontier
 

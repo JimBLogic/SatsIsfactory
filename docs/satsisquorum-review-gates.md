@@ -60,6 +60,10 @@ runs an offline Nostr-signature fixture. Eight signed dossier commitments,
 71 signed completion assertions and 64 signed ballots verified;
 15 invalid/mismatched/repeated fixture submissions rejected.
 
+[![Signed fixtures: five seller and two buyer votes reach 5/7; four seller and three buyer do not. Seven seller, one buyer, one split and one inconclusive reach 7/10; six seller, two buyer, one split and one inconclusive do not.](../assets/diagrams/learn-07-quorum.svg)](../assets/diagrams/learn-07-quorum.svg)
+
+*Matching ballots, not physical truth or Bitcoin spend authority. The four rows are specific fixture cases A1, B1, D and E. Select the diagram to zoom.*
+
 | Round | Authenticated completion assertions | Authenticated ballots | Candidate tally |
 |---|---:|---:|---|
 | A, 1 | 7 | 7 | 5 seller / 2 buyer |

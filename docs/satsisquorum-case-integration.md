@@ -5,6 +5,10 @@ public relays, human identity verification or evidence truth. Three separately
 verified components do not establish end-to-end authorization. In particular,
 a Nostr signature authenticates a statement, not Bitcoin spend authority.
 
+[![Independent signed and ledger fixtures agree at 49,994 credited and 6 unused; separate real Regtest transport sent two test payments. The case-linked payout remains pending.](../assets/diagrams/learn-05-case-boundary.svg)](../assets/diagrams/learn-05-case-boundary.svg)
+
+*The dotted connections are comparisons or pending work, not a financial integration. Select the diagram to zoom.*
+
 ## 1. Signed case-to-intent fixture — verified
 
 ```sh

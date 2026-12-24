@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc"><title id="title">One test suite, two entry points</title><desc id="desc">Windows and Linux launchers run the same offline suite; guided checks manual prerequisites; Linux verified; native Windows pending.</desc><defs><marker id="arr79bfff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#79bfff"/></marker><marker id="arrffb04e" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb04e"/></marker><marker id="arr6de0aa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#6de0aa"/></marker><marker id="arra5afba" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#a5afba"/></marker><marker id="arrbba5ff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#bba5ff"/></marker></defs>
+<rect x="0" y="0" width="1000" height="650" rx="0" fill="#131c27"/>
+<text x="28" y="36" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#ffb04e">SATSISFACTORY  /  VISUAL LEARNING 01</text>
+<text x="28" y="78" font-family="DejaVu Sans,Arial,sans-serif" font-size="31" font-weight="700" text-anchor="start" fill="#f2f5f8">One test suite, two entry points</text>
+<text x="28" y="105" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#b6c8d6">M17 • common offline Rust runner; current Linux execution verified, native Windows pending.</text>
+<rect x="28" y="134" width="450" height="117" rx="12" fill="#1e2b38" stroke="#79bfff" stroke-width="2"/>
+<text x="44" y="166" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#79bfff">Windows CMD</text>
+<text x="44" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Run-SatsIsquorum-AllOffline.cmd</text>
+<text x="44" y="220" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Native Windows verification pending</text>
+<rect x="522" y="134" width="450" height="117" rx="12" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="538" y="166" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#6de0aa">Linux / WSL2</text>
+<text x="538" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">./Run-SatsIsquorum-AllOffline.sh</text>
+<text x="538" y="220" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Linux suite verified</text>
+<path d="M253 251 V274 H500" fill="none" stroke="#79bfff" stroke-width="3"/>
+<path d="M747 251 V274 H500" fill="none" stroke="#6de0aa" stroke-width="3"/>
+<rect x="28" y="311" width="450" height="117" rx="12" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="44" y="343" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#ffb04e">Guided prerequisites</text>
+<text x="44" y="373" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">--check: diagnose without running tests</text>
+<text x="44" y="397" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">--guided: manual install, recheck, Enter</text>
+<rect x="522" y="311" width="450" height="117" rx="12" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="538" y="343" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#6de0aa">Same locked Rust suite</text>
+<text x="538" y="373" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Seven crates plus shared report checks</text>
+<text x="538" y="397" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Linux: 35/35 steps, 100 suite tests</text>
+<path d="M500 274 V295 H253 V307" fill="none" stroke="#79bfff" stroke-width="3" marker-end="url(#arr79bfff)"/>
+<path d="M478 370 H518" fill="none" stroke="#6de0aa" stroke-width="3" marker-end="url(#arr6de0aa)"/>
+<path d="M747 428 V459" fill="none" stroke="#6de0aa" stroke-width="3" marker-end="url(#arr6de0aa)"/>
+<rect x="522" y="463" width="450" height="99" rx="12" fill="#1e2b38" stroke="#79bfff" stroke-width="2"/>
+<text x="538" y="495" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#79bfff">Unique result folder</text>
+<text x="538" y="525" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Run summary, logs and JSON reports</text>
+<rect x="28" y="463" width="450" height="99" rx="12" fill="#1e2b38" stroke="#a5afba" stroke-width="2"/>
+<text x="44" y="495" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#a5afba">Separate optional test paths</text>
+<text x="44" y="525" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Python, pip, WSL, Docker / real local nodes</text>
+<text x="28" y="630" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#b6c8d6">No automatic installs or downloads; common runner neither starts Docker nor uses funds.</text>
+</svg>

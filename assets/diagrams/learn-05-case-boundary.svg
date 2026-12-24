@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" role="img" aria-labelledby="title desc"><title id="title">Matching numbers are not a linked payment</title><desc id="desc">Independent signed and ledger fixtures agree on arithmetic; separate actual transport has two payments; one case-linked actual settlement remains pending. No quorum does not imply principal verdict.</desc><defs><marker id="arr79bfff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#79bfff"/></marker><marker id="arrffb04e" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb04e"/></marker><marker id="arr6de0aa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#6de0aa"/></marker><marker id="arra5afba" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#a5afba"/></marker><marker id="arrbba5ff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#bba5ff"/></marker></defs>
+<rect x="0" y="0" width="1000" height="640" rx="0" fill="#131c27"/>
+<text x="28" y="36" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#ffb04e">SATSISFACTORY  /  VISUAL LEARNING 01</text>
+<text x="28" y="78" font-family="DejaVu Sans,Arial,sans-serif" font-size="31" font-weight="700" text-anchor="start" fill="#f2f5f8">Matching numbers are not a linked payment</text>
+<text x="28" y="105" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#b6c8d6">M14 • three independent experiments, each with its own evidence.</text>
+<rect x="28" y="135" width="456" height="126" rx="12" fill="#1e2b38" stroke="#79bfff" stroke-width="2"/>
+<text x="44" y="167" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#79bfff">Signed case fixture · OFFLINE</text>
+<text x="44" y="197" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">50m principal / 7 completed reviews</text>
+<text x="44" y="221" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">49,994 credited + 6 unused = 50,000</text>
+<rect x="516" y="135" width="456" height="126" rx="12" fill="#1e2b38" stroke="#79bfff" stroke-width="2"/>
+<text x="532" y="167" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#79bfff">Finite accounting · OFFLINE</text>
+<text x="532" y="197" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Same fixture totals independently computed</text>
+<text x="532" y="221" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">49,994 credited + 6 unused = 50,000</text>
+<path d="M484 200 H512" fill="none" stroke="#79bfff" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#arr79bfff)"/>
+<text x="500" y="290" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#79bfff">Exact arithmetic agrees — no executed payment</text>
+<rect x="28" y="317" width="456" height="144" rx="12" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="44" y="349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#6de0aa">Native transport · ACTUAL</text>
+<text x="44" y="379" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">2 participants + 1 router</text>
+<text x="44" y="403" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">2 × 10,000 sats transferred</text>
+<text x="44" y="427" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Separate Regtest chain, not this case</text>
+<rect x="516" y="317" width="456" height="144" rx="12" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="532" y="349" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#ffb04e">Next gate · PENDING</text>
+<text x="532" y="379" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">One signed, closed review case</text>
+<text x="532" y="403" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Confirmed Core payout and actual LND</text>
+<text x="532" y="427" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">beneficiary receipts, bound to that case</text>
+<path d="M484 389 H512" fill="none" stroke="#a5afba" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#arra5afba)"/>
+<rect x="28" y="481" width="944" height="100" rx="12" fill="#1e2b38" stroke="#bba5ff" stroke-width="2"/>
+<text x="48" y="513" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#bba5ff">No quorum ≠ buyer or seller wins</text>
+<text x="48" y="545" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#f2f5f8">Review credits may still be earned; the principal has no proposed direction in this fixture.</text>
+<text x="28" y="620" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#b6c8d6">The older confirmed split recovery was a different pre-agreed historical template.</text>
+</svg>
