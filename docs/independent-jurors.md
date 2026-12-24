@@ -4,7 +4,9 @@
 existing Phase 3 escrow and reward runner. The existing `compose.yaml`,
 five-container laboratory, channel balances, and results are unaffected.
 
-![Isolated phase 4 topology: one Core, buyer, router and seven LND recipient nodes](../assets/diagrams/phase4-transport.svg)
+![Seven separate Lightning receivers, each credited 10,000 test sats](../assets/diagrams/experiment-transport.svg)
+
+[Detailed network topology](../assets/diagrams/phase4-transport.svg).
 
 ## Demonstration target
 
@@ -32,7 +34,8 @@ one sat of integer channel-balance rounding).
 - Reports explicitly say `STANDALONE_LND_TRANSPORT_ONLY_NOT_LINKED_TO_ESCROW_OR_NOSTR`.
   No signed Nostr-key-to-LND-node assignment or link to a previous escrow,
   and no economic compensation, bond, or human-independent jury assurance is
-  implied.
+  implied. The later [Phase 5 experiments](visual-walkthrough.md) test the
+  actual signed jury-to-escrow-to-invoice link separately.
 
 ## Running on Windows 11
 
@@ -138,4 +141,7 @@ removing the existing reservation.
 - Nine separate laboratory processes are not nine independent human
   operators. All control remains with the lab owner. Identity binding,
   confirmed escrow integration, adversarial recipient behaviour and
-  independent operator protocols remain future work.
+  independent operator protocols were outside this Phase 4 experiment.
+  [Phase 5](phase5-ladder.md) subsequently tested synthetic identity binding
+  and escrow integration; independent operators and other real-world
+  adversarial behaviour remain unproven.

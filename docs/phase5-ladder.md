@@ -13,7 +13,7 @@ loopback endpoints and Bitcoin RPC polling; it is not Docker/ZMQ evidence.
 The final Docker Compose model is validated separately; Windows execution
 will be queued until the user can test it.
 
-![Escalating Regtest milestones: successful dispute, no quorum and invalid beneficiary stop](../assets/diagrams/phase5-ladder.svg)
+**New to the experiment?** [Follow the sats with three participant-and-node diagrams](visual-walkthrough.md). The [technical milestone diagram](../assets/diagrams/phase5-ladder.svg) is a compact summary.
 
 ## Progressive hypotheses and evidence
 
