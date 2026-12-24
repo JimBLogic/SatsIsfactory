@@ -13,7 +13,7 @@ loopback endpoints and Bitcoin RPC polling; it is not Docker/ZMQ evidence.
 The final Docker Compose model is validated separately; Windows execution
 will be queued until the user can test it.
 
-**New to the experiment?** [Follow the sats with three participant-and-node diagrams](visual-walkthrough.md). The [technical milestone diagram](../assets/diagrams/phase5-ladder.svg) is a compact summary.
+**New to the experiment?** [Historical participant-and-node diagrams](visual-walkthrough-legacy.md). The [technical milestone diagram](../assets/diagrams/phase5-ladder.svg) is a compact summary.
 
 ## Progressive hypotheses and evidence
 

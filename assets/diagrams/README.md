@@ -7,8 +7,9 @@ remain authoritative if a graphic ever differs.
 
 | Graphic | Evidence and implementation |
 |---|---|
+| `budget-50m-seller-win.svg`, `budget-1btc-seller-win.svg`, `budget-50m-no-quorum.svg`, `budget-1btc-no-quorum.svg` | [Current visual walkthrough](../../docs/visual-walkthrough.md), [actual percentage-budget aggregate](../../docs/evidence/percentage-rewards-native-aggregate.json). The participant labels are illustrative, grouped by vote/participation. Direct cost combines recorded funding, payout, routing and rewards, excluding channel setup and other economic costs. |
 | `percentage-rewards.svg` | [Actual percentage-budget results](../../docs/percentage-rewards.md), [sanitized aggregate](../../docs/evidence/percentage-rewards-native-aggregate.json). Each bar represents selected juror seats in the reward pool, not the principal. |
-| `experiment-1.svg`, `experiment-2.svg`, `experiment-3.svg` | [Visual walkthrough](../../docs/visual-walkthrough.md), [Phase 5 aggregate, scenarios 1–3](../../docs/evidence/phase5-native-aggregate.json), [`jury_v2.py`](../../scripts/jury_v2.py), [`phase5.py`](../../scripts/phase5.py). Juror labels are illustrative, grouped by vote or participation rather than actual node keys. |
+| `experiment-1.svg`, `experiment-2.svg`, `experiment-3.svg` | [Historical stress-test walkthrough](../../docs/visual-walkthrough-legacy.md), [Phase 5 aggregate, scenarios 1–3](../../docs/evidence/phase5-native-aggregate.json), [`jury_v2.py`](../../scripts/jury_v2.py), [`phase5.py`](../../scripts/phase5.py). Juror labels are illustrative, grouped by vote or participation rather than actual node keys. |
 | `experiment-transport.svg` | [Phase 4 aggregate](../../docs/evidence/phase4-native-aggregate.json), [independent-juror experiment](../../docs/independent-jurors.md), [`independent_jurors.py`](../../scripts/independent_jurors.py). |
 | `architecture.svg` | [Phase 5 ladder](../../docs/phase5-ladder.md), [Phase 5 aggregate](../../docs/evidence/phase5-native-aggregate.json), [`phase5.py`](../../scripts/phase5.py), [`escrow_v2.py`](../../scripts/escrow_v2.py), [`beneficiary_proofs.rs`](../../rust-core/src/beneficiary_proofs.rs) |
 | `phase4-transport.svg` | [Independent-juror experiment](../../docs/independent-jurors.md), [Phase 4 aggregate](../../docs/evidence/phase4-native-aggregate.json), [PR 5 second exact-checkout reproduction](https://github.com/JimBLogic/SatsIsfactory/pull/5), [`independent_jurors.py`](../../scripts/independent_jurors.py) |
@@ -24,7 +25,7 @@ and [LND receiving-payment documentation](https://docs.lightning.engineering/lig
 Those upstream specifications describe protocol mechanisms; they do not prove
 that SatsIsfactory implements a production-safe commercial protocol. The
 actual test evidence here is local native Regtest only. Windows/Docker Phase
-4 and Phase 5 are untested; Phase 3 Windows passed earlier. All nodes and
+4, Phase 5 and the later percentage-budget profiles are untested; Phase 3 Windows passed earlier. All nodes and
 selected jurors are synthetic and controlled by one lab operator. Do not infer
 independent humans, real-market incentives, atomic transfer across layers or
 mainnet readiness from any of the diagrams.

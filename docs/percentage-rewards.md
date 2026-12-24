@@ -73,6 +73,8 @@ Phase 5 evidence and Windows queues.
 
 ## Actual native Linux verification — 24 December 2026
 
+[Follow the participants, votes, Bitcoin payouts and distinct Lightning nodes in all four experiments](visual-walkthrough.md).
+
 ![Four actual reward-budget scenarios: paid seats and unused budget](../assets/diagrams/percentage-rewards.svg)
 
 All four scenarios **PASS actual Regtest** on official checksum-matched Bitcoin
