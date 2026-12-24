@@ -1,5 +1,7 @@
 # Signed case, finite accounting and actual transport: integration boundary
 
+**Historical M14 boundary.** [N01 later linked one actual synthetic case](satsisquorum-n01.md); the following preserves the original M14 evidence.
+
 **Experimental, isolated Regtest or offline fixtures only.** No real assets,
 public relays, human identity verification or evidence truth. Three separately
 verified components do not establish end-to-end authorization. In particular,

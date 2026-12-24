@@ -6,6 +6,8 @@ human arbitration or production readiness. Current evidence through M14,
 documentation through PR 19; the following is a research plan plus limited
 read-only and launcher checks, not a new integrated settlement.
 
+**Later update:** [N01 passed once](satsisquorum-n01.md) in the synthetic Linux laboratory. The following records the plan as of M20; see [N02 privacy review](satsisquorum-physical-evidence-privacy.md) for the next design.
+
 ## What the five reviewers concluded
 
 | Reviewer | Principal finding | Decision |

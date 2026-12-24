@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="690" viewBox="0 0 1000 690" role="img" aria-labelledby="title desc"><title id="title">Three layers, three different jobs</title><desc id="desc">Alice and Bob, panel, information on Nostr, principal on Bitcoin, compensation on Lightning. The latest whole workflow is not verified.</desc><defs><marker id="arr79bfff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#79bfff"/></marker><marker id="arrffb04e" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb04e"/></marker><marker id="arr6de0aa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#6de0aa"/></marker><marker id="arra5afba" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#a5afba"/></marker><marker id="arrbba5ff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#bba5ff"/></marker></defs>
+<rect x="0" y="0" width="1000" height="690" rx="0" fill="#131c27"/>
+<text x="28" y="36" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#ffb04e">SATSISFACTORY  /  VISUAL LEARNING 01</text>
+<text x="28" y="78" font-family="DejaVu Sans,Arial,sans-serif" font-size="31" font-weight="700" text-anchor="start" fill="#f2f5f8">Three layers, three different jobs</text>
+<text x="28" y="105" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#b6c8d6">Conceptual architecture • one fixed N01 local Regtest case verified; see its limits.</text>
+<rect x="28" y="135" width="290" height="122" rx="12" fill="#1e2b38" stroke="#79bfff" stroke-width="2"/>
+<text x="44" y="167" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#79bfff">Alice · buyer</text>
+<text x="44" y="197" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Agrees a price in sats</text>
+<text x="44" y="221" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Shares case evidence</text>
+<rect x="355" y="135" width="290" height="122" rx="12" fill="#1e2b38" stroke="#bba5ff" stroke-width="2"/>
+<text x="371" y="167" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#bba5ff">Review panel</text>
+<text x="371" y="197" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">5 of 7 / 7 of 10</text>
+<text x="371" y="221" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Evaluates evidence</text>
+<rect x="682" y="135" width="290" height="122" rx="12" fill="#1e2b38" stroke="#79bfff" stroke-width="2"/>
+<text x="698" y="167" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#79bfff">Bob · seller</text>
+<text x="698" y="197" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Agrees terms</text>
+<text x="698" y="221" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#f2f5f8">Provides delivery proof</text>
+<path d="M318 196 H350" fill="none" stroke="#79bfff" stroke-width="3" marker-end="url(#arr79bfff)"/>
+<path d="M682 196 H650" fill="none" stroke="#79bfff" stroke-width="3" marker-end="url(#arr79bfff)"/>
+<rect x="28" y="283" width="944" height="98" rx="12" fill="#1e2b38" stroke="#79bfff" stroke-width="2"/>
+<text x="48" y="314" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#79bfff">01  NOSTR  /  information</text>
+<text x="48" y="345" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#f2f5f8">Signed terms, receipt, evidence reference and votes. The coordinator cannot spend.</text>
+<path d="M500 257 V279" fill="none" stroke="#79bfff" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#arr79bfff)"/>
+<rect x="28" y="397" width="944" height="98" rx="12" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="48" y="428" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#ffb04e">02  BITCOIN CORE  /  principal</text>
+<text x="48" y="459" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#f2f5f8">Buyer funds escrow → permitted release or pre-agreed recovery on Regtest.</text>
+<rect x="28" y="511" width="944" height="98" rx="12" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="48" y="542" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#6de0aa">03  LIGHTNING  /  review compensation</text>
+<text x="48" y="573" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#f2f5f8">Separate bounded reward budget → eligible reviewers, regardless of vote direction.</text>
+<text x="28" y="670" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#b6c8d6">Illustration only • see actual historical cases and current integration limits below.</text>
+</svg>

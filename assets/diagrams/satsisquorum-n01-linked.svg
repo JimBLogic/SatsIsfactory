@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="735" viewBox="0 0 1000 735" role="img" aria-labelledby="title desc"><title id="title">One case, one linked Regtest outcome</title><desc id="desc">One real isolated Regtest run: signed agreement, same funding outpoint, closure, confirmed seller payout and seven actual reward receipts. No human evidence or production suitability.</desc><defs><marker id="arr79bfff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#79bfff"/></marker><marker id="arrffb04e" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb04e"/></marker><marker id="arr6de0aa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#6de0aa"/></marker><marker id="arrbba5ff" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#bba5ff"/></marker><marker id="arra5afba" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#a5afba"/></marker></defs>
+<rect x="0" y="0" width="1000" height="735" rx="0" fill="#131c27"/>
+<text x="28" y="37" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#ffb04e" font-weight="700" text-anchor="start">SATSISFACTORY  /  N01 VERIFIED</text>
+<text x="28" y="78" font-family="DejaVu Sans,Arial,sans-serif" font-size="31" fill="#f2f5f8" font-weight="700" text-anchor="start">One case, one linked Regtest outcome</text>
+<text x="28" y="106" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#b6c8d6" font-weight="400" text-anchor="start">N01 actual local evidence • all identities, votes and funds synthetic.</text>
+<rect x="28" y="134" width="455" height="132" rx="12" fill="#1e2b38" stroke="#79bfff" stroke-width="2"/>
+<text x="44" y="166" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" fill="#79bfff" font-weight="700" text-anchor="start">1. Signed agreement</text>
+<text x="44" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">Buyer + seller sign exact terms</text>
+<text x="44" y="220" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">7 review/chain key associations</text>
+<text x="44" y="244" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">Commitment built into Core P2WSH</text>
+<rect x="517" y="134" width="455" height="132" rx="12" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="533" y="166" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" fill="#ffb04e" font-weight="700" text-anchor="start">2. Confirmed Core funding</text>
+<text x="533" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">50,002,000 sats in exact output</text>
+<text x="533" y="220" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">330 sats separate funding fee</text>
+<text x="533" y="244" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">One confirmed outpoint</text>
+<path d="M483 200 H513" stroke="#79bfff" stroke-width="3" fill="none" marker-end="url(#arr79bfff)"/>
+<path d="M745 266 V292" stroke="#ffb04e" stroke-width="3" fill="none" marker-end="url(#arrffb04e)"/>
+<rect x="517" y="295" width="455" height="132" rx="12" fill="#1e2b38" stroke="#bba5ff" stroke-width="2"/>
+<text x="533" y="327" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" fill="#bba5ff" font-weight="700" text-anchor="start">3. Signed review and closure</text>
+<text x="533" y="357" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">7 reviews / 7 votes</text>
+<text x="533" y="381" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">5 seller, 2 buyer</text>
+<text x="533" y="405" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">Same case and funding outpoint</text>
+<rect x="28" y="295" width="455" height="132" rx="12" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="44" y="327" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" fill="#ffb04e" font-weight="700" text-anchor="start">4. Confirmed Core payout</text>
+<text x="44" y="357" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">50,000,000 sats to seller</text>
+<text x="44" y="381" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">2,000 sats settlement fee</text>
+<text x="44" y="405" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">Same approved output; UTXO spent</text>
+<path d="M517 361 H487" stroke="#bba5ff" stroke-width="3" fill="none" marker-end="url(#arrbba5ff)"/>
+<path d="M255 427 V451" stroke="#ffb04e" stroke-width="3" fill="none" marker-end="url(#arrffb04e)"/>
+<rect x="28" y="455" width="944" height="144" rx="12" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="44" y="487" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" fill="#6de0aa" font-weight="700" text-anchor="start">5. Seven distinct actual Lightning receipts</text>
+<text x="44" y="517" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">7 LND node key proofs bound to case, closure, payout and invoice references</text>
+<text x="44" y="541" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">7 × 7,142 sats = 49,994 sats paid; 6 sats unused from 50,000 budget</text>
+<text x="44" y="565" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" fill="#f2f5f8" font-weight="400" text-anchor="start">7.049 sats routing; 9 LND nodes, 8 confirmed channels; all stopped</text>
+<rect x="28" y="620" width="944" height="74" rx="9" fill="#1e2b38" stroke="#a5afba" stroke-width="2"/>
+<text x="45" y="648" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" fill="#6de0aa" font-weight="700" text-anchor="start">Verified direct cost: 52,331.049 sats (0.104662098% of principal)</text>
+<text x="45" y="677" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#b6c8d6" font-weight="400" text-anchor="start">One lab operator; no real delivery, people, mainnet, Windows or economic viability claim.</text>
+<text x="28" y="718" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#b6c8d6" font-weight="400" text-anchor="start">Source: N01 measured aggregate and original artifact readback.</text>
+</svg>

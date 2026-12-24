@@ -8,7 +8,7 @@ use std::process::{Command, Stdio};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 const TOOLCHAIN: &str = "1.100.1";
-const SUITES: [&str; 7] = [
+const SUITES: [&str; 8] = [
     "satsisquorum",
     "satsisquorum-fair-policy",
     "satsisquorum-finite-ledger",
@@ -16,6 +16,7 @@ const SUITES: [&str; 7] = [
     "satsisquorum-review-lifecycle",
     "satsisquorum-outage",
     "satsisquorum-settlement-boundary",
+    "satsisquorum-case-binding",
 ];
 type Res<T> = Result<T, Box<dyn std::error::Error>>;
 
@@ -233,6 +234,49 @@ impl Run {
         let mut boundary = None;
         for suite in &SUITES[1..] {
             self.tests(suite)?;
+            if *suite == "satsisquorum-case-binding" {
+                for (name, flag, outcome) in [
+                    ("n01-nominal", "--fixture", "seller"),
+                    ("n01-referral", "--referral-fixture", "referral"),
+                ] {
+                    let mut args: Vec<OsString> = [
+                        "run",
+                        "--locked",
+                        "--offline",
+                        "--release",
+                        "--quiet",
+                        "--manifest-path",
+                    ]
+                    .into_iter()
+                    .map(OsString::from)
+                    .collect();
+                    args.push(self.manifest(suite).into_os_string());
+                    args.extend([
+                        "--bin".into(),
+                        "satsisquorum-case-binding".into(),
+                        "--".into(),
+                        flag.into(),
+                    ]);
+                    let bundle = self.step(&format!("{name}-bundle"), &args, true)?;
+                    args.pop();
+                    args.push("--verify".into());
+                    args.push(bundle.into_os_string());
+                    let readback = self.step(&format!("{name}-readback"), &args, true)?;
+                    let result: Value = serde_json::from_reader(File::open(readback)?)?;
+                    if result["status"] != "PASS_OFFLINE_CASE_BOUND_TO_TEMPLATE"
+                        || result["outcome"] != outcome
+                        || result["review_credit_sats"] != 49994
+                        || result["unused_budget_sats"] != 6
+                        || result["directional_principal_proposed"] != (outcome == "seller")
+                        || result["funding_observed"] != false
+                        || result["payment_authorized"] != false
+                        || result["actual_payment"] != false
+                    {
+                        return Err("N01 offline binding fixture mismatch".into());
+                    }
+                }
+                continue;
+            }
             if *suite == "satsisquorum-finite-ledger" {
                 let args: Vec<OsString> = vec![
                     "test".into(),
@@ -288,7 +332,7 @@ impl Run {
             "os":std::env::consts::OS,"arch":std::env::consts::ARCH,
             "wsl_environment_hint":std::env::var_os("WSL_DISTRO_NAME").is_some(),
             "toolchain_requested":TOOLCHAIN,
-            "steps":self.steps,"explicitly_not_run":["public relays","wire runtime","native Bitcoin Core/LND","Docker","mined-readback runtime","GitHub Actions","real funds"],
+            "steps":self.steps,"explicitly_not_run":["public relays","wire runtime","native Bitcoin Core/LND","Docker","mined-readback runtime","N01 native session","N01 optional private recorded-evidence regression","GitHub Actions","real funds"],
             "no_real_funds_authorized":true,
             "error":result.as_ref().err().map(|e|e.to_string())
         });
@@ -394,7 +438,7 @@ mod tests {
     }
     #[test]
     fn locked_suite_excludes_network_native_and_docker() {
-        assert_eq!(SUITES.len(), 7);
+        assert_eq!(SUITES.len(), 8);
         assert!(
             SUITES
                 .iter()

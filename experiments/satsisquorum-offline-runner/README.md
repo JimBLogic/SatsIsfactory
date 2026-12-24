@@ -1,10 +1,10 @@
 # SatsIsquorum common offline test runner
 
-One Rust orchestrator; two thin platform launchers. Both use the same seven locked crates, signed-receipt and signed-intent fixtures, freshly generated local 250-case replay, and exact independent-report arithmetic cross-check.
+One Rust orchestrator; two thin platform launchers. Both use the same eight locked crates, signed-receipt and signed-intent fixtures, freshly generated local 250-case replay, and exact independent-report arithmetic cross-check.
 
 ## Start here
 
-[![Windows CMD and Linux or WSL2 wrappers lead to a guided setup and the same locked suite. Linux verified; native Windows pending.](../../assets/diagrams/learn-06-test-path.svg)](../../assets/diagrams/learn-06-test-path.svg)
+[![Windows CMD and Linux or WSL2 wrappers lead to a guided setup and the same locked suite. Linux verified; native Windows pending.](../../assets/diagrams/learn-06-runner-n01.svg)](../../assets/diagrams/learn-06-runner-n01.svg)
 
 *The common runner is offline; Python/Docker/WSL are optional for other paths. Select the diagram to zoom.*
 
@@ -34,11 +34,11 @@ For a guided, interactive check, use `--guided` instead. It prints missing tools
 2. On native Windows, the cryptographic dependency build needs the MSVC C++ compiler, linker and Windows SDK: official [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/). On Linux/WSL, install the distribution's C compiler and linker using its trusted package manager if the compiler is missing. Command presence is not a successful build; the suite is the actual test.
 3. **Only if you choose to prepare dependencies online**, inspect the repository's lockfiles, then fetch the locked packages once. This explicit prerequisite step contacts Cargo's configured package sources; it is not run by either launcher. In Windows CMD from the repository root:
    ```cmd
-   for %S in (satsisquorum-offline-runner satsisquorum satsisquorum-fair-policy satsisquorum-finite-ledger satsisquorum-commitment-economics satsisquorum-review-lifecycle satsisquorum-outage satsisquorum-settlement-boundary) do cargo +1.100.1 fetch --locked --manifest-path "experiments\%S\Cargo.toml"
+   for %S in (satsisquorum-offline-runner satsisquorum satsisquorum-fair-policy satsisquorum-finite-ledger satsisquorum-commitment-economics satsisquorum-review-lifecycle satsisquorum-outage satsisquorum-settlement-boundary satsisquorum-case-binding) do cargo +1.100.1 fetch --locked --manifest-path "experiments\%S\Cargo.toml"
    ```
    In Bash:
    ```bash
-   for s in satsisquorum-offline-runner satsisquorum satsisquorum-fair-policy satsisquorum-finite-ledger satsisquorum-commitment-economics satsisquorum-review-lifecycle satsisquorum-outage satsisquorum-settlement-boundary; do
+   for s in satsisquorum-offline-runner satsisquorum satsisquorum-fair-policy satsisquorum-finite-ledger satsisquorum-commitment-economics satsisquorum-review-lifecycle satsisquorum-outage satsisquorum-settlement-boundary satsisquorum-case-binding; do
      cargo +1.100.1 fetch --locked --manifest-path "experiments/$s/Cargo.toml" || break
    done
    ```
@@ -54,9 +54,10 @@ Python/pip, Docker, and WSL are **not required** for common offline Rust tests.
 
 ## Included work
 
-All seven suites receive formatting check, locked/offline tests of all targets, and locked/offline Clippy with warnings denied:
+All eight suites receive formatting check, locked/offline tests of all targets, and locked/offline Clippy with warnings denied:
 - SatsIsquorum main crate, signed review receipt and settlement-intent bins (local synthetic signing fixtures).
 - Fairness sensitivity, finite ledger, commitment economics, review lifecycle, outage, settlement accounting boundary.
+- Case-binding nominal and referral fixtures; no actual native settlement by the offline runner.
 - Generate fresh main offline JSON, run the finite-ledger replay test explicitly using that local path, and generate finite-ledger report with the same input.
 - Compare exact signed-intent versus independent settlement-ledger report amounts; no-quorum principal guard must hold:
   - 50m/7 full: 49,994 credited, 6 unused.
@@ -67,7 +68,7 @@ This is **arithmetic comparison between independent fixtures**, not a combined c
 
 ## Historical SatsIsfactory core parity (separate)
 
-This launcher covers the seven current **SatsIsquorum** research suites, not every historical repository test. The separate historical Rust-core/Python parity harness is `Run-SatsIsfactory-Rust.cmd` on native Windows. On Linux, if deliberately testing that historical path, create a Python 3.12 virtual environment, install the pinned historical requirements, then invoke its script:
+This launcher covers the eight current **SatsIsquorum** research suites, not every historical repository test. The separate historical Rust-core/Python parity harness is `Run-SatsIsfactory-Rust.cmd` on native Windows. On Linux, if deliberately testing that historical path, create a Python 3.12 virtual environment, install the pinned historical requirements, then invoke its script:
 
 ```bash
 python3.12 -m venv .venv
@@ -83,3 +84,5 @@ That historical path may fetch required locked dependencies if missing; the pip 
 Each started run creates a unique `results/satsisquorum-all-offline-<timestamp>-<pid>/` folder, or an explicitly configured output root (`--output-root PATH`). `run-summary.json` records platform/toolchain, steps, pass/fail, and skipped native/network paths; `run.log` records progress, and child commands have separate logs/JSON reports. Keep failed-run logs; do not retry blindly or share them without review. The development/test-only `--repo-root PATH` points at a different checkout containing the same locked manifests.
 
 The runner does not call GitHub Actions, Docker, a public relay, Bitcoin Core, LND, native network tests, or the external-input mined-readback runtime. The mined-readback binary is compiled/tested with all targets; real native Regtest/LND integration is separate, as is private wire runtime. No actual funds, real users, or payment authorization. Cargo offline mode governs dependency fetching; it is not an OS-level network sandbox for arbitrary modified code. Run only a trusted checkout. Linux execution is verified; native Windows launch and compilation remain pending on an actual Windows host.
+
+The N01 eighth suite checks nominal and referral case fixtures offline; no native execution or private recorded artifact test is run by default. [Linux N01 evidence: 42/42 steps, 106 suite tests and 3 runner tests](../../docs/evidence/satsisquorum-common-offline-n01-linux.json).
