@@ -34,7 +34,7 @@ one sat of integer channel-balance rounding).
 - Reports explicitly say `STANDALONE_LND_TRANSPORT_ONLY_NOT_LINKED_TO_ESCROW_OR_NOSTR`.
   No signed Nostr-key-to-LND-node assignment or link to a previous escrow,
   and no economic compensation, bond, or human-independent jury assurance is
-  implied. The later [Phase 5 experiments](visual-walkthrough.md) test the
+  implied. The later [original Phase 5 experiments](visual-walkthrough-legacy.md) test the
   actual signed jury-to-escrow-to-invoice link separately.
 
 ## Running on Windows 11

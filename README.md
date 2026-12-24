@@ -9,16 +9,16 @@ Open research laboratory for Bitcoin Core, Lightning and signed Nostr-style cont
 
 ## Follow the sats: what we actually tested
 
-The three Phase 5 experiments ask a simple question: can a signed synthetic jury
-control an on-chain payout and pay its own distinct Lightning receivers, even
-when jurors are absent or a signature is wrong?
+Four actual Regtest experiments followed **50 million and 100 million sats**
+through signed synthetic juror votes, confirmed Bitcoin escrow settlement, and
+separate Lightning remuneration capped at 0.1% of the principal.
 
-![Experiment 1: five votes for seller, 100,000-sat Bitcoin payout, seven separate Lightning receivers](assets/diagrams/experiment-1.svg)
+![50 million test sats, 5-of-7 verdict, 49,994 sats paid to seven distinct Lightning nodes under the 0.1% budget](assets/diagrams/budget-50m-seller-win.svg)
 
-**[See all three visual experiments, step by step](docs/visual-walkthrough.md).**
-The second shows why four votes cannot produce a verdict; the third shows why
-a wrong beneficiary signature stops every Lightning reward even after escrow
-settlement. [Technical architecture](assets/diagrams/architecture.svg) ·
+**[See all four visual experiments, including the 1 BTC 7-of-10 panel](docs/visual-walkthrough.md).**
+Compare the full budget with the amount actually paid, and the two no-quorum
+recoveries. [Five fee-rate scenarios](docs/percentage-rewards.md) ·
+[Historical stress-test walkthrough](docs/visual-walkthrough-legacy.md) ·
 [Diagram sources](assets/diagrams/README.md).
 
 ## What this explores

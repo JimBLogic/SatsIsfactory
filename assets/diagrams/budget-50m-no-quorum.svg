@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1180" viewBox="0 0 1280 1180" role="img" aria-labelledby="title desc"><title id="title">50,000,000 sats  ·  5/7 jury  ·  No quorum</title><desc id="desc">Actual native Linux Regtest: 50,000,000 sats principal, 5 of 7 threshold, 4 eligible juror nodes paid 7,142 sats each, total 28,568 sats, budget 50,000 sats. Delayed agreed recovery split confirmed.</desc><defs>
+<marker id="money" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb04e"/></marker>
+<marker id="pay" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#6de0aa"/></marker>
+<marker id="mute" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#8fa0ad"/></marker>
+<marker id="danger" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#ff8994"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1180" rx="0" fill="#131c27"/>
+<text x="32" y="42" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start">ACTUAL REGTEST  /  PERCENTAGE-BUDGET EXPERIMENT</text>
+<text x="32" y="85" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="35" font-weight="700" text-anchor="start">50,000,000 sats  ·  5/7 jury  ·  No quorum</text>
+<text x="32" y="117" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start">0.5 BTC of fictional Bitcoin · Native Linux · Synthetic identities · No real funds</text>
+<text x="32" y="163" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">01</text>
+<text x="82" y="163" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="27" font-weight="700" text-anchor="start">The pseudonymous juror panel</text>
+<text x="82" y="190" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">7 distinct Nostr-style keys; test votes generated before escrow funding.</text>
+<rect x="30" y="207" width="1220" height="156" rx="12" fill="#182431" stroke="#43566b" stroke-width="2"/>
+<circle cx="82.0" cy="233" r="13" fill="#6de0aa"/><path d="M58.0 266 Q58.0 246 82.0 246 Q106.0 246 106.0 266 Z" fill="#6de0aa"/>
+<text x="82.0" y="284" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">J1</text>
+<text x="82.0" y="310" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle">For seller</text>
+<circle cx="268.0" cy="233" r="13" fill="#6de0aa"/><path d="M244.0 266 Q244.0 246 268.0 246 Q292.0 246 292.0 266 Z" fill="#6de0aa"/>
+<text x="268.0" y="284" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">J2</text>
+<text x="268.0" y="310" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle">For seller</text>
+<circle cx="454.0" cy="233" r="13" fill="#6de0aa"/><path d="M430.0 266 Q430.0 246 454.0 246 Q478.0 246 478.0 266 Z" fill="#6de0aa"/>
+<text x="454.0" y="284" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">J3</text>
+<text x="454.0" y="310" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle">For seller</text>
+<circle cx="640.0" cy="233" r="13" fill="#6de0aa"/><path d="M616.0 266 Q616.0 246 640.0 246 Q664.0 246 664.0 266 Z" fill="#6de0aa"/>
+<text x="640.0" y="284" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">J4</text>
+<text x="640.0" y="310" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle">For seller</text>
+<circle cx="826.0" cy="233" r="13" fill="#8fa0ad"/><path d="M802.0 266 Q802.0 246 826.0 246 Q850.0 246 850.0 266 Z" fill="#8fa0ad"/>
+<text x="826.0" y="284" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">J5</text>
+<text x="826.0" y="310" fill="#8fa0ad" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle">Absent</text>
+<circle cx="1012.0" cy="233" r="13" fill="#8fa0ad"/><path d="M988.0 266 Q988.0 246 1012.0 246 Q1036.0 246 1036.0 266 Z" fill="#8fa0ad"/>
+<text x="1012.0" y="284" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">J6</text>
+<text x="1012.0" y="310" fill="#8fa0ad" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle">Absent</text>
+<circle cx="1198.0" cy="233" r="13" fill="#8fa0ad"/><path d="M1174.0 266 Q1174.0 246 1198.0 246 Q1222.0 246 1222.0 266 Z" fill="#8fa0ad"/>
+<text x="1198.0" y="284" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">J7</text>
+<text x="1198.0" y="310" fill="#8fa0ad" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle">Absent</text>
+<text x="640" y="346" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">4 of 7 votes: NO QUORUM</text>
+<text x="32" y="407" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">02</text>
+<text x="82" y="407" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="27" font-weight="700" text-anchor="start">Bitcoin Core confirms the principal</text>
+<text x="82" y="434" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">The separate test wallet funded the escrow. Orange arrows show only the confirmed principal.</text>
+<circle cx="145" cy="476" r="13" fill="#79bfff"/><path d="M121 509 Q121 489 145 489 Q169 489 169 509 Z" fill="#79bfff"/>
+<text x="145" y="535" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">Buyer</text>
+<circle cx="1135" cy="476" r="13" fill="#bba5ff"/><path d="M1111 509 Q1111 489 1135 489 Q1159 489 1159 509 Z" fill="#bba5ff"/>
+<text x="1135" y="535" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">Seller</text>
+<rect x="455" y="457" width="370" height="94" rx="11" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<path d="M489 491 V482 Q489 464 505 464 Q521 464 521 482 V491" stroke="#ffb04e" fill="none" stroke-width="6"/>
+<rect x="480" y="491" width="50" height="34" rx="5" fill="#ffb04e"/>
+<circle cx="505" cy="504" r="5" fill="#131c27"/><path d="M505 507 V516" stroke="#131c27" stroke-width="4"/>
+<text x="670" y="490" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">50,000,000 sats</text>
+<text x="670" y="521" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle">Escrow principal</text>
+<path d="M455 498 L202 498" stroke="#ffb04e" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#money)"/>
+<text x="324" y="482" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">25,000,000 sats</text>
+<path d="M825 498 L1078 498" stroke="#ffb04e" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#money)"/>
+<text x="952" y="482" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">25,000,000 sats</text>
+<text x="640" y="580" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle">Early recovery rejected → equal split confirmed after six blocks.</text>
+<text x="640" y="604" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle">Funding fee: 330 sats · payout fee: 2,000 sats in this actual test (separate from principal).</text>
+<text x="32" y="652" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">03</text>
+<text x="82" y="652" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="27" font-weight="700" text-anchor="start">Lightning pays the eligible jurors</text>
+<text x="82" y="679" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">Separate reward pool: maximum 0.1% of the principal, not 0.1% per juror.</text>
+<rect x="30" y="694" width="1220" height="63" rx="9" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="50" y="720" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">BUDGET  50,000 sats</text>
+<text x="640" y="720" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle">7,142 sats per participating seat</text>
+<text x="1230" y="720" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="end">Unspent  21,432 sats</text>
+<text x="640" y="744" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="middle">Rust matched two signatures per invoice: juror identity + receiving node.</text>
+<rect x="262" y="786" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M273 799 L296 799" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="306" cy="799" r="3" fill="#6de0aa"/>
+<path d="M273 813 L296 813" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="306" cy="813" r="3" fill="#6de0aa"/>
+<text x="290" y="852" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">Buyer LND</text>
+<rect x="612" y="786" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M623 799 L646 799" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="656" cy="799" r="3" fill="#6de0aa"/>
+<path d="M623 813 L646 813" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="656" cy="813" r="3" fill="#6de0aa"/>
+<text x="640" y="852" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">Router LND</text>
+<path d="M330 808 L600 808" stroke="#6de0aa" fill="none" stroke-width="4" stroke-linecap="round" marker-end="url(#pay)"/>
+<text x="465" y="788" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">payment path</text>
+<path d="M640 862 L82.0 913" stroke="#6de0aa" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#pay)"/>
+<rect x="54.0" y="922" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M65.0 935 L88.0 935" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="98.0" cy="935" r="3" fill="#6de0aa"/>
+<path d="M65.0 949 L88.0 949" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="98.0" cy="949" r="3" fill="#6de0aa"/>
+<text x="82.0" y="985" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">J1 LND</text>
+<text x="82.0" y="1009" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">+7,142</text>
+<path d="M640 862 L268.0 913" stroke="#6de0aa" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#pay)"/>
+<rect x="240.0" y="922" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M251.0 935 L274.0 935" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="284.0" cy="935" r="3" fill="#6de0aa"/>
+<path d="M251.0 949 L274.0 949" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="284.0" cy="949" r="3" fill="#6de0aa"/>
+<text x="268.0" y="985" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">J2 LND</text>
+<text x="268.0" y="1009" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">+7,142</text>
+<path d="M640 862 L454.0 913" stroke="#6de0aa" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#pay)"/>
+<rect x="426.0" y="922" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M437.0 935 L460.0 935" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="470.0" cy="935" r="3" fill="#6de0aa"/>
+<path d="M437.0 949 L460.0 949" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="470.0" cy="949" r="3" fill="#6de0aa"/>
+<text x="454.0" y="985" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">J3 LND</text>
+<text x="454.0" y="1009" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">+7,142</text>
+<path d="M640 862 L640.0 913" stroke="#6de0aa" fill="none" stroke-width="3" stroke-linecap="round" marker-end="url(#pay)"/>
+<rect x="612.0" y="922" width="56" height="44" rx="6" fill="#182431" stroke="#6de0aa" stroke-width="2"/>
+<path d="M623.0 935 L646.0 935" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="656.0" cy="935" r="3" fill="#6de0aa"/>
+<path d="M623.0 949 L646.0 949" stroke="#6de0aa" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="656.0" cy="949" r="3" fill="#6de0aa"/>
+<text x="640.0" y="985" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">J4 LND</text>
+<text x="640.0" y="1009" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">+7,142</text>
+<path d="M640 862 L826.0 913" stroke="#8fa0ad" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7"/>
+<rect x="798.0" y="922" width="56" height="44" rx="6" fill="#182431" stroke="#8fa0ad" stroke-width="2"/>
+<path d="M809.0 935 L832.0 935" stroke="#8fa0ad" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="842.0" cy="935" r="3" fill="#8fa0ad"/>
+<path d="M809.0 949 L832.0 949" stroke="#8fa0ad" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="842.0" cy="949" r="3" fill="#8fa0ad"/>
+<text x="826.0" y="985" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">J5 LND</text>
+<text x="826.0" y="1009" fill="#8fa0ad" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">0 sats</text>
+<path d="M640 862 L1012.0 913" stroke="#8fa0ad" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7"/>
+<rect x="984.0" y="922" width="56" height="44" rx="6" fill="#182431" stroke="#8fa0ad" stroke-width="2"/>
+<path d="M995.0 935 L1018.0 935" stroke="#8fa0ad" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1028.0" cy="935" r="3" fill="#8fa0ad"/>
+<path d="M995.0 949 L1018.0 949" stroke="#8fa0ad" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1028.0" cy="949" r="3" fill="#8fa0ad"/>
+<text x="1012.0" y="985" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">J6 LND</text>
+<text x="1012.0" y="1009" fill="#8fa0ad" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">0 sats</text>
+<path d="M640 862 L1198.0 913" stroke="#8fa0ad" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7"/>
+<rect x="1170.0" y="922" width="56" height="44" rx="6" fill="#182431" stroke="#8fa0ad" stroke-width="2"/>
+<path d="M1181.0 935 L1204.0 935" stroke="#8fa0ad" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1214.0" cy="935" r="3" fill="#8fa0ad"/>
+<path d="M1181.0 949 L1204.0 949" stroke="#8fa0ad" fill="none" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1214.0" cy="949" r="3" fill="#8fa0ad"/>
+<text x="1198.0" y="985" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">J7 LND</text>
+<text x="1198.0" y="1009" fill="#8fa0ad" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">0 sats</text>
+<text x="640" y="1046" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">4 payments · 28,568 sats of rewards (0.057136%) · 4.028 sats routing</text>
+<text x="640" y="1079" fill="#f1f5f9" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="middle">MEASURED DIRECT COST: 30,902.028 sats (0.061804% of principal)</text>
+<text x="640" y="1109" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="middle">Separate local test nodes, not independent human jurors. J labels are illustrative, grouped by vote.</text>
+<text x="640" y="1136" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="middle">Costs exclude opening/closing channels, liquidity, labor and hosting; no mainnet or economic proof.</text>
+</svg>

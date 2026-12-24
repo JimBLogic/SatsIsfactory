@@ -1,104 +1,94 @@
-# Follow the sats: what did the laboratory actually demonstrate?
+# Follow the sats: 50 million and 100 million sats
 
-**Start here.** These pictures reconstruct the three recorded Phase 5 tests of
-24 December 2026. They are diagrams, not screenshots or evidence of real
-commercial activity. The identities, votes, evidence and balances are synthetic;
-real Bitcoin Core and LND software executed the Regtest transactions. No real
-shipment, money, live Nostr relay or independent human judges were involved.
+**Start here.** Four actual native Linux Regtest experiments now demonstrate
+large test principals with a **maximum total jury budget of 0.1%**. Each diagram
+follows the same sequence: pseudonymous test juror votes, Bitcoin Core principal
+payout, then separate Lightning rewards. All participants and votes are
+synthetic; the Bitcoin and Lightning processes are real local upstream software.
+No mainnet money, public Nostr relay or independently operated human jury.
 
-## Read the pictures
+## What the labels mean
 
-- Person = a test participant identified by a public key. Seven pseudonymous
-  juror identities were selected; those who voted signed their votes. The buyer
-  and seller use synthetic keys too.
-- Server = a running Lightning Network Daemon (LND) node. Each juror has a
-  distinct receiver node in these experiments. The labels J1–J7 are explanatory,
-  grouped by vote/participation, not the original public keys or actual node IDs.
-- Orange arrows = principal paid by Bitcoin Core on the private Regtest chain.
-  The escrow is funded by the local test wallet, not a real buyer's money.
-  The amount shown excludes the separate on-chain fee.
-- Green arrows = real Regtest Lightning payments via the buyer node and the router.
-  Dashed gray lines represent channels with no reward sent in that case.
-- The Lightning reward is separate from the escrow principal. The lab uses
-  10,000 test sats per eligible juror, whether they voted for buyer or seller.
-  That amount is intentionally a test fixture, **not a viable fee proposal**.
+- Person = synthetic public-key identity; server = actual local LND node.
+  The J1–J10 labels are explanatory, grouped by vote and participation, not
+  published node keys or the original mapping.
+- Orange arrows = confirmed Bitcoin principal, funded by the local test wallet.
+  Green arrows = confirmed Lightning rewards. Gray lines = no reward sent.
+- The 0.1% is the **whole selected panel's maximum compensation**, divided into
+  equal integer-sat amounts before voting. Unspent seats and rounding residue
+  are not redistributed. Funding, escrow payout and Lightning routing fees are
+  separate; channel setup, liquidity, labor and hosting are not included.
 
-## 1. Can five matching signed votes release the principal and pay the jurors?
+## 1. 50,000,000 sats (0.5 BTC): 5-of-7 seller verdict
 
-![Seven synthetic jurors vote; seller gets 100,000 sats on-chain; all seven receiver nodes get 10,000 sats each via Lightning](../assets/diagrams/experiment-1.svg)
+![50 million test sats, five votes for seller, 7 distinct nodes receive 7,142 sats each, 49,994 sats rewards under the 50,000-sat budget](../assets/diagrams/budget-50m-seller-win.svg)
 
-**Question:** Can we connect the very same signed jury and confirmed escrow to
-seven different Lightning beneficiaries, rather than pay seven invoices on one
-node?
+**Actual result:** 5 matching votes; 50,000,000 sats paid to the seller on-chain.
+All seven participating jurors (including the two dissenting votes) received
+7,142 sats each. Maximum pool: 50,000 sats; actual reward: 49,994 sats
+(0.099988%); six sats unspent. Lightning routing: 7.049 sats.
 
-**What happened:** Five jurors voted for the seller, two for the buyer. Bitcoin
-Core confirmed the seller's 100,000-sat payout. The software linked each of seven
-juror keys to a distinct LND node key and invoice, verified both signatures,
-and paid seven distinct invoices for 70,000 sats in total. The routing fee was
-7,070 millisatoshis (7.07 sats). The payer's integer channel-balance decrease
-was 70,008 sats. Five forbidden Bitcoin spend candidates and twelve modified
-proofs were rejected; a duplicate payout reservation was also refused.
+## 2. 100,000,000 sats (1 BTC): 7-of-10 seller verdict
 
-**What we learned:** A real Regtest principal payout and separate Lightning
-remuneration can be bound to the same synthetic agreement and selected juror
-identities. The two dissenting but eligible voters were paid too. This is not
-proof of independent or honest human arbitration.
+![One fictional BTC, seven votes for seller, ten distinct nodes each receive 10,000 sats, total reward 0.1 percent](../assets/diagrams/budget-1btc-seller-win.svg)
 
-## 2. What happens when three jurors do not turn up?
+**Actual result:** the signed jury rule changes to seven matching votes out of
+10, not five out of seven. Seller payout: 100,000,000 sats. Ten distinct nodes
+received 10,000 sats each, total 100,000 sats (0.1%); routing 10.1 sats.
+All three dissenting eligible voters received the same reward as the majority.
 
-![Four votes and three missing jurors, pre-agreed delayed recovery splits 100,000 sats equally, four Lightning receiver nodes paid and three unpaid](../assets/diagrams/experiment-2.svg)
+## 3. 50,000,000 sats: 4-of-7 votes, no quorum
 
-**Question:** If the panel requires five matching votes but only four vote,
-can the agreement avoid an immediate unauthorized payout or indefinite lock?
+![50 million sats; four valid votes, three absent; six-block delayed 25m/25m split and four nodes paid 28,568 sats total](../assets/diagrams/budget-50m-no-quorum.svg)
 
-**What happened:** The four votes for the seller did not reach quorum. Bitcoin
-Core rejected recovery before the six-block relative delay. After the delay,
-the pre-agreed recovery distributed 50,000 sats to each participant. Only the
-four eligible juror keys were linked to paid invoices, 40,000 test sats total
-plus 4,040 millisatoshis routing fees (4.04 sats). The three absent receivers'
-balances stayed unchanged.
+**Actual result:** one vote short of the required five. Early recovery was
+rejected, then the agreed 25,000,000 / 25,000,000-sat split confirmed after
+six blocks. Four participants received 7,142 sats each; the three absent
+nodes gained zero. Total reward 28,568 sats (0.057136%); 21,432 sats unspent,
+not transferred to the attending jurors. Routing: 4.028 sats.
 
-**What we learned:** Absence prevented a verdict, not the agreed delayed exit.
-The 50/50 outcome is the specific recovery template, not a finding of fairness
-or an automatic general rule. No real collateral or slashing was demonstrated.
+## 4. 100,000,000 sats: 6-of-10 votes, no quorum
 
-## 3. What happens if a beneficiary proof is incorrect?
+![One fictional BTC; six valid votes, four absent; six-block delayed 50m/50m split; six nodes paid, four receive zero](../assets/diagrams/budget-1btc-no-quorum.svg)
 
-![Seller payout remains confirmed; swapped LND signature stops all seven Lightning payments; all invoices remain open and unpaid](../assets/diagrams/experiment-3.svg)
+**Actual result:** one vote short of the required seven. Early recovery was
+rejected; the agreed 50,000,000 / 50,000,000-sat split confirmed after six
+blocks. Six jurors each received 10,000 sats, total 60,000 (0.06%); the four
+absent seats remained unpaid, leaving 40,000 sats unspent. Routing: 6.06 sats.
+The recovery split is a specific pre-agreed test template, not an automatic
+rule for real disputes or a finding of fairness.
 
-**Question:** Can a mismatched node signature divert the jurors' payment after
-Bitcoin Core has already confirmed the escrow payout?
+## Compare costs
 
-**What happened:** The seller's 100,000-sat payout was confirmed. The test
-replaced a beneficiary's LND signature with another beneficiary's signature.
-Rust rejected the entire batch before a reward reservation or payment. All
-seven invoices remained OPEN and unpaid and no Lightning payment was attempted.
-The confirmed Bitcoin transaction stayed confirmed.
+![Four verified reward budgets, paid seats and measured direct transaction costs](../assets/diagrams/percentage-rewards.svg)
 
-**What we learned:** The wrong proof did not divert funds. However, the
-mechanism is not atomic across Bitcoin and Lightning: one bad proof can prevent
-other eligible jurors from getting paid after the trade is already settled.
-This is the failure mode to investigate next, not a production security claim.
+At 1–5 sat/vB for both confirmed on-chain transactions, the full 0.1% reward
+budget plus the observed Lightning routing fees gives these modeled seller-case
+ranges:
 
-## Previous milestone: did seven separate Lightning nodes work at all?
+| Principal | On-chain vB (measured) | Direct cost at 1 sat/vB | Direct cost at 5 sat/vB |
+|---|---:|---:|---:|
+| 50,000,000 sats | 501 | 0.101016% | 0.105024% |
+| 100,000,000 sats | 563 | 0.100573% | 0.102825% |
 
-![Nine separate LND processes, eight funded channels and seven distinct receiving nodes each credited 10,000 sats](../assets/diagrams/experiment-transport.svg)
+See the [five-rate cost table and measured fees](percentage-rewards.md) and
+[actual four-scenario aggregate](evidence/percentage-rewards-native-aggregate.json).
+For scale only, a 10,000,000-sat principal would give a 10,000-sat nominal pool
+and 1,428 sats per eligible juror on a seven-seat panel, leaving four sats after seven payouts.
+**That is arithmetic, not an executed 10m Regtest trial.**
 
-Phase 4 independently tested transport before tying the invoices to a jury or
-escrow. One payer, one router and seven separate recipient nodes were started
-on a fresh local chain. Seven payment hashes settled, with each receiver gaining
-10,000 sats. Phase 5 added the link to the actual signed agreement and payout.
+## What earlier tests showed (not the current fee policy)
 
-## Evidence, not promises
+The initial 100,000-sat stress-test cases proved technical mechanisms with
+intentionally exaggerated 10,000-sat per-seat rewards. One wrong beneficiary
+signature stopped all seven Lightning rewards after Bitcoin Core had confirmed
+the principal. This is a separate unresolved availability problem; it was not
+retested at the larger amounts above. The standalone Lightning experiment
+previously confirmed seven distinct recipient nodes without escrow/Nostr
+binding. See the [historical illustrated walkthrough](visual-walkthrough-legacy.md)
+and [Phase 5 evidence](evidence/phase5-native-aggregate.json).
 
-- [Phase 5 recorded result counts and report digests](evidence/phase5-native-aggregate.json)
-- [Phase 5 detailed test procedure and boundaries](phase5-ladder.md)
-- [Phase 4 evidence](evidence/phase4-native-aggregate.json) and [procedure](independent-jurors.md)
-- [Diagram provenance and upstream protocol references](../assets/diagrams/README.md)
-- [Windows/Docker verification queue](verification-queue.md): Phase 4 and 5
-  actual native Linux runs passed; Windows/Docker execution remains untested.
-
-Not yet demonstrated: meaningful delivery evidence, independently operated
-human jurors, real economic incentives, availability under real attacks,
-production custody safety or mainnet readiness. The visual illustrations do
-not change the code, measurements or underlying evidence.
+The larger trials establish exact test-budget accounting and local protocol
+execution, not real commercial willingness to arbitrate, security of real
+assets, independent human identities or mainnet readiness. Windows/Docker
+reproduction remains queued. [Diagram provenance](../assets/diagrams/README.md).
