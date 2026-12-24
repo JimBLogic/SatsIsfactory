@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="510" viewBox="0 0 1040 510" role="img" aria-labelledby="title description">
+<title id="title">A3: scoped encrypted evidence after local coordinator replacement</title>
+<desc id="description">Original signed agreement retained; A stopped, B imports and awaits evidence. Buyer builds fictional minimal derivative and uses NIP-44 v2 for B only in signed scoped grant. B verifies context, decrypts and signs a receipt, no verdict. Public readback checks signatures, not the physical truth or decryption.</desc>
+<rect width="1040" height="510" rx="22" fill="#111923"/>
+<g font-family="system-ui,sans-serif" fill="#f3f5f7">
+<text x="34" y="46" font-size="26" font-weight="700">A3 · The new coordinator needs only the evidence allowed</text>
+<text x="34" y="76" font-size="15" fill="#aab8ca">Fictional data · same-host process interruption · NIP-44 v2 · no payment or verdict</text>
+<rect x="34" y="106" width="220" height="155" rx="12" fill="#233042" stroke="#90c2ec" stroke-width="2"/>
+<text x="50" y="135" font-size="18" font-weight="700" fill="#90c2ec">1. Signed agreement</text>
+<text x="50" y="164" font-size="15">A stops; B verifies</text><text x="50" y="189" font-size="15">Original terms remain</text><text x="50" y="214" font-size="15">B awaits evidence</text><text x="50" y="240" font-size="13" fill="#aab8ca">No inherited evidence key</text>
+<path d="M254 178 H285" stroke="#90c2ec" stroke-width="2"/><path d="M285 178 l-8 -5 v10z" fill="#90c2ec"/>
+<rect x="286" y="106" width="220" height="155" rx="12" fill="#233042" stroke="#fd9f34" stroke-width="2"/>
+<text x="302" y="135" font-size="18" font-weight="700" fill="#fd9f34">2. Evidence owner</text>
+<text x="302" y="164" font-size="15">Buyer creates minimal</text><text x="302" y="185" font-size="15">fictional derivative</text><text x="302" y="214" font-size="15">Signs scoped grant</text><text x="302" y="240" font-size="13" fill="#aab8ca">Original private fields withheld</text>
+<path d="M506 178 H537" stroke="#fd9f34" stroke-width="2"/><path d="M537 178 l-8 -5 v10z" fill="#fd9f34"/>
+<rect x="538" y="106" width="198" height="155" rx="12" fill="#233042" stroke="#fd9f34" stroke-width="2"/>
+<text x="554" y="135" font-size="18" font-weight="700" fill="#fd9f34">3. Encrypted grant</text>
+<text x="554" y="164" font-size="15">Case / recipient</text><text x="554" y="189" font-size="15">Purpose / logical expiry</text><text x="554" y="214" font-size="15">Ciphertext to B</text><text x="554" y="240" font-size="13" fill="#aab8ca">Signature verified first</text>
+<path d="M736 178 H767" stroke="#79dba5" stroke-width="2"/><path d="M767 178 l-8 -5 v10z" fill="#79dba5"/>
+<rect x="768" y="106" width="238" height="155" rx="12" fill="#19362c" stroke="#79dba5" stroke-width="2"/>
+<text x="784" y="135" font-size="18" font-weight="700" fill="#8ce7b6">4. B receives</text>
+<text x="784" y="164" font-size="15">Verify scope and decrypt</text><text x="784" y="189" font-size="15">Allowlisted fixture only</text><text x="784" y="214" font-size="15">Reserve and sign receipt</text><text x="784" y="240" font-size="13" fill="#8ce7b6">No verdict or spend authority</text>
+<rect x="34" y="280" width="972" height="68" rx="10" fill="#19362c" stroke="#79dba5"/>
+<text x="50" y="306" font-size="17" font-weight="700" fill="#8ce7b6">5. Public-record readback after B exits</text>
+<text x="50" y="330" font-size="15">Checks signed grant, reservation, receipt and original agreement. It cannot decrypt the evidence.</text>
+<rect x="34" y="362" width="972" height="67" rx="10" fill="#382c22" stroke="#c6905c"/>
+<text x="50" y="388" font-size="17" font-weight="700" fill="#f5c382">Expected stops</text>
+<text x="50" y="412" font-size="15">Wrong key, altered ciphertext, wrong scope, overbroad derivative, duplicate receipt: no new evidence record.</text>
+<text x="34" y="465" font-size="15" fill="#aab8ca">Expiry is policy, not erasure. An old recipient retaining the key can still decrypt prior bytes.</text>
+<text x="34" y="488" font-size="14" fill="#aab8ca">No real media, public relays, independent operators or physical evidence authenticity verified.</text>
+</g></svg>

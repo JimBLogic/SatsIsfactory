@@ -144,3 +144,14 @@ profile; ten expected protocol stops; original A1 CLI verified. The
 terminates only owned local synthetic subprocesses. Run `verify-handoff`
 afterward; expect `VERIFIED_SYNTHETIC_HANDOFF`. Preserve the directory.
 Windows native remains NOT TESTED; no Docker, real payments or public relays.
+
+
+## A3 — Scoped encrypted evidence (offline)
+
+[Run A3 after A2](../experiments/satsisquorum-portable-agreement/README.md#a3--scoped-encrypted-evidence).
+Linux debug/release: 18 unit tests plus two integration tests per profile,
+16 expected protocol stops. The `handoff-evidence` command requires a fresh
+directory and records `report.json`; `verify-evidence` checks signed public
+records, not decryption. Also run `verify-handoff` to confirm A2 unchanged.
+Windows native remains NOT TESTED. No Docker, real media, public relays,
+funds or payment authority.

@@ -8,6 +8,8 @@ use std::{
     thread,
     time::Duration,
 };
+pub(crate) mod evidence;
+
 const TICK: u64 = 20;
 const WAIT: Duration = Duration::from_secs(10);
 
@@ -203,6 +205,10 @@ fn worker_request(
             let c = signed(key, &next_body(&verified["terms"], &ack))?;
             write(&dir.join("continuation.json"), &serde_json::to_value(&c)?)?;
             Ok(json!({"status":"AWAITING_SYNTHETIC_EVIDENCE","event_id":c.id.to_hex()}))
+        }
+        ("B", Some("review-evidence")) => {
+            let a = anchor.as_ref().ok_or("no pinned anchor")?;
+            evidence::receive(dir, key, a, &v["grant"])
         }
         _ => Err("unsupported synthetic worker request".into()),
     }

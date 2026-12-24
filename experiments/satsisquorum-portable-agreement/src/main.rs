@@ -211,10 +211,12 @@ fn run() -> Result<()> {
         }
         [cmd, dir] if cmd == "handoff" => handoff::run(Path::new(dir))?,
         [cmd, dir] if cmd == "verify-handoff" => handoff::readback(Path::new(dir))?,
+        [cmd, dir] if cmd == "handoff-evidence" => handoff::evidence::run(Path::new(dir))?,
+        [cmd, dir] if cmd == "verify-evidence" => handoff::evidence::readback(Path::new(dir))?,
         [cmd, role, dir] if cmd == "--synthetic-worker" => {
             handoff::worker(role.to_str().ok_or("role")?,Path::new(dir))?
         }
-        _ => return Err("usage: export NEW_DIRECTORY | verify ANCHOR_JSON BUNDLE_JSON | handoff NEW_DIRECTORY | verify-handoff DIRECTORY".into()),
+        _ => return Err("usage: export NEW_DIRECTORY | verify ANCHOR_JSON BUNDLE_JSON | handoff NEW_DIRECTORY | verify-handoff DIRECTORY | handoff-evidence NEW_DIRECTORY | verify-evidence DIRECTORY".into()),
     }
     Ok(())
 }
