@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520" role="img" aria-labelledby="title description">
+<title id="title">B1: selected standby rewards, conditional review and scarcity</title>
+<desc id="description">A synthetic seeded selection of seven or ten reviewers and two standbys earns 250 sat availability credit only on verified check-in. Buyer acceptance closes without full review; complete dispute evidence activates a fixed roster and valid timely review earns 6000 sats inclusive. Scarce modeled two percent candidate opt-in: 84 of 250 seven seat offers unfilled, 182 of 250 ten seat offers unfilled. Principal unchanged and no actual payments.</desc>
+<rect width="1040" height="520" rx="22" fill="#111923"/>
+<g font-family="system-ui,sans-serif" fill="#f3f5f7">
+<text x="34" y="46" font-size="26" font-weight="700">B1 · Reserve availability, pay for completed review</text>
+<text x="34" y="75" font-size="15" fill="#aab8ca">8,000 local synthetic cases · 500 imaginary IDs · seeded selection · no funds moved</text>
+<rect x="34" y="104" width="270" height="142" rx="12" fill="#233042" stroke="#90c2ec" stroke-width="2"/>
+<text x="50" y="133" font-size="19" font-weight="700" fill="#90c2ec">1. Voluntary offer</text>
+<text x="50" y="162" font-size="15">Select 7 or 10 + 2 substitutes</text>
+<text x="50" y="188" font-size="15">250 sats for valid check-in</text>
+<text x="50" y="214" font-size="15">No pay merely for applying</text>
+<path d="M304 175 H342" stroke="#90c2ec" stroke-width="2"/><path d="M342 175 l-8 -5 v10z" fill="#90c2ec"/>
+<rect x="343" y="104" width="300" height="142" rx="12" fill="#233042" stroke="#fd9f34" stroke-width="2"/>
+<text x="359" y="133" font-size="19" font-weight="700" fill="#fd9f34">2. Buyer reports outcome</text>
+<text x="359" y="162" font-size="15">Accepted: availability only</text>
+<text x="359" y="188" font-size="15">Dispute: complete evidence first</text>
+<text x="359" y="214" font-size="15">Substitute before roster freeze</text>
+<path d="M643 175 H681" stroke="#90c2ec" stroke-width="2"/><path d="M681 175 l-8 -5 v10z" fill="#90c2ec"/>
+<rect x="682" y="104" width="324" height="142" rx="12" fill="#19362c" stroke="#79dba5" stroke-width="2"/>
+<text x="698" y="133" font-size="19" font-weight="700" fill="#8ce7b6">3. Exact inclusive credit</text>
+<text x="698" y="162" font-size="15">6,000 sats for full valid review</text>
+<text x="698" y="188" font-size="15">No vote-dependent compensation</text>
+<text x="698" y="214" font-size="15">Unused modeled reserve retained</text>
+<text x="34" y="286" font-size="19" font-weight="700">Stress case · 2% opt-in assumed (not measured)</text>
+<text x="34" y="315" font-size="15" fill="#aab8ca">Count of offers filled / unfilled out of 250 paired synthetic cases per panel</text>
+<text x="34" y="352" font-size="16">7 + 2</text>
+<rect x="116" y="333" width="800" height="25" rx="5" fill="#853f3f"/>
+<rect x="116" y="333" width="531.2" height="25" rx="5" fill="#2c9366"/>
+<text x="130" y="351" font-size="14">166 filled</text><text x="656" y="351" font-size="14">84 not filled</text>
+<text x="34" y="395" font-size="16">10 + 2</text>
+<rect x="116" y="376" width="800" height="25" rx="5" fill="#853f3f"/>
+<rect x="116" y="376" width="217.6" height="25" rx="5" fill="#2c9366"/>
+<text x="130" y="394" font-size="14">68 filled</text><text x="348" y="394" font-size="14">182 not filled</text>
+<rect x="34" y="424" width="972" height="65" rx="10" fill="#382c22" stroke="#c6905c"/>
+<text x="50" y="450" font-size="17" font-weight="700" fill="#f5c382">No quorum / insufficient evidence does not decide the trade.</text>
+<text x="50" y="474" font-size="15">Reserve and sponsor splits are arithmetic only. No human demand, independent jurors or custody proven.</text>
+</g></svg>
