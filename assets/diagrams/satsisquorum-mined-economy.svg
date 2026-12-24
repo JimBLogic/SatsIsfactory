@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="930" viewBox="0 0 1280 930" role="img" aria-labelledby="title desc"><title id="title">500 actual Regtest coinbases and two offline liquidity models</title><desc id="desc">500 actual coinbases, 100 maturity blocks, 20% initial wallet and 80% liquidity accounting, 500 signed local Nostr associations; peer graph modeled only.</desc><defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#79bfff"/></marker></defs>
+<rect x="0" y="0" width="1280" height="930" rx="0" fill="#131c27"/>
+<text x="34" y="40" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start">500 PARTICIPANTS  /  ACTUAL CORE + OFFLINE ECONOMY</text>
+<text x="34" y="86" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="34" font-weight="700" text-anchor="start">Mine one block each, then allocate 20% / 80%</text>
+<text x="34" y="118" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start">Fresh Regtest chain · 500 distinct addresses in one lab wallet · no independent miners</text>
+<rect x="34" y="150" width="290" height="92" rx="9" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="48" y="184" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">149 coinbases</text>
+<text x="48" y="217" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start">5,000,000,000 sats each</text>
+<rect x="341" y="150" width="290" height="92" rx="9" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="355" y="184" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">150 coinbases</text>
+<text x="355" y="217" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start">2,500,000,000 sats each</text>
+<rect x="648" y="150" width="290" height="92" rx="9" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="662" y="184" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">150 coinbases</text>
+<text x="662" y="217" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start">1,250,000,000 sats each</text>
+<rect x="955" y="150" width="290" height="92" rx="9" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="969" y="184" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">51 coinbases</text>
+<text x="969" y="217" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start">625,000,000 sats each</text>
+<text x="640" y="276" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">+100 maturity blocks → all 500 participant outputs mature at tip 600</text>
+<rect x="34" y="302" width="1212" height="72" rx="10" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="640" y="347" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="27" font-weight="700" text-anchor="middle">ACTUAL PARTICIPANT SUBSIDY: 1,339,375,000,000 sats</text>
+<path d="M640 375 L640 405" stroke="#79bfff" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M640 405 L340 405" stroke="#79bfff" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M640 405 L940 405" stroke="#79bfff" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M340 405 L340 430" stroke="#79bfff" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M940 405 L940 430" stroke="#79bfff" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="34" y="431" width="600" height="108" rx="10" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="52" y="467" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start">20% initial on-chain wallet buffer</text>
+<text x="52" y="509" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="31" font-weight="700" text-anchor="start">267,875,000,000 sats</text>
+<rect x="646" y="431" width="600" height="108" rx="10" fill="#1e2b38" stroke="#79bfff" stroke-width="2"/>
+<text x="664" y="467" fill="#79bfff" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start">80% assigned liquidity budget</text>
+<text x="664" y="509" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="31" font-weight="700" text-anchor="start">1,071,500,000,000 sats</text>
+<text x="640" y="567" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">Budget split is arithmetic. No coinbases spent or channels opened in the mining experiment.</text>
+<rect x="34" y="594" width="1212" height="102" rx="10" fill="#1e2b38" stroke="#bba5ff" stroke-width="2"/>
+<text x="52" y="629" fill="#bba5ff" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start">500 signed Nostr allocation assertions after Core readback</text>
+<text x="52" y="662" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">Aliases (Alice, Bob, Faketoshi…) are synthetic; no BTC spend-key ownership or public accounts.</text>
+<rect x="34" y="715" width="600" height="155" rx="10" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="52" y="750" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start">Star model · one router</text>
+<text x="52" y="783" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start">500 modeled channels · 5,000,000,000 sats capacity</text>
+<text x="52" y="815" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start">1,066,500,000,000 sats unallocated</text>
+<text x="52" y="846" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">32 synthetic trades · alternative fresh ledger</text>
+<rect x="646" y="715" width="600" height="155" rx="10" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="664" y="750" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start">Peer graph · six links per actor</text>
+<text x="664" y="783" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start">1,500 modeled channels · 15,000,000,000 sats capacity</text>
+<text x="664" y="815" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="400" text-anchor="start">1,056,500,000,000 sats unallocated</text>
+<text x="664" y="846" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">32 synthetic trades · alternative fresh ledger</text>
+<text x="640" y="901" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">Separate real LND transport: 20 and 30 actors passed, not 500 actual channels. Models are not cumulative.</text>
+</svg>

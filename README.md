@@ -52,6 +52,15 @@ reward group. Never real funds. See the [phase 3 guide](docs/rust-phase3.md).
 
 [Detailed milestone diagram](assets/diagrams/phase5-ladder.svg).
 
+## SatsIsquorum — 200 / 500 participant laboratory
+
+Private local Nostr transport, receipt-to-evidence state transition, 24-hour
+logical jury model, actual 20- and 30-actor Lightning transport, and an isolated
+500-coinbase Regtest economy. [Coordination experiments](docs/satsisquorum-lab.md)
+· [500 mined allocations / peer model](docs/satsisquorum-500.md) ·
+[Windows/Docker continuity and limits](docs/satsisquorum-lab.md#windows-11-reproduction-queue).
+No public accounts, artificial followers, live 500-node network or real funds.
+
 ## Percentage-based reward budget — four actual Regtest cases
 
 [50 million and 100 million sats research profiles](docs/percentage-rewards.md) use a maximum total budget of 0.1% rather than the historical fixed test rewards. The 1 BTC profile preserves the signed 7-of-10 rule. All four native Linux scenarios passed, including no-quorum recovery with unpaid absent seats. [See the measured costs and five fee-rate scenarios](docs/percentage-rewards.md).

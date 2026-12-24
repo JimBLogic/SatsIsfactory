@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790" role="img" aria-labelledby="title desc"><title id="title">SatsIsquorum private coordination experiment</title><desc id="desc">200 synthetic participants, actual loopback WebSocket private messages and a receipt transition; unverified physical evidence and no funds.</desc><defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 3 L0 6 Z" fill="#79bfff"/></marker></defs>
+<rect x="0" y="0" width="1280" height="790" rx="0" fill="#131c27"/>
+<text x="34" y="40" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start">SATSISQUORUM  /  PRIVATE LOCAL LAB</text>
+<text x="34" y="86" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="35" font-weight="700" text-anchor="start">From receipt to a jury — without public bots</text>
+<text x="34" y="116" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start">Actual local cryptography and wire transport are distinct from the modeled review.</text>
+<rect x="34" y="153" width="340" height="137" rx="12" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="52" y="190" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start">200 test participants</text>
+<text x="52" y="224" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">198 candidate availability notes</text>
+<text x="52" y="254" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">201 signed profiles incl. bot</text>
+<rect x="470" y="153" width="340" height="137" rx="12" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="488" y="190" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start">Local WebSocket relay</text>
+<text x="488" y="224" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">35 private messages</text>
+<text x="488" y="254" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">70 encrypted envelopes</text>
+<rect x="906" y="153" width="340" height="137" rx="12" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="924" y="190" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start">SatsIsquorum</text>
+<text x="924" y="224" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">17 invitations + 17 replies</text>
+<text x="924" y="254" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start">7- and 10-person fixture panels</text>
+<path d="M374 219 L467 219" stroke="#79bfff" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M810 219 L903 219" stroke="#79bfff" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<text x="640" y="319" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="700" text-anchor="middle">ACTUAL LOOPBACK PASS  ·  20 sequential authenticated connections  ·  0 public relays</text>
+<rect x="34" y="357" width="255" height="151" rx="10" fill="#1e2b38" stroke="#6de0aa" stroke-width="2"/>
+<text x="48" y="392" fill="#6de0aa" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">Receipt signed</text>
+<text x="48" y="423" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Received ≠ accepted</text>
+<text x="48" y="449" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">NIP-17 encrypted</text>
+<path d="M289 434 L348 434" stroke="#79bfff" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="353" y="357" width="255" height="151" rx="10" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="367" y="392" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">Evidence pending</text>
+<text x="367" y="423" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Carrier proof + buyer video</text>
+<text x="367" y="449" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Missing: referral, no verdict</text>
+<path d="M608 434 L667 434" stroke="#79bfff" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="672" y="357" width="255" height="151" rx="10" fill="#1e2b38" stroke="#ffb04e" stroke-width="2"/>
+<text x="686" y="392" fill="#ffb04e" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">24h review</text>
+<text x="686" y="423" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Frozen dossier commitment</text>
+<text x="686" y="449" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">5/7 or 7/10 matching votes</text>
+<path d="M927 434 L986 434" stroke="#79bfff" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="991" y="357" width="255" height="151" rx="10" fill="#1e2b38" stroke="#8fa0ad" stroke-width="2"/>
+<text x="1005" y="392" fill="#8fa0ad" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="700" text-anchor="start">Settlement review</text>
+<text x="1005" y="423" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Pre-agreed exit if no quorum</text>
+<text x="1005" y="449" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start">Bot cannot authorize funds</text>
+<text x="640" y="533" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">Only receipt → evidence collection is an integrated wire/state proof; later decisions are modeled.</text>
+<rect x="34" y="565" width="1212" height="154" rx="12" fill="#1e2b38" stroke="#42566b" stroke-width="2"/>
+<text x="54" y="601" fill="#bba5ff" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="start">What still has to be proved</text>
+<text x="54" y="637" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start">Physical truth and delivery/video authenticity; independent jurors; persistent replay protection;</text>
+<text x="54" y="670" fill="#f2f5f8" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start">full encrypted dossier and voting flow; Bitcoin settlement + Lightning rewards from the same case.</text>
+<text x="54" y="700" fill="#b6c8d6" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" text-anchor="start">No real funds, public followers, human verdicts or production security claim.</text>
+</svg>

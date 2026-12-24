@@ -1,0 +1,9 @@
+# Defensive fallback: all runtime state and downloaded binaries belong outside git.
+actual20/
+actual30/
+bitcoin-32.1/
+lnd-linux-amd64-v0.21.8-beta/
+*.tar.gz
+SHA256SUMS.core
+manifest-lnd.txt
+__pycache__/
