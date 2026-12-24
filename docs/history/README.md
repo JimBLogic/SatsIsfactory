@@ -57,6 +57,8 @@ evidence and the exact code revision.
 
 | [M25 / N02-C](2026-12-24.md#m25--inconclusive-evidence-and-coordinator-recovery-model) | Dec 24 | Synthetic policy, local journal readback, distinct accounting | Verified offline Linux |
 
+| [M26](2026-12-24.md#m26--payment-architectures-and-adoption-decisions) | Dec 24 | Public-source payment/commerce architecture comparison | Research and design only |
+
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
