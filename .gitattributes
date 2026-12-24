@@ -1,1 +1,6 @@
 Run-SatsIsquorum.cmd text eol=crlf
+
+# Presentation artifacts are binary; preserve bytes.
+docs/presentation/*.pdf binary
+docs/presentation/*.pptx binary
+docs/presentation/*.png binary
