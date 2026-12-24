@@ -5,6 +5,26 @@ screenshots, product mockups or proof of mainnet readiness. They are summaries
 of repeatable code and named test evidence; the underlying evidence/limitations
 remain authoritative if a graphic ever differs.
 
+## Maintenance at every verified breakthrough
+
+Treat each visual as an explanation of a specific claim, not decoration.
+Review the current-state figures when source evidence, policy, amounts, test
+scope, or verification status changes. Update in the same milestone PR;
+for unrelated changes, record why figures remain valid. Keep uncertainty
+visible and the original evidence authoritative. Historical graphics retain
+their original scope; label superseded views and link to their replacements.
+
+For affected visuals:
+
+1. Identify its audience question, source report, milestone/commit, and exact
+   factual change. Prefer an existing diagram over a redundant new figure.
+2. Reconcile all displayed values and statuses against evidence; use units
+   and scope labels (actual Regtest, local wire, offline, design, pending).
+3. Render the SVG, inspect readability at normal and small sizes, keep an
+   accessible text alternative and a zoom link, and check relative references.
+4. Review the surrounding prose, navigation and presentation when relevant.
+   Record the outcome in the [milestone entry](../../docs/history/template.md).
+
 | Graphic | Evidence and implementation |
 |---|---|
 | `learn-01-three-layers.svg` | [Research question](../../README.md#the-research-question), [historical actual walkthrough](../../docs/visual-walkthrough.md), [M14 limits](../../docs/satsisquorum-case-integration.md). Conceptual roles; not a new experiment. |
