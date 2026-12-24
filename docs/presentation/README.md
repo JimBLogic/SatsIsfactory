@@ -2,8 +2,9 @@
 
 **Current snapshot:** 24 December 2026, through B1. [Research status and test plan](../research-status-2026-12-24.md).
 
-[![Open the current 11-slide research presentation](SatsIsfactory-research-B1-cover.png)](SatsIsfactory-research-B1-preview.pdf)
+[![Open the current 11-slide research presentation](SatsIsfactory-research-B1-cover.png)](B1-gallery.md)
 
+- [Read all 11 slides directly on GitHub](B1-gallery.md) (mobile-friendly PNG gallery; no PDF viewer).
 - [PDF preview](SatsIsfactory-research-B1-preview.pdf) (10 linked evidence footers).
 - [Editable PowerPoint](SatsIsfactory-research-B1.pptx) (native text, shapes and three native tables).
 - [Chronological evidence history](../history/README.md).
