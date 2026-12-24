@@ -8,13 +8,13 @@ principal and resolve disputes without depending on a single intermediary.
 > **Experimental software. Bitcoin Regtest only.** Synthetic identities, evidence
 > and funds. This is not a wallet, exchange, production escrow or financial service.
 
-[![SatsIsfactory research presentation – current N01 and N02-A snapshot](docs/presentation/SatsIsfactory-research-N02A-cover.png)](docs/presentation/SatsIsfactory-research-N02A-preview.pdf)
+[![SatsIsfactory research presentation – current N01 and N02-A/B snapshot](docs/presentation/SatsIsfactory-research-N02B-cover.png)](docs/presentation/SatsIsfactory-research-N02B-preview.pdf)
 
-**[Open the presentation (PDF)](docs/presentation/SatsIsfactory-research-N02A-preview.pdf)** ·
-**[Download the editable PowerPoint](docs/presentation/SatsIsfactory-research-N02A.pptx)** ·
+**[Open the presentation (PDF)](docs/presentation/SatsIsfactory-research-N02B-preview.pdf)** ·
+**[Download the editable PowerPoint](docs/presentation/SatsIsfactory-research-N02B.pptx)** ·
 **[Follow the research history](docs/history/README.md)**
 
-Presentation snapshot through N02-A; [latest N02-B results and diagram](docs/satsisquorum-n02b-continuity.md) supplement it.
+[Latest N02-B results and diagram](docs/satsisquorum-n02b-continuity.md) · [Fresh exact-published Linux reproduction](docs/evidence/satsisquorum-n02-published-reproduction.json).
 
 ## Start here
 

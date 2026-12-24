@@ -53,6 +53,8 @@ evidence and the exact code revision.
 
 | [M23 / N02-B](2026-12-24.md#m23--evidence-continuity-private-envelope-fixtures) | Dec 24 | Decoded continuity, signed assertions, encrypted file and private envelopes | Offline local tests + recorded readback |
 
+| [M24](2026-12-24.md#m24--published-reproduction-and-presentation-refresh) | Dec 24 | Exact main reproduction of N02-A/B; 17-slide overview | Offline Linux repeat + docs |
+
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).

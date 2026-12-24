@@ -114,3 +114,5 @@ becoming part of contractual terms. Release of principal or rewards when
 evidence is incomplete remains a different N02 settlement experiment.
 No new Windows execution, real media service, legal or production
 verification.
+
+**Fresh reproduction of the published revision:** [N02-A then N02-B then separate readback from exact main commit 2cedaa2](evidence/satsisquorum-n02-published-reproduction.json) passed again, preserving the original runs. Linux only.
