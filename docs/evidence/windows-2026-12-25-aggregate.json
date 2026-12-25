@@ -293,8 +293,7 @@
     "N02-A/B Windows media prerequisites absent",
     "N01 native Windows/Docker adapter",
     "W4-03 archived report verification and W4-04 original idle lab; W4-08 dedicated baseline",
-    "Native WSL2 20/30/mining500; Docker continuity profiles; independent operators and human/economic validity",
-    "W5-06 separate post-run status outputs (saved reports already reviewed)"
+    "Native WSL2 20/30/mining500; Docker continuity profiles; independent operators and human/economic validity"
   ],
   "no_real_funds": true,
   "percentage_budget": {
@@ -499,9 +498,71 @@
       "unique_payment_hashes": 27
     },
     "linux_comparison": "All selected 20 fields per scenario match",
-    "confirmed_stopped_projects": 3,
-    "last_project_shutdown_not_yet_observed": true,
+    "confirmed_stopped_projects": 4,
+    "last_project_shutdown_not_yet_observed": false,
     "windows_funding_fee_and_vsize_separate_readback": "NOT_TESTED",
     "no_real_funds": true
+  },
+  "final_read_only_status": {
+    "date_local": "2026-12-26",
+    "source": "READ_ONLY_SAVED_REPORT_NOT_LIVE_VERIFICATION",
+    "scenario_count": 7,
+    "total_attempts": 38,
+    "total_confirmed": 38,
+    "all_retry_forbidden": true,
+    "all_shared_attempt_reserved": true,
+    "all_seven_projects_stopped": true,
+    "last_project_containers_stopped": 13,
+    "scenarios": [
+      {
+        "scenario": "seller-win",
+        "status": "PASS_REGTEST_LINKED_5_OF_7",
+        "payment_attempts": 7,
+        "payments_confirmed": 7,
+        "stage": "complete"
+      },
+      {
+        "scenario": "no-quorum",
+        "status": "PASS_REGTEST_LINKED_NO_QUORUM",
+        "payment_attempts": 4,
+        "payments_confirmed": 4,
+        "stage": "complete"
+      },
+      {
+        "scenario": "invalid-proof",
+        "status": "PASS_STOPPED_INVALID_PROOF",
+        "payment_attempts": 0,
+        "payments_confirmed": 0,
+        "stage": "stopped_before_reward_claim"
+      },
+      {
+        "scenario": "50m-seller-win",
+        "status": "PASS_REGTEST_BUDGET_LINKED",
+        "payment_attempts": 7,
+        "payments_confirmed": 7,
+        "stage": "complete"
+      },
+      {
+        "scenario": "1btc-seller-win",
+        "status": "PASS_REGTEST_BUDGET_LINKED",
+        "payment_attempts": 10,
+        "payments_confirmed": 10,
+        "stage": "complete"
+      },
+      {
+        "scenario": "50m-no-quorum",
+        "status": "PASS_REGTEST_BUDGET_NO_QUORUM",
+        "payment_attempts": 4,
+        "payments_confirmed": 4,
+        "stage": "complete"
+      },
+      {
+        "scenario": "1btc-no-quorum",
+        "status": "PASS_REGTEST_BUDGET_NO_QUORUM",
+        "payment_attempts": 6,
+        "payments_confirmed": 6,
+        "stage": "complete"
+      }
+    ]
   }
 }
