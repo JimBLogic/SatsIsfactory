@@ -69,6 +69,20 @@ Each scenario used its own isolated Core/LND Docker network and immutable attemp
 
 All figures are on private Regtest or a comparison of those reports, not real balances, a market tariff, or proof of human independence. See [percentage policy and limits](percentage-rewards.md). Preserve all four reports; do not repeat any of the payments.
 
+### Final read-only status check (26 December, local time)
+
+| Scenario | Saved status | Attempts | Confirmed |
+|---|---|---:|---:|
+| seller-win | `PASS_REGTEST_LINKED_5_OF_7` | 7 | 7 |
+| no-quorum | `PASS_REGTEST_LINKED_NO_QUORUM` | 4 | 4 |
+| invalid-proof | `PASS_STOPPED_INVALID_PROOF` | 0 | 0 |
+| 50m-seller-win | `PASS_REGTEST_BUDGET_LINKED` | 7 | 7 |
+| 1btc-seller-win | `PASS_REGTEST_BUDGET_LINKED` | 10 | 10 |
+| 50m-no-quorum | `PASS_REGTEST_BUDGET_NO_QUORUM` | 4 | 4 |
+| 1btc-no-quorum | `PASS_REGTEST_BUDGET_NO_QUORUM` | 6 | 6 |
+
+All seven saved reports returned `retry_forbidden: true`, `shared_attempt_reserved: true`, and `source: READ_ONLY_SAVED_REPORT_NOT_LIVE_VERIFICATION`. The latter marker is an attempt reservation, not evidence that the invalid-proof scenario claimed or paid a reward. In total: 38 attempted and 38 confirmed test payments, zero in the invalid-proof case. The final 13-container project was stopped successfully; all seven Phase 5/budget projects have recorded shutdowns with volumes preserved. This closes W5-06, not the remaining independent milestones. No payments were repeated and no live verification is implied by the saved status output.
+
 ## 5. Remaining Windows checkpoints
 
 - N02-A/B media and continuity: ImageMagick, FFmpeg and FFprobe absent from PATH; not run.
