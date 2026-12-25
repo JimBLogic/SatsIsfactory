@@ -32,7 +32,7 @@ Existing results, volumes, shared replay journals and run locks must be kept.
 | W5-01 through W5-05 | PASS focused tests, three plans and three runtime scenarios; all three projects stopped. |
 | W5-06 | PARTIAL: original saved reports reviewed; separate post-run --status outputs not observed. Do not repeat payments. |
 | W4-03, W4-04, W4-08 | Deferred: archive readback, original idle lab, dedicated fresh baseline |
-| Percentage-budget profiles | NOT TESTED on Windows; next four separate Regtest cases |
+| Percentage-budget profiles | PASS on Windows: all four reports, 27 distinct payments, identical reward and routing totals to Linux. No repeat. |
 | N02-A/B | NOT TESTED: media prerequisites not on PATH |
 | N01 native, WSL2 20/30/mining500, Docker continuity/scale | Pending separate reproduction |
 
@@ -113,7 +113,7 @@ or GitHub Actions is necessary for this queue.
 
 ## Percentage-budget follow-up (50 million / 100 million sats)
 
-After the Phase 5 queue, run the four fixed [percentage-budget profiles](percentage-rewards.md) one at a time: `50m-seller-win`, `1btc-seller-win`, `50m-no-quorum`, `1btc-no-quorum`. First inspect each offline plan and use `--regtest --yes-regtest` only when explicitly ready. Each profile has a distinct project and marker. Windows/Docker execution NOT TESTED. Do not retry an uncertain payment or reset an existing ledger.
+After the Phase 5 queue, run the four fixed [percentage-budget profiles](percentage-rewards.md) one at a time: `50m-seller-win`, `1btc-seller-win`, `50m-no-quorum`, `1btc-no-quorum`. First inspect each offline plan and use `--regtest --yes-regtest` only when explicitly ready. Each profile has a distinct project and marker. Windows/Docker execution PASS for all four profiles on 25 December. The original reports and shared attempt guards must remain intact. Do not retry an uncertain payment or reset an existing ledger.
 
 ## SatsIsquorum local laboratory — Windows follow-up
 

@@ -1,6 +1,6 @@
 # Windows 11 reproduction — 25 December 2026
 
-**PASS for the recorded offline and isolated Docker Regtest experiments.**
+**PASS for the recorded offline and eight isolated Docker Regtest experiments.**
 Tested source revision: [`7fc7646`](https://github.com/JimBLogic/SatsIsfactory/commit/7fc7646d6bee29088ac1eb1b8e7b29ee61b7c3d9).
 Windows x86_64, Rust 1.100.1, MSVC toolchain, Docker Desktop; Bitcoin Core 32.1 and LND 0.21.8-beta. The user ran the commands on a physical Windows PC and supplied console output and reports. The project reviewed the supplied JSON, compared hashes with the original Linux receipts, and recomputed channel and payment totals. This is recorded local reproduction, not independent remote attestation. Raw workstation paths, logs and synthetic key material are not published.
 
@@ -52,9 +52,25 @@ Two initial Windows stops were correctly isolated before the common suite ran:
 
 Fresh output directories are required for A-series fixtures. A duplicate-generation attempt refused overwrite; the existing A1/A2/A3 records subsequently verified read-only. Keep raw reports and payment journals intact.
 
-## 4. Remaining Windows checkpoints
+## 4. Percentage-budget Windows reproduction (completed later the same day)
 
-- Four percentage-budget Regtest profiles: 50m/100m sats, seller-win and no-quorum. Native Linux results already exist; do not assume Windows parity until actually run.
+![Four percentage scenarios, paid and unspent budget](../assets/diagrams/percentage-rewards.svg)
+
+Each scenario used its own isolated Core/LND Docker network and immutable attempt journal. The 50m cases used seven recipients (5/7); the 1 BTC cases used ten (7/10). All four reports were read back, distinct hashes and recipient key bindings checked, and balances recomputed.
+
+| Scenario | Paid seats | Paid (test sats) | Unspent (test sats) | Routing (msat) | Payer decrease (test sats) |
+|---|---:|---:|---:|---:|---:|
+| 50m seller-win | 7/7 | 49,994 | 6 | 7,049 | 50,002 |
+| 1 BTC seller-win | 10/10 | 100,000 | 0 | 10,100 | 100,011 |
+| 50m no-quorum | 4/7 | 28,568 | 21,432 | 4,028 | 28,573 |
+| 1 BTC no-quorum | 6/10 | 60,000 | 40,000 | 6,060 | 60,007 |
+
+**4/4 PASS**, 27 distinct settled payment hashes across these four fresh networks, 238,562 test sats paid and 27,237 msat total routing. Seven absent seats received zero. Both no-quorum cases reported early recovery rejection and confirmed recovery after the agreed six-block delay. Each scenario rejected five unauthorized Core spend candidates, twelve invalid beneficiary proof variants, three invoice mismatches and a duplicate claim before the valid payments. Twenty numeric/status fields per scenario match the [Linux aggregate](evidence/percentage-rewards-native-aggregate.json), including reward, unused budget, fees, payer decrease and confirmation counts. The Windows reports do not separately establish measured funding fee or the read-only virtual-size gate from Linux; the Linux fee-rate table is not presented as a fresh Windows measurement.
+
+All figures are on private Regtest or a comparison of those reports, not real balances, a market tariff, or proof of human independence. See [percentage policy and limits](percentage-rewards.md). Preserve all four reports; do not repeat any of the payments.
+
+## 5. Remaining Windows checkpoints
+
 - N02-A/B media and continuity: ImageMagick, FFmpeg and FFprobe absent from PATH; not run.
 - Native N01 on Windows/Docker: adapter pending. Archived Phase 3 report audit W4-03, original idle lab W4-04 and dedicated fresh W4-08 baseline remain separate.
 - Native WSL2 20/30 and mining500 trials; Docker continuity/scale profiles; separate independent operators, real-human and economic validity. No public accounts, mainnet funds or actual 500 LND channels demonstrated.

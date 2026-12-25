@@ -115,9 +115,13 @@ Offline regression: 1,623 Rust parity PASS; 384 offline checks PASS, zero failur
 or skips, 14 optional network checks NOT TESTED in that offline invocation. The
 actual live native runs are separate. The checksum-matched official Docker
 Compose v2.39.4 parser and strict safety guard passed all seven configured
-profiles. Windows/Docker execution itself is still NOT TESTED. Neither the
+profiles. **Windows 11 / Docker Desktop reproduction on 25 December: all four profiles PASS.** Neither the
 synthetic payout nor the percentages demonstrate commercial viability, human
 independence or mainnet safety.
+
+## Windows 11 / Docker reproduction — 25 December 2026
+
+All four separate scenarios reproduced the listed reward amounts, unused budgets, settled receiver counts and exact Lightning routing fees. 27 distinct hashes; 238,562 test sats paid, 27,237 msat routing. Both recovery cases refused early settlement and paid only completed jurors after the agreed recovery delay. [Full Windows report](windows-verification-2026-12-25.md#4-percentage-budget-windows-reproduction-completed-later-the-same-day) · [machine-readable aggregate](evidence/windows-2026-12-25-aggregate.json). The additional Linux funding-fee and virtual-size readback below was not separately reproduced on Windows.
 
 ## Five on-chain fee-rate scenarios (1–5 sat/vB)
 
