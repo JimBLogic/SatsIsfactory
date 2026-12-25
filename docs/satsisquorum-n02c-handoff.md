@@ -1,5 +1,7 @@
 # N02-C: inconclusive evidence, coordinator interruption and liability reconciliation
 
+**25 December update:** [Windows reproduction evidence](windows-verification-2026-12-25.md) covers this experiment's verified local scope, not production readiness.
+
 **24 December 2026 — verified independent offline models and local-file readback.**
 No real funds, custody, authentic evidence, public relays, human jurors, personal
 data or payment authority. No claim that a real coordinator has failed over.
@@ -23,7 +25,7 @@ The two new Rust crates have no external dependencies and remain distinct.
 | Local file readback | Generated 23 typed synthetic records, write + sync, then separately re-read in a new local process. Epoch 1, `ReferEvidence`, 28,568 modeled review entitlement, 21,432 unused review budget. No actual coordinator process migrated or network store used. |
 | Broken journal controls | Seven disposable file variants (missing middle/close, duplicate, reordered, stale epoch, wrong case, truncated tail) refused by CLI. Existing output directory refused; original file hash unchanged. |
 | Independent accounting model | **11/11** Rust tests, including no-quorum, inconclusive, evidence insufficient despite five votes, coordinator loss, duplicate/conflicting modeled confirmations, short reserve, fee cap and odd-sat refund. Two separate example cases produce exact arithmetic. |
-| Formatting / lint | Locked offline builds/tests, format checks and strict Clippy all-targets passed for both crates. Native Windows/Docker execution remains NOT TESTED. |
+| Formatting / lint | Locked offline builds/tests, format checks and strict Clippy all-targets passed for both crates. Native Windows offline reproduction passed 25 December; actual Docker integration remains a separate gate. |
 
 The journal records only fixture predicates and typed event fields; it is **not
 a signed or hash-chained authoritative history**. The writer compares entire

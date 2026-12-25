@@ -48,4 +48,6 @@ participated. No actual payments are made on either command. Existing
 directories, a modified disposable log and inconsistent records refuse;
 the integration test compares two independently launched runs byte-for-byte.
 
-Linux verified; native Windows NOT TESTED. [Results and assumptions](../../docs/standby-market-b1.md).
+Linux and native Windows verified. [Results and assumptions](../../docs/standby-market-b1.md).
+
+**Windows reproduction (25 December 2026): PASS** in the recorded scope. [Evidence and remaining limitations](../../docs/windows-verification-2026-12-25.md).

@@ -71,14 +71,14 @@ Existing regression: 1,623/1,623 Rust parity, 373 Python offline checks PASS
 NOT TESTED in that offline invocation. Actual native runs above are separate.
 Pinned Rust dependencies unchanged. The final three Compose project models
 passed strict configuration checks using official checksum-verified Compose
-v2.39.4. Docker/Windows execution itself remains NOT TESTED.
+v2.39.4. Windows Docker reproduced all three scenarios on 25 December: seven payments, four payments, and zero-payment expected stop respectively. [Cross-platform report](windows-verification-2026-12-25.md).
 
 ![Fail-closed beneficiary payment gate and confirmed settlement boundary](../assets/diagrams/payment-gate.svg)
 
 ## Run (only after explicitly choosing the scenario)
 
 Use the existing Rust launcher/build and its Python 3.12 environment. The
-following commands are **not executed on Windows yet**. Run the default plan
+following commands were reproduced on Windows on 25 December 2026; never repeat a completed or uncertain run. Run the default plan
 first; the status is a read-only saved report, not a live payment proof.
 
 ```cmd

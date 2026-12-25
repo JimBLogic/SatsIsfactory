@@ -22,3 +22,5 @@ Compare both hashes with the [Linux receipt](../../docs/evidence/dynamic-standby
 Use `sha256sum` on Linux or `Get-FileHash -Algorithm SHA256` in PowerShell.
 
 [Results and assumptions](../../docs/dynamic-standby-b3.md).
+
+**Windows reproduction (25 December 2026): PASS** in the recorded scope. [Evidence and remaining limitations](../../docs/windows-verification-2026-12-25.md).

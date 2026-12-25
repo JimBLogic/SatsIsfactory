@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-25",
+  "tested_revision": "7fc7646d6bee29088ac1eb1b8e7b29ee61b7c3d9",
+  "provenance": "User-operated Windows CMD transcripts and supplied reports; summary and arithmetic readback, not a remote attestation. Raw reports not published.",
+  "platform": "Windows 11 x86_64",
+  "rust": "1.100.1",
+  "docker": "Docker Desktop; version not recorded",
+  "offline_runner": {
+    "status": "PASS",
+    "steps": 42,
+    "failed": 0,
+    "scope": "OFFLINE_LOCKED_SYNTHETIC_ONLY"
+  },
+  "portable": {
+    "status": "PASS",
+    "unit_tests_per_profile": 18,
+    "integration_tests_per_profile": 2,
+    "strict_clippy": true,
+    "readback": [
+      "VERIFIED_SYNTHETIC_AGREEMENT",
+      "VERIFIED_SYNTHETIC_HANDOFF",
+      "VERIFIED_SYNTHETIC_EVIDENCE_RECEIPT"
+    ],
+    "funds_moved": false
+  },
+  "economics": {
+    "B1": {
+      "rows": 8000,
+      "tests_per_profile": 16,
+      "readback": "VERIFIED_SYNTHETIC_STANDBY_LEDGER"
+    },
+    "B2": {
+      "rows": 96000,
+      "tests_per_profile": 15,
+      "sha256": {
+        "aggregate.json": "80b7aa3a10a9fae37fc5b0afbb99c7b5fdbae94ad0f3b0145b7dab0b4d6dbc20",
+        "cases.jsonl": "d4e3a9f25697b3fab14b44b97a4ee19b2b5c284e0aa9c499a49ee71f6cf8c5f5"
+      }
+    },
+    "B3": {
+      "rows": 64000,
+      "tests_per_profile": 15,
+      "sha256": {
+        "aggregate.json": "30444d909d2a87cf886758550d02374e9a7f55dfd5d5565b667c680ddb98f362",
+        "cases.jsonl": "de3b53fd4bd3ea65a5739c3c77cf2f232d8352ec163ff32962d2fe9255be9210"
+      }
+    },
+    "B4": {
+      "rows": 244800,
+      "tests_per_profile": 16,
+      "sha256": {
+        "aggregate.json": "c3b15913be8db263be0733c65b9d65ab09c937ad09ff2b976602dfa29009d3b4",
+        "cases.jsonl": "817776408a8930b70ccce2feac3e601d587a951af875b81c69596e34ec25b83e"
+      }
+    },
+    "B5": {
+      "rows": 244800,
+      "tests_per_profile": 15,
+      "sha256": {
+        "cases.csv": "e780dbb1bbfe82d46ea793df5d736847454dada09d0d6da5bf19dfb026561e9b"
+      },
+      "release_races": 32,
+      "single_commit": 32,
+      "loser_busy": 3,
+      "loser_conflict": 29
+    },
+    "total_rows": 657600,
+    "matching_linux_sha256": 7
+  },
+  "n02c": {
+    "policy_assertions": 41,
+    "journal_records": 23,
+    "policy_tests": 2,
+    "accounting_tests": 11,
+    "readback": "PASS",
+    "earned_sats": 28568,
+    "unused_sats": 21432,
+    "actual_payment_authority": false
+  },
+  "wire": {
+    "status": "PASS_LOCAL_WEBSOCKET_ROUNDTRIP",
+    "unit_tests": 3,
+    "synthetic_participants": 200,
+    "bot_fixture": 1,
+    "metadata": 201,
+    "availability": 198,
+    "private_messages": 35,
+    "envelopes": 70,
+    "invites": 17,
+    "acks": 17,
+    "public_relay_connections": 0
+  },
+  "phase4": {
+    "parity_pass": 1623,
+    "parity_fail": 0,
+    "dual_key_fixture": {
+      "nostr": 2,
+      "lnd": 2,
+      "proposed_sats": 20000,
+      "funds_moved": false
+    },
+    "standalone_transport": {
+      "status": "PASS_REGTEST_SEVEN_DISTINCT_LND_NODES",
+      "scenario": "standalone-independent-jurors",
+      "regtest": true,
+      "internal_network": true,
+      "core_version": "/Satoshi:32.1.0/",
+      "lnd_versions": [
+        "0.21.8-beta commit=v0.21.8-beta"
+      ],
+      "distinct_lnd_keys": 9,
+      "funded_channels": 8,
+      "distinct_outpoints": 8,
+      "min_channel_confirmations": 10,
+      "capacity_sat": 550000,
+      "payment_attempts": 7,
+      "distinct_payment_hashes": 7,
+      "all_sender_receiver_states_match": true,
+      "recipient_balance_deltas_sat": [
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000,
+        10000
+      ],
+      "payer_delta_sat": 70008,
+      "total_payment_sat": 70000,
+      "total_route_fee_msat": 7070,
+      "payout_confirmations": null,
+      "principal_sat": null,
+      "quorum": null,
+      "verdict": null,
+      "negative_core_checks": null,
+      "dual_signature_counts": null,
+      "negative_proof_checks": null,
+      "negative_invoice_checks": null,
+      "duplicate_payout_claim": null,
+      "unused_budget_sat": null,
+      "invalid_proof": null,
+      "open_invoices": null,
+      "shared_payout_claim_created": null,
+      "confirmed_escrow_preserved": null
+    },
+    "read_only_final_status": "PASS; seven attempts; retry forbidden; ten containers stopped"
+  },
+  "phase5": {
+    "focused_tests": 12,
+    "scenarios": [
+      {
+        "status": "PASS_REGTEST_LINKED_5_OF_7",
+        "scenario": "seller-win",
+        "regtest": true,
+        "internal_network": true,
+        "core_version": "/Satoshi:32.1.0/",
+        "lnd_versions": [
+          "0.21.8-beta commit=v0.21.8-beta"
+        ],
+        "distinct_lnd_keys": 9,
+        "funded_channels": 8,
+        "distinct_outpoints": 8,
+        "min_channel_confirmations": 10,
+        "capacity_sat": 550000,
+        "payment_attempts": 7,
+        "distinct_payment_hashes": 7,
+        "all_sender_receiver_states_match": true,
+        "recipient_balance_deltas_sat": [
+          10000,
+          10000,
+          10000,
+          10000,
+          10000,
+          10000,
+          10000
+        ],
+        "payer_delta_sat": 70008,
+        "total_payment_sat": 70000,
+        "total_route_fee_msat": 7070,
+        "payout_confirmations": 1,
+        "principal_sat": 100000,
+        "quorum": 5,
+        "verdict": "seller_100",
+        "negative_core_checks": 5,
+        "dual_signature_counts": {
+          "nostr": 7,
+          "lnd": 7
+        },
+        "negative_proof_checks": 12,
+        "negative_invoice_checks": 3,
+        "duplicate_payout_claim": "REJECTED_BEFORE_PAYMENT",
+        "unused_budget_sat": 30000,
+        "invalid_proof": null,
+        "open_invoices": null,
+        "shared_payout_claim_created": null,
+        "confirmed_escrow_preserved": null
+      },
+      {
+        "status": "PASS_REGTEST_LINKED_NO_QUORUM",
+        "scenario": "no-quorum",
+        "regtest": true,
+        "internal_network": true,
+        "core_version": "/Satoshi:32.1.0/",
+        "lnd_versions": [
+          "0.21.8-beta commit=v0.21.8-beta"
+        ],
+        "distinct_lnd_keys": 9,
+        "funded_channels": 8,
+        "distinct_outpoints": 8,
+        "min_channel_confirmations": 10,
+        "capacity_sat": 550000,
+        "payment_attempts": 4,
+        "distinct_payment_hashes": 4,
+        "all_sender_receiver_states_match": true,
+        "recipient_balance_deltas_sat": [
+          10000,
+          0,
+          10000,
+          0,
+          0,
+          10000,
+          10000
+        ],
+        "payer_delta_sat": 40005,
+        "total_payment_sat": 40000,
+        "total_route_fee_msat": 4040,
+        "payout_confirmations": 1,
+        "principal_sat": 100000,
+        "quorum": 5,
+        "verdict": null,
+        "negative_core_checks": 5,
+        "dual_signature_counts": {
+          "nostr": 4,
+          "lnd": 4
+        },
+        "negative_proof_checks": 12,
+        "negative_invoice_checks": 3,
+        "duplicate_payout_claim": "REJECTED_BEFORE_PAYMENT",
+        "unused_budget_sat": 60000,
+        "invalid_proof": null,
+        "open_invoices": null,
+        "shared_payout_claim_created": null,
+        "confirmed_escrow_preserved": null
+      },
+      {
+        "status": "PASS_STOPPED_INVALID_PROOF",
+        "scenario": "invalid-proof",
+        "regtest": true,
+        "internal_network": true,
+        "core_version": "/Satoshi:32.1.0/",
+        "lnd_versions": [
+          "0.21.8-beta commit=v0.21.8-beta"
+        ],
+        "distinct_lnd_keys": 9,
+        "funded_channels": 8,
+        "distinct_outpoints": 8,
+        "min_channel_confirmations": 10,
+        "capacity_sat": 550000,
+        "payment_attempts": 0,
+        "distinct_payment_hashes": 0,
+        "all_sender_receiver_states_match": null,
+        "recipient_balance_deltas_sat": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "payer_delta_sat": 0,
+        "total_payment_sat": 0,
+        "total_route_fee_msat": 0,
+        "payout_confirmations": 1,
+        "principal_sat": 100000,
+        "quorum": 5,
+        "verdict": "seller_100",
+        "negative_core_checks": 5,
+        "dual_signature_counts": null,
+        "negative_proof_checks": null,
+        "negative_invoice_checks": null,
+        "duplicate_payout_claim": null,
+        "unused_budget_sat": null,
+        "invalid_proof": "REJECTED",
+        "open_invoices": 7,
+        "shared_payout_claim_created": false,
+        "confirmed_escrow_preserved": true
+      }
+    ],
+    "all_three_projects_stopped": true
+  },
+  "pending": [
+    "Four percentage-budget Regtest profiles (50m and 100m, seller-win and no-quorum)",
+    "N02-A/B Windows media prerequisites absent",
+    "N01 native Windows/Docker adapter",
+    "W4-03 archived report verification and W4-04 original idle lab; W4-08 dedicated baseline",
+    "Native WSL2 20/30/mining500; Docker continuity profiles; independent operators and human/economic validity",
+    "W5-06 separate post-run status outputs (saved reports already reviewed)"
+  ],
+  "no_real_funds": true
+}

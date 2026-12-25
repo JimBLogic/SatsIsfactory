@@ -27,3 +27,5 @@ PowerShell; Linux: `sha256sum results-b2-01/aggregate.json`.
 See the [research note](../../docs/standby-market-b2.md) for the assumptions,
 limitations and interpreted results. The 500 anonymous slots are generated
 in a deterministic fixture, not 500 actual Nostr signers or LND nodes.
+
+**Windows reproduction (25 December 2026): PASS** in the recorded scope. [Evidence and remaining limitations](../../docs/windows-verification-2026-12-25.md).

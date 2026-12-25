@@ -1,0 +1,62 @@
+# Windows 11 reproduction — 25 December 2026
+
+**PASS for the recorded offline and isolated Docker Regtest experiments.**
+Tested source revision: [`7fc7646`](https://github.com/JimBLogic/SatsIsfactory/commit/7fc7646d6bee29088ac1eb1b8e7b29ee61b7c3d9).
+Windows x86_64, Rust 1.100.1, MSVC toolchain, Docker Desktop; Bitcoin Core 32.1 and LND 0.21.8-beta. The user ran the commands on a physical Windows PC and supplied console output and reports. The project reviewed the supplied JSON, compared hashes with the original Linux receipts, and recomputed channel and payment totals. This is recorded local reproduction, not independent remote attestation. Raw workstation paths, logs and synthetic key material are not published.
+
+[Machine-readable sanitized evidence](evidence/windows-2026-12-25-aggregate.json) · [Verification queue](verification-queue.md) · [Prior research history](history/README.md).
+
+## 1. Offline and local-wire verification
+
+| Experiment | Windows result | What it establishes |
+|---|---|---|
+| Common offline runner | 42/42 steps PASS | Eight locked Rust suites, signed fixtures and independent accounting crosscheck |
+| A1/A2/A3 | 18 unit + 2 integration tests per profile; fmt/Clippy PASS; three public readbacks verified | Portable agreement, separate local coordinator processes and scoped encrypted fictional evidence, without spend authority |
+| B1 | 8,000 rows, 16 tests per profile, seeded internal readback PASS | Standby and review compensation model |
+| B2 | 96,000 rows, 15 tests per profile, both SHA-256 equal to Linux | Exact sensitivity, reoffers, sponsor splits |
+| B3 | 64,000 rows, 15 tests per profile, both SHA-256 equal to Linux | Causal enrollment and availability |
+| B4 | 244,800 rows, 16 tests per profile, both SHA-256 equal to Linux | Slot capacity and synthetic reservation checks |
+| B5 | 244,800 rows, 15 tests per profile, CSV SHA-256 equal to Linux; 32 overlap races with exactly one commit in each | Bounded FIFO and persistent local shared registry |
+| N02-C | 41 policy assertions, 2 unit tests, 23-record journal readback, 11 accounting tests | Separate referral, modeled liabilities and non-spend boundaries |
+| Nostr local wire | 3 tests PASS, local roundtrip PASS | 200 synthetic participants + 1 fixture bot; 201 metadata, 198 availability records, 35 private messages / 70 envelopes, 17 invitations and acknowledgments |
+| Rust core parity | 1,623 labeled PASS, 0 FAIL | Historical reference comparison, not live settlement |
+| Combined beneficiary proof | 2 Nostr and 2 LND-format signatures | Proposed 20,000 synthetic sats; not a payment |
+
+**657,600** B1–B5 synthetic rows reproduced. B2–B5 **all seven file hashes** match the recorded Linux results byte-for-byte, and B1's internal seeded readback verified all 8,000 cases. Test counts and simulation records are different units. B5's 32 actual local Windows process races are separate; 29 losers returned Conflict and 3 Busy. No claim of global coordination or independent humans.
+
+![B5 availability and bounded queue](../assets/diagrams/fair-queue-b5.svg)
+
+## 2. Actual isolated Windows / Docker Regtest
+
+![Distinct Lightning recipient topology](../assets/diagrams/phase4-transport.svg)
+
+The standalone network ran one Core and nine LND containers, eight distinct confirmed funding outpoints, 550,000 sats total channel capacity. All recipients had distinct node keys and settled payment hashes. The later Phase 5 cases used separate networks, and each validated a signed jury-linked Bitcoin payout or an expected payment stop.
+
+| Experiment | Bitcoin result | Actual Lightning attempts / settled | Receiver gains (test sats) | Routing (msat) | Payer balance decrease (test sats) |
+|---|---|---:|---:|---:|---:|
+| Independent jurors | Eight channels funded | 7 / 7 | 70,000 | 7,070 | 70,008 |
+| Phase 5 seller-win | Payout confirmed; 5/7 policy, seller verdict | 7 / 7 | 70,000 | 7,070 | 70,008 |
+| Phase 5 no-quorum | No verdict; pre-agreed recovery confirmed after six blocks; early recovery refused | 4 / 4 | 40,000 | 4,040 | 40,005 |
+| Phase 5 invalid-proof | Confirmed escrow preserved; beneficiary proof rejected | 0 / 0 | 0 | 0 | 0 |
+
+All successful receivers gained exactly 10,000 sats, and the three absent jurors in no-quorum gained zero. The seller/no-quorum cases each rejected 12 invalid proof variants, 3 incorrect invoices and a duplicate payout claim before payment; both had five forbidden Core spend candidates rejected. The invalid-proof case left all seven invoices OPEN, shared payout claim absent, and channel balances unchanged. The standalone status confirmed 7 attempts, 7 payments, retry forbidden and reserved marker. All four separate Docker projects were stopped without deleting volumes.
+
+This reproduces the numerical Linux proof for the standalone and Phase 5 experiments. The test fee amounts are deliberately **stress-test values**, not recommended commercial tariffs. The payout and rewards are distinct layers: a rejected proof after confirmation can leave honest reviewers unpaid. That is a real liveness boundary, not a solved atomic settlement protocol.
+
+## 3. Reproduction fixes discovered
+
+Two initial Windows stops were correctly isolated before the common suite ran:
+
+1. Nested extracted ZIP paths caused MSVC LNK1104 (the failing path was 273 characters). Use a short checkout such as `%USERPROFILE%\\sats`, or clone Git into a short folder, retaining old results. [Microsoft linker documentation](https://learn.microsoft.com/en-us/cpp/error-messages/tool-errors/linker-tools-error-lnk1104).
+2. The offline cache was missing `futures-executor`. Explicitly fetch the pinned packages with `cargo fetch --locked` as documented in the [runner setup](../experiments/satsisquorum-offline-runner/README.md), then retry the offline gate. No dependency upgrades, policy bypass or Docker operation needed.
+
+Fresh output directories are required for A-series fixtures. A duplicate-generation attempt refused overwrite; the existing A1/A2/A3 records subsequently verified read-only. Keep raw reports and payment journals intact.
+
+## 4. Remaining Windows checkpoints
+
+- Four percentage-budget Regtest profiles: 50m/100m sats, seller-win and no-quorum. Native Linux results already exist; do not assume Windows parity until actually run.
+- N02-A/B media and continuity: ImageMagick, FFmpeg and FFprobe absent from PATH; not run.
+- Native N01 on Windows/Docker: adapter pending. Archived Phase 3 report audit W4-03, original idle lab W4-04 and dedicated fresh W4-08 baseline remain separate.
+- Native WSL2 20/30 and mining500 trials; Docker continuity/scale profiles; separate independent operators, real-human and economic validity. No public accounts, mainnet funds or actual 500 LND channels demonstrated.
+
+[Follow the queue](verification-queue.md). Never repeat a recorded or uncertain payment, even from a new ZIP.

@@ -22,3 +22,5 @@ the [Linux receipt](../../docs/evidence/availability-slots-b4-receipt.json):
 `sha256sum` on Linux, `Get-FileHash -Algorithm SHA256` in PowerShell.
 
 [Results and limitations](../../docs/availability-slots-b4.md).
+
+**Windows reproduction (25 December 2026): PASS** in the recorded scope. [Evidence and remaining limitations](../../docs/windows-verification-2026-12-25.md).

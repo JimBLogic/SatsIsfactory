@@ -75,7 +75,7 @@ The controller owns and terminates only the subprocesses it created. Keys
 are ephemeral in their respective processes. This is not a networked
 service or independently authenticated external anchor. The fixture
 does not recover a lost secret key, reconcile real concurrent operators or
-authorize payments. Windows remains NOT TESTED. See [A2 evidence](../../docs/portable-handoff-a2.md).
+authorize payments. Windows tests and readback passed 25 December 2026. See [A2 evidence](../../docs/portable-handoff-a2.md).
 
 ## A3 — Scoped encrypted evidence
 
@@ -99,4 +99,6 @@ the evidence; no private key is exported. Grant expiry is a local policy,
 not erasure. No real media or PII, no network/relay and no funds.
 
 [Measured results and boundaries](../../docs/portable-evidence-a3.md).
-Windows native remains NOT TESTED.
+Windows tests and readback passed 25 December 2026.
+
+**Windows reproduction (25 December 2026): PASS** in the recorded scope. [Evidence and remaining limitations](../../docs/windows-verification-2026-12-25.md).

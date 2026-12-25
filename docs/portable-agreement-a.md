@@ -1,5 +1,7 @@
 # A · NIP-99 discovery to portable signed agreement
 
+**25 December update:** [Windows reproduction evidence](windows-verification-2026-12-25.md) covers this experiment's verified local scope, not production readiness.
+
 [![From signed listing to independently readable agreement](../assets/diagrams/portable-agreement-flow.svg)](../assets/diagrams/portable-agreement-flow.svg)
 
 ## Hypothesis

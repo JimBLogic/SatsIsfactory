@@ -1,6 +1,8 @@
 # B3 — Dynamic enrollment, standby availability and causal freeze
 
-**24 December 2026 | Linux offline PASS. Human availability, Windows, actual
+**25 December update:** [Windows reproduction evidence](windows-verification-2026-12-25.md) covers this experiment's verified local scope, not production readiness.
+
+**24 December 2026 | Linux offline PASS. Human availability, actual
 Nostr transport, Bitcoin and Lightning remain NOT TESTED.**
 
 [![Causal timeline and observed synthetic completion thresholds](../assets/diagrams/dynamic-standby-b3.svg)](../assets/diagrams/dynamic-standby-b3.svg)
@@ -128,4 +130,4 @@ the B3 model. Preserve funds outside this experiment; no mainnet deployment.
 - Limitations: no correlated outage or simultaneous cases in this increment;
   B2 tested correlated outage separately. No signatures, secure lottery,
   persistence, authentic messages, on-chain authorization or Lightning
-  payment. Windows reproduction queued, independent human pilot pending.
+  payment. Windows reproduction passed 25 December; independent human pilot pending.

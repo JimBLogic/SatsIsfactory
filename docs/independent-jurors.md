@@ -136,8 +136,7 @@ removing the existing reservation.
   verifier independently reconciled saved before/after channels, roster and
   all payment receipts. The first startup probe stopped before funding due to
   a native CLI profile option; the fresh run had no retry of a payment.
-- Actual **Docker/Windows execution remains NOT TESTED** until a full local
-  run and report confirm it. Native transport evidence is not a Docker test.
+- **Actual Docker/Windows execution: PASS on 25 December 2026.** Seven distinct receiver nodes and eight funded channels; 70,000 test sats delivered and 7,070 msat routing. Final status and stopped containers verified. [Cross-platform report](windows-verification-2026-12-25.md). Native transport evidence remains separate.
 - Nine separate laboratory processes are not nine independent human
   operators. All control remains with the lab owner. Identity binding,
   confirmed escrow integration, adversarial recipient behaviour and

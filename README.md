@@ -52,7 +52,9 @@ Can strangers trade in sats with a credible, inexpensive path for disputes?
 
 ## Current evidence and limitations
 
-Snapshot through **24 December 2026, N01, N02-C, A3 and B1/B2/B3/B4/B5**. These are distinct experiments;
+**25 December Windows milestone:** [42/42 offline steps, A1–A3, B1–B5, Nostr local wire, and four actual isolated Regtest runs verified](docs/windows-verification-2026-12-25.md). B2–B5 produced seven SHA-256 matches with Linux; all three Phase 5 scenarios passed, including expected stop with zero payments.
+
+Snapshot through **25 December 2026**, including the distinct 24 December Linux experiments and 25 December Windows reproduction. These are distinct experiments;
 do not add counts or combine them into a single claimed end-to-end result.
 
 | Verified layer | What the evidence supports |
@@ -77,8 +79,7 @@ do not add counts or combine them into a single claimed end-to-end result.
 **Not yet demonstrated:** an actual inconclusive or 7/10 case using the new
 case-linked workflow, 500 simultaneous actual LND nodes/channels,
 independent human jurors, authentic physical evidence, real economic
-viability or mainnet security. New Windows/Docker execution remains pending
-where marked. [Next verification gate](docs/history/README.md#current-frontier).
+viability or mainnet security. Remaining Windows/Docker profiles are listed in the [current reproduction queue](docs/verification-queue.md). [Next verification gate](docs/history/README.md#current-frontier).
 
 ## Reproduce the research
 
@@ -105,9 +106,7 @@ step; it never installs software or silently downloads dependencies.
 Run [the first-time installation and locked dependency preparation guide](experiments/satsisquorum-offline-runner/README.md)
 before attempting offline compilation.
 
-**Verified:** common Linux execution passed (42/42 steps, 106 suite tests, 3 runner tests). Native Windows launcher and
-compilation await a real Windows reproduction; older Phase 3 Windows
-Regtest success remains separate. GitHub Actions are not required.
+**Verified:** common Linux and Windows 11 execution passed (42/42 steps). Linux reported 106 suite tests and 3 runner tests; Windows confirmed all step exit codes. Use a short checkout path on Windows and explicitly fetch locked dependencies before offline tests. GitHub Actions are not required. [Windows evidence and setup fixes](docs/windows-verification-2026-12-25.md).
 
 For the historical Rust-core/Python parity reference, follow the
 [separate Windows and Linux preparation and commands](experiments/satsisquorum-offline-runner/README.md).

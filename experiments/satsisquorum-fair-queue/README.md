@@ -24,3 +24,5 @@ Do not retry an uncertain registry write or remove a stale lock automatically.
 The registry is a same-host test, not a financial or distributed service.
 
 [Results and interpretation](../../docs/fair-queue-b5.md).
+
+**Windows reproduction (25 December 2026): PASS** in the recorded scope. [Evidence and remaining limitations](../../docs/windows-verification-2026-12-25.md).
