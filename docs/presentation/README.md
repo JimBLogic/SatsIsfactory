@@ -19,7 +19,7 @@ The new deck distinguishes actual local protocol results, local fixture evidence
 
 **B4 visual supplement:** [availability slots and competing cases](../availability-slots-b4.md).
 
-**25 December cross-platform supplement:** [Windows evidence, tables and verified results](../windows-verification-2026-12-25.md). The B1 deck remains a dated snapshot, not an updated Windows deck.
+**25 December cross-platform supplement:** [Windows evidence, tables and verified results (including all four percentage-budget cases)](../windows-verification-2026-12-25.md). The B1 deck remains a dated snapshot, not an updated Windows deck.
 
 ## Previous snapshots
 

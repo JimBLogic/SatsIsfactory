@@ -290,12 +290,218 @@
     "all_three_projects_stopped": true
   },
   "pending": [
-    "Four percentage-budget Regtest profiles (50m and 100m, seller-win and no-quorum)",
     "N02-A/B Windows media prerequisites absent",
     "N01 native Windows/Docker adapter",
     "W4-03 archived report verification and W4-04 original idle lab; W4-08 dedicated baseline",
     "Native WSL2 20/30/mining500; Docker continuity profiles; independent operators and human/economic validity",
     "W5-06 separate post-run status outputs (saved reports already reviewed)"
   ],
-  "no_real_funds": true
+  "no_real_funds": true,
+  "percentage_budget": {
+    "status": "PASS",
+    "source": "Four user-supplied Windows reports, independent arithmetic and comparison of selected fields with published Linux aggregate",
+    "cases": [
+      {
+        "scenario": "50m-seller-win",
+        "status": "PASS_REGTEST_BUDGET_LINKED",
+        "principal_sat": 50000000,
+        "reward_budget_sat": 50000,
+        "reward_basis_points": 10,
+        "quorum": 5,
+        "jury_size": 7,
+        "distinct_lnd_keys": 9,
+        "funded_channels": 8,
+        "distinct_outpoints": 8,
+        "min_channel_confirmations": 10,
+        "payout_confirmations": 1,
+        "verdict": "seller_100",
+        "early_recovery_rejected": true,
+        "late_recovery_allowed": null,
+        "payment_attempts": 7,
+        "distinct_payment_hashes": 7,
+        "receiver_balance_deltas_sat": [
+          7142,
+          7142,
+          7142,
+          7142,
+          7142,
+          7142,
+          7142
+        ],
+        "total_reward_sat": 49994,
+        "unused_sat": 6,
+        "fee_msat": 7049,
+        "payer_delta_sat": 50002,
+        "negative_core_checks": 5,
+        "negative_proof_checks": 12,
+        "negative_invoice_checks": 3,
+        "duplicate_payout_claim": "REJECTED_BEFORE_PAYMENT",
+        "dual_signatures": {
+          "nostr": 7,
+          "lnd": 7
+        },
+        "node_recipient_binding_match": true,
+        "real_funds": false,
+        "linux_comparison": {
+          "status": "MATCH",
+          "fields": 20
+        }
+      },
+      {
+        "scenario": "1btc-seller-win",
+        "status": "PASS_REGTEST_BUDGET_LINKED",
+        "principal_sat": 100000000,
+        "reward_budget_sat": 100000,
+        "reward_basis_points": 10,
+        "quorum": 7,
+        "jury_size": 10,
+        "distinct_lnd_keys": 12,
+        "funded_channels": 11,
+        "distinct_outpoints": 11,
+        "min_channel_confirmations": 10,
+        "payout_confirmations": 1,
+        "verdict": "seller_100",
+        "early_recovery_rejected": true,
+        "late_recovery_allowed": null,
+        "payment_attempts": 10,
+        "distinct_payment_hashes": 10,
+        "receiver_balance_deltas_sat": [
+          10000,
+          10000,
+          10000,
+          10000,
+          10000,
+          10000,
+          10000,
+          10000,
+          10000,
+          10000
+        ],
+        "total_reward_sat": 100000,
+        "unused_sat": 0,
+        "fee_msat": 10100,
+        "payer_delta_sat": 100011,
+        "negative_core_checks": 5,
+        "negative_proof_checks": 12,
+        "negative_invoice_checks": 3,
+        "duplicate_payout_claim": "REJECTED_BEFORE_PAYMENT",
+        "dual_signatures": {
+          "nostr": 10,
+          "lnd": 10
+        },
+        "node_recipient_binding_match": true,
+        "real_funds": false,
+        "linux_comparison": {
+          "status": "MATCH",
+          "fields": 20
+        }
+      },
+      {
+        "scenario": "50m-no-quorum",
+        "status": "PASS_REGTEST_BUDGET_NO_QUORUM",
+        "principal_sat": 50000000,
+        "reward_budget_sat": 50000,
+        "reward_basis_points": 10,
+        "quorum": 5,
+        "jury_size": 7,
+        "distinct_lnd_keys": 9,
+        "funded_channels": 8,
+        "distinct_outpoints": 8,
+        "min_channel_confirmations": 10,
+        "payout_confirmations": 1,
+        "verdict": null,
+        "early_recovery_rejected": true,
+        "late_recovery_allowed": true,
+        "payment_attempts": 4,
+        "distinct_payment_hashes": 4,
+        "receiver_balance_deltas_sat": [
+          7142,
+          0,
+          0,
+          7142,
+          7142,
+          7142,
+          0
+        ],
+        "total_reward_sat": 28568,
+        "unused_sat": 21432,
+        "fee_msat": 4028,
+        "payer_delta_sat": 28573,
+        "negative_core_checks": 5,
+        "negative_proof_checks": 12,
+        "negative_invoice_checks": 3,
+        "duplicate_payout_claim": "REJECTED_BEFORE_PAYMENT",
+        "dual_signatures": {
+          "nostr": 4,
+          "lnd": 4
+        },
+        "node_recipient_binding_match": true,
+        "real_funds": false,
+        "linux_comparison": {
+          "status": "MATCH",
+          "fields": 20
+        }
+      },
+      {
+        "scenario": "1btc-no-quorum",
+        "status": "PASS_REGTEST_BUDGET_NO_QUORUM",
+        "principal_sat": 100000000,
+        "reward_budget_sat": 100000,
+        "reward_basis_points": 10,
+        "quorum": 7,
+        "jury_size": 10,
+        "distinct_lnd_keys": 12,
+        "funded_channels": 11,
+        "distinct_outpoints": 11,
+        "min_channel_confirmations": 10,
+        "payout_confirmations": 1,
+        "verdict": null,
+        "early_recovery_rejected": true,
+        "late_recovery_allowed": true,
+        "payment_attempts": 6,
+        "distinct_payment_hashes": 6,
+        "receiver_balance_deltas_sat": [
+          10000,
+          10000,
+          10000,
+          10000,
+          0,
+          0,
+          10000,
+          0,
+          10000,
+          0
+        ],
+        "total_reward_sat": 60000,
+        "unused_sat": 40000,
+        "fee_msat": 6060,
+        "payer_delta_sat": 60007,
+        "negative_core_checks": 5,
+        "negative_proof_checks": 12,
+        "negative_invoice_checks": 3,
+        "duplicate_payout_claim": "REJECTED_BEFORE_PAYMENT",
+        "dual_signatures": {
+          "nostr": 6,
+          "lnd": 6
+        },
+        "node_recipient_binding_match": true,
+        "real_funds": false,
+        "linux_comparison": {
+          "status": "MATCH",
+          "fields": 20
+        }
+      }
+    ],
+    "totals": {
+      "payments": 27,
+      "reward_sat": 238562,
+      "routing_msat": 27237,
+      "unique_payment_hashes": 27
+    },
+    "linux_comparison": "All selected 20 fields per scenario match",
+    "confirmed_stopped_projects": 3,
+    "last_project_shutdown_not_yet_observed": true,
+    "windows_funding_fee_and_vsize_separate_readback": "NOT_TESTED",
+    "no_real_funds": true
+  }
 }

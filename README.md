@@ -52,7 +52,7 @@ Can strangers trade in sats with a credible, inexpensive path for disputes?
 
 ## Current evidence and limitations
 
-**25 December Windows milestone:** [42/42 offline steps, A1–A3, B1–B5, Nostr local wire, and four actual isolated Regtest runs verified](docs/windows-verification-2026-12-25.md). B2–B5 produced seven SHA-256 matches with Linux; all three Phase 5 scenarios passed, including expected stop with zero payments.
+**25 December Windows milestone:** [42/42 offline steps, A1–A3, B1–B5, Nostr local wire, and eight actual isolated Regtest runs verified](docs/windows-verification-2026-12-25.md). B2–B5 produced seven SHA-256 matches with Linux; all three Phase 5 scenarios passed, including expected stop with zero payments. All four percentage-budget cases also passed on Windows with identical reward/routing results to Linux.
 
 Snapshot through **25 December 2026**, including the distinct 24 December Linux experiments and 25 December Windows reproduction. These are distinct experiments;
 do not add counts or combine them into a single claimed end-to-end result.
