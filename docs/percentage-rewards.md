@@ -151,3 +151,5 @@ budget and actual eligible rewards, are available in the machine-readable
 aggregate above. Actual public-network fees and transaction sizes can differ
 with wallet inputs, script, change outputs, fee policy and routing liquidity.
 Channel opening/closing costs are not included. No fiat conversion is used.
+
+**Windows closure (26 December, local time):** all four percentage-budget cases returned their expected saved statuses after execution, with 27 confirmed payments and retry forbidden. All four Docker projects were stopped without deleting volumes. The read-only status is not a new live verification. See the [Windows closure record](windows-verification-2026-12-25.md#final-read-only-status-check-26-december-local-time).
