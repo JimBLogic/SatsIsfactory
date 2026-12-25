@@ -1,5 +1,7 @@
 # B1 · Standby market, conditional review and negotiated sponsorship
 
+**25 December update:** [Windows reproduction evidence](windows-verification-2026-12-25.md) covers this experiment's verified local scope, not production readiness.
+
 [![B1 seeded availability and review research](../assets/diagrams/standby-market-b1.svg)](../assets/diagrams/standby-market-b1.svg)
 
 ## Research question and fixed fixture
@@ -121,7 +123,7 @@ every case and exact group/seed/principal mapping, refuses a changed copy
 and an existing output directory. 8,000 final cases separately read back.
 The 12 MB local per-case log is reproducible and is not committed;
 [aggregate, hashes and source evidence](evidence/standby-market-b1-linux.json)
-are published. Windows remains NOT TESTED.
+are published. Windows reproduction passed 25 December.
 
 [Reproduction commands](../experiments/satsisquorum-standby-market/README.md).
 

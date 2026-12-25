@@ -19,6 +19,8 @@ The new deck distinguishes actual local protocol results, local fixture evidence
 
 **B4 visual supplement:** [availability slots and competing cases](../availability-slots-b4.md).
 
+**25 December cross-platform supplement:** [Windows evidence, tables and verified results](../windows-verification-2026-12-25.md). The B1 deck remains a dated snapshot, not an updated Windows deck.
+
 ## Previous snapshots
 
 - [N02-B PDF](SatsIsfactory-research-N02B-preview.pdf) · [editable deck](SatsIsfactory-research-N02B.pptx) · [cover](SatsIsfactory-research-N02B-cover.png)

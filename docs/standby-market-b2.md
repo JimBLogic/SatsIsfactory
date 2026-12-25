@@ -1,7 +1,9 @@
 # B2 — Standby market sensitivity and bounded reoffers
 
+**25 December update:** [Windows reproduction evidence](windows-verification-2026-12-25.md) covers this experiment's verified local scope, not production readiness.
+
 **24 December 2026 | PASS for offline synthetic accounting; NOT TESTED for
-human participation, Windows, live evidence, Bitcoin or Lightning integration.**
+human participation, live evidence, Bitcoin or Lightning integration.**
 
 [![B2: how availability, panel size and time interact](../assets/diagrams/standby-b2-summary.svg)](../assets/diagrams/standby-b2-summary.svg)
 

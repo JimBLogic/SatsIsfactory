@@ -1,5 +1,7 @@
 # SatsIsquorum — private delivery and jury laboratory
 
+**25 December update:** [Windows reproduction evidence](windows-verification-2026-12-25.md) covers this experiment's verified local scope, not production readiness.
+
 **Research only. No real money, public bot swarm, external users or live
 commercial dispute resolution.** This is a staged laboratory for the new
 question: can signed delivery evidence, a private evidence channel and a
@@ -204,7 +206,7 @@ pure offline Rust laboratory. The second additionally starts the bounded
 IPv4-localhost WebSocket fixture, runs/readbacks the fixed synthetic messages,
 and shuts it down. No public accounts are created. Each successful or failed
 run writes separate logs/JSON under `results/satsisquorum-<timestamp>`.
-Windows execution is **NOT TESTED** until these commands run on Windows.
+Windows local wire runtime passed on 25 December; the common offline runner separately passed 42/42 steps. The combined legacy launcher was not rerun.
 
 For actual large Core/LND and mining trials, use an existing **WSL2 Linux**
 installation from Windows 11. The native harnesses inspect Linux `/proc`

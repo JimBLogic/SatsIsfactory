@@ -1,5 +1,7 @@
 # A3 · Scoped encrypted evidence after local coordinator replacement
 
+**25 December update:** [Windows reproduction evidence](windows-verification-2026-12-25.md) covers this experiment's verified local scope, not production readiness.
+
 [![Minimal evidence granted to replacement B](../assets/diagrams/portable-evidence-a3.svg)](../assets/diagrams/portable-evidence-a3.svg)
 
 ## Question
@@ -88,4 +90,4 @@ and plaintext observation field names were absent from the checked files.
 - A signed receipt proves the recipient key signed a receipt for the exact
   grant. It does not prove a real package was received, correctly opened,
   reviewed by a human, or found compliant. **No funds moved. No verdict.**
-  Windows remains NOT TESTED.
+  Windows reproduction passed 25 December.

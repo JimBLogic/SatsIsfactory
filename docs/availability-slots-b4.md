@@ -1,7 +1,9 @@
 # B4 — Scheduled availability and competing cases
 
+**25 December update:** [Windows reproduction evidence](windows-verification-2026-12-25.md) covers this experiment's verified local scope, not production readiness.
+
 **24 December 2026 | Linux offline PASS. Real distributed reservations,
-human availability, Windows, on-chain escrow and Lightning NOT TESTED.**
+human availability, on-chain escrow and Lightning NOT TESTED.**
 
 [![Availability reservation and simultaneous cases](../assets/diagrams/availability-slots-b4.svg)](../assets/diagrams/availability-slots-b4.svg)
 
@@ -147,4 +149,4 @@ global exclusivity simply from Nostr identities.
   [Aggregate](evidence/availability-slots-b4-aggregate.json) ·
   [Run Rust experiment](../experiments/satsisquorum-availability-slots/README.md).
 - All experiments are synthetic and offline; no human sample, actual
-  Nostr/LND activity or Bitcoin spend authorization. Windows queued.
+  Nostr/LND activity or Bitcoin spend authorization. Windows reproduction passed 25 December.

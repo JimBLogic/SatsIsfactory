@@ -4,7 +4,7 @@ One Rust orchestrator; two thin platform launchers. Both use the same eight lock
 
 ## Start here
 
-[![Windows CMD and Linux or WSL2 wrappers lead to a guided setup and the same locked suite. Linux verified; native Windows pending.](../../assets/diagrams/learn-06-runner-n01.svg)](../../assets/diagrams/learn-06-runner-n01.svg)
+[![Windows CMD and Linux or WSL2 wrappers lead to a guided setup and the same locked suite. Linux and Windows verified.](../../assets/diagrams/learn-06-runner-n01.svg)](../../assets/diagrams/learn-06-runner-n01.svg)
 
 *The common runner is offline; Python/Docker/WSL are optional for other paths. Select the diagram to zoom.*
 
@@ -25,6 +25,8 @@ Run-SatsIsquorum-AllOffline.cmd
 For a guided, interactive check, use `--guided` instead. It prints missing tools and official sources, lets you install them personally outside the launcher, and offers one recheck. After successful recheck, press Enter to run the same offline tests, or Ctrl+C to stop. With ordinary `--check` or no option, there are no prompts. The launcher installs nothing. If PATH changes during installation, close and reopen the terminal and run the check again.
 
 ## Required tools and explicit first-time preparation
+
+**Windows:** extract or clone into a short checkout path (for example `%USERPROFILE%\\sats`). Nested ZIP names can exceed MSVC's path limit and fail linking with LNK1104. Preserve old results and journals. The first dependency fetch is explicit, never an offline-runner fallback.
 
 1. Install Rustup from [Rust's official installer instructions](https://rust-lang.org/tools/install/) / [Rustup](https://rustup.rs/). In a connected terminal, **manually** install the pinned toolchain and components:
    ```text
@@ -83,6 +85,6 @@ That historical path may fetch required locked dependencies if missing; the pip 
 
 Each started run creates a unique `results/satsisquorum-all-offline-<timestamp>-<pid>/` folder, or an explicitly configured output root (`--output-root PATH`). `run-summary.json` records platform/toolchain, steps, pass/fail, and skipped native/network paths; `run.log` records progress, and child commands have separate logs/JSON reports. Keep failed-run logs; do not retry blindly or share them without review. The development/test-only `--repo-root PATH` points at a different checkout containing the same locked manifests.
 
-The runner does not call GitHub Actions, Docker, a public relay, Bitcoin Core, LND, native network tests, or the external-input mined-readback runtime. The mined-readback binary is compiled/tested with all targets; real native Regtest/LND integration is separate, as is private wire runtime. No actual funds, real users, or payment authorization. Cargo offline mode governs dependency fetching; it is not an OS-level network sandbox for arbitrary modified code. Run only a trusted checkout. Linux execution is verified; native Windows launch and compilation remain pending on an actual Windows host.
+The runner does not call GitHub Actions, Docker, a public relay, Bitcoin Core, LND, native network tests, or the external-input mined-readback runtime. The mined-readback binary is compiled/tested with all targets; real native Regtest/LND integration is separate, as is private wire runtime. No actual funds, real users, or payment authorization. Cargo offline mode governs dependency fetching; it is not an OS-level network sandbox for arbitrary modified code. Run only a trusted checkout. Linux and native Windows 11 launch and compilation are verified (42/42 steps each). [Windows evidence](../../docs/windows-verification-2026-12-25.md).
 
 The N01 eighth suite checks nominal and referral case fixtures offline; no native execution or private recorded artifact test is run by default. [Linux N01 evidence: 42/42 steps, 106 suite tests and 3 runner tests](../../docs/evidence/satsisquorum-common-offline-n01-linux.json).

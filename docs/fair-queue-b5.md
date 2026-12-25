@@ -79,7 +79,7 @@ human verification. A stuck writer requires explicit reconciliation.
 15 debug and 15 release tests, formatting and strict Clippy PASS. Three
 release simulation runs produced identical CSV bytes; independent readback
 recomputed eligibility, queue order, assignments, cancellation, deadline and
-credits for every row. Windows execution pending. The fixture lottery is
+credits for every row. Windows 11 subsequently matched the CSV SHA-256 and passed 15 tests per profile plus all 32 local overlap races. [Windows receipt](windows-verification-2026-12-25.md). The fixture lottery is
 deterministic and unsuitable for production random selection.
 
 **Next gate:** verify bounded recovery/reconciliation of interrupted writers

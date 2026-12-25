@@ -1,5 +1,7 @@
 # A2 · Local interruption and signed continuation
 
+**25 December update:** [Windows reproduction evidence](windows-verification-2026-12-25.md) covers this experiment's verified local scope, not production readiness.
+
 [![A stops; B verifies retained agreement and continues](../assets/diagrams/portable-handoff-a2.svg)](../assets/diagrams/portable-handoff-a2.svg)
 
 ## Question and result
@@ -41,7 +43,7 @@ with spaces, moves retired A's directory outside the case before readback,
 and refuses a truncated copy and an existing run. It and all 17 prior
 unit tests passed in both debug and release. Strict Clippy, formatting,
 build, the original A1 export/verify CLI and 13 previous N02-C unit tests
-passed. Windows is queued, not tested. No new dependencies, Docker,
+passed. Windows tests and readback passed 25 December. No new dependencies, Docker,
 Bitcoin or Lightning operations.
 
 ## What this does not prove

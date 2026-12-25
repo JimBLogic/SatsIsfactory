@@ -1,6 +1,6 @@
 # Cross-platform verification queue
 
-Last updated: 2026-12-24. Research only: isolated Regtest, synthetic identities
+Last updated: 2026-12-25. Research only: isolated Regtest, synthetic identities
 and sats, no production wallets, no public relays, no automatic retries.
 
 **Workflow:** Linux is the development and verification platform until Windows
@@ -14,20 +14,42 @@ failure, stop at that checkpoint; read the original report before progressing.
 An uncertain payment is never a reason to run the same payout again.
 Existing results, volumes, shared replay journals and run locks must be kept.
 
+## Current Windows status (25 December)
+
+[Consolidated evidence](windows-verification-2026-12-25.md) · [sanitized receipt](evidence/windows-2026-12-25-aggregate.json).
+
+**Do not rerun completed payments.**
+
+| Checkpoint | Windows outcome |
+|---|---|
+| Common offline runner | PASS 42/42 |
+| A1–A3 | PASS native tests and readbacks |
+| B1–B5 | PASS 657,600 rows; seven matching hashes; 32 registry overlap races |
+| N02-C | PASS policy, journal and accounting |
+| Local Nostr wire | PASS, 200 synthetic participants |
+| W4-01, W4-02 | PASS parity and dual-key fixtures |
+| W4-05, W4-06, W4-07 | PASS plan, seven distinct LND payments and final read-only status; containers stopped |
+| W5-01 through W5-05 | PASS focused tests, three plans and three runtime scenarios; all three projects stopped. |
+| W5-06 | PARTIAL: original saved reports reviewed; separate post-run --status outputs not observed. Do not repeat payments. |
+| W4-03, W4-04, W4-08 | Deferred: archive readback, original idle lab, dedicated fresh baseline |
+| Percentage-budget profiles | NOT TESTED on Windows; next four separate Regtest cases |
+| N02-A/B | NOT TESTED: media prerequisites not on PATH |
+| N01 native, WSL2 20/30/mining500, Docker continuity/scale | Pending separate reproduction |
+
 ## Evidence already achieved
 
 | Phase | Linux native | Windows 11 / Docker |
 |---|---|---|
 | 1–2: Rust policy and signed transcript parity | PASS | PASS (historic 1,540 then 1,623 labeled checks) |
 | 3: Rust-built settlement and Lightning reference | PASS: 9 confirmed settlements, 45 rejects, 41 accepts, 7 payments | PASS, 2026-12-23; exact reports reviewed |
-| 4: Rust 0.4.0, local replay guard and receiver topology | PASS: 1,623 parity, 50 Rust tests per profile (including Unix-only smoke), 361 Python offline checks, original fresh Rust/reference Core/LND flows; two separate seven-recipient native runs; two actual LND key proofs with Nostr | NOT TESTED |
+| 4: Rust 0.4.0, local replay guard and receiver topology | PASS: 1,623 parity, 50 Rust tests per profile (including Unix-only smoke), 361 Python offline checks, original fresh Rust/reference Core/LND flows; two separate seven-recipient native runs; two actual LND key proofs with Nostr | PASS parity, dual-key fixture and standalone seven-receiver Regtest; archive/doctor/full fresh baseline deferred |
 
 Phase 4 code commit: `0bf6a9adb53ec2b90dc70916916da09a4eaf1359` (merged
 [PR 5](https://github.com/JimBLogic/SatsIsfactory/pull/5)). Later documentation
 commits do not change that tested implementation. See [Phase 4 evidence](rust-phase4.md)
 and [aggregates](evidence/phase4-native-aggregate.json).
 
-## Pending Windows checkpoints, earliest first
+## Historical Windows checkpoints (completed or deferred as marked above)
 
 Use a single Git checkout of the public repository (see the [Windows guide](independent-jurors.md)).
 Do not delete the old ZIP folders, results, chain or channels. If later changes
@@ -69,7 +91,7 @@ report privately for analysis; do not post raw logs or the local replay DB.
 ## Future Linux-first increments
 
 Phase 5 levels 1–3 are now Linux native PASS; see [progressive proof ladder](phase5-ladder.md).
-The following independent Windows tests remain NOT TESTED. Do not rerun W4
+The following were initially queued; the 25 December Windows session reproduced all three scenarios. Do not rerun W4
 payments solely because code advanced; the Rust binary is unchanged. Before
 executing a Phase 5 live scenario, verify its offline plan/status and ensure
 its own unique project and journal have not been reserved.
@@ -99,7 +121,7 @@ Use the [Windows queue](satsisquorum-lab.md#windows-11-reproduction-queue): `Run
 
 ## Common current offline runner (Windows/Linux)
 
-Use the [guided, locked offline runner](../experiments/satsisquorum-offline-runner/README.md) before new local verification. The eight current SatsIsquorum suites passed on Linux (42/42 steps, 106 suite tests and 3 runner tests); the Windows CMD entry point remains a queued native reproduction, not an actual Windows test. The runner reports optional Python, pip, WSL and Docker prerequisites without requiring them for offline tests. Execute Regtest separately with explicit scope and original attempt journals.
+Use the [guided, locked offline runner](../experiments/satsisquorum-offline-runner/README.md) before new local verification. The eight current SatsIsquorum suites passed on Linux (42/42 steps, 106 suite tests and 3 runner tests); the Windows CMD entry point subsequently passed 42/42 steps on 25 December. The runner reports optional Python, pip, WSL and Docker prerequisites without requiring them for offline tests. Execute Regtest separately with explicit scope and original attempt journals.
 
 ## Latest expert roundtable (24 December)
 
@@ -122,7 +144,7 @@ After the fixed N02-A synthetic gate, [run the continuity fixture](../experiment
 
 ## N02-C independent policy and ledger models
 
-[Handoff policy and local journal](../experiments/satsisquorum-handoff-policy/README.md) and [inconclusive accounting](../experiments/satsisquorum-inconclusive-ledger/README.md) use Rust 1.100.1, standard library only. Linux: 41 assertions, two unit tests, 23-record local journal and readback, and separate 11 ledger tests. Windows remains NOT TESTED. Actual authenticated transport or Regtest recovery remains a separate gate; no funds or verified payment authority.
+[Handoff policy and local journal](../experiments/satsisquorum-handoff-policy/README.md) and [inconclusive accounting](../experiments/satsisquorum-inconclusive-ledger/README.md) use Rust 1.100.1, standard library only. Linux: 41 assertions, two unit tests, 23-record local journal and readback, and separate 11 ledger tests. Windows N02-C passed 25 December. Actual authenticated transport or Regtest recovery remains a separate gate; no funds or verified payment authority.
 
 
 ## A — Portable agreement (new offline checkpoint)
@@ -132,7 +154,7 @@ Linux: 17 unit tests, strict Clippy, formatting, build and copied-bundle
 readback PASS. Run from a fresh directory on Windows after locked dependency
 setup. Expect `VERIFIED_SYNTHETIC_AGREEMENT` from both export and verify.
 Preserve artifacts and share the synthetic aggregate separately. No Docker,
-funds, or public relays required. Windows remains NOT TESTED.
+funds, or public relays required. Windows native tests and readback passed 25 December.
 
 
 ## A2 — Local coordinator interruption (offline)
@@ -143,7 +165,7 @@ profile; ten expected protocol stops; original A1 CLI verified. The
 `handoff` command requires a fresh directory, records `report.json`, and
 terminates only owned local synthetic subprocesses. Run `verify-handoff`
 afterward; expect `VERIFIED_SYNTHETIC_HANDOFF`. Preserve the directory.
-Windows native remains NOT TESTED; no Docker, real payments or public relays.
+Windows native tests and readback passed 25 December; no Docker, real payments or public relays.
 
 
 ## A3 — Scoped encrypted evidence (offline)
@@ -153,7 +175,7 @@ Linux debug/release: 18 unit tests plus two integration tests per profile,
 16 expected protocol stops. The `handoff-evidence` command requires a fresh
 directory and records `report.json`; `verify-evidence` checks signed public
 records, not decryption. Also run `verify-handoff` to confirm A2 unchanged.
-Windows native remains NOT TESTED. No Docker, real media, public relays,
+Windows native tests and readback passed 25 December. No Docker, real media, public relays,
 funds or payment authority.
 
 
@@ -163,11 +185,10 @@ funds or payment authority.
 Linux debug/release: 15 unit tests, one integration test, and separate
 8,000-case seeded ledger readback. Run in a new directory, preserve
 `cases.jsonl` (~12 MB) and `report.json`, then repeat read-only `verify`.
-Expected `VERIFIED_SYNTHETIC_STANDBY_LEDGER: 8000 cases`. Windows remains
-NOT TESTED. No Docker or actual funds.
+Expected `VERIFIED_SYNTHETIC_STANDBY_LEDGER: 8000 cases`. Windows PASS 25 December. No Docker or actual funds.
 
 
-### B2 offline Windows checkpoint (pending)
+### B2 offline Windows checkpoint (PASS 25 December)
 
 From `experiments/satsisquorum-standby-sensitivity`, follow the
 [standalone instructions](../experiments/satsisquorum-standby-sensitivity/README.md).
@@ -176,7 +197,7 @@ records; compare both hashes to the [Linux receipt](evidence/standby-b2-receipt.
 No Docker or payment execution is involved.
 
 
-### B3 offline Windows checkpoint (pending)
+### B3 offline Windows checkpoint (PASS 25 December)
 
 From `experiments/satsisquorum-dynamic-standby` follow the
 [standalone Rust runner instructions](../experiments/satsisquorum-dynamic-standby/README.md).
@@ -185,7 +206,7 @@ records; compare both hashes to the [Linux receipt](evidence/dynamic-standby-b3-
 No Docker or payment execution is involved.
 
 
-### B4 offline Windows checkpoint (pending)
+### B4 offline Windows checkpoint (PASS 25 December)
 
 From `experiments/satsisquorum-availability-slots` follow the
 [standalone Rust runner instructions](../experiments/satsisquorum-availability-slots/README.md).
@@ -193,6 +214,6 @@ Expect 16/16 tests per build profile, clean fmt/Clippy and 244,800 synthetic
 records; compare both hashes to the [Linux receipt](evidence/availability-slots-b4-receipt.json).
 No Docker or payment execution is involved.
 
-### B5 offline Windows checkpoint (pending)
+### B5 offline Windows checkpoint (PASS 25 December)
 
 Follow the [standalone Rust runner](../experiments/satsisquorum-fair-queue/README.md); preserve CSV and subprocess test output. Compare the CSV SHA-256 to the [Linux receipt](evidence/fair-queue-b5-receipt.json). Race winners may differ but exactly one commit must hold. No Docker or funds.
