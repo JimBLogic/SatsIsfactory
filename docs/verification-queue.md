@@ -30,7 +30,7 @@ Existing results, volumes, shared replay journals and run locks must be kept.
 | W4-01, W4-02 | PASS parity and dual-key fixtures |
 | W4-05, W4-06, W4-07 | PASS plan, seven distinct LND payments and final read-only status; containers stopped |
 | W5-01 through W5-05 | PASS focused tests, three plans and three runtime scenarios; all three projects stopped. |
-| W5-06 | PARTIAL: original saved reports reviewed; separate post-run --status outputs not observed. Do not repeat payments. |
+| W5-06 | PASS: seven read-only saved-status outputs (38/38 payments; invalid proof zero); all seven projects stopped. Do not repeat payments. |
 | W4-03, W4-04, W4-08 | Deferred: archive readback, original idle lab, dedicated fresh baseline |
 | Percentage-budget profiles | PASS on Windows: all four reports, 27 distinct payments, identical reward and routing totals to Linux. No repeat. |
 | N02-A/B | NOT TESTED: media prerequisites not on PATH |
