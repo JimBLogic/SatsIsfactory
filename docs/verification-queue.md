@@ -34,7 +34,7 @@ Existing results, volumes, shared replay journals and run locks must be kept.
 | W4-03, W4-04, W4-08 | Deferred: archive readback, original idle lab, dedicated fresh baseline |
 | Percentage-budget profiles | PASS on Windows: all four reports, 27 distinct payments, identical reward and routing totals to Linux. No repeat. |
 | N02-A | PASS: Windows and Linux, 48/48; explicit caption scan | 
-| N02-B | Pending separate Windows continuity readback |
+| N02-B | PASS: 45/45 and independent signed readback, 26 December |
 | N01 native, WSL2 20/30/mining500, Docker continuity/scale | Pending separate reproduction |
 
 ## Evidence already achieved
@@ -141,7 +141,7 @@ The [independent synthetic media gate](../experiments/satsisquorum-media-redacti
 
 ## N02-B continuity and private envelope (optional)
 
-After the fixed N02-A synthetic gate, [run the continuity fixture](../experiments/satsisquorum-evidence-continuity/README.md) once in a new directory and then its readback. 45/45 local assertions, distinct signed synthetic statements and a second process readback passed on Linux. Windows remains NOT TESTED. Actual relays, file servers, live streams and settlement are separate pending gates.
+After the fixed N02-A synthetic gate, [run the continuity fixture](../experiments/satsisquorum-evidence-continuity/README.md) once in a new directory and then its readback. 45/45 local assertions, distinct signed synthetic statements and a second process readback passed on native Linux and Windows 11. [Windows receipt](evidence/n02b-windows-2026-12-26.json). Actual relays, file servers, live streams and settlement are separate pending gates.
 
 ## N02-C independent policy and ledger models
 
