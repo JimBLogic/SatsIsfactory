@@ -85,7 +85,7 @@ All seven saved reports returned `retry_forbidden: true`, `shared_attempt_reserv
 
 ## 5. Remaining Windows checkpoints
 
-- N02-A/B media and continuity: ImageMagick, FFmpeg and FFprobe absent from PATH; not run.
+- N02-A passed 26 December after the FFprobe caption compatibility fix. [Cross-platform receipt](evidence/n02a-caption-compatibility-2026-12-26.json). N02-B continuity Windows reproduction pending.
 - Native N01 on Windows/Docker: adapter pending. Archived Phase 3 report audit W4-03, original idle lab W4-04 and dedicated fresh W4-08 baseline remain separate.
 - Native WSL2 20/30 and mining500 trials; Docker continuity/scale profiles; separate independent operators, real-human and economic validity. No public accounts, mainnet funds or actual 500 LND channels demonstrated.
 
