@@ -19,7 +19,9 @@ No actual identity, key, wallet, network or payment is used.
   muxer. Check the build rather than assuming any distribution includes
   these.
 - Linux x86_64 with ImageMagick 7.1.1-43 and FFmpeg 7.1.6 was tested.
-  Windows 11 / macOS remain **NOT TESTED**. Windows users may use the
+  Windows 11 initial 9.1 execution stopped at the caption gate; retest is
+  pending on the compatibility candidate. macOS remains **NOT TESTED**.
+  Windows users may use the
   documented official installers or WSL2 after explicitly preparing it.
   No automatic installs, no charges, no Docker or downloads while running.
 
@@ -40,7 +42,13 @@ The run retains its source and derivative files locally and prints/writes
 contains only generated fiction, but this example is not permission to
 commit actual evidence; retain real personal media outside public history.
 
-The ordinary unit test does not require the external tools. The external
+The two ordinary unit tests do not require the external tools. The
+caption check now explicitly decodes all 48 frames; builds supporting
+`-analyze_frames` use it and older builds use `-show_frames`. Both require
+an explicit zero caption count and allow only the known x264 auxiliary
+frame data in this fixed fixture. Missing, malformed, incomplete, or
+unrecognized evidence fails closed. See [FFprobe documentation](https://ffmpeg.org/ffprobe.html).
+An encoder SEI category is not proof of harmless data in arbitrary media. The external
 synthetic media suite is optional and intentionally separate from the
 existing eight-crate offline runner. Do not silently include potential
 media dependencies in its prerequisite chain.
