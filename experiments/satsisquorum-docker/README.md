@@ -4,8 +4,9 @@
 persistent local Docker Desktop (Linux containers / WSL2 backend) projects.
 They are **not** an automated Docker mining, channel-funding, Nostr or payment
 runner. The 20- and 30-actor actual tests and 500-coinbase actual test were
-completed using native Linux upstream executables; Docker and Windows runtime
-reproduction remains **NOT TESTED**. Static Compose parsing is not equivalent
+completed using native Linux upstream executables and reproduced on Ubuntu
+WSL2 on a Windows 11 host; Docker runtime reproduction of these profiles
+remains **NOT TESTED**. Static Compose parsing is not equivalent
 to starting a container, verifying a chain, or settling a payment.
 
 ## Fixed and independent projects
@@ -227,9 +228,8 @@ Neither proves real Docker runtime readiness.
 
 For the actual native experiments, see the [20/30-actor Linux transport
 instructions](../satsisquorum-native/README.md) and [500-coinbase Core-only
-instructions](../satsisquorum-native/mining500.md). Native Linux can also be
-attempted in a personal WSL2 Linux x86-64 distribution, but must use new private
+instructions](../satsisquorum-native/mining500.md). Native Linux reproduction passed in a personal Ubuntu WSL2 x86-64 distribution
+on 26 December; future runs must use new private
 native directories independent of Docker volumes. Do not copy native wallet
 state into these projects. See the [SatsIsfactory local lab guide](../../docs/run-local.md)
-for the older, separate Docker lab. No successful Windows or Docker execution
-of these new profiles is claimed here.
+for the older, separate Docker lab. No successful Docker execution of these new profiles is claimed here at this stage.

@@ -86,3 +86,7 @@ checks artifact consistency, not the live chain. A subsequent Rust run can
 verify fresh synthetic Nostr signatures attached to these commitments, but
 does not independently verify the blockchain or demonstrate independent
 wallet control. Keep the output private until aggregate reporting is complete.
+
+## WSL2 / Windows 11 reproduction — 26 December 2026
+
+The published native runner and pinned Core binary ran on Ubuntu WSL2 in a fresh private directory. PASS: 600 blocks, 500 distinct mature coinbases (101–600 confirmations), one wallet, zero peers, Core stopped, and exact 20/80 totals matching the Linux reference. Runtime 28.268 seconds. The readback exported 500 bounded opaque commitments; Windows-native Rust `mined-readback` verified 500 metadata events and 500 allocation commitments, rejected all 500 altered allocations, and reproduced the exact sat totals. [Sanitized receipt](../../docs/evidence/mining500-wsl2-nostr-windows-2026-12-26.json). No real funds, separate ownership, external relays or channels were demonstrated.

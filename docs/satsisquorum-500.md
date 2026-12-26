@@ -93,9 +93,10 @@ The native loopback transport has now independently verified 20 and 30 actors,
 plus one router and Core. Every actor sent and received 10,000 fictional sats
 through a two-hop route, with confirmed funding outpoints and distinct settled
 hashes. It is not the 500-participant mined economy or a Nostr-key linkage.
-The 30-actor run already used over half the available system RAM at peak:
-progressing directly to 50 or 500 processes on this host would compromise the
-resource safety gate. No actual 500 LND process claim.
+The original Linux reference 30-actor run used over half the available
+system RAM at peak; the subsequent Windows-hosted Ubuntu WSL2 run used
+3.54 GiB peak owned RSS and 21.55% of the WSL system memory. Neither establishes
+safe scaling to 50 or 500 concurrent actors. No actual 500 LND process claim.
 
 ## Reproduction and continuity
 
@@ -105,7 +106,11 @@ resource safety gate. No actual 500 LND process claim.
 - [Evidence and recorded aggregate results](evidence/satsisquorum-lab-aggregate.json).
 - Windows 11 can run the Rust `Run-SatsIsquorum.cmd` offline/loopback modules;
   the native Core/LND/mining runners are Linux, reproducible from Windows via
-  WSL2. Windows/Docker execution has not yet been verified. See the Docker
+  WSL2. Both 20/30 actor and mining500 profiles passed on Windows-hosted WSL2
+  on 26 December. The 500 opaque commitments were then associated with 500
+  synthetic Nostr keys in native Windows Rust; 1,000 verified events, 500
+  altered allocations rejected. [Mining and association receipt](evidence/mining500-wsl2-nostr-windows-2026-12-26.json).
+  Docker runtime is a separate candidate. See the Docker
   continuity candidate described in the coordination lab guide.
 
 Primary references: [Core v32.1 chain parameters](https://github.com/bitcoin/bitcoin/blob/v32.1/src/kernel/chainparams.cpp),

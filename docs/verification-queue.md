@@ -36,7 +36,8 @@ Existing results, volumes, shared replay journals and run locks must be kept.
 | N02-A | PASS: Windows and Linux, 48/48; explicit caption scan | 
 | N02-B | PASS: 45/45 and independent signed readback, 26 December |
 | WSL2 20/30 actors | PASS: both native ring profiles; 50 separate payments |
-| N01 native Windows/Docker, mining500 WSL2, Docker continuity/scale | Pending separate reproduction |
+| WSL2 mining500 + native Windows Rust association | PASS: 500 mature coinbases, 1,000 events, 500 invalid allocations rejected |
+| N01 native Windows/Docker, Docker continuity/scale | Pending separate reproduction |
 
 ## Evidence already achieved
 
@@ -119,7 +120,7 @@ After the Phase 5 queue, run the four fixed [percentage-budget profiles](percent
 
 ## SatsIsquorum local laboratory — Windows follow-up
 
-Use the [Windows queue](satsisquorum-lab.md#windows-11-reproduction-queue): `Run-SatsIsquorum.cmd`, then `--wire`, then the isolated [native Linux/WSL2 experiments](../experiments/satsisquorum-native/README.md) and [mining500](../experiments/satsisquorum-native/mining500.md). The 20/30 profiles passed in Ubuntu WSL2 on 26 December; [receipt](evidence/native-wsl2-rings-2026-12-26.json). Preserve earlier results. The [Docker continuity profiles](../experiments/satsisquorum-docker/README.md) have static config evidence only; real start/resume and payment/mining adapters remain pending. No new public Nostr activity, actual 500 LND or real funds.
+Use the [Windows queue](satsisquorum-lab.md#windows-11-reproduction-queue): `Run-SatsIsquorum.cmd`, then `--wire`, then the isolated [native Linux/WSL2 experiments](../experiments/satsisquorum-native/README.md) and [mining500](../experiments/satsisquorum-native/mining500.md). The 20/30 profiles passed in Ubuntu WSL2 on 26 December; [receipt](evidence/native-wsl2-rings-2026-12-26.json). Mining500 and native Windows Nostr association passed separately; [receipt](evidence/mining500-wsl2-nostr-windows-2026-12-26.json). Preserve earlier results. The [Docker continuity profiles](../experiments/satsisquorum-docker/README.md) have static config evidence only; real start/resume and payment/mining adapters remain pending. No new public Nostr activity, actual 500 LND or real funds.
 
 ## Common current offline runner (Windows/Linux)
 

@@ -216,4 +216,4 @@ those checks are portable to Win32. From the repository root in WSL2, follow
 Run the 20-actor transport, then 30-actor transport, then the separate mining
 experiment only when ready; preserve each original attempt directory. Do not
 reset any existing Docker or native ledger. Native WSL2 execution on the user's
-PC remains NOT TESTED. Actual 50/200/500 LND node transport is not yet a claim. A mined-readback file must be a local regular file, not a remote share or URL; the application performs no network or Core RPC calls for that association.
+PC passed 26 December: 20/30 rings and mining500, followed by native Windows Rust signed associations. [Mining/association receipt](evidence/mining500-wsl2-nostr-windows-2026-12-26.json). Actual 50/200/500 LND node transport is not yet a claim. A mined-readback file must be a local regular file, not a remote share or URL; the application performs no network or Core RPC calls for that association.
