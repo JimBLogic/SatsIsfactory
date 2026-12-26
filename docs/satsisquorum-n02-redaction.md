@@ -55,7 +55,7 @@ extractions for explanation, not substitutes for the original hashed files.
 FFmpeg 7.1.6. A lossless RGB H.264 derivative enabled exact pixel comparison;
 ordinary phone exports may be lossy, and a production client must validate
 the actual codecs and review workflow. No visible image or video was
-uploaded to a public service. Windows 11/native mobile execution is pending.
+uploaded to a public service. Windows 11 passed on 26 December after a compatibility fix; native mobile execution remains pending.
 
 [Reproduce the Rust tool](../experiments/satsisquorum-media-redaction/README.md) ·
 [Machine-readable result and provenance](evidence/satsisquorum-n02-redaction-linux.json).
@@ -85,3 +85,7 @@ Those stages must receive separate validation.
 
 See [N02 evidence and privacy roundtable](satsisquorum-physical-evidence-privacy.md)
 and [N01 linked synthetic settlement](satsisquorum-n01.md).
+
+## Windows 11 compatibility follow-up (26 December)
+
+The initial execution on FFprobe 9.1 stopped because `closed_captions` was omitted without `-analyze_frames`, not because the report established leaked captions. The corrected probe decodes all 48 frames, requires explicit zero captions and rejects unknown auxiliary frame data. Both platforms passed two unit tests, formatting, strict Clippy and the full synthetic media fixture; 0/48 incomplete frames passed, with 44 exposed planted regions, and exactly one output track. The original source and failed run were preserved. Different encoder versions need not produce identical video bytes. [Cross-platform receipt](evidence/n02a-caption-compatibility-2026-12-26.json). This is not a general media anonymity test.
