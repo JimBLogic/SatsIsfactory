@@ -19,7 +19,9 @@ No actual identity, key, wallet, network or payment is used.
   muxer. Check the build rather than assuming any distribution includes
   these.
 - Linux x86_64 with ImageMagick 7.1.1-43 and FFmpeg 7.1.6 was tested.
-  Windows 11 / macOS remain **NOT TESTED**. Windows users may use the
+  Windows 11 with ImageMagick 7.1.2-38 and FFmpeg 9.1 passed the corrected
+  caption gate on 26 December; the initial version stopped safely.
+  macOS remains **NOT TESTED**. Windows users may use the
   documented official installers or WSL2 after explicitly preparing it.
   No automatic installs, no charges, no Docker or downloads while running.
 
@@ -40,10 +42,18 @@ The run retains its source and derivative files locally and prints/writes
 contains only generated fiction, but this example is not permission to
 commit actual evidence; retain real personal media outside public history.
 
-The ordinary unit test does not require the external tools. The external
+The two ordinary unit tests do not require the external tools. The
+caption check now explicitly decodes all 48 frames; builds supporting
+`-analyze_frames` use it and older builds use `-show_frames`. Both require
+an explicit zero caption count and allow only the known x264 auxiliary
+frame data in this fixed fixture. Missing, malformed, incomplete, or
+unrecognized evidence fails closed. See [FFprobe documentation](https://ffmpeg.org/ffprobe.html).
+An encoder SEI category is not proof of harmless data in arbitrary media. The external
 synthetic media suite is optional and intentionally separate from the
 existing eight-crate offline runner. Do not silently include potential
 media dependencies in its prerequisite chain.
 
 [What was validated and how to redact privately](../../docs/satsisquorum-n02-redaction.md) ·
 [Exact recorded Linux result](../../docs/evidence/satsisquorum-n02-redaction-linux.json).
+
+[Cross-platform caption compatibility receipt](../../docs/evidence/n02a-caption-compatibility-2026-12-26.json).

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-26",
+  "tested_source_commit": "1fa4daabdf43a3a7ec0f4369bde7ad1883726870",
+  "source_sha256": "3c6dfaf863dc6e6e758ec70707bf8fda99f03a1689bbc7d0ff31d6308358377f",
+  "rust": "1.100.1",
+  "scope": "fixed synthetic offline media only",
+  "initial_windows_stop": {
+    "error": "Unexpected output metadata tags or embedded closed captions",
+    "observed_cause": "FFprobe 9.1 omitted closed_captions absent -analyze_frames",
+    "report_written": false
+  },
+  "linux": {
+    "ffmpeg": "7.1.6",
+    "imagemagick": "7.1.1-43",
+    "status": "PASS_SYNTHETIC_OFFLINE_MEDIA_REDACTION",
+    "unit_tests": 2,
+    "fmt": "PASS",
+    "strict_clippy": "PASS",
+    "correct_frames": 48,
+    "caption_scan_mode": "legacy_full_frame_decode",
+    "caption_scan_decoded_frames": 48,
+    "embedded_closed_captions_absent": true,
+    "incomplete_frames_passing": 0,
+    "incomplete_frames_with_planted_region_exposure": 44,
+    "input_tracks": 4,
+    "output_tracks": 1
+  },
+  "windows": {
+    "unit_tests": 2,
+    "fmt": "PASS",
+    "strict_clippy": "PASS",
+    "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "limitations": [
+      "Known synthetic rectangles, not automatic detection.",
+      "Lossless RGB export and exact pixel comparison; ordinary lossy phone exports may require a different verification policy.",
+      "No actual PII, face recognition, audible speech, real GPS location, real shipping records or private file distribution tested.",
+      "Passing these fixtures does not prove anonymity or authentic continuous delivery."
+    ],
+    "magick": "Version: ImageMagick 7.1.2-38 Q16-HDRI x64 66f4398:20261213 https://imagemagick.org",
+    "scope": "synthetic fixed known regions only; no real media, generic redaction or human identity tested",
+    "status": "PASS_SYNTHETIC_OFFLINE_MEDIA_REDACTION",
+    "stills": {
+      "correct_pass": true,
+      "derivative_sha256": "3708a9932a2d7f5014599a3a4b310993dcdb4f07e47762712b0fd7693d9762d3",
+      "exif_derivative_sha256": "ae8b8d83a8b5f4d529325b9e4465ba25c8867598ce50504912698a301196d0f2",
+      "exif_gps_control_removed": true,
+      "exif_original_sha256": "4d3cd20d9e268f9331e1b38107d08aac4f8a9f7610b06616db592e82f2780765",
+      "incomplete_rejected": true,
+      "metadata_canary_removed": true,
+      "mosaic_rejected_under_opaque_policy": true,
+      "original_sha256": "b269b5316461c671dc9ee442c4a697a06e2161b3ed7806861af1e904fafc9298",
+      "source_unchanged": true,
+      "strict_png_chunks_only": true
+    },
+    "video": {
+      "all_unmasked_pixels_unchanged": true,
+      "caption_scan_decoded_frames": 48,
+      "caption_scan_mode": "explicit_analyze_frames",
+      "correct_frames": 48,
+      "derivative_sha256": "1cfff2755525a4ed1631a58f1e68e5e7ae2d86735ec1fab0fe78b1fe10280dec",
+      "duration_seconds": 4,
+      "embedded_closed_captions_absent": true,
+      "fps": 12,
+      "frames_total": 48,
+      "incomplete_frames_passing": 0,
+      "incomplete_frames_with_planted_region_exposure": 44,
+      "input_tracks": 4,
+      "metadata_caption_attachment_chapter_canaries_removed": true,
+      "original_sha256": "ced494be5ab47d686520d593c1833c228d9fb5907d5ee745831cdd1ab34587e6",
+      "output_metadata_tag_allowlist": true,
+      "output_tracks": 1,
+      "silent_audio_track_removed": true,
+      "source_unchanged": true
+    }
+  },
+  "limitations": "Local user console evidence and direct Linux run; no real media, generic anonymity, delivery, or public relays. Encoding versions can produce different bytes; semantic checks match."
+}

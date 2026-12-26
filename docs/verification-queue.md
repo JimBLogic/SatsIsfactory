@@ -1,6 +1,6 @@
 # Cross-platform verification queue
 
-Last updated: 2026-12-25. Research only: isolated Regtest, synthetic identities
+Last updated: 2026-12-26. Research only: isolated Regtest, synthetic identities
 and sats, no production wallets, no public relays, no automatic retries.
 
 **Workflow:** Linux is the development and verification platform until Windows
@@ -33,7 +33,8 @@ Existing results, volumes, shared replay journals and run locks must be kept.
 | W5-06 | PASS: seven read-only saved-status outputs (38/38 payments; invalid proof zero); all seven projects stopped. Do not repeat payments. |
 | W4-03, W4-04, W4-08 | Deferred: archive readback, original idle lab, dedicated fresh baseline |
 | Percentage-budget profiles | PASS on Windows: all four reports, 27 distinct payments, identical reward and routing totals to Linux. No repeat. |
-| N02-A/B | NOT TESTED: media prerequisites not on PATH |
+| N02-A | PASS: Windows and Linux, 48/48; explicit caption scan | 
+| N02-B | Pending separate Windows continuity readback |
 | N01 native, WSL2 20/30/mining500, Docker continuity/scale | Pending separate reproduction |
 
 ## Evidence already achieved
@@ -136,7 +137,7 @@ Native Windows/Docker: NOT TESTED. First reproduce the eight-suite offline launc
 
 ## N02-A media test (optional Windows/Linux check)
 
-The [independent synthetic media gate](../experiments/satsisquorum-media-redaction/README.md) passed on Linux with 48/48 frames and separate image/metadata controls. Native Windows and mobile applications remain NOT TESTED. Prepare official ImageMagick, FFmpeg and font dependencies explicitly; use a fresh directory. This does not start Docker or make payments.
+The [independent synthetic media gate](../experiments/satsisquorum-media-redaction/README.md) passed on Linux and Windows with 48/48 frames and separate image/metadata controls. Windows compatibility fix and both caption scan modes are [recorded](evidence/n02a-caption-compatibility-2026-12-26.json). Native mobile applications remain NOT TESTED. Prepare official ImageMagick, FFmpeg and font dependencies explicitly; use a fresh directory. This does not start Docker or make payments.
 
 ## N02-B continuity and private envelope (optional)
 
