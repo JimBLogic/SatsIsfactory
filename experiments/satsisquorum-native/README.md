@@ -127,7 +127,8 @@ revision did not repeat the live settlement trials.
 The programs use Linux /proc, Bitcoin RPC polling rather than ZMQ, and a loopback-only
 TLS certificate with autofill disabled. LND local gossip timers are shortened
 for the isolated lab; no protocol or consensus rules are changed. This does
-not constitute a Windows, Docker, 50-node or 200-node test.
+not constitute a native Windows, Docker, 50-node or 200-node test. The subsequent
+Ubuntu WSL2 reproduction on a Windows 11 host is recorded below.
 
 ## Review evidence safely
 
@@ -157,3 +158,31 @@ negative release-pin cases using tiny fictional files. It does not launch a
 node, reach the network or inspect a real wallet:
 
     python3 experiments/satsisquorum-native/test_pins.py -v
+
+## Ubuntu WSL2 reproduction — 26 December 2026
+
+Both fixed profiles executed once in fresh isolated chains on the Windows host, using pinned Core 32.1 and LND 0.21.8-beta binaries. The separate readbacks confirmed all payments, capacity, distinct keys and funding outputs; all owned processes stopped. [Sanitized receipt](../../docs/evidence/native-wsl2-rings-2026-12-26.json).
+
+| Metric | 20 actors | 30 actors |
+|---|---:|---:|
+| LND identities incl. router | 21 | 31 |
+| Confirmed channels / verified payments | 20 / 20 | 30 / 30 |
+| Total capacity (test sats) | 2,000,000 | 3,000,000 |
+| Receipts (test sats) | 200,000 | 300,000 |
+| Routing (msat) | 20,200 | 30,300 |
+| Simultaneous process peak RSS (GiB) | 2.52 | 3.54 |
+| WSL system peak used | 20.26% | 21.55% |
+| Elapsed | 131.379 s | 197.588 s |
+
+```mermaid
+flowchart LR
+    Core["Bitcoin Core: one private Regtest chain"] --> R["Router LND"]
+    A["Actor 01"] <-->|"100k-sat channel"| R
+    B["Actor 02"] <-->|"100k-sat channel"| R
+    C["Actor 03 ... N"] <-->|"one channel each"| R
+    A -. "10k payment via router" .-> B
+    B -. "next payment via router" .-> C
+    C -. "last actor pays first via router" .-> A
+```
+
+Each profile has one router and N actor channels; the circular payment order is not a direct channel ring. The totals (50 settlements, 500,000 test sats, 50,500 msat routing) span two separate sequential networks, not 50 concurrent actors. WSL2 is Linux running under Windows, not native Windows LND or Docker continuity. No real funds, human arbitration, or public network tested. Virtual filesystem free capacity is distinct from physical Windows disk availability. Keep private node state and journals untouched.
