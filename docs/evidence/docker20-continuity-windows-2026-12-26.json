@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-26",
+  "source_revision": "7fc7646d6bee29088ac1eb1b8e7b29ee61b7c3d9",
+  "platform": "Windows 11; Docker Desktop desktop-linux, Linux containers; Compose 5.6.1; Python 3.12",
+  "scope": "User-operated local startup, graceful stop, metadata-only resume preflight, and post-resume RPC snapshot comparison. No independent remote attestation.",
+  "static": {
+    "profiles": [
+      {
+        "profile": "20",
+        "services": 22,
+        "lnd": 21,
+        "named_volumes": 22
+      },
+      {
+        "profile": "30",
+        "services": 32,
+        "lnd": 31,
+        "named_volumes": 32
+      },
+      {
+        "profile": "mining500",
+        "services": 1,
+        "lnd": 0,
+        "named_volumes": 1
+      }
+    ],
+    "checks": "PASS",
+    "unit_tests": 6,
+    "mutating_calls": 0,
+    "internal_networks": true,
+    "host_published_ports": 0
+  },
+  "profile20": {
+    "fresh_preflight": "PASS_READ_ONLY_METADATA",
+    "initial_expected_volumes_present": 0,
+    "initial_project_containers": 0,
+    "start_services": 22,
+    "before_snapshot": {
+      "chain": "regtest",
+      "blocks": 0,
+      "distinct_lnd_keys": 21,
+      "total_lnd_nodes": 21
+    },
+    "graceful_stop": 22,
+    "resume_preflight": "PASS_READ_ONLY_METADATA",
+    "resume_expected_volumes_present": 22,
+    "resume_project_containers": 22,
+    "restart_no_recreate": 22,
+    "after_snapshot": {
+      "same_chain": true,
+      "same_tip": true,
+      "blocks": 0,
+      "total_lnd_nodes": 21,
+      "distinct_lnd_keys": 21,
+      "changed_role_identity_network_channel_state_rows": 0,
+      "active_channels": 0,
+      "pending_channels": 0,
+      "inactive_channels": 0
+    },
+    "final_stopped_containers": 22,
+    "final_docker_ps_empty": true,
+    "status": "PASS_EMPTY_REGTEST_IDENTITY_CONTINUITY"
+  },
+  "limits": {
+    "funded_channel_or_payment_recovery": "NOT_TESTED",
+    "nonzero_chain_persistence": "NOT_TESTED",
+    "docker30_runtime": "NOT_TESTED",
+    "docker_mining500_runtime": "NOT_TESTED",
+    "real_funds": false,
+    "public_ports": 0,
+    "mainnet": false,
+    "details": "Snapshot uses synthetic public node IDs locally; no keys, seeds, macaroons, node IDs, or wallet files published. Static Docker tags are not native binary hash attestation. 32-container 30 profile has 16 GiB configured ceiling; local WSL memory ~15.6 GiB, so defer until global resource guard."
+  }
+}
