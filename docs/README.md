@@ -25,7 +25,8 @@ Choose a path by your goal rather than by historical phase number. Updated 26 De
   - [Current frontier](history/README.md#current-frontier) · [Next contract design](satsisquorum-contract-design-next.md) · [Physical evidence privacy](satsisquorum-physical-evidence-privacy.md)
   - [Policy comparison and 500-node gate](satsisquorum-policy-comparison.md) · [Staged LDK plan](satsisquorum-ldk-scale-plan.md)
 - **Contribute or review**
-  - [Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md) · [Upstreams](upstreams.md) · [Milestone template](history/template.md)
+  - [Contributing](../CONTRIBUTING.md) · [Glossary](../GLOSSARY.md) · [Security](../SECURITY.md) · [Upstreams](upstreams.md) · [Milestone template](history/template.md)
+  - [Repository practices and peer comparison](open-source-practices.md) · [Community conduct](../CODE_OF_CONDUCT.md)
   - [Diagram provenance and maintenance](../assets/diagrams/README.md) · [Presentation archive](presentation/README.md) · [26 December UX roundtable](ux-roundtable-2026-12-26.md)
 
 No new execution follows from reading these docs. Test scopes are isolated and never imply mainnet or production readiness.
