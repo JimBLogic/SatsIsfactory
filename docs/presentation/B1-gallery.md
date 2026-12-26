@@ -1,6 +1,6 @@
 # SatsIsfactory | B1 visual presentation
 
-24 December 2026 · 11 slides · research snapshot, not a production service.
+24 December 2026 · 11 slides · historical research snapshot, not a production service. For later results, see the [current visual overview](../visual-overview.md).
 
 Scroll to read the presentation directly on GitHub (no PDF viewer required). Tap a slide to see it at full resolution. [PDF](SatsIsfactory-research-B1-preview.pdf) · [Editable PowerPoint](SatsIsfactory-research-B1.pptx) · [B2 follow-up](../standby-market-b2.md).
 

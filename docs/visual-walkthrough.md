@@ -90,5 +90,4 @@ and [Phase 5 evidence](evidence/phase5-native-aggregate.json).
 
 The larger trials establish exact test-budget accounting and local protocol
 execution, not real commercial willingness to arbitrate, security of real
-assets, independent human identities or mainnet readiness. Windows/Docker
-reproduction remains queued. [Diagram provenance](../assets/diagrams/README.md).
+assets, independent human identities or mainnet readiness. The four Windows/Docker percentage-budget cases passed on 25 December, with semantic reward/routing parity; see the [Windows evidence](windows-verification-2026-12-25.md#4-percentage-budget-windows-reproduction-completed-later-the-same-day). The native direct-fee measurements remain historical measured figures, not a new Windows measurement. [Diagram provenance](../assets/diagrams/README.md).

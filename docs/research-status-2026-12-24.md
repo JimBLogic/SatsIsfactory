@@ -1,5 +1,7 @@
 # SatsIsfactory research status — 24 December 2026
 
+> Dated snapshot retained unchanged in substance. Later verification is in the [current visual overview](visual-overview.md) and [chronological history](history/README.md).
+
 **Research objective.** Explore whether two strangers can agree to lawful
 goods or services in bitcoin with voluntarily selected protections,
 verifiable terms, transparent costs and a credible recovery path without

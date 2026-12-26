@@ -1,4 +1,6 @@
-# Run SatsIsfactory on your Windows PC
+# Historical five-container SatsIsfactory lab on Windows
+
+> This guide describes the original isolated Docker lab, not the current general quickstart. Start with the [offline-first guide](start-here.md) and [verification queue](verification-queue.md). Preserve original state, never repeat a completed or uncertain payment, and do not use this runner for the separate 20/30-actor profiles.
 
 **Real Regtest, not a protocol simulation.** The Bitcoin Core daemon validates and mines local blocks; LND creates channels, signs funding transactions, and uses HTLCs, onion routing, and BOLT11 invoices. The keys, addresses, and funds belong to a separate, fictional chain. Do not connect to mainnet or change flags to turn this configuration into a production environment.
 

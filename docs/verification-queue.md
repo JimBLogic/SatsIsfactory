@@ -3,9 +3,8 @@
 Last updated: 2026-12-26. Research only: isolated Regtest, synthetic identities
 and sats, no production wallets, no public relays, no automatic retries.
 
-**Workflow:** Linux is the development and verification platform until Windows
-is available again. Keep Windows pending instead of treating its absence as
-a development blocker. Only insert a new Windows checkpoint if a meaningful
+**Workflow:** Linux and Windows verification results are recorded per scope.
+Keep untested platforms marked pending instead of treating them as development blockers. Only insert a new Windows checkpoint if a meaningful
 change needs it; do not make someone repeat an unchanged test for every commit.
 
 For each checkpoint record the exact Git commit, tool versions, platform,
@@ -14,7 +13,7 @@ failure, stop at that checkpoint; read the original report before progressing.
 An uncertain payment is never a reason to run the same payout again.
 Existing results, volumes, shared replay journals and run locks must be kept.
 
-## Current Windows status (25 December)
+## Completed and pending Windows checkpoints (through 26 December)
 
 [Consolidated evidence](windows-verification-2026-12-25.md) · [sanitized receipt](evidence/windows-2026-12-25-aggregate.json).
 
@@ -39,6 +38,10 @@ Existing results, volumes, shared replay journals and run locks must be kept.
 | WSL2 mining500 + native Windows Rust association | PASS: 500 mature coinbases, 1,000 events, 500 invalid allocations rejected |
 | Docker 20 empty continuity | PASS: 21/21 identities unchanged, 22 volumes retained, same genesis tip; all stopped |
 | N01 native Windows/Docker, Docker30/mining500 runtime and funded continuity | Pending separate reproduction |
+
+## Read-only checks and genuinely pending work
+
+For previously completed tests, inspect the existing report; do not run the payment entry point again. W4-03 archived report verification and W4-04 original idle lab read-only doctor remain separate. B6 local crash reconciliation is proposed, N01 Windows adapter and new N02/N03 integrated cases are pending, and Docker30 requires a global resource guard. [Current frontier](history/README.md#current-frontier).
 
 ## Evidence already achieved
 
@@ -117,11 +120,11 @@ or GitHub Actions is necessary for this queue.
 
 ## Percentage-budget follow-up (50 million / 100 million sats)
 
-After the Phase 5 queue, run the four fixed [percentage-budget profiles](percentage-rewards.md) one at a time: `50m-seller-win`, `1btc-seller-win`, `50m-no-quorum`, `1btc-no-quorum`. First inspect each offline plan and use `--regtest --yes-regtest` only when explicitly ready. Each profile has a distinct project and marker. Windows/Docker execution PASS for all four profiles on 25 December. The original reports and shared attempt guards must remain intact. Do not retry an uncertain payment or reset an existing ledger.
+For a separately authorized fresh reproduction, the historical guides describe the four fixed [percentage-budget profiles](percentage-rewards.md) one at a time: `50m-seller-win`, `1btc-seller-win`, `50m-no-quorum`, `1btc-no-quorum`. First inspect each offline plan and use `--regtest --yes-regtest` only when explicitly ready. Each profile has a distinct project and marker. The recorded Windows/Docker executions passed all four profiles on 25 December; **do not repeat any of those payouts.** The original reports and shared attempt guards must remain intact. Do not retry an uncertain payment or reset an existing ledger.
 
 ## SatsIsquorum local laboratory — Windows follow-up
 
-Use the [Windows queue](satsisquorum-lab.md#windows-11-reproduction-queue): `Run-SatsIsquorum.cmd`, then `--wire`, then the isolated [native Linux/WSL2 experiments](../experiments/satsisquorum-native/README.md) and [mining500](../experiments/satsisquorum-native/mining500.md). The 20/30 profiles passed in Ubuntu WSL2 on 26 December; [receipt](evidence/native-wsl2-rings-2026-12-26.json). Mining500 and native Windows Nostr association passed separately; [receipt](evidence/mining500-wsl2-nostr-windows-2026-12-26.json). Preserve earlier results. The [Docker continuity profiles](../experiments/satsisquorum-docker/README.md) passed static checks for all three profiles and actual 20-profile empty-network start/resume on Windows 11. [Receipt](evidence/docker20-continuity-windows-2026-12-26.json). Other profile runtimes, funded-state recovery and payment/mining adapters remain pending. No new public Nostr activity, actual 500 LND or real funds.
+Historical reproduction references: [Windows queue](satsisquorum-lab.md#windows-11-reproduction-queue), local wire launcher, and the isolated [native Linux/WSL2 experiments](../experiments/satsisquorum-native/README.md) and [mining500](../experiments/satsisquorum-native/mining500.md). The 20/30 profiles passed in Ubuntu WSL2 on 26 December; [receipt](evidence/native-wsl2-rings-2026-12-26.json). Mining500 and native Windows Nostr association passed separately; [receipt](evidence/mining500-wsl2-nostr-windows-2026-12-26.json). Preserve earlier results. The [Docker continuity profiles](../experiments/satsisquorum-docker/README.md) passed static checks for all three profiles and actual 20-profile empty-network start/resume on Windows 11. [Receipt](evidence/docker20-continuity-windows-2026-12-26.json). Other profile runtimes, funded-state recovery and payment/mining adapters remain pending. No new public Nostr activity, actual 500 LND or real funds.
 
 ## Common current offline runner (Windows/Linux)
 
@@ -129,8 +132,7 @@ Use the [guided, locked offline runner](../experiments/satsisquorum-offline-runn
 
 ## Latest expert roundtable (24 December)
 
-Before the historical Windows queue, reproduce the current common offline
-runner once with `--check` then `--guided`. The [roundtable and next gates](satsisfactory-roundtable-2026-12-24.md)
+For new checkouts only, follow the current common offline runner with `--check` then `--guided`; completed checkpoints are not tasks to repeat. The [roundtable and next gates](satsisfactory-roundtable-2026-12-24.md)
 record seven clean Linux launcher preflight checks and independent arithmetic
 readback. This was not a Windows or new Regtest result at that time. [N01 subsequently passed one synthetic case](satsisquorum-n01.md) on native Linux.
 

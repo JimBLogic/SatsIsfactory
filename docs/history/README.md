@@ -1,6 +1,6 @@
 # SatsIsfactory research history
 
-**Start here for chronological progress.** [25 December Windows reproduction](../windows-verification-2026-12-25.md). Research verification through N01, N02-C, A3 and B1 (24 December 2026); see the exact linked evidence below. Earlier experiments retain their original scope.
+**Start here for chronological progress.** [25 December Windows reproduction](../windows-verification-2026-12-25.md). Research verification through 26 December 2026; see [26 December cross-platform follow-up](2026-12-26.md) and the exact linked evidence below. Earlier experiments retain their original scope.
 All monetary amounts are synthetic Regtest sats or offline modeled sats.
 No real funds, live commercial disputes, public account automation or
 production readiness. This index does not replace the original reports.
@@ -44,65 +44,49 @@ evidence and the exact code revision.
 | [M16](2026-12-24.md#m16--portfolio-presentation-and-readme) | Dec 24 09:26 | Clickable 14-slide presentation, README navigation | Docs, validated presentation artifacts |
 | [M17](2026-12-24.md#m17--common-offline-runner) | Dec 24 09:29 (validation) | Guided prerequisites, one Windows/Linux offline entry point | Linux offline verified; Windows pending |
 | [M18](2026-12-24.md#m18--visual-learning-round-1) | Dec 24 09:37 (validation) | Seven contextual learning diagrams | Documentation only |
-
 | [M19](2026-12-24.md#m19--visual-maintenance-policy) | Dec 24 | Diagram maintenance discipline | Documentation only |
 | [M20](2026-12-24.md#m20--expert-roundtable) | Dec 24 | Next-gate review and launcher checks | Read-only and offline preflight |
 | [M21 / N01](2026-12-24.md#m21--n01-linked-native-case) | Dec 24 | One signed 5/7 case through Core and seven LND recipients | Actual local Regtest + offline readback |
-
 | [M22 / N02-A](2026-12-24.md#m22--offline-media-redaction) | Dec 24 | Known fictional image and moving video identifier redaction | Offline actual local tool run |
-
 | [M23 / N02-B](2026-12-24.md#m23--evidence-continuity-private-envelope-fixtures) | Dec 24 | Decoded continuity, signed assertions, encrypted file and private envelopes | Offline local tests + recorded readback |
-
 | [M24](2026-12-24.md#m24--published-reproduction-and-presentation-refresh) | Dec 24 | Exact main reproduction of N02-A/B; 17-slide overview | Offline Linux repeat + docs |
-
 | [M25 / N02-C](2026-12-24.md#m25--inconclusive-evidence-and-coordinator-recovery-model) | Dec 24 | Synthetic policy, local journal readback, distinct accounting | Verified offline Linux |
-
 | [M26](2026-12-24.md#m26--payment-architectures-and-adoption-decisions) | Dec 24 | Public-source payment/commerce architecture comparison | Research and design only |
-
 | [A / M27](2026-12-24.md#a--portable-signed-agreement-fixture) | Dec 24 | Fixed synthetic listing, bilateral terms and coordinator signed bundle | Offline Linux with separate readback |
-
 | [A2 / M28](2026-12-24.md#a2--local-coordinator-interruption) | Dec 24 | Actual owned subprocess interruption and signed non-financial continuation | Offline Linux with separate readback |
-
 | [A3 / M29](2026-12-24.md#a3--scoped-encrypted-evidence) | Dec 24 | Fresh owner grant, ciphertext to B, signed scope-bound receipt | Offline Linux with separate public readback |
-
 | [B1 / M30](2026-12-24.md#b1--standby-market-and-negotiated-sponsorship) | Dec 24 | Seeded reviewer selection, inclusive credit and exact payer splits | Offline Linux with 8,000 case readback |
-
 | [M31](2026-12-24.md#m31--research-formalization-and-b1-presentation) | Dec 24 | Consolidated assumptions, visual findings and next gates | Documentation and validated presentation only |
-
 | [B2 / M32](2026-12-24.md#b2--standby-sensitivity-and-bounded-reoffers) | Dec 24 | 96,000 synthetic case records, multiple reward profiles and reoffers | Offline Linux repeat and readback PASS |
-
 | [B3 / M33](2026-12-24.md#b3--dynamic-standby-enrollment-and-causal-freeze) | Dec 24 | 64,000 logical-time synthetic case records | Offline Linux repeat and readback PASS |
-
 | [B4 / M34](2026-12-24.md#b4--availability-slots-and-competing-cases) | Dec 24 | 244,800 synthetic attempts, overlap prevention and capacity | Offline Linux repeat and readback PASS |
-
 | [B5 / M35](2026-12-24.md#b5--fair-queue-and-local-persistence) | Dec 24 | 244,800 rows, FIFO rebooking and same-host registry | Offline Linux repeat and local subprocess tests PASS |
-
 | [Windows reproduction](2026-12-25.md#windows-cross-platform-evidence) | Dec 25 | Offline, A/B series, local wire, independent jurors and Phase 5 | Windows 11 and eight Docker Regtest cases PASS; remaining gates listed separately |
+| [M40–M44](2026-12-26.md) | Dec 26 | N02-A/B, native WSL2 20/30, mining500/500 Nostr associations, Docker20 empty continuity | Local media/crypto, actual isolated Regtest, offline and empty infrastructure |
 
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
 
-**N01 passed once in the isolated native Linux laboratory.** The next genuine
-checkpoint is safe handling of inconclusive evidence and referral/recovery,
-not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
+**N01 passed once in the isolated native Linux laboratory.** The next distinct checkpoints are B6 local crash reconciliation and safe handling of inconclusive evidence/referral/recovery, not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
 [Contract design](../satsisquorum-contract-design-next.md) · [Privacy roundtable](../satsisquorum-physical-evidence-privacy.md).
 
 | Next checkpoint | Required evidence | Status |
 |---|---|---|
 | N01: integrated 5/7 case | Latest signed case, closed review, exact confirmed Core payout and independent LND receipts with case binding; one-attempt journal | PASS: one fixed synthetic Linux case only |
-| N02: no-quorum / inconclusive | Pre-agreed referral or recovery, no unsupported principal disposition; earned review compensation and appeal separately reconciled; mock receipts and privacy boundaries | Media N02-A, continuity/private envelope N02-B and independent N02-C models/readback passed synthetic Linux; actual authenticated transport and settlement pending |
+| N02: no-quorum / inconclusive | Pre-agreed referral or recovery, no unsupported principal disposition; earned review compensation and appeal separately reconciled; mock receipts and privacy boundaries | N02-A/B/C passed local synthetic Linux and Windows; authenticated external evidence and case-linked inconclusive settlement pending |
 | A: portable signed agreement | Fixed synthetic terms and exporter/importer signatures, independent copied-bundle verification | PASS local fixture; independently provisioned trust and transport pending |
 | A2: local coordinator interruption | Retained signed export, A stopped, B independently verifies and signs next nonfinancial state | PASS same-host subprocesses; separate operators and authenticated remote transport pending |
-| A3: scoped encrypted evidence | Fresh B-specific grant following A interruption, exact unchanged contract and signed receipt | PASS small synthetic NIP-44 fixture; media, remote transport and independent operators pending |
+| A3: scoped encrypted evidence | Fresh B-specific grant following A interruption, exact unchanged contract and signed receipt | PASS small synthetic NIP-44 fixture; actual private remote transport and independent operators pending |
 | B1: standby market | Synthetic availability, activation, substitutions and sponsor accounting | PASS offline; slider quote-only, actual volunteer demand unverified |
-| B2: standby sensitivity | Paired thresholds, quote cap, exact payer splits and reoffers | PASS synthetic Linux; human and Regtest gates pending |
+| B2: standby sensitivity | Paired thresholds, quote cap, exact payer splits and reoffers | PASS synthetic Linux and Windows; human and Regtest gates pending |
 | B3: causal enrollment | Real event order inside synthetic clock, variable admission/response windows | PASS offline; roster readiness bottleneck and human behavior unproven |
 | B4: scheduled availability | Pre-confirmation, exclusive logical time reservations, competing cases | PASS offline; fair queue tested separately in B5; distributed state unverified |
 | B5: fair queue and local persistence | Bounded FIFO, cancellation, actual local subprocess overlap and restart readback | PASS Linux and Windows, shared local registry only; independent operators pending |
+| B6: interrupted local reservation | Observe owned process interruption and durable reconciliation; fail closed on ambiguous state, never infer payout authority | PROPOSED; not implemented or distributed |
 | N03: integrated 7/10, independent substitutes | Same invariants with larger panel, standby eligibility and exact fees; no duplicate claims | Pending |
-| N04: Windows/Docker reproducibility | Follow the [chronological queue](../verification-queue.md); preserve original reports and avoid repeating uncertain payments | PARTIAL PASS: [25 December evidence](../windows-verification-2026-12-25.md); N01 native adapter, media and scale pending; four percentage profiles passed |
-| N05: resource scaling | Recommended 20 participants per run on current Linux when preflight passes; Windows 30 then 50 as candidate; 500 simultaneous real channels still an explicit independent [LDK research goal](../satsisquorum-ldk-scale-plan.md) | Pending |
+| N04: Windows/Docker reproducibility | Follow the [chronological queue](../verification-queue.md); preserve original reports and avoid repeating uncertain payments | PARTIAL PASS: [25 December evidence](../windows-verification-2026-12-25.md); N01 native adapter, archived W4 checks, Docker30/mining500 runtime and funded continuity pending; N02-A/B, WSL2 20/30, mining500 and Docker20 empty continuity passed |
+| N05: resource scaling | 20/30 WSL2 separate rings verified; 50 actual concurrent and 500 simultaneous usable channels still independent [LDK research goal](../satsisquorum-ldk-scale-plan.md) | PARTIAL PASS: no Docker30 until a global memory guard; 500-channel target untested |
 | N06: human/economic validity | Consented accessibility/review study, calibrated behavior, fair appeal, privacy and independent audit | Unverified research |
 
 ## Append-only practice
