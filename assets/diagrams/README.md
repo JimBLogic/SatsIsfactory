@@ -35,7 +35,7 @@ For affected visuals:
 | `learn-03-scale-evidence.svg` | [500 allocations](../../docs/satsisquorum-500.md), [lab evidence](../../docs/evidence/satsisquorum-lab-aggregate.json), [blocked resource preflight](../../docs/evidence/satsisquorum-500-preflight.json). Counts belong to separate experiments. |
 | `learn-04-finite-balances.svg` | [Finite ledger report](../../docs/evidence/satsisquorum-finite-ledger.json), [fixed trace analysis](../../docs/satsisquorum-policy-comparison.md#b-individual-finite-balances). Neutral hold, 1,000 sats per actor, four penalty rates. |
 | `learn-05-case-boundary.svg` | [M14 signed case](../../docs/evidence/satsisquorum-settlement-intent.json), [finite book](../../docs/evidence/satsisquorum-settlement-boundary.json), [separate native transport](../../docs/evidence/satsisquorum-native2-aggregate.json). No linked new payout. |
-| `learn-06-test-path.svg` | [Common runner guide](../../experiments/satsisquorum-offline-runner/README.md), [Linux evidence](../../docs/evidence/satsisquorum-common-offline-linux.json). No fresh Windows verification. |
+| `learn-06-test-path.svg` | [Common runner guide](../../experiments/satsisquorum-offline-runner/README.md), [Linux evidence](../../docs/evidence/satsisquorum-common-offline-linux.json). Windows later passed 42/42: [25 December evidence](../../docs/windows-verification-2026-12-25.md). |
 | `learn-07-quorum.svg` | [Signed review receipt evidence](../../docs/evidence/satsisquorum-review-receipt.json), specifically cases A1, B1, D and E. No actual payments or independent human review. |
 | `satsisquorum-coordination.svg`, `satsisquorum-mined-economy.svg` | [Private coordination experiments](../../docs/satsisquorum-lab.md), [500 participant economy](../../docs/satsisquorum-500.md), [sanitized aggregate](../../docs/evidence/satsisquorum-lab-aggregate.json). Actual local wire/receipt and Core mining results are deliberately distinguished from modeled jury, budget and channel accounting. No public social engagement or mainnet. |
 | `budget-50m-seller-win.svg`, `budget-1btc-seller-win.svg`, `budget-50m-no-quorum.svg`, `budget-1btc-no-quorum.svg` | [Current visual walkthrough](../../docs/visual-walkthrough.md), [actual percentage-budget aggregate](../../docs/evidence/percentage-rewards-native-aggregate.json). The participant labels are illustrative, grouped by vote/participation. Direct cost combines recorded funding, payout, routing and rewards, excluding channel setup and other economic costs. |
@@ -55,8 +55,7 @@ Protocol terminology is grounded in the upstream [BIP141 (P2WSH)](https://github
 and [LND receiving-payment documentation](https://docs.lightning.engineering/lightning-network-tools/lnd/receiving).
 Those upstream specifications describe protocol mechanisms; they do not prove
 that SatsIsfactory implements a production-safe commercial protocol. The
-actual test evidence here is local native Regtest only. Windows/Docker Phase
-4, Phase 5 and the later percentage-budget profiles are untested; Phase 3 Windows passed earlier. All nodes and
+actual test evidence is isolated local Regtest or separate local fixtures. Windows/Docker Phase 3, independent jurors, Phase 5 and all four percentage-budget cases passed; [25 December evidence](../../docs/windows-verification-2026-12-25.md). N01 linked-case Windows/Docker adapter is still pending. On 26 December WSL2 20/30, mining500, native Windows Nostr association and empty Docker20 continuity also passed. All nodes and
 selected jurors are synthetic and controlled by one lab operator. Do not infer
 independent humans, real-market incentives, atomic transfer across layers or
 mainnet readiness from any of the diagrams.
@@ -68,3 +67,7 @@ The three PNGs in [n02-synthetic-preview](n02-synthetic-preview/) contain only p
 `satsisquorum-n02c-handoff.svg`: [actual local synthetic policy, journal and separate ledger model](../../docs/satsisquorum-n02c-handoff.md), [recorded result](../../docs/evidence/satsisquorum-n02c-linux.json). No authenticated or distributed recovery.
 
 `payment-architecture-decision.svg`: [24 December primary-source decision comparison](../../docs/bitcoin-payment-architecture-comparison.md); conceptual choices, not a benchmark, live feature or verification.
+
+## 26 December visual overview
+
+The four `overview-*-2026-12-26.svg` files are compact mobile-readable educational supplements, not new runtime evidence. See [visual guide](../../docs/visual-overview.md) and [evidence map](../../docs/evidence-map.md). Sources: [N01](../../docs/satsisquorum-n01.md), [N02-A](../../docs/evidence/n02a-caption-compatibility-2026-12-26.json), [N02-B](../../docs/evidence/n02b-windows-2026-12-26.json), [WSL2 rings](../../docs/evidence/native-wsl2-rings-2026-12-26.json), [mining and Nostr](../../docs/evidence/mining500-wsl2-nostr-windows-2026-12-26.json), and [Docker20](../../docs/evidence/docker20-continuity-windows-2026-12-26.json). No proof is inferred from graphic design.

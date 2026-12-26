@@ -1,15 +1,17 @@
 # SatsIsfactory research presentation
 
-**Current snapshot:** 24 December 2026, through B1. [Research status and test plan](../research-status-2026-12-24.md).
+**Current, mobile-friendly research guide (26 December): [visual overview](../visual-overview.md).** It reflects later Windows/WSL2 work; the slides/PDF/PowerPoint below are versioned archival artifacts, not a new deck.
 
-[![Open the current 11-slide research presentation](SatsIsfactory-research-B1-cover.png)](B1-gallery.md)
+**Historical B1 snapshot:** 24 December 2026, through B1. [Research status and test plan](../research-status-2026-12-24.md).
+
+[![Open the historical B1 11-slide research presentation](SatsIsfactory-research-B1-cover.png)](B1-gallery.md)
 
 - [Read all 11 slides directly on GitHub](B1-gallery.md) (mobile-friendly PNG gallery; no PDF viewer).
 - [PDF preview](SatsIsfactory-research-B1-preview.pdf) (10 linked evidence footers).
 - [Editable PowerPoint](SatsIsfactory-research-B1.pptx) (native text, shapes and three native tables).
 - [Chronological evidence history](../history/README.md).
 
-The new deck distinguishes actual local protocol results, local fixture evidence and B1 synthetic economics; B2 remains pending at this dated snapshot. All 11 slides were rendered and the artifact package validated. Native PowerPoint execution remains NOT TESTED. All amounts are synthetic; no production assurances.
+The dated B1 deck distinguishes actual local protocol results, local fixture evidence and B1 synthetic economics; B2 remains pending at this dated snapshot. All 11 slides were rendered and the artifact package validated. Native PowerPoint execution remains NOT TESTED. All amounts are synthetic; no production assurances.
 
 **New B2 visual supplement:** [standby sensitivity and bounded reoffers](../standby-market-b2.md). The B1 deck remains a dated snapshot.
 
@@ -29,10 +31,4 @@ The new deck distinguishes actual local protocol results, local fixture evidence
 
 ## Keeping the overview current
 
-At each verified milestone, review whether the presentation's story or any
-visible factual claim changes. If so, create a new explicitly milestone-dated
-editable deck and matching PDF, inspect every rendered slide, verify evidence
-links and update the clickable front-page cover and download links. Retain the
-previous snapshot with its original scope (never silently revise historical
-results). If the new milestone does not affect the overview, leave the deck
-unchanged and record the reason in the [milestone history](../history/README.md).
+At each verified milestone, refresh the living visual overview and evidence map from the actual receipt. When a new editable presentation is produced, give it an explicit date and milestone, inspect every rendered slide, verify evidence links and link the matching PDF. Always retain earlier snapshots with their original scope; never relabel an old deck as current. This revision improved the mobile web guide instead of creating another binary deck.

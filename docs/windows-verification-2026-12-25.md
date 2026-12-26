@@ -83,10 +83,20 @@ All figures are on private Regtest or a comparison of those reports, not real ba
 
 All seven saved reports returned `retry_forbidden: true`, `shared_attempt_reserved: true`, and `source: READ_ONLY_SAVED_REPORT_NOT_LIVE_VERIFICATION`. The latter marker is an attempt reservation, not evidence that the invalid-proof scenario claimed or paid a reward. In total: 38 attempted and 38 confirmed test payments, zero in the invalid-proof case. The final 13-container project was stopped successfully; all seven Phase 5/budget projects have recorded shutdowns with volumes preserved. This closes W5-06, not the remaining independent milestones. No payments were repeated and no live verification is implied by the saved status output.
 
-## 5. Remaining Windows checkpoints
+## 5. Verified follow-ups — 26 December
 
-- N02-A and N02-B passed 26 December: 48/48 media frames and 45/45 continuity assertions with signed readback. [N02-A receipt](evidence/n02a-caption-compatibility-2026-12-26.json) · [N02-B receipt](evidence/n02b-windows-2026-12-26.json). Native mobile and actual external evidence services remain untested.
-- Native N01 on Windows/Docker: adapter pending. Archived Phase 3 report audit W4-03, original idle lab W4-04 and dedicated fresh W4-08 baseline remain separate.
-- Native WSL2 20/30 passed 26 December (50 payments across two separate networks; [receipt](evidence/native-wsl2-rings-2026-12-26.json)). Mining500 WSL2 and Windows Rust association passed 26 December (500 coinbases, 1,000 signed events, 500 tampered allocations rejected; [receipt](evidence/mining500-wsl2-nostr-windows-2026-12-26.json)). Docker20 empty-network identity continuity passed 26 December, [receipt](evidence/docker20-continuity-windows-2026-12-26.json). Docker30/mining500 runtime, funded-state recovery, separate independent operators, real-human and economic validity remain pending. No public accounts, mainnet funds or actual 500 LND channels demonstrated.
+[Current evidence map](evidence-map.md).
+
+- N02-A/B: 48/48 media frames and 45/45 continuity assertions with signed readback. [N02-A receipt](evidence/n02a-caption-compatibility-2026-12-26.json) · [N02-B receipt](evidence/n02b-windows-2026-12-26.json).
+- Native WSL2 20/30: 50 payments across two separate networks. [Receipt](evidence/native-wsl2-rings-2026-12-26.json).
+- Mining500 WSL2 and Windows Rust association: 500 coinbases, 1,000 signed events, 500 tampered allocations rejected. [Receipt](evidence/mining500-wsl2-nostr-windows-2026-12-26.json).
+- Docker20 empty-network identity continuity: 21/21 keys, 22 volumes, same genesis tip, no channels. [Receipt](evidence/docker20-continuity-windows-2026-12-26.json).
+
+## 6. Genuine remaining checkpoints
+
+- Native mobile and actual external evidence services; authenticated integrated inconclusive and larger-panel trials.
+- N01 Windows/Docker runtime adapter. Archived W4-03 report verification, W4-04 original idle lab and dedicated fresh W4-08 baseline remain separate.
+- Docker30/mining500 runtime and funded-state recovery; B6 local crash reconciliation.
+- Independent operators, human/economic validity and 500 simultaneous actual LND channels.
 
 [Follow the queue](verification-queue.md). Never repeat a recorded or uncertain payment, even from a new ZIP.

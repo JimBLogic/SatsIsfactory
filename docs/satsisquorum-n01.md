@@ -77,7 +77,7 @@ principal outcome, plus altered/mismatched case parts, wrong network and
 unconfirmed assertions. Strict Clippy and formatting passed. The existing
 common offline runner now includes this eighth crate: 42/42 Linux steps,
 106 suite tests, 3 runner tests; optional private regression was separately
-executed, not counted as a default test. Native Windows/Docker remains
+executed, not counted as a default test. The common offline runner later passed Windows 11, and older Phase 5 Docker cases passed separately. The exact linked N01 native Windows/Docker runtime remains
 untested. [Common runner validation](evidence/satsisquorum-common-offline-n01-linux.json).
 
 ## Next genuine gates

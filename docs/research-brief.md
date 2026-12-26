@@ -1,4 +1,6 @@
-# SatsIsfactory
+# SatsIsfactory — original research proposal (historical)
+
+> This is the initial plan, not the current implementation or execution record. For the living project explanation see the [26 December visual overview](visual-overview.md) and [evidence map](evidence-map.md).
 
 Experimental research lab — Bitcoin Core Regtest, Lightning, Nostr and decentralised commercial dispute resolution. No token, real funds, public channels, paid cloud services or GitHub Actions. Educational research only; not production-ready or a marketplace deployment.
 

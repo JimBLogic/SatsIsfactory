@@ -1,12 +1,14 @@
 # Contributing
 
+Start with the [offline-first guide](docs/start-here.md), [evidence map](docs/evidence-map.md) and [current frontier](docs/history/README.md#current-frontier). Choose one bounded unresolved hypothesis; do not rerun an unchanged payment scenario.
+
 Experiments and critical reviews are welcome. Keep every test local and
 restricted to Bitcoin Regtest, fictional identities and fictional evidence.
 Separate the intended hypothesis, exact setup, expected result and observed
 result. Add negative tests when changing a trust boundary. No funding,
 deployment, public payment rails or production integrations.
 
-Run the [common guided offline test runner](experiments/satsisquorum-offline-runner/README.md) before proposing a SatsIsquorum change. Use `--check` to see prerequisites without starting a test and `--guided` for the manual recheck/continue flow. The same Rust runner serves Windows CMD and Linux Bash; Windows reproduction of this latest runner is pending. For changes to the earlier Rust-core transaction or Lightning path, also use the historical offline parity and isolated Regtest verification queue on a personal test setup. Preserve
+Run the [common guided offline test runner](experiments/satsisquorum-offline-runner/README.md) before proposing a SatsIsquorum change. Use `--check` to see prerequisites without starting a test and `--guided` for the manual recheck/continue flow. The same Rust runner serves Windows CMD and Linux Bash; Linux and Windows 11 reproduction passed 42/42 steps on 25 December; see the [dated evidence](docs/windows-verification-2026-12-25.md). For changes to the earlier Rust-core transaction or Lightning path, also use the historical offline parity and isolated Regtest verification queue on a personal test setup. Preserve
 existing independent evidence. Avoid logging secret material. Do not check
 in generated results, wallet state, external credentials or third-party
 source code. Validate permits and licenses before incorporating dependencies.
