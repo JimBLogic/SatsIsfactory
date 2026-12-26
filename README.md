@@ -7,7 +7,7 @@ SatsIsfactory is an open-source research laboratory exploring how buyers and sel
 > [!WARNING]
 > **Research only. Regtest and synthetic fixtures.** This is not a marketplace, wallet, exchange, production escrow, arbitration service or financial product. Cryptography can verify signatures and spending conditions, not delivery, quality or honest human judgment.
 
-**[Understand the idea](docs/visual-overview.md)** · **[See the evidence](docs/evidence-map.md)** · **[Run safely](docs/start-here.md)** · **[Contribute](CONTRIBUTING.md)**
+**[Understand the idea](docs/visual-overview.md)** · **[See the evidence](docs/evidence-map.md)** · **[Run safely](docs/start-here.md)** · **[Contribute](CONTRIBUTING.md)** · **[Glossary](GLOSSARY.md)**
 
 ## The research question
 
@@ -46,6 +46,8 @@ SatsIsfactory is an open-source research laboratory exploring how buyers and sel
 
 ## Reproduce the research
 
+Get the [source ZIP](https://github.com/JimBLogic/SatsIsfactory/archive/refs/heads/main.zip) or clone `https://github.com/JimBLogic/SatsIsfactory.git` into a short path. For a historical result, use its exact recorded revision, not the moving main branch.
+
 Start with the **offline**, guided Rust suite. It neither starts Docker nor makes payments. Prepare the locked dependency cache explicitly; see the [first-time guide](experiments/satsisquorum-offline-runner/README.md).
 
 | Terminal | Check prerequisites only |
@@ -69,7 +71,9 @@ Then follow the [guided offline procedure](docs/start-here.md). Windows and Linu
 
 ## Contribute
 
-Start with a bounded hypothesis and a reproducible negative result. Specify revision, environment, expected and actual outcomes, scope and limitations. Keep historical evidence intact and do not claim new verification from documentation-only changes.
+You can help without running nodes: review a diagram, independently check report arithmetic, or reproduce an offline fixture. Negative results are welcome. [Pick a contribution](CONTRIBUTING.md#choose-a-first-contribution) or [open an issue](https://github.com/JimBLogic/SatsIsfactory/issues/new/choose). Report sensitive security issues privately, following the security policy.
+
+For research changes, record revision, environment, expected and actual outcomes, scope and limitations. Keep historical evidence intact; a documentation edit is not a new experiment.
 
 [Contributing](CONTRIBUTING.md) · [Security scope](SECURITY.md) · [Upstream sources](docs/upstreams.md).
 
