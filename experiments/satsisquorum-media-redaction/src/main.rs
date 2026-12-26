@@ -172,6 +172,61 @@ fn probe(work: &Path, path: &str) -> Result<Value> {
     )?;
     Ok(serde_json::from_slice(&bytes)?)
 }
+// Decode the entire fixed test video. New FFprobe versions expose
+// closed_captions only with -analyze_frames; older versions still expose it
+// after -show_frames. Independently inspect every decoded frame's side data
+// on both paths rather than treating an omitted field as zero.
+fn probe_caption_frames(work: &Path, path: &str) -> Result<(Value, &'static str)> {
+    let help = run("ffprobe", &["-h", "full"], work)?;
+    let help = String::from_utf8_lossy(&help);
+    let analyze = help
+        .lines()
+        .any(|line| line.split_whitespace().next() == Some("-analyze_frames"));
+    let mut args = vec!["-v", "error", "-show_frames", "-show_streams"];
+    if analyze {
+        args.push("-analyze_frames");
+    }
+    args.extend([
+        "-show_entries",
+        "frame=media_type:frame_side_data=side_data_type:stream=closed_captions",
+        "-of",
+        "json",
+        path,
+    ]);
+    let bytes = run("ffprobe", &args, work)?;
+    let mode = if analyze {
+        "explicit_analyze_frames"
+    } else {
+        "legacy_full_frame_decode"
+    };
+    Ok((serde_json::from_slice(&bytes)?, mode))
+}
+fn captions_absent(probe: &Value) -> bool {
+    let Some(streams) = probe["streams"].as_array() else {
+        return false;
+    };
+    if streams.len() != 1 || streams[0]["closed_captions"].as_u64() != Some(0) {
+        return false;
+    }
+    let Some(frames) = probe["frames"].as_array() else {
+        return false;
+    };
+    frames.len() == FRAMES
+        && frames.iter().all(|frame| {
+            frame["media_type"] == "video"
+                && match frame.get("side_data_list") {
+                    None => true,
+                    Some(side_data) => side_data.as_array().is_some_and(|entries| {
+                        entries.iter().all(|entry| {
+                            // Only the known x264 encoder SEI category in
+                            // this generated fixture. Unknown side data fails
+                            // closed; this is not a general media scrubber.
+                            entry["side_data_type"] == "H.26[45] User Data Unregistered SEI message"
+                        })
+                    }),
+                }
+        })
+}
 fn content_absent(v: &Value, canary: &str) -> bool {
     !v.to_string().contains(canary)
 }
@@ -677,8 +732,13 @@ fn main() -> Result<()> {
         ) && allowed_tags(
             &after["streams"][0]["tags"],
             &["language", "handler_name", "vendor_id", "encoder"],
-        ) && after["streams"][0]["closed_captions"] == 0,
-        "Unexpected output metadata tags or embedded closed captions",
+        ),
+        "Unexpected output metadata tags",
+    )?;
+    let (caption_probe, caption_scan_mode) = probe_caption_frames(work, "redacted.mp4")?;
+    required(
+        captions_absent(&caption_probe),
+        "Embedded closed captions, unexpected frame side data or incomplete caption scan",
     )?;
     required(
         video_only(&after),
@@ -711,7 +771,7 @@ fn main() -> Result<()> {
         "magick":magick_version.lines().next(),
         "ffmpeg":ffmpeg_version.lines().next(),
         "stills":{"correct_pass":true,"incomplete_rejected":true,"metadata_canary_removed":true,"strict_png_chunks_only":true,"mosaic_rejected_under_opaque_policy":true,"source_unchanged":true,"exif_gps_control_removed":true,"exif_original_sha256":exif_hash,"exif_derivative_sha256":hash_file(&work.join("redacted-exif.png"))?,"original_sha256":photo_hash,"derivative_sha256":hash_file(&work.join("redacted.png"))?},
-        "video":{"frames_total":FRAMES,"fps":FPS,"duration_seconds":time,"correct_frames":correct,"incomplete_frames_passing":incorrect,"incomplete_frames_with_planted_region_exposure":leaking_incomplete,"all_unmasked_pixels_unchanged":true,"input_tracks":before["streams"].as_array().map(Vec::len),"output_tracks":after["streams"].as_array().map(Vec::len),"metadata_caption_attachment_chapter_canaries_removed":true,"output_metadata_tag_allowlist":true,"silent_audio_track_removed":true,"source_unchanged":true,"original_sha256":video_hash,"derivative_sha256":hash_file(&work.join("redacted.mp4"))?},
+        "video":{"frames_total":FRAMES,"fps":FPS,"duration_seconds":time,"correct_frames":correct,"incomplete_frames_passing":incorrect,"incomplete_frames_with_planted_region_exposure":leaking_incomplete,"all_unmasked_pixels_unchanged":true,"input_tracks":before["streams"].as_array().map(Vec::len),"output_tracks":after["streams"].as_array().map(Vec::len),"metadata_caption_attachment_chapter_canaries_removed":true,"output_metadata_tag_allowlist":true,"caption_scan_mode":caption_scan_mode,"caption_scan_decoded_frames":FRAMES, "embedded_closed_captions_absent":true,"silent_audio_track_removed":true,"source_unchanged":true,"original_sha256":video_hash,"derivative_sha256":hash_file(&work.join("redacted.mp4"))?},
         "limitations":["Known synthetic rectangles, not automatic detection.","Lossless RGB export and exact pixel comparison; ordinary lossy phone exports may require a different verification policy.","No actual PII, face recognition, audible speech, real GPS location, real shipping records or private file distribution tested.","Passing these fixtures does not prove anonymity or authentic continuous delivery."]
     });
     fs::write(
@@ -725,6 +785,42 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn caption_scan_requires_full_decode_explicit_zero_and_known_side_data() {
+        let mut fixture = json!({
+            "streams": [{"closed_captions": 0}],
+            "frames": vec![json!({"media_type": "video"}); FRAMES]
+        });
+        fixture["frames"][0]["side_data_list"] = json!([
+            {"side_data_type": "H.26[45] User Data Unregistered SEI message"}
+        ]);
+        assert!(captions_absent(&fixture));
+        let mut invalid = fixture.clone();
+        invalid["streams"][0]
+            .as_object_mut()
+            .unwrap()
+            .remove("closed_captions");
+        assert!(!captions_absent(&invalid));
+        invalid = fixture.clone();
+        invalid["streams"][0]["closed_captions"] = json!(1);
+        assert!(!captions_absent(&invalid));
+        invalid = fixture.clone();
+        invalid["frames"].as_array_mut().unwrap().pop();
+        assert!(!captions_absent(&invalid));
+        invalid = fixture.clone();
+        invalid["frames"][1]["side_data_list"] =
+            json!([{"side_data_type": "ATSC A53 Part 4 Closed Captions"}]);
+        assert!(!captions_absent(&invalid));
+        invalid = fixture.clone();
+        invalid["frames"][2]["side_data_list"] = json!([{}]);
+        assert!(!captions_absent(&invalid));
+        invalid = fixture.clone();
+        invalid["frames"][2]["side_data_list"] = json!(null);
+        assert!(!captions_absent(&invalid));
+        invalid = fixture.clone();
+        invalid["frames"][2]["media_type"] = json!("audio");
+        assert!(!captions_absent(&invalid));
+    }
     #[test]
     fn exact_mask_preserves_item_and_detects_one_pixel_error() {
         let original = vec![50; FRAME];
