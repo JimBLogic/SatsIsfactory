@@ -19,9 +19,9 @@ No actual identity, key, wallet, network or payment is used.
   muxer. Check the build rather than assuming any distribution includes
   these.
 - Linux x86_64 with ImageMagick 7.1.1-43 and FFmpeg 7.1.6 was tested.
-  Windows 11 initial 9.1 execution stopped at the caption gate; retest is
-  pending on the compatibility candidate. macOS remains **NOT TESTED**.
-  Windows users may use the
+  Windows 11 with ImageMagick 7.1.2-38 and FFmpeg 9.1 passed the corrected
+  caption gate on 26 December; the initial version stopped safely.
+  macOS remains **NOT TESTED**. Windows users may use the
   documented official installers or WSL2 after explicitly preparing it.
   No automatic installs, no charges, no Docker or downloads while running.
 
@@ -55,3 +55,5 @@ media dependencies in its prerequisite chain.
 
 [What was validated and how to redact privately](../../docs/satsisquorum-n02-redaction.md) ·
 [Exact recorded Linux result](../../docs/evidence/satsisquorum-n02-redaction-linux.json).
+
+[Cross-platform caption compatibility receipt](../../docs/evidence/n02a-caption-compatibility-2026-12-26.json).
