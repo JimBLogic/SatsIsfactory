@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-26",
+  "platform": "Windows 11 host, Ubuntu WSL2 x86_64, Python 3.12.3",
+  "source_revision": "7fc7646d6bee29088ac1eb1b8e7b29ee61b7c3d9",
+  "provenance": "User-operated isolated local runtime and sanitized readback; not remote attestation.",
+  "preflight": {
+    "wsl_total_memory_kib": 16331532,
+    "wsl_available_memory_kib_20": 15151748,
+    "wsl_available_memory_kib_30": 15142104,
+    "host_free_disk_bytes": 882741755904,
+    "archive_and_four_binary_hashes_match_published_pins": true
+  },
+  "profiles": [
+    {
+      "actor_final_rss_kib_mean": 113658.2,
+      "actor_peak_rss_kib_mean": 330627.6,
+      "all_child_processes_stopped": true,
+      "channel_capacity_total_sat": 2000000,
+      "confirmed_funding_points": 20,
+      "core_cpu_seconds": 15.03,
+      "core_version": "/Satoshi:32.1.0/",
+      "distinct_node_count": 21,
+      "distinct_payment_hashes": 20,
+      "elapsed_seconds": 131.379,
+      "lnd_cpu_seconds_sum": 118.83,
+      "lnd_versions": [
+        "0.21.8-beta commit=v0.21.8-beta"
+      ],
+      "min_disk_available_bytes": 1023504953344,
+      "min_memory_available_kib": 13022648,
+      "minimum_confirmations": 10,
+      "native_lnd_ready": 21,
+      "native_loopback_verified": true,
+      "network": "regtest",
+      "payments_verified": 20,
+      "peak_aggregate_owned_rss_kib": 2645864,
+      "peak_system_used_fraction": 0.20261,
+      "real_funds": false,
+      "report_sha256": "c13f4190ce3ec2470344830e9946c6a57f273c8a45720ecc63a2f61049efbee5",
+      "resource_samples": 2303,
+      "status": "PASS_REGTEST_20_ACTOR_RING",
+      "total_actor_net_debit_sat": 40,
+      "total_recipient_delta_sat": 200000,
+      "total_routing_fee_msat": 20200,
+      "wallet_funding_sat": 3000000
+    },
+    {
+      "status": "PASS_REGTEST_30_ACTOR_RING",
+      "network": "regtest",
+      "real_funds": false,
+      "core_version": "/Satoshi:32.1.0/",
+      "lnd_versions": [
+        "0.21.8-beta commit=v0.21.8-beta"
+      ],
+      "native_lnd_ready": 31,
+      "distinct_node_count": 31,
+      "confirmed_funding_points": 30,
+      "minimum_confirmations": 10,
+      "distinct_payment_hashes": 30,
+      "payments_verified": 30,
+      "channel_capacity_total_sat": 3000000,
+      "wallet_funding_sat": 4500000,
+      "total_recipient_delta_sat": 300000,
+      "total_actor_net_debit_sat": 60,
+      "total_routing_fee_msat": 30300,
+      "elapsed_seconds": 197.588,
+      "peak_aggregate_owned_rss_kib": 3711432,
+      "peak_system_used_fraction": 0.21551,
+      "min_memory_available_kib": 12811956,
+      "min_disk_available_bytes": 1023464103936,
+      "actor_final_rss_kib_mean": 117023.6,
+      "actor_peak_rss_kib_mean": 330468.4,
+      "core_cpu_seconds": 30.37,
+      "lnd_cpu_seconds_sum": 210.87,
+      "resource_samples": 3397,
+      "native_loopback_verified": true,
+      "all_child_processes_stopped": true,
+      "report_sha256": "b9a6c1439775ea75b1608cd738b1cd467495156b7306fff387116a4be780b6dc"
+    }
+  ],
+  "totals_across_separate_runs": {
+    "payments": 50,
+    "channels": 50,
+    "receipt_sats": 500000,
+    "routing_fee_msat": 50500,
+    "actor_net_debit_sat": 100
+  },
+  "limitation": "Two independent single-router Regtest rings, not 50 concurrent participants, production liquidity, escrow arbitration, distributed custody, 500 actual wallets, or public network traffic. RSS peak is aggregated simultaneous process memory, not sum of individual peak RSS."
+}
