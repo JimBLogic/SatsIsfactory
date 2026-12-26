@@ -292,7 +292,7 @@
   "pending": [
     "N01 native Windows/Docker adapter",
     "W4-03 archived report verification and W4-04 original idle lab; W4-08 dedicated baseline",
-    "Native WSL2 20/30/mining500; Docker continuity profiles; independent operators and human/economic validity"
+    "WSL2 mining500; Docker continuity profiles; independent operators and human/economic validity"
   ],
   "no_real_funds": true,
   "percentage_budget": {
@@ -577,5 +577,16 @@
       "n02a-caption-compatibility-2026-12-26.json",
       "n02b-windows-2026-12-26.json"
     ]
+  },
+  "wsl2_ring_followup": {
+    "date": "2026-12-26",
+    "profiles": [
+      "PASS_REGTEST_20_ACTOR_RING",
+      "PASS_REGTEST_30_ACTOR_RING"
+    ],
+    "payments": 50,
+    "receipt_sats": 500000,
+    "routing_fee_msat": 50500,
+    "receipt": "native-wsl2-rings-2026-12-26.json"
   }
 }
