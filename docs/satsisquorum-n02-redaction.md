@@ -89,3 +89,5 @@ and [N01 linked synthetic settlement](satsisquorum-n01.md).
 ## Windows 11 compatibility follow-up (26 December)
 
 The initial execution on FFprobe 9.1 stopped because `closed_captions` was omitted without `-analyze_frames`, not because the report established leaked captions. The corrected probe decodes all 48 frames, requires explicit zero captions and rejects unknown auxiliary frame data. Both platforms passed two unit tests, formatting, strict Clippy and the full synthetic media fixture; 0/48 incomplete frames passed, with 44 exposed planted regions, and exactly one output track. The original source and failed run were preserved. Different encoder versions need not produce identical video bytes. [Cross-platform receipt](evidence/n02a-caption-compatibility-2026-12-26.json). This is not a general media anonymity test.
+
+Follow-up Windows continuity: [N02-B](satsisquorum-n02b-continuity.md#native-windows-11-reproduction--26-december) passed with the corrected derivative; the derivative hash was cross-checked.
