@@ -186,7 +186,7 @@ of evidence, safety of a financial service or real juror participation.
 
 ## Docker continuity (candidate)
 
-[Fixed 20/30 actor and Core-only mining500 Compose profiles](../experiments/satsisquorum-docker/README.md) passed official Compose configuration parsing and strict static guards. Each named project has its own persistent volumes and internal network; stopping/restarting does not intentionally delete its state. The metadata fresh/resume check refuses incompatible volumes. Do not copy native test wallets into another ledger, reset attempt markers or delete volumes. Actual Docker start/resume and automated mining/payment execution are still NOT TESTED; the current wire relay and crypto fixtures intentionally use ephemeral keys and memory, not a durable bot inbox.
+[Fixed 20/30 actor and Core-only mining500 Compose profiles](../experiments/satsisquorum-docker/README.md) passed official Compose configuration parsing and strict static guards. Each named project has its own persistent volumes and internal network; stopping/restarting does not intentionally delete its state. The metadata fresh/resume check refuses incompatible volumes. Do not copy native test wallets into another ledger, reset attempt markers or delete volumes. The 20-profile actual Docker startup and empty-network identity resume passed on Windows 11 on 26 December ([receipt](evidence/docker20-continuity-windows-2026-12-26.json)); 30 and mining500 runtime, funded-channel recovery and automated mining/payment execution remain NOT TESTED; the current wire relay and crypto fixtures intentionally use ephemeral keys and memory, not a durable bot inbox.
 
 ## Windows 11 reproduction queue
 

@@ -1,12 +1,13 @@
 # Persistent Docker Regtest candidates for Windows 11
 
-**Config-only, research-only candidates. No real money.** These files prepare
+**Research-only infrastructure candidates. No real money.** These files prepare
 persistent local Docker Desktop (Linux containers / WSL2 backend) projects.
 They are **not** an automated Docker mining, channel-funding, Nostr or payment
 runner. The 20- and 30-actor actual tests and 500-coinbase actual test were
 completed using native Linux upstream executables and reproduced on Ubuntu
-WSL2 on a Windows 11 host; Docker runtime reproduction of these profiles
-remains **NOT TESTED**. Static Compose parsing is not equivalent
+WSL2 on a Windows 11 host. On 26 December, the 20-actor Docker profile
+passed empty-network identity continuity on Windows 11; 30 and mining500
+Docker runtime remain **NOT TESTED**. Static Compose parsing is not equivalent
 to starting a container, verifying a chain, or settling a payment.
 
 ## Fixed and independent projects
@@ -224,7 +225,8 @@ To re-check using that exact standalone parser, the verifier accepts its
 absolute local path in --compose-bin, checks the binary against the pinned
 SHA256, and performs static config parsing only (no --state mode). Native
 Windows use can instead use the installed Docker Desktop Compose plugin.
-Neither proves real Docker runtime readiness.
+Static parsing alone does not prove runtime readiness; the separate 20-actor
+startup and empty-state resume below were checked.
 
 For the actual native experiments, see the [20/30-actor Linux transport
 instructions](../satsisquorum-native/README.md) and [500-coinbase Core-only
@@ -232,4 +234,23 @@ instructions](../satsisquorum-native/mining500.md). Native Linux reproduction pa
 on 26 December; future runs must use new private
 native directories independent of Docker volumes. Do not copy native wallet
 state into these projects. See the [SatsIsfactory local lab guide](../../docs/run-local.md)
-for the older, separate Docker lab. No successful Docker execution of these new profiles is claimed here at this stage.
+for the older, separate Docker lab. Only the 20-profile empty Regtest startup/resume is verified on Docker;
+funding, mining, and payment recovery remain separate.
+
+
+## Windows Docker Desktop 20-actor continuity — 26 December
+
+[Sanitized runtime receipt](../../docs/evidence/docker20-continuity-windows-2026-12-26.json). Local desktop-linux context and Compose 5.6.1 passed all three static profiles (55 disjoint volumes, zero host-published ports) and 6/6 unit tests. The 20 profile was fresh, started 22 containers, and read Core chain Regtest at height 0 and 21 distinct LND identities via container-local RPC. All 22 stopped; read-only resume metadata confirmed 22 original containers and volumes, and `up -d --no-recreate` resumed them. A second snapshot compared role, node identity, network, active/pending/inactive channel counts, and Core chain tip: **21/21 keys identical, zero differences, same genesis tip, zero channels**. All 22 containers were stopped and `docker ps` was empty.
+
+This is evidence of graceful stop/resume of empty Regtest infrastructure, **not** funded-channel, nonzero-chain, crash recovery, payment idempotency, or actual Docker mining. Private snapshots remain local. The 30-profile configured upper memory bound is 16 GiB; the tested WSL VM exposes about 15.6 GiB total, so do not launch that larger profile until a global memory guard is installed and tested. Native WSL2 30 actor payments are independently verified and need not be replayed.
+
+```mermaid
+flowchart TD
+    F["Fresh: 0 existing volumes"] --> A["Start 22 containers"]
+    A --> B["RPC snapshot: 21 distinct identities, tip 0"]
+    B --> C["Graceful stop: keep 22 volumes"]
+    C --> D["Resume metadata: 22/22 volumes"]
+    D --> E["Start with --no-recreate"]
+    E --> G["Compare: 21/21 identical; same tip"]
+    G --> H["Final stop: no running containers"]
+```

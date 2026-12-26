@@ -292,7 +292,7 @@
   "pending": [
     "N01 native Windows/Docker adapter",
     "W4-03 archived report verification and W4-04 original idle lab; W4-08 dedicated baseline",
-    "Docker continuity profiles; independent operators and human/economic validity"
+    "Docker30/mining500 runtime and funded-state continuity; independent operators and human/economic validity"
   ],
   "no_real_funds": true,
   "percentage_budget": {
@@ -598,5 +598,16 @@
     "signed_events": 1000,
     "tampered_allocations_rejected": 500,
     "receipt": "mining500-wsl2-nostr-windows-2026-12-26.json"
+  },
+  "docker20_followup": {
+    "date": "2026-12-26",
+    "static_profiles": 3,
+    "static_tests": 6,
+    "status": "PASS_EMPTY_REGTEST_IDENTITY_CONTINUITY",
+    "identities_unchanged": 21,
+    "volumes_retained": 22,
+    "chain_tip_unchanged": true,
+    "final_containers_stopped": 22,
+    "receipt": "docker20-continuity-windows-2026-12-26.json"
   }
 }
