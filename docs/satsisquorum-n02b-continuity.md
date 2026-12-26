@@ -116,3 +116,7 @@ No new Windows execution, real media service, legal or production
 verification.
 
 **Fresh reproduction of the published revision:** [N02-A then N02-B then separate readback from exact main commit 2cedaa2](evidence/satsisquorum-n02-published-reproduction.json) passed again, preserving the original runs. Linux only.
+
+## Native Windows 11 reproduction — 26 December
+
+The corrected N02-A output was used directly. Fmt, strict Clippy and one unit test passed. The local fixture reproduced **45/45 assertions** (16 expected acceptances and 29 expected rejections), four signed 12-frame chunks, seven selected NIP-17 decryptions and seven unselected rejections. AEAD added 16 bytes to the 51,611-byte synthetic derivative. A separate readback process verified one manifest, four simulated receipts, 48 decoded frames, and the same signed-assertion hash. The source derivative hash matches the N02-A Windows receipt. No relay delivery, remote access control, real media, physical continuity, independent humans, or payment authority was tested. [Windows evidence](evidence/n02b-windows-2026-12-26.json).
