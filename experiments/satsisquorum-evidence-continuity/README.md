@@ -8,7 +8,7 @@ Prepare the same Rust 1.100.1 toolchain and locked packages explicitly using
 Also prepare FFmpeg as described in the [media gate](../satsisquorum-media-redaction/README.md).
 First run N02-A once into a fresh output directory and retain it. The inputs
 to this test are exactly that synthetic output, not arbitrary video.
-Linux native passed; native Windows/macOS/mobile remain NOT TESTED.
+Linux native and Windows 11 passed (26 December 2026); macOS/mobile remain NOT TESTED.
 
 From the repo root, after dependency preparation:
 
@@ -38,3 +38,5 @@ interop test, or a proposed production cryptographic protocol.
 
 [Roundtable and test results](../../docs/satsisquorum-n02b-continuity.md)
 · [Recorded result](../../docs/evidence/satsisquorum-n02b-continuity-linux.json).
+
+[Windows reproduction receipt](../../docs/evidence/n02b-windows-2026-12-26.json): 45/45, 7 selected decryptions, 7 unselected rejections, signed readback passed.

@@ -290,7 +290,6 @@
     "all_three_projects_stopped": true
   },
   "pending": [
-    "N02-A/B Windows media prerequisites absent",
     "N01 native Windows/Docker adapter",
     "W4-03 archived report verification and W4-04 original idle lab; W4-08 dedicated baseline",
     "Native WSL2 20/30/mining500; Docker continuity profiles; independent operators and human/economic validity"
@@ -563,6 +562,20 @@
         "payments_confirmed": 6,
         "stage": "complete"
       }
+    ]
+  },
+  "n02_media_followup": {
+    "date": "2026-12-26",
+    "n02a": "PASS_SYNTHETIC_OFFLINE_MEDIA_REDACTION",
+    "n02b": "PASS_SYNTHETIC_CONTINUITY_PRIVACY_FIXTURES",
+    "readback": "PASS_RECORDED_SYNTHETIC_ASSERTIONS_ONLY",
+    "n02a_frames": 48,
+    "n02b_cases": 45,
+    "selected_decryptions": 7,
+    "unselected_rejections": 7,
+    "receipts": [
+      "n02a-caption-compatibility-2026-12-26.json",
+      "n02b-windows-2026-12-26.json"
     ]
   }
 }

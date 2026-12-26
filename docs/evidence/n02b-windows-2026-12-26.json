@@ -1,0 +1,331 @@
+{
+  "date": "2026-12-26",
+  "source_revision": "7fc7646d6bee29088ac1eb1b8e7b29ee61b7c3d9",
+  "n02a_source_commit": "1fa4daabdf43a3a7ec0f4369bde7ad1883726870",
+  "scope": "User-operated native Windows x86_64 console reproduction, checked against saved N02-A derivative hash and second process readback; not remote attestation.",
+  "rust": "1.100.1",
+  "ffmpeg": "9.1",
+  "unit_tests": 1,
+  "fmt": "PASS",
+  "strict_clippy": "PASS",
+  "positive_cases": 16,
+  "negative_cases": 29,
+  "report": {
+    "actual_access_control_service": false,
+    "actual_live_recording": false,
+    "aead": "XChaCha20-Poly1305, one randomly generated local key and nonce, case+manifest associated data",
+    "case_count": 45,
+    "cases": [
+      {
+        "case": "signed manifest and all four decoded chunks",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "simulated signed witness receipt for each chunk",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "no witness remains locally complete but uncorroborated",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "middle chunk absent",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "last chunk absent",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "reordered chunks",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "duplicated chunk replacing another",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "one altered decoded byte",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "one missing frame in a chunk",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "wrong case even with valid signer",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "wrong manifest signer",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "missing witness receipt",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "wrong witness signer",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "incomplete footage maps to referral",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "reordered witness receipts",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "duplicated witness receipt",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "same-case different manifest",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "complete simulated witness still never authorizes payout",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "encrypted derivative local roundtrip exact",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "wrong key cannot open ciphertext",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "wrong case associated metadata",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "modified ciphertext rejected",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "valid scoped reviewer grant",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "copied grant for wrong reviewer",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "wrong-case grant",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "grant before activation",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "grant expires at agreed tick",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "withdrawn consent",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "revoked grant",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "grant valid immediately before expiry",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "selected reviewer 1 private envelope + local file decrypt",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "unselected reviewer rejected for envelope 1",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "selected reviewer 2 private envelope + local file decrypt",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "unselected reviewer rejected for envelope 2",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "selected reviewer 3 private envelope + local file decrypt",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "unselected reviewer rejected for envelope 3",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "selected reviewer 4 private envelope + local file decrypt",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "unselected reviewer rejected for envelope 4",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "selected reviewer 5 private envelope + local file decrypt",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "unselected reviewer rejected for envelope 5",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "selected reviewer 6 private envelope + local file decrypt",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "unselected reviewer rejected for envelope 6",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "selected reviewer 7 private envelope + local file decrypt",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      },
+      {
+        "case": "unselected reviewer rejected for envelope 7",
+        "expected": false,
+        "observed": false,
+        "pass": true
+      },
+      {
+        "case": "prior decrypted copy remains readable after model revocation",
+        "expected": true,
+        "observed": true,
+        "pass": true
+      }
+    ],
+    "decoded_chunks": 4,
+    "decoded_frame_count": 48,
+    "decoded_frames_per_chunk": 12,
+    "encrypted_blob_bytes": 51627,
+    "encrypted_blob_sha256": "e34125b7b867958361ed5be2ff5e67fcd39049c1ceec3d4aa0357e8238a924e9",
+    "human_witness": false,
+    "limitations": [
+      "Manifest integrity is measured against the supplied, known synthetic sequence, never a camera or real opening.",
+      "Witness receipts are local signed modeled assertions, not independent human observations.",
+      "Seven local NIP-17 library envelopes carry a laboratory descriptor; no relay delivery, remote recipient, kind-15 file format, hosted service, cross-platform or PII guarantee.",
+      "Grant checks are a policy model. Revocation cannot retract previously shared plain data."
+    ],
+    "local_nip17_envelopes": 7,
+    "local_nip17_selected_recipient_decryptions": 7,
+    "local_nip17_unselected_recipient_rejections": 7,
+    "missing_or_conflicting_evidence": "REFER_OR_REVIEW; no automatic fault or principal transfer",
+    "payment_authority": false,
+    "physical_continuity_proven": false,
+    "plaintext_bytes": 51611,
+    "real_funds": false,
+    "scope": "Actual local decode, synthetic signed manifests/receipts, actual local AEAD, local NIP-17 library envelopes, modeled grant lifecycle. No live stream, Nostr relay, real storage or external access.",
+    "signature_algorithm": "Nostr library event signatures, local keys",
+    "signed_assertions_sha256": "812d3f8b5f519527134cf5b2b06f653eae2c52bfd45d42165a0560f899ef6296",
+    "source_derivative_sha256": "1cfff2755525a4ed1631a58f1e68e5e7ae2d86735ec1fab0fe78b1fe10280dec",
+    "source_fixture_report_sha256": "ff48956c3d3e80a36263a4dfe3714edda47184b87809a58cd6469144cb7452ee",
+    "source_original_unchanged": true,
+    "status": "PASS_SYNTHETIC_CONTINUITY_PRIVACY_FIXTURES"
+  },
+  "readback": {
+    "assertions_sha256": "812d3f8b5f519527134cf5b2b06f653eae2c52bfd45d42165a0560f899ef6296",
+    "decoded_frames": 48,
+    "envelopes_replayed": false,
+    "live_stream": false,
+    "real_human_witness": false,
+    "status": "PASS_RECORDED_SYNTHETIC_ASSERTIONS_ONLY",
+    "verified_manifest": 1,
+    "verified_simulated_receipts": 4
+  },
+  "source_derivative_hash_matches_n02a": true,
+  "signed_assertions_hash_matches_readback": true,
+  "notes": "Local envelopes only; signed statements do not prove physical continuity, independent humans, production access control, or payment authority."
+}
