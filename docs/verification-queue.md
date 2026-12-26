@@ -37,7 +37,8 @@ Existing results, volumes, shared replay journals and run locks must be kept.
 | N02-B | PASS: 45/45 and independent signed readback, 26 December |
 | WSL2 20/30 actors | PASS: both native ring profiles; 50 separate payments |
 | WSL2 mining500 + native Windows Rust association | PASS: 500 mature coinbases, 1,000 events, 500 invalid allocations rejected |
-| N01 native Windows/Docker, Docker continuity/scale | Pending separate reproduction |
+| Docker 20 empty continuity | PASS: 21/21 identities unchanged, 22 volumes retained, same genesis tip; all stopped |
+| N01 native Windows/Docker, Docker30/mining500 runtime and funded continuity | Pending separate reproduction |
 
 ## Evidence already achieved
 
@@ -120,7 +121,7 @@ After the Phase 5 queue, run the four fixed [percentage-budget profiles](percent
 
 ## SatsIsquorum local laboratory — Windows follow-up
 
-Use the [Windows queue](satsisquorum-lab.md#windows-11-reproduction-queue): `Run-SatsIsquorum.cmd`, then `--wire`, then the isolated [native Linux/WSL2 experiments](../experiments/satsisquorum-native/README.md) and [mining500](../experiments/satsisquorum-native/mining500.md). The 20/30 profiles passed in Ubuntu WSL2 on 26 December; [receipt](evidence/native-wsl2-rings-2026-12-26.json). Mining500 and native Windows Nostr association passed separately; [receipt](evidence/mining500-wsl2-nostr-windows-2026-12-26.json). Preserve earlier results. The [Docker continuity profiles](../experiments/satsisquorum-docker/README.md) have static config evidence only; real start/resume and payment/mining adapters remain pending. No new public Nostr activity, actual 500 LND or real funds.
+Use the [Windows queue](satsisquorum-lab.md#windows-11-reproduction-queue): `Run-SatsIsquorum.cmd`, then `--wire`, then the isolated [native Linux/WSL2 experiments](../experiments/satsisquorum-native/README.md) and [mining500](../experiments/satsisquorum-native/mining500.md). The 20/30 profiles passed in Ubuntu WSL2 on 26 December; [receipt](evidence/native-wsl2-rings-2026-12-26.json). Mining500 and native Windows Nostr association passed separately; [receipt](evidence/mining500-wsl2-nostr-windows-2026-12-26.json). Preserve earlier results. The [Docker continuity profiles](../experiments/satsisquorum-docker/README.md) passed static checks for all three profiles and actual 20-profile empty-network start/resume on Windows 11. [Receipt](evidence/docker20-continuity-windows-2026-12-26.json). Other profile runtimes, funded-state recovery and payment/mining adapters remain pending. No new public Nostr activity, actual 500 LND or real funds.
 
 ## Common current offline runner (Windows/Linux)
 
