@@ -1,5 +1,7 @@
 # SatsIsfactory
 
+> **Draft research candidate (PR #48).** Main is a different revision. Linux evidence is recorded; Windows validation of the new recovery suite remains pending. Use the pinned candidate source below, not the moving main branch.
+
 **Can strangers trade in bitcoin with a credible, inexpensive path for disputes?**
 
 SatsIsfactory is an open-source research laboratory exploring how buyers and sellers could sign agreed terms, protect the principal under Bitcoin spending conditions, and compensate reviewers in sats when evidence is disputed. No new token or mandatory platform is assumed as a design goal.
@@ -49,7 +51,7 @@ SatsIsfactory is an open-source research laboratory exploring how buyers and sel
 
 ## Reproduce the research
 
-Get the [source ZIP](https://github.com/JimBLogic/SatsIsfactory/archive/refs/heads/main.zip) or clone `https://github.com/JimBLogic/SatsIsfactory.git` into a short path. For a historical result, use its exact recorded revision, not the moving main branch.
+For the next Windows session, use the [reviewed candidate ZIP (`246ba477`)](https://github.com/JimBLogic/SatsIsfactory/archive/246ba4775232aaf4dd7de9402d3eeb85e0fe6f1b.zip) or the pinned Git workflow in the [Windows queue](docs/windows-next-session-2026-12-29.md). The implementation receipt references its recorded parent revision; the candidate ZIP includes that implementation and the reviewed documentation. A ZIP has no Git metadata: record the exact download URL and verify an independent digest when available; Git pinning is preferred. The [stable main ZIP](https://github.com/JimBLogic/SatsIsfactory/archive/refs/heads/main.zip) is a different, older research snapshot and does not include these candidate-only recovery instructions.
 
 Start with the **offline**, guided Rust suite. It neither starts Docker nor makes payments. Prepare the locked dependency cache explicitly; see the [first-time guide](experiments/satsisquorum-offline-runner/README.md).
 
