@@ -68,10 +68,11 @@ B1–B5 sum **657,600 reported rows**; B2–B5 seven hashes match across Windows
 | **OFFLINE LOCAL STORAGE** [B6d](fair-queue-b6d.md) | Writer and inspector share the same 4,096-record and 8,192-byte bounds. New reservation at capacity refused; damaged state preserved. 39 tests per profile including earlier interruption tests. | No physical disk exhaustion or power loss; Windows pending. |
 | **ACTUAL LOCAL OS FAILURE** [B6e](fair-queue-b6e.md) | Two per-child file-size limits, four executions, kernel EFBIG; pending bytes and lock preserved. | Not ENOSPC, power loss or Windows. |
 | **ACTUAL REGTEST — NEGATIVE RESULT** [F2](payment-fault-readback-f2.md) | One 10,000-sat application request; response discarded; sender restarted; unsettled channel after bounded wait. STOP, no resend. | No independent confirmation, no receiver/Core restart, no automatic recovery. |
+| **ACTUAL REGTEST — PARTIAL OBSERVATION** [F2b](payment-fault-readback-f2b.md) | Distinct 1,234-sat request, two matching history readbacks after restart (sender SUCCEEDED, receiver SETTLED); 1,001 msat fee; channel remained nonreciprocal with one pending HTLC. STOP, no resend. | Matching endpoint history is not fully settled transport; no diagnosis of protocol defect or loss. |
 | **OFFLINE CASE BINDING** [N02-D](satsisquorum-n02d-referral-gate.md) | 240 signed fixture executions: 20 seller, 20 buyer, 200 referral; incomplete snapshots stop and no native referral payout authority. | Complete-panel synthetic schema, no actual chain or payment. |
-| **OFFLINE MODEL** [F1](payment-observation-f1.md) · [F1b](payment-observation-f1b.md) | 16 tests per profile, 8,000 sequences, 128 omission masks; unchanged plan allocations and no retry authority. | Complete plan supplied by caller, no authenticated/persistent journal or actual payment. |
+| **OFFLINE MODEL** [F1](payment-observation-f1.md) · [F1b](payment-observation-f1b.md) · [F1c](payment-observation-f1c.md) | 22 tests per profile, 8,000 sequences, 128 omission masks; bounded replay of a complete recorded synthetic log. | Complete plan supplied by caller, no authenticated/persistent journal or actual payment. |
 
-[Interruption decision tree and remaining risks](interruption-roundtable-2026-12-29.md) · [Recovery-only runner: Linux entrypoint and controlled interruption receipt](evidence/recovery-offline-runner-linux-2026-12-29.json).
+[Interruption decision tree and remaining risks](interruption-roundtable-2026-12-29.md) · [Recovery-only runner: Linux entrypoint and controlled interruption receipt](evidence/recovery-offline-runner-linux-2026-12-29.json) · [F1c integrated rerun](evidence/recovery-offline-runner-f1c-linux-2026-12-29.json).
 
 ## Next gates and archive
 

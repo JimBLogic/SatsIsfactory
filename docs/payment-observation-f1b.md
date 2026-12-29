@@ -50,6 +50,6 @@ real-network payment, a distributed lock, independent journal ownership or
 an authenticated receipt. No new or previously uncertain attempt may be
 automatically retried.
 
-[Sanitized result](evidence/payment-observation-f1b-linux-2026-12-29.json) ·
+[Follow-up F1c bounded replay](payment-observation-f1c.md) · [Sanitized result](evidence/payment-observation-f1b-linux-2026-12-29.json) ·
 [Crate](../experiments/satsisquorum-payment-observation/) ·
 [Windows queue](windows-next-session-2026-12-29.md).

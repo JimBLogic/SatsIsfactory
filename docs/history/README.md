@@ -72,6 +72,8 @@ evidence and the exact code revision.
 | [F1b](../payment-observation-f1b.md) | Dec 29 | Immutable complete synthetic plan; delayed/omitted/conflicting readbacks, exhaustive bounded sequences | Linux offline PASS; no actual transport |
 | [N02-D](../satsisquorum-n02d-referral-gate.md) | Dec 29 | Complete signed synthetic panel and referral boundary; incomplete snapshots stop | Offline Linux PASS; native referral settlement pending |
 | [F2](../payment-fault-readback-f2.md) | Dec 29 | One planned native Regtest payment, lost app acknowledgement and sender restart | STOP_NO_RETRY; no dual readback, later restarts not attempted |
+| [F1c](../payment-observation-f1c.md) | Dec 29 | Bounded ordered replay of complete synthetic observation history | Linux offline PASS; no persistence or authenticated authority |
+| [F2b](../payment-fault-readback-f2b.md) | Dec 29 | Separate native Regtest payment; matching endpoint history after sender restart, transport pending | STOP_F2B_NO_RETRY; no second payment request |
 
 ## Current frontier
 

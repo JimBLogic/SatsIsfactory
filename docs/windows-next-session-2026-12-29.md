@@ -10,7 +10,8 @@ Use [draft PR #48](https://github.com/JimBLogic/SatsIsfactory/pull/48),
 branch `research/b6-interruption-20261229`. Use the exact reviewed head SHA
 from the accompanying checkpoint update; the branch can change. Copy the full
 40-character commit SHA into the variable below before running. A mismatch
-is a stop, not permission to silently use newer code. Keep the existing
+is a stop, not permission to silently use newer code. The new clone checks
+out that exact reviewed commit even if the draft branch advances later. Keep the existing
 `sats-b5` folder, all reports and journals intact.
 
 ```powershell
@@ -21,6 +22,8 @@ if (Test-Path $repo) { throw 'Use a fresh short folder; preserve previous result
 git clone --branch research/b6-interruption-20261229 --single-branch https://github.com/JimBLogic/SatsIsfactory.git $repo
 if ($LASTEXITCODE -ne 0) { throw 'Clone failed; do not overwrite existing folder' }
 Set-Location $repo
+git checkout --detach $expected
+if ($LASTEXITCODE -ne 0) { throw 'Reviewed commit not available; stop' }
 $actual = (git rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0 -or $actual -ne $expected) { throw 'Candidate revision differs; stop and confirm' }
 ```
@@ -32,7 +35,7 @@ extracted repository root. Record the downloaded SHA manually; a ZIP has no
 Git identity metadata. All commands below use the actual root, not a
 hardcoded ZIP folder.
 
-## 1. B6 + B6b + B6c + B6d and F1 + F1b (ready, offline)
+## 1. B6 + B6b + B6c + B6d and F1 + F1b + F1c (ready, offline)
 
 One narrow runner now executes both dependency-free crates, with fresh logs
 and no historical suites, real payments, Docker, Python or dependency
@@ -50,15 +53,19 @@ if ($LASTEXITCODE -ne 0) { throw 'Recovery verification failed; preserve report'
 
 Expected reference (Linux): **8/8 runner stages**, B6 **39** top-level tests
 per debug/release profile (32 library, 5 local registry integration, 2
-readback CLI), F1 **16** per profile. Nested child output is not counted again.
+readback CLI), F1 **22** per profile. Nested child output is not counted again.
 The log folder is printed at runtime. Share its `run.tsv`, `source.txt`,
 `toolchain.txt`, and stage output logs. An absent COMPLETE marker or an error
-is not a successful run. Do not repeat an earlier successful payout.
+is not a successful run. A compile or test stage can be quiet because stdout
+and stderr are written to its own files. Do not start a second concurrent
+runner to check progress; inspect the latest log and process state. If you
+stop the offline launcher, keep its incomplete report. Do not repeat an
+earlier successful payout.
 
 [Runner and output format](../experiments/satsisquorum-recovery-runner/README.md)
 · [B6](fair-queue-b6.md) · [B6b](fair-queue-b6b.md) · [B6c](fair-queue-b6c.md)
 · [B6d](fair-queue-b6d.md) · [F1](payment-observation-f1.md)
-· [F1b](payment-observation-f1b.md).
+· [F1b](payment-observation-f1b.md) · [F1c](payment-observation-f1c.md).
 
 The optional [B6e Linux OS write-limit test](fair-queue-b6e.md) is not part
 of the native Windows queue. It already passed in its own Linux fixture.
@@ -109,7 +116,10 @@ and unique attempt/report location before Windows execution.
 
 [F2](payment-fault-readback-f2.md) is a real negative Linux Regtest result.
 Do not repeat the stopped attempt or treat its reserved amount as available.
-A separate improved fault scenario is required before Windows Regtest.
+[F2b](payment-fault-readback-f2b.md) separates matching endpoint histories
+from transport readiness and also stopped conservatively. Do not retry these
+existing cases. A separate verified fault candidate is required before
+Windows Regtest.
 
 N01 Windows/Docker adapter; original idle/archived reports read-only if
 available; a separate fresh funded-state continuity scenario. Docker30 and

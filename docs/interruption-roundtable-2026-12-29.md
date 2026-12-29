@@ -69,8 +69,10 @@ raw wallet databases, macaroon credentials, private keys or real identities.
 | B6d local storage | 39 tests per profile; exact B5 reference; full/pending boundary stops | [B6d](fair-queue-b6d.md) |
 | B6e actual local OS write refusal | Two file-size limits in both profiles return EFBIG, incomplete state preserved, no shared-disk exhaustion | [B6e](fair-queue-b6e.md) |
 | F1b complete-plan snapshot | 16 tests per profile; 8,000 paths and 128 omission masks; no retry | [F1b](payment-observation-f1b.md) |
+| F1c bounded replay | 22 cumulative tests per profile; whole synthetic history re-folded, incomplete sequence rejected | [F1c](payment-observation-f1c.md) |
 | N02-D signed case | 240 signed complete-panel fixture executions, incomplete state stops, no native referral payout | [N02-D](satsisquorum-n02d-referral-gate.md) |
 | F2 actual Regtest restart | One synthetic request; sender restart reached RPC readiness, unsettled channel blocked independent end-to-end reconciliation. STOP_NO_RETRY. | [F2](payment-fault-readback-f2.md) |
+| F2b actual Regtest | Distinct 1,234-sat request, exact matching endpoint history after sender restart, router channel still pending. STOP_F2B_NO_RETRY. | [F2b](payment-fault-readback-f2b.md) |
 | Recovery-only runner | Eight stages passed; one deliberate format failure and two owned group interruptions did not show complete or overwrite older reports | [Runner receipt](evidence/recovery-offline-runner-linux-2026-12-29.json) |
 
 ## Limits that still matter
@@ -98,3 +100,24 @@ external review. No automatic retries or production usage are authorized.
 
 No previous successful or uncertain payment experiment should be repeated
 solely because this guide changed.
+
+## Upstream protocol and API references
+
+The distinction between outgoing payment history, invoice receipt and current
+channel state follows the separate official interfaces: Lightning Labs
+[ListPayments](https://lightning.engineering/api-docs/api/lnd/lightning/list-payments/),
+[LookupInvoice](https://lightning.engineering/api-docs/api/lnd/lightning/lookup-invoice/)
+and [ListChannels](https://lightning.engineering/api-docs/api/lnd/lightning/list-channels/).
+The first can include pending/failed outgoing records and an independent total
+count; the second reports the receiver's invoice; the third exposes pending
+HTLCs and channel balances. These references are not substitutes for live
+observations of the pinned daemon versions.
+
+The Lightning [BOLT #2 peer protocol](https://github.com/lightning/bolts/blob/master/02-peer-protocol.md)
+specifies commitment-state acknowledgement exchanges. That is a reason to
+distinguish recorded payment results from both peers' channel state; it does
+not diagnose the cause of the unsettled state observed in F2/F2b. Bitcoin
+Core's [gettxout RPC](https://bitcoincore.org/en/doc/32.0.0/rpc/blockchain/gettxout/)
+separately reports an output that remains unspent, unlike proof that a
+transaction output once existed. The fresh Regtest experiments do not
+establish upstream vulnerabilities or general mainnet behavior.

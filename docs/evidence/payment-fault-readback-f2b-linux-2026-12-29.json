@@ -1,0 +1,163 @@
+{
+  "additional_payment_rpc_attempts": 0,
+  "all_owned_child_processes_stopped": true,
+  "application_response_discarded": true,
+  "baseline_commit": "e64bbff85d89e7f58dc2cd1226d8e7a7edd9dd79",
+  "bounded_channel_wait_seconds": 30,
+  "channel_capacity_total_sat": 200000,
+  "channel_samples": 33,
+  "completed_payment_confirmation": false,
+  "confirmed_channel_count": 2,
+  "core_restart_attempted": false,
+  "core_version": "/Satoshi:32.1.0/",
+  "date": "2026-12-29",
+  "distinct_from_f2": true,
+  "distinct_lnd_nodes": 3,
+  "dual_observation_count": 2,
+  "early_channels": {
+    "channel_gate_ready": false,
+    "readings": [
+      {
+        "actor": "actor01",
+        "actor_active": false,
+        "actor_local_sat": 45294,
+        "actor_pending_htlcs": 0,
+        "actor_remote_sat": 51235,
+        "actor_unsettled_sat": 0,
+        "reciprocal_balances": false,
+        "router_active": true,
+        "router_local_sat": 50000,
+        "router_pending_htlcs": 1,
+        "router_remote_sat": 44864,
+        "router_unsettled_sat": 1235
+      },
+      {
+        "actor": "actor02",
+        "actor_active": true,
+        "actor_local_sat": 47764,
+        "actor_pending_htlcs": 0,
+        "actor_remote_sat": 48766,
+        "actor_unsettled_sat": 0,
+        "reciprocal_balances": true,
+        "router_active": true,
+        "router_local_sat": 48766,
+        "router_pending_htlcs": 0,
+        "router_remote_sat": 47764,
+        "router_unsettled_sat": 0
+      }
+    ],
+    "receiver_credit_sat": 1234,
+    "same_chain_and_funding": true,
+    "sender_debit_sat": 1236
+  },
+  "elapsed_seconds": 46.868,
+  "environment": {
+    "docker_tested": false,
+    "os": "Linux x86_64",
+    "python": "3.12.16",
+    "windows_tested": false
+  },
+  "graceful_sender_shutdown": true,
+  "history_observation": {
+    "matching_dual_history": true,
+    "other_complete_and_incomplete_record_count": 0,
+    "receiver_record_paid_sat": 1234,
+    "receiver_state": "SETTLED",
+    "retry_authority": false,
+    "sender_complete_and_incomplete_record_count": 1,
+    "sender_record_amount_sat": 1234,
+    "sender_record_fee_msat": 1001,
+    "sender_state": "SUCCEEDED"
+  },
+  "identical_pre_and_post_gate_history": true,
+  "last_channels": {
+    "channel_gate_ready": false,
+    "readings": [
+      {
+        "actor": "actor01",
+        "actor_active": true,
+        "actor_local_sat": 45294,
+        "actor_pending_htlcs": 0,
+        "actor_remote_sat": 51235,
+        "actor_unsettled_sat": 0,
+        "reciprocal_balances": false,
+        "router_active": true,
+        "router_local_sat": 50000,
+        "router_pending_htlcs": 1,
+        "router_remote_sat": 44864,
+        "router_unsettled_sat": 1235
+      },
+      {
+        "actor": "actor02",
+        "actor_active": true,
+        "actor_local_sat": 47764,
+        "actor_pending_htlcs": 0,
+        "actor_remote_sat": 48766,
+        "actor_unsettled_sat": 0,
+        "reciprocal_balances": true,
+        "router_active": true,
+        "router_local_sat": 48766,
+        "router_pending_htlcs": 0,
+        "router_remote_sat": 47764,
+        "router_unsettled_sat": 0
+      }
+    ],
+    "receiver_credit_sat": 1234,
+    "same_chain_and_funding": true,
+    "sender_debit_sat": 1236
+  },
+  "limits": "Matching local daemon payment records and actor channel deltas do not imply fully reconciled reciprocal channel state or liveness. No root cause or general protocol defect proven. No receiver/Core restart, external network, or atomic escrow/Lightning settlement. The raw report and private data remain local; hashes are integrity commitments, not authentication.",
+  "lnd_versions": [
+    "0.21.8-beta commit=v0.21.8-beta"
+  ],
+  "matching_dual_history": true,
+  "offline_policy_tests": {
+    "failed": 0,
+    "passed": 12,
+    "scope": "synthetic classification and channel-gate assertions"
+  },
+  "payment_outcome": "MATCHING_DUAL_HISTORY_TRANSPORT_PENDING",
+  "payment_reservation": "ATTEMPT_RESERVED",
+  "payment_rpc_attempts_reserved": 1,
+  "prior_f2_report_sha256": "262388a5aea1be1160807f12e7dc99da6719d7508dbab97470ff8bd1c00edfbe",
+  "receiver_restart_attempted": false,
+  "recorded_stop_readback": {
+    "exit_code": 2,
+    "live_daemons_queried": false,
+    "status": "RECORDED_F2B_STOP_NO_RETRY"
+  },
+  "requested_payment_sat": 1234,
+  "resource_summary": {
+    "minimum_disk_available_bytes": 2850353152,
+    "minimum_memory_available_kib": 6150604,
+    "peak_aggregate_owned_rss_kib": 1043200,
+    "peak_system_used_fraction": 0.39738,
+    "sample_count": 1728
+  },
+  "retry_authority": false,
+  "schema": "satsisfactory-native-f2b-sanitized-evidence-v1",
+  "scope": "Actual distinct fresh isolated Regtest effort, new wallets and journal; simulated application acknowledgement loss followed by owned sender restart. No packet loss injection and no real funds.",
+  "sender_old_rpc_unreachable": true,
+  "sender_restart_attempted": true,
+  "source_report_sha256": "20400cfa5fdb2bda54aaf9de2e6560584adb7e08dc65f67800a0be19ce8df9f6",
+  "source_sha256": {
+    "experiments/satsisquorum-native/native2.py": "5bdf7ff935085c3f464a8734c189cd3e4645cc934e4feeb75e1d63ea57572e45",
+    "experiments/satsisquorum-native/native_fault_readback.py": "8ba4efe7f285ed26b5d7f090ac3b7b1e84ddf8b84ff040f97c7c536b62ae514c",
+    "experiments/satsisquorum-native/native_fault_readback_b.py": "527a71990bb7cdc35e8c19c49e8f671c6569ea4b4fea047646c20748b13e7266",
+    "experiments/satsisquorum-native/readback_fault_b.py": "b237b02058ac9ab4263d172ac5126cc5170179c9109524572c7575f2ef2f2d9d",
+    "experiments/satsisquorum-native/test_fault_b_policy.py": "3b878a511816b02dce56acf8cac8bb5bc90b251f8a4c848b3d548101b1997096"
+  },
+  "stage": "finished_observation_no_retry",
+  "status": "STOP_F2B_NO_RETRY",
+  "transport_ready": false,
+  "verified_upstream_pins": {
+    "core": "61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963",
+    "lnd": "4910a14801e10164ca2ea67f5935e2486874331d56bbd0638a68c6158a8e82c9",
+    "verified_binary_sha256": {
+      "bitcoin-cli": "83dad233fb62b1b2931efd446f7c66fe02585055143e0f0087c742732c75b52d",
+      "bitcoind": "580ac61190154da31aac3f82d13c4254ef453d70e1bf2c39d338dac5129c92ac",
+      "lncli": "5674a245ff3a3a0edca1483689222bdd3d013c09870c1cf08e875341808a7f2d",
+      "lnd": "daa1a6c0c1c83fd48cc6f283b39ce6882828ecb00205dd03ecd3c539545677e8"
+    }
+  }
+}

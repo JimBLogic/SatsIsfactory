@@ -441,4 +441,5 @@ mod tests {
     }
 }
 
+pub mod replay;
 pub mod snapshot;

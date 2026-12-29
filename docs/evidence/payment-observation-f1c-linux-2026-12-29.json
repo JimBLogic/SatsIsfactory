@@ -1,0 +1,75 @@
+{
+  "schema": "satsisfactory-offline-payment-observation-evidence-v1",
+  "date_utc": "2026-12-29",
+  "baseline_commit": "e64bbff85d89e7f58dc2cd1226d8e7a7edd9dd79",
+  "scope": "synthetic in-memory observations and bounded replay",
+  "platform": "Linux 6.18.64 x86_64",
+  "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+  "clippy": "0.1.100 (20ddd01716 2026-11-25)",
+  "commands": [
+    "cargo fmt --check",
+    "cargo test --locked --offline -- --nocapture",
+    "cargo clippy --locked --offline --all-targets -- -D warnings",
+    "cargo test --release --locked --offline -- --nocapture",
+    "git diff --check"
+  ],
+  "test_results": {
+    "format_check": "PASS",
+    "strict_clippy": "PASS",
+    "debug_tests": 22,
+    "release_tests": 22,
+    "tests_failed_per_profile": 0,
+    "f1_existing_tests_per_profile": 8,
+    "f1b_added_tests_per_profile": 8,
+    "f1c_added_tests_per_profile": 6,
+    "diff_check": "PASS"
+  },
+  "f1b": {
+    "budget_sat": 50000,
+    "planned_seats": 7,
+    "sat_per_seat": 7142,
+    "unallocated_sat": 6,
+    "three_round_sequences": 8000,
+    "sequence_steps": 24000,
+    "sequences_containing_exact_dual_readback": 1141,
+    "seven_seat_omission_masks": 128,
+    "omission_checks": 512,
+    "sticky_review_and_conservation": "PASS"
+  },
+  "f1c": {
+    "replay_sources": "caller-supplied plan, expected per-round counts and in-memory observation batches",
+    "maximum_seats": 512,
+    "maximum_rounds": 1024,
+    "maximum_total_readbacks": 65536,
+    "fixture_rounds": 5,
+    "fixture_observations": 5,
+    "reconstructed_equals_uninterrupted_value": true,
+    "confirmed_sat": 14284,
+    "unresolved_sat": 35710,
+    "unallocated_sat": 6,
+    "confirmed_fee_msat": 2014,
+    "sticky_review_required": true,
+    "noncontiguous_sequences_rejected": true,
+    "truncated_round_and_wrong_count_rejected": true,
+    "malformed_later_round_returns_no_partial_snapshot": true,
+    "empty_rounds_require_explicit_record": true,
+    "three_round_permutations_checked": 6,
+    "three_round_permutations_accepted": 1
+  },
+  "source_sha256": {
+    "src/lib.rs": "888636f81d84275238330bc1f2155a38aa6ba02a438520cdf43dc63bf5fbf7b7",
+    "src/snapshot.rs": "a750a73d6adcf57ebe13da24dee1b90b74055b1b6d8bf885640ddc91b8587f7a",
+    "src/replay.rs": "1e8cfcfe9e44f220a80f42534d7eb99411097c6c61852be10302a582bbfeff04"
+  },
+  "verification_limits": {
+    "actual_process_restart_tested": false,
+    "disk_persistence_tested": false,
+    "authentic_log_proven": false,
+    "real_receipt_verified": false,
+    "funds_moved": false,
+    "retry_authority": false,
+    "windows_runtime": "NOT_TESTED",
+    "note": "The envelope is trusted caller input; a complete relabelled/replaced log and envelope cannot be independently detected. A reduced or isolated log must never be treated as a fresh authorization."
+  }
+}

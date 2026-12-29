@@ -50,7 +50,7 @@ The runner reached the channel-readiness gate after restarting the sender. The g
 
 The independent saved-report check classified the stopped reservation as `RECORDED_STOP_NO_RETRY` (exit 2, not success). Thirteen offline validator tests passed, including incomplete, contradictory and stopped report checks. Source report SHA-256, exact tested runner hashes, sanitized metrics and limitations are recorded in [the evidence summary](evidence/payment-fault-readback-f2-linux-2026-12-29.json). The original private journal retains `ATTEMPT_RESERVED`; no automatic retry authority exists.
 
-### Next bounded improvement (not yet run)
+### Next bounded improvement (tested separately in [F2b](payment-fault-readback-f2b.md))
 
 Separate payment-history observations from channel readiness. In a future fresh isolated case, collect sender/receiver status as soon as both authenticated local read-only RPCs are available, even if a channel remains unsettled; retain the unresolved reservation and never infer settlement from either single-sided status. Only complete dual evidence and exact balance/funding reconciliation may mark the test confirmed. Keep the local lab's authentication/configuration available in its private directory for controlled read-only recovery, but never export those credentials. Report the precise stage and readiness deadline in the sanitized summary. Do not retry the original transfer, delete its reservation, or start a fresh test on its existing wallet data.
 

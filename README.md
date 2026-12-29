@@ -39,8 +39,8 @@ SatsIsfactory is an open-source research laboratory exploring how buyers and sel
 ### What is next?
 
 - **B6 (Linux verified, Windows pending):** [read-only interruption evidence](docs/fair-queue-b6.md) at four real local writer checkpoints. B6b preserves two records in a detached local test copy. B6c tests its readiness gate under seven interruptions. B6d aligns writer and inspector capacity. [B6b](docs/fair-queue-b6b.md) · [B6c](docs/fair-queue-b6c.md) · [B6d](docs/fair-queue-b6d.md). No automatic reconciliation, unlock, payout or retry.
-- **F1 (offline verified, Windows pending):** [uncertain payment acknowledgements](docs/payment-observation-f1.md); [F1b](docs/payment-observation-f1b.md) retains allocations when readback is incomplete. Abstract accounting never authorizes reissue.
-- **F2 (actual Regtest negative result):** [payment acknowledgement and restart](docs/payment-fault-readback-f2.md); one request dispatched, sender restarted, channel-readiness deadline expired, reservation held; no resend.
+- **F1 (offline verified, Windows pending):** [uncertain payment acknowledgements](docs/payment-observation-f1.md); [F1b](docs/payment-observation-f1b.md) retains allocations when readback is incomplete; [F1c](docs/payment-observation-f1c.md) adds bounded replay. Abstract accounting never authorizes reissue.
+- **F2 (actual Regtest negative result):** [payment acknowledgement and restart](docs/payment-fault-readback-f2.md); one request dispatched, sender restarted, channel-readiness deadline expired, reservation held; no resend. [F2b](docs/payment-fault-readback-f2b.md) observed matching payment history while transport remained pending.
 - **N02/N03:** [N02-D signed referral boundary](docs/satsisquorum-n02d-referral-gate.md) passed offline; integrated inconclusive or 7/10 case, agreed recovery and actual earned-credit accounting remain pending.
 - **N04/N05:** N01 Windows/Docker adapter, funded-state recovery and staged scale with resource guards.
 - **N06:** consented human review, authentic evidence, privacy and market viability. No mainnet use.
