@@ -9,6 +9,10 @@ SatsIsfactory is an open-source research laboratory exploring how buyers and sel
 
 **[Understand the idea](docs/visual-overview.md)** · **[See the evidence](docs/evidence-map.md)** · **[Run safely](docs/start-here.md)** · **[Contribute](CONTRIBUTING.md)** · **[Glossary](GLOSSARY.md)**
 
+> **Latest research candidate — 29 December (draft, unmerged).** This main-branch README describes the 26 December merged baseline. [Visual recovery chronology and experimental evidence](docs/history/2026-12-29-candidate.md) separates four independent Linux Regtest experiments (two conservative STOP outcomes and two bounded post-drain passes) from pending Windows verification.
+>
+> [Exact candidate Windows test queue](https://github.com/JimBLogic/SatsIsfactory/blob/246ba4775232aaf4dd7de9402d3eeb85e0fe6f1b/docs/windows-next-session-2026-12-29.md) · [Commit-specific source ZIP](https://github.com/JimBLogic/SatsIsfactory/archive/246ba4775232aaf4dd7de9402d3eeb85e0fe6f1b.zip) · [Draft PR #48](https://github.com/JimBLogic/SatsIsfactory/pull/48). Do not rerun historical or uncertain payouts.
+
 ## The research question
 
 [![Conceptual workflow: agreed terms, separately protected principal, signed evidence review and bounded Lightning rewards.](assets/diagrams/overview-three-layers-2026-12-26.svg)](docs/visual-overview.md)
