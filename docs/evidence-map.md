@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Visual overview](visual-overview.md) · [Run safely](start-here.md) · [Chronological record](history/README.md)
 
-**Current through 26 December 2026.** Evidence classes:
+**Current through 29 December 2026 (draft research branch).** Evidence classes:
 
 - **ACTUAL REGTEST** = observed operation on private upstream Core/LND, synthetic funds.
 - **LOCAL WIRE / LOCAL CRYPTO** = actual local message, signature or media operations under fixtures, not a public relay or human validation.
@@ -59,6 +59,19 @@ B1–B5 sum **657,600 reported rows**; B2–B5 seven hashes match across Windows
 | **ACTUAL CORE + LOCAL CRYPTO** [500 allocations](satsisquorum-500.md) | 600 blocks, 500 mature coinbases in one wallet. Windows Rust: 500 Nostr associations, 1,000 verified events, 500 tampered rejected. [Receipt](evidence/mining500-wsl2-nostr-windows-2026-12-26.json) | 20/80 modeled allocation, no on-chain split, spend ownership or 500 actual funded channels. |
 | **OFFLINE VERIFIED** [500/1500 models](satsisquorum-500.md) | Separate 500-actor star and sparse peer model. | Not funded LND networks. |
 | **ACTUAL LOCAL INFRASTRUCTURE** [Docker20](../experiments/satsisquorum-docker/README.md) | 21/21 node keys unchanged, 22 volumes retained, same genesis tip, zero channels, all stopped. [Receipt](evidence/docker20-continuity-windows-2026-12-26.json) | Graceful empty-state continuity only. Docker30, mining500 Docker and funded-state restart remain pending. |
+
+## Interruption and acknowledgement research (29 December)
+
+| Evidence class | Verified result | Limit |
+|---|---|---|
+| **OFFLINE LOCAL PROCESS** [B6](fair-queue-b6.md) · [B6b](fair-queue-b6b.md) · [B6c](fair-queue-b6c.md) | Four controlled writer stops, detached-copy check and seven controlled copy stops (six refused, one complete readback). | Local trusted test directories only, no takeover or automatic unlock. |
+| **OFFLINE LOCAL STORAGE** [B6d](fair-queue-b6d.md) | Writer and inspector share the same 4,096-record and 8,192-byte bounds. New reservation at capacity refused; damaged state preserved. 39 tests per profile including earlier interruption tests. | No physical disk exhaustion or power loss; Windows pending. |
+| **ACTUAL LOCAL OS FAILURE** [B6e](fair-queue-b6e.md) | Two per-child file-size limits, four executions, kernel EFBIG; pending bytes and lock preserved. | Not ENOSPC, power loss or Windows. |
+| **ACTUAL REGTEST — NEGATIVE RESULT** [F2](payment-fault-readback-f2.md) | One 10,000-sat application request; response discarded; sender restarted; unsettled channel after bounded wait. STOP, no resend. | No independent confirmation, no receiver/Core restart, no automatic recovery. |
+| **OFFLINE CASE BINDING** [N02-D](satsisquorum-n02d-referral-gate.md) | 240 signed fixture executions: 20 seller, 20 buyer, 200 referral; incomplete snapshots stop and no native referral payout authority. | Complete-panel synthetic schema, no actual chain or payment. |
+| **OFFLINE MODEL** [F1](payment-observation-f1.md) · [F1b](payment-observation-f1b.md) | 16 tests per profile, 8,000 sequences, 128 omission masks; unchanged plan allocations and no retry authority. | Complete plan supplied by caller, no authenticated/persistent journal or actual payment. |
+
+[Interruption decision tree and remaining risks](interruption-roundtable-2026-12-29.md) · [Recovery-only runner: Linux entrypoint and controlled interruption receipt](evidence/recovery-offline-runner-linux-2026-12-29.json).
 
 ## Next gates and archive
 

@@ -96,3 +96,21 @@ fn duplicate_seat_rejected_without_state() {
     assert_eq!(fs::read_dir(&d).unwrap().count(), 0);
     fs::remove_dir_all(d).unwrap();
 }
+
+#[test]
+fn full_registry_cli_reports_capacity_without_creating_a_record() {
+    let d = temp("capacity");
+    for n in 0..4096_u32 {
+        fs::write(d.join(format!("{n:020}.record")), format!("{n};{n};1\n")).unwrap();
+    }
+    assert_eq!(
+        result(child(&d, "4095", "4095", &["1"])),
+        "AlreadyCommitted"
+    );
+    assert_eq!(result(child(&d, "4096", "4096", &["1"])), "CapacityReached");
+    assert_eq!(fs::read_dir(&d).unwrap().count(), 4096);
+    assert!(!d.join("writer.lock").exists());
+    assert!(!d.join("pending.record").exists());
+    assert!(!d.join("00000000000000004096.record").exists());
+    fs::remove_dir_all(d).unwrap();
+}

@@ -1,74 +1,95 @@
 # Next Windows session — ordered, cumulative verification
 
-**Do not run anything until you have access to your PC.** This queue is additive:
-run the newest compatible candidate once, check each result, and stop on a
-failure. Earlier successful Windows runs and Regtest payouts must never be
-replayed merely because documentation changed.
+**Do not run anything until you have access to your PC.** This queue is
+additive: run the latest verified candidate once, check each result, and stop
+on failure. Do not replay old successful or uncertain Regtest payouts.
 
-## 1. B6 + B6b + B6c — same offline Rust crate (ready)
+## 0. Obtain the exact candidate once
 
-Source: [PR #48 research branch](https://github.com/JimBLogic/SatsIsfactory/pull/48),
-branch `research/b6-interruption-20261229`. Use a **new short directory**;
-do not overwrite the old `sats-b5` folder. This branch is a research candidate,
-not the main release. [B6](fair-queue-b6.md) · [B6b](fair-queue-b6b.md) · [B6c](fair-queue-b6c.md).
-
-If Git is installed, open PowerShell:
+Use [draft PR #48](https://github.com/JimBLogic/SatsIsfactory/pull/48),
+branch `research/b6-interruption-20261229`. Use the exact reviewed head SHA
+from the accompanying checkpoint update; the branch can change. Copy the full
+40-character commit SHA into the variable below before running. A mismatch
+is a stop, not permission to silently use newer code. Keep the existing
+`sats-b5` folder, all reports and journals intact.
 
 ```powershell
-git clone --branch research/b6-interruption-20261229 --single-branch https://github.com/JimBLogic/SatsIsfactory.git "$HOME\sats-b6"
+$expected = 'PASTE_EXACT_REVIEWED_COMMIT_SHA'
+if ($expected -notmatch '^[0-9a-f]{40}$') { throw 'Enter the reviewed commit SHA' }
+$repo = Join-Path $HOME ("sats-recovery-" + $expected.Substring(0,8))
+if (Test-Path $repo) { throw 'Use a fresh short folder; preserve previous results' }
+git clone --branch research/b6-interruption-20261229 --single-branch https://github.com/JimBLogic/SatsIsfactory.git $repo
 if ($LASTEXITCODE -ne 0) { throw 'Clone failed; do not overwrite existing folder' }
-Set-Location "$HOME\sats-b6"
-git rev-parse HEAD
-cargo +1.100.1 --version
-Set-Location experiments\satsisquorum-fair-queue
-$log = Join-Path (Get-Location) ("windows-b6-" + (Get-Date -Format yyyyMMdd-HHmmss))
+Set-Location $repo
+$actual = (git rev-parse HEAD).Trim()
+if ($LASTEXITCODE -ne 0 -or $actual -ne $expected) { throw 'Candidate revision differs; stop and confirm' }
+```
+
+If Git is unavailable, download the **commit-specific ZIP** from the PR's
+reviewed commit (not the moving branch archive), extract once into a short
+new directory, and set `$repo = (Get-Location).Path` from the actual
+extracted repository root. Record the downloaded SHA manually; a ZIP has no
+Git identity metadata. All commands below use the actual root, not a
+hardcoded ZIP folder.
+
+## 1. B6 + B6b + B6c + B6d and F1 + F1b (ready, offline)
+
+One narrow runner now executes both dependency-free crates, with fresh logs
+and no historical suites, real payments, Docker, Python or dependency
+downloads. If the required Rust tools are missing, use the
+[official Rust installation guide](https://rustup.rs/) and existing MSVC
+tools, then check again. No automatic installation.
+
+```powershell
+Set-Location $repo
+& .\Run-SatsIsquorum-RecoveryOffline.cmd --check
+if ($LASTEXITCODE -ne 0) { throw 'Prerequisites missing; stop' }
+& .\Run-SatsIsquorum-RecoveryOffline.cmd --guided
+if ($LASTEXITCODE -ne 0) { throw 'Recovery verification failed; preserve report' }
+```
+
+Expected reference (Linux): **8/8 runner stages**, B6 **39** top-level tests
+per debug/release profile (32 library, 5 local registry integration, 2
+readback CLI), F1 **16** per profile. Nested child output is not counted again.
+The log folder is printed at runtime. Share its `run.tsv`, `source.txt`,
+`toolchain.txt`, and stage output logs. An absent COMPLETE marker or an error
+is not a successful run. Do not repeat an earlier successful payout.
+
+[Runner and output format](../experiments/satsisquorum-recovery-runner/README.md)
+· [B6](fair-queue-b6.md) · [B6b](fair-queue-b6b.md) · [B6c](fair-queue-b6c.md)
+· [B6d](fair-queue-b6d.md) · [F1](payment-observation-f1.md)
+· [F1b](payment-observation-f1b.md).
+
+The optional [B6e Linux OS write-limit test](fair-queue-b6e.md) is not part
+of the native Windows queue. It already passed in its own Linux fixture.
+
+## 2. N02-D signed referral (ready, offline)
+
+Run the new case-binding regression separately, using the same root. It
+does not run the old common suite or a Regtest payout. The locked dependency
+cache is needed; if missing, read the error and prepare it explicitly with
+`cargo +1.100.1 fetch --locked --manifest-path $m` while connected to the
+network. Do not remove the offline flags from the later tests.
+
+```powershell
+Set-Location $repo
+$m = 'experiments/satsisquorum-case-binding/Cargo.toml'
+$log = Join-Path $repo ("results\n02d-windows-" + (Get-Date -Format yyyyMMdd-HHmmss))
 New-Item -ItemType Directory -Path $log -ErrorAction Stop | Out-Null
-cargo +1.100.1 fmt --check 2>&1 | Tee-Object "$log\fmt.log"
-if ($LASTEXITCODE -ne 0) { throw 'Format check failed' }
-cargo +1.100.1 test --locked --offline -- --nocapture 2>&1 | Tee-Object "$log\debug.log"
-if ($LASTEXITCODE -ne 0) { throw 'Debug tests failed; stop here' }
-cargo +1.100.1 clippy --locked --offline --all-targets -- -D warnings 2>&1 | Tee-Object "$log\clippy.log"
-if ($LASTEXITCODE -ne 0) { throw 'Clippy failed; stop here' }
-cargo +1.100.1 test --release --locked --offline -- --nocapture 2>&1 | Tee-Object "$log\release.log"
-if ($LASTEXITCODE -ne 0) { throw 'Release tests failed; stop here' }
+cargo +1.100.1 fmt --check --manifest-path $m 2>&1 | Tee-Object "$log\fmt.log"
+if ($LASTEXITCODE -ne 0) { throw 'Format failed' }
+cargo +1.100.1 test --locked --offline --all-targets --manifest-path $m 2>&1 | Tee-Object "$log\debug.log"
+if ($LASTEXITCODE -ne 0) { throw 'Tests failed; stop and preserve logs' }
+cargo +1.100.1 clippy --locked --offline --all-targets --manifest-path $m -- -D warnings 2>&1 | Tee-Object "$log\clippy.log"
+if ($LASTEXITCODE -ne 0) { throw 'Clippy failed' }
+cargo +1.100.1 test --release --locked --offline --all-targets --manifest-path $m 2>&1 | Tee-Object "$log\release.log"
+if ($LASTEXITCODE -ne 0) { throw 'Release failed' }
 Write-Host "Reports: $log"
 ```
 
-If Git is unavailable, download the [candidate ZIP](https://github.com/JimBLogic/SatsIsfactory/archive/refs/heads/research/b6-interruption-20261229.zip)
-and extract into a fresh short folder; start at the Rust version check in the
-extracted root. Record the branch snapshot/commit from the PR. If Rust
-1.100.1 is missing, use the [official Rust installation guide](https://rustup.rs/)
-and existing MSVC tools; rerun the prerequisites check first. No dependencies
-beyond the Rust standard library, no Docker, Python or payment access needed.
-
-Expected Linux reference: 34 top-level tests per build profile (28 library,
-4 existing local registry integration, 2 CLI; nested child output is not
-added again). Four B6 interruption lines plus B6b detached child reservation checks, pending-copy refusal and seven B6c copy interruption lines (six refused and one complete readback) in each profile. Race winners
-may differ. Share the log files and commit, not old journals or private
-wallet material. All tests are in fresh temporary synthetic directories.
-
-## 2. F1 — uncertain payment observations (ready; offline)
-
-From the repository root, clone only once as above and run this second
-dependency-free crate. Use the same log directory created in step 1 (if a
-different shell, create a new output directory). No actual payment, Docker
-or channel state involved.
-
-```powershell
-Set-Location "$HOME\sats-b6"
-$m = 'experiments/satsisquorum-payment-observation/Cargo.toml'
-cargo +1.100.1 fmt --check --manifest-path $m 2>&1 | Tee-Object "$log\f1-fmt.log"
-if ($LASTEXITCODE -ne 0) { throw 'F1 format failed' }
-cargo +1.100.1 test --locked --offline --manifest-path $m -- --nocapture 2>&1 | Tee-Object "$log\f1-debug.log"
-if ($LASTEXITCODE -ne 0) { throw 'F1 debug failed' }
-cargo +1.100.1 clippy --locked --offline --all-targets --manifest-path $m -- -D warnings 2>&1 | Tee-Object "$log\f1-clippy.log"
-if ($LASTEXITCODE -ne 0) { throw 'F1 Clippy failed' }
-cargo +1.100.1 test --release --locked --offline --manifest-path $m -- --nocapture 2>&1 | Tee-Object "$log\f1-release.log"
-if ($LASTEXITCODE -ne 0) { throw 'F1 release failed' }
-```
-
-Expected 8/8 per profile. Twenty possible abstract acknowledgement pairs,
-one exact dual observation, none with retry authority. [F1 evidence](payment-observation-f1.md).
+Expected 10 passed per profile and one intentionally ignored test requiring
+the original private N01 run. It is not a failure or a task to rerun.
+[N02-D scope](satsisquorum-n02d-referral-gate.md).
 
 ## 3. Independent authority / explicit reconciliation (not ready)
 
@@ -84,7 +105,11 @@ review credits. N03: separate 7/10 case. Do not repeat historical Phase 5
 settlement or previous N01. Await an isolated runnable Linux-tested candidate
 and unique attempt/report location before Windows execution.
 
-## 5. Native Windows/Docker portability and funded-state continuity (pending)
+## 5. F2 / funded continuity and Windows adapters (pending)
+
+[F2](payment-fault-readback-f2.md) is a real negative Linux Regtest result.
+Do not repeat the stopped attempt or treat its reserved amount as available.
+A separate improved fault scenario is required before Windows Regtest.
 
 N01 Windows/Docker adapter; original idle/archived reports read-only if
 available; a separate fresh funded-state continuity scenario. Docker30 and

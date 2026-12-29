@@ -1,5 +1,7 @@
 # B6 — Interrupted local reservation: read-only reconciliation
 
+> Follow-up: [B6d](fair-queue-b6d.md) now aligns writer and inspector storage bounds. The B6 evidence below is historical; no previous journal should be rewritten to fit.
+
 **Linux verified; Windows pending. Research only.** No network, wallets, channels, Nostr, signatures, real funds or payouts. B6 extends B5's local reservation laboratory without changing its writer policy.
 
 ## Question

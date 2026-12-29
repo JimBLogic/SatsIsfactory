@@ -1,0 +1,78 @@
+{
+  "schema": "satsisfactory-n02d-referral-gate-linux-v1",
+  "date": "2026-12-29",
+  "baseline_commit": "e64bbff85d89e7f58dc2cd1226d8e7a7edd9dd79",
+  "scope": "offline signed local synthetic fixtures; no runtime payment adapter changes",
+  "toolchain": "1.100.1",
+  "platform": "x86_64-unknown-linux-gnu",
+  "dependency_preparation": "explicit cargo fetch --locked; all tests and lint --locked --offline",
+  "tests": {
+    "debug": {
+      "passed": 10,
+      "failed": 0,
+      "ignored_private_n01": 1,
+      "unit": 9,
+      "cli_integration": 1
+    },
+    "release": {
+      "passed": 10,
+      "failed": 0,
+      "ignored_private_n01": 1,
+      "unit": 9,
+      "cli_integration": 1
+    },
+    "new_default_tests": 4
+  },
+  "complete_panel_matrix_per_profile": {
+    "vote_count_combinations": 120,
+    "layouts_per_combination": 2,
+    "fixture_executions": 240,
+    "seller": 20,
+    "buyer": 20,
+    "referral": 200,
+    "seats": 7,
+    "quorum": 5,
+    "principal_sats": 50000000,
+    "review_budget_sats": 50000,
+    "credit_per_seat_sats": 7142,
+    "credit_total_sats": 49994,
+    "unused_budget_sats": 6,
+    "all_directional_proposals_unsigned": true,
+    "referral_principal_proposals": 0
+  },
+  "interruption_checks_per_profile": {
+    "paired_partial_count_stops": 7,
+    "missing_dossier_and_closure_stops": 2,
+    "nominal_reward_path_referral_stop": true,
+    "cli_complete_readback_idempotent": true,
+    "cli_incomplete_file_rejected": true,
+    "cli_original_bytes_unchanged": true
+  },
+  "fmt": "PASS",
+  "strict_clippy": "PASS",
+  "diff_check": "PASS",
+  "source_sha256": {
+    "experiments/satsisquorum-case-binding/src/main.rs": "d0753acf39ec2ec99d49127e74f8f044321093fe46ccf141c420e6c09736a110",
+    "experiments/satsisquorum-case-binding/src/native_session.rs": "83bd241d936d9f58d82c36494583f7f8f9df5b82d86a4c7c0371a1e8881fae6f",
+    "experiments/satsisquorum-case-binding/tests/referral_readback.rs": "6d81fbc814f21cb7a2c6b92308bd447896597aac27167c390abb4cb1b1d184ab",
+    "experiments/satsisquorum-case-binding/Cargo.lock": "772e1d13086a09e06264c700ce2b89f5d4b63b20e16df3d1bdff7deaf19bbd5c"
+  },
+  "local_log_sha256": {
+    "fmt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "debug": "482024e3b210f20b27b0934ff17bd49dc3fac6ec3c229f851b6c719c61598f2e",
+    "clippy": "a3deb15a7b10f2affdb26adcd1145c971a1c9fb933194291ea6dc8e7538eacf9",
+    "release": "7bbc1cd864a606bae17dc9c81f650d6912fc616bc92b8d749562f3bb845a5e29"
+  },
+  "limits": {
+    "actual_network_fault": false,
+    "actual_payment_or_principal_release": false,
+    "actual_funds": false,
+    "windows_new_tests": "NOT_TESTED",
+    "private_original_n01_test": "NOT_RUN",
+    "partial_panel_terminal_closure": "NOT_IMPLEMENTED_IN_THIS_SIGNED_SCHEMA",
+    "actual_power_loss_or_disk_durability": "NOT_TESTED",
+    "distributed_equivocation_prevention": "NOT_TESTED",
+    "proof_of_real_humans_or_evidence_truth": false,
+    "payment_authority": false
+  }
+}

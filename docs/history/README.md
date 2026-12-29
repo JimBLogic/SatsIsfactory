@@ -67,12 +67,17 @@ evidence and the exact code revision.
 | [B6b](../fair-queue-b6b.md) | Dec 29 | Detached local copy after observed interruption, separate test process | Linux offline PASS; no authenticated handoff or payment authority |
 | [B6c](../fair-queue-b6c.md) | Dec 29 | Seven actual controlled copy-process interruptions and stale evidence guards | Linux offline PASS; no authenticated authority |
 | [F1](../payment-observation-f1.md) | Dec 29 | Abstract uncertain sender/receiver acknowledgement and exact budget accounting | Linux offline PASS; no actual transport |
+| [B6d](../fair-queue-b6d.md) | Dec 29 | Consistent bounded journal writer and inspector; capacity and damaged storage regressions | Linux offline PASS; Windows pending |
+| [B6e](../fair-queue-b6e.md) | Dec 29 | Actual Linux per-child file-size failure, EFBIG, state preserved | Linux PASS; no ENOSPC or power loss |
+| [F1b](../payment-observation-f1b.md) | Dec 29 | Immutable complete synthetic plan; delayed/omitted/conflicting readbacks, exhaustive bounded sequences | Linux offline PASS; no actual transport |
+| [N02-D](../satsisquorum-n02d-referral-gate.md) | Dec 29 | Complete signed synthetic panel and referral boundary; incomplete snapshots stop | Offline Linux PASS; native referral settlement pending |
+| [F2](../payment-fault-readback-f2.md) | Dec 29 | One planned native Regtest payment, lost app acknowledgement and sender restart | STOP_NO_RETRY; no dual readback, later restarts not attempted |
 
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
 
-**N01 passed once in the isolated native Linux laboratory.** B6/B6b/B6c local interruption and detached-copy readiness evidence now pass on Linux. F1 adds synthetic acknowledgement uncertainty checks. The next distinct checkpoints are explicit reconciled continuation and safe handling of inconclusive evidence/referral/recovery, not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
+**N01 passed once in the isolated native Linux laboratory.** B6/B6b/B6c local interruption and detached-copy readiness evidence now pass on Linux. B6d aligns the writer and reader capacity; F1/F1b add synthetic acknowledgement uncertainty and complete-plan accounting checks. The next distinct checkpoints are explicit reconciled continuation and safe handling of inconclusive evidence/referral/recovery, not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
 [Contract design](../satsisquorum-contract-design-next.md) · [Privacy roundtable](../satsisquorum-physical-evidence-privacy.md).
 
 | Next checkpoint | Required evidence | Status |

@@ -31,20 +31,21 @@ SatsIsfactory is an open-source research laboratory exploring how buyers and sel
 | **Local evidence and identities** | 48/48 synthetic media frames; 45/45 continuity/envelope assertions; 200 local wire participants. No physical delivery or human identity proof. [Evidence](docs/evidence-map.md#local-evidence-and-coordination) |
 | **Offline policy/economics** | 657,600 reported B1–B5 synthetic rows; 32 same-host registry races in B5. No real reviewer demand or distributed reservation guarantee. [Models](docs/evidence-map.md#portable-agreements-and-economic-models) |
 | **Actual local scaling** | Two separate WSL2 networks with 20 and 30 actors, 50 test payments in total; 500 mature coinbases in one wallet and 500 local Nostr associations. Not 500 actual funded channels. [Scale](docs/satsisquorum-500.md) |
-| **Local interruption** | Four controlled B5 writer stops, read-only inspection, lock and bytes preserved. No automatic recovery or payment. [B6](docs/fair-queue-b6.md) |
+| **Local interruption** | Four controlled writer stops and seven controlled copy-process stops; bounded local journal and read-only inspection. No automatic recovery or payment. [B6–B6d](docs/fair-queue-b6d.md) |
 | **Docker infrastructure** | 21/21 LND identities and 22 volumes retained after graceful stop/resume; chain at genesis, zero channels. No funded-state recovery. [Continuity](experiments/satsisquorum-docker/README.md#windows-docker-desktop-20-actor-continuity--26-december) |
 
 [Evidence tree, exact receipts and limitations](docs/evidence-map.md) · [Chronological history](docs/history/README.md).
 
 ### What is next?
 
-- **B6 (Linux verified, Windows pending):** [read-only interruption evidence](docs/fair-queue-b6.md) at four real local writer checkpoints. B6b preserves two records in a detached local test copy. B6c tests its readiness gate under seven interruptions. [B6b](docs/fair-queue-b6b.md) · [B6c](docs/fair-queue-b6c.md). No automatic reconciliation, unlock, payout or retry.
-- **F1 (offline verified, Windows pending):** [uncertain payment acknowledgements](docs/payment-observation-f1.md); abstract accounting never authorizes reissue.
-- **N02/N03:** integrated inconclusive or 7/10 case, with pre-agreed recovery, independent substitutes and exact accounting.
+- **B6 (Linux verified, Windows pending):** [read-only interruption evidence](docs/fair-queue-b6.md) at four real local writer checkpoints. B6b preserves two records in a detached local test copy. B6c tests its readiness gate under seven interruptions. B6d aligns writer and inspector capacity. [B6b](docs/fair-queue-b6b.md) · [B6c](docs/fair-queue-b6c.md) · [B6d](docs/fair-queue-b6d.md). No automatic reconciliation, unlock, payout or retry.
+- **F1 (offline verified, Windows pending):** [uncertain payment acknowledgements](docs/payment-observation-f1.md); [F1b](docs/payment-observation-f1b.md) retains allocations when readback is incomplete. Abstract accounting never authorizes reissue.
+- **F2 (actual Regtest negative result):** [payment acknowledgement and restart](docs/payment-fault-readback-f2.md); one request dispatched, sender restarted, channel-readiness deadline expired, reservation held; no resend.
+- **N02/N03:** [N02-D signed referral boundary](docs/satsisquorum-n02d-referral-gate.md) passed offline; integrated inconclusive or 7/10 case, agreed recovery and actual earned-credit accounting remain pending.
 - **N04/N05:** N01 Windows/Docker adapter, funded-state recovery and staged scale with resource guards.
 - **N06:** consented human review, authentic evidence, privacy and market viability. No mainnet use.
 
-[Full research frontier](docs/history/README.md#current-frontier).
+[Interruption and recovery roundtable](docs/interruption-roundtable-2026-12-29.md) · [Full research frontier](docs/history/README.md#current-frontier).
 
 ## Reproduce the research
 
@@ -58,7 +59,7 @@ Start with the **offline**, guided Rust suite. It neither starts Docker nor make
 | Windows CMD | `Run-SatsIsquorum-AllOffline.cmd --check` |
 | Linux / WSL2 Bash | `./Run-SatsIsquorum-AllOffline.sh --check` |
 
-Then follow the [guided offline procedure](docs/start-here.md). Windows and Linux passed the 42-step suite. The [next Windows session](docs/windows-next-session-2026-12-29.md) groups new tests. The [verification queue](docs/verification-queue.md) distinguishes completed, read-only and pending checkpoints.
+Then follow the [guided offline procedure](docs/start-here.md). Windows and Linux passed the 42-step suite. The [next Windows session](docs/windows-next-session-2026-12-29.md) groups new tests; a [narrow recovery-only runner](experiments/satsisquorum-recovery-runner/README.md) avoids repeating that historical suite. The [verification queue](docs/verification-queue.md) distinguishes completed, read-only and pending checkpoints.
 
 **Do not replay completed or uncertain Regtest payouts, delete volumes, or reuse real wallet data.** Actual tests have their own distinct projects and journals. Share sanitized reports only.
 

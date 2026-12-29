@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-29.
 
-**Next session:** [run the cumulative new Windows checkpoints in order](windows-next-session-2026-12-29.md). B6, B6b and B6c share one crate run; F1 is the second offline crate; do not repeat earlier successful payouts. Research only: isolated Regtest, synthetic identities
+**Next session:** [run the cumulative new Windows checkpoints in order](windows-next-session-2026-12-29.md). B6 through B6d and F1/F1b share the new narrow eight-stage runner; N02-D is a separate offline checkpoint. Do not repeat earlier successful payouts. Research only: isolated Regtest, synthetic identities
 and sats, no production wallets, no public relays, no automatic retries.
 
 **Workflow:** Linux and Windows verification results are recorded per scope.

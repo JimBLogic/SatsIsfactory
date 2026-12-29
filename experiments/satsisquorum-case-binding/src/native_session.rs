@@ -314,6 +314,29 @@ mod tests {
         Ok(())
     }
     #[test]
+    fn referral_observation_cannot_enter_nominal_reward_path() -> Res<()> {
+        let d = local_draft()?;
+        let f = observed(&d);
+        let b = finish(&d, &f, 4)?;
+        let report = verify_bundle(&b)?;
+        assert_eq!(report["outcome"], "referral");
+        assert_eq!(report["review_credit_sats"], 49_994);
+        assert_eq!(report["funding_observed"], false);
+        assert_eq!(report["directional_principal_proposed"], false);
+        assert!(b["intent"].is_null());
+        // Missing payout observation is the expected state for this
+        // unresolved case. The existing N01 adapter is deliberately
+        // nominal-seller-only; it must not pretend referral is a payout.
+        assert!(payout_assertion(&b, &Value::Null).is_err());
+        let referral =
+            json!({"bundle":b,"payout_observation":null,"invoices":[],"events":[],"lnd_proofs":[]});
+        let error = verify_reward_file(&referral)
+            .err()
+            .ok_or("unexpected referral reward evidence acceptance")?;
+        assert_eq!(error.to_string(), "fixed local seller fixture only");
+        Ok(())
+    }
+    #[test]
     fn wrong_network_and_unconfirmed_stop() -> Res<()> {
         let d = local_draft()?;
         let mut c = candidate(&d);

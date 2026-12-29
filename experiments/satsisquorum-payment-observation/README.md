@@ -12,5 +12,8 @@ cargo +1.100.1 test --release --locked --offline -- --nocapture
 ```
 
 [Policy, evidence and limitations](../../docs/payment-observation-f1.md).
-Linux 8/8 per profile. Windows pending, included in the unified Windows
+The F1b snapshot preserves an immutable synthetic plan, keeps omitted seats
+reserved, and retains previously confirmed amounts and sticky review flags.
+The original raw subset helper is not a complete-plan budget assertion.
+Windows pending, included in the unified Windows
 session queue. This is not integrated into a payment path.

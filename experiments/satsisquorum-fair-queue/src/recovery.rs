@@ -1,15 +1,11 @@
 //! B6: read-only local reconciliation evidence. Never unlocks, retries, or pays.
 //! Requires a quiescent, trusted local directory; cannot establish writer liveness.
-use super::{invalid, Reservation};
+use super::{invalid, read_record, Reservation, MAX_RECORDS};
 use std::{
     collections::{BTreeMap, BTreeSet},
-    fs,
-    io::{self, Read},
+    fs, io,
     path::Path,
 };
-
-const MAX_RECORDS: usize = 4096;
-const MAX_RECORD_BYTES: u64 = 8192;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Observation {
@@ -18,21 +14,6 @@ pub enum Observation {
     PendingMatchingIntent,
     CommittedMatchingRecord,
     ConflictingEvidence,
-}
-
-fn read_record(path: &Path) -> io::Result<Reservation> {
-    let metadata = fs::symlink_metadata(path)?;
-    if !metadata.file_type().is_file() || metadata.len() > MAX_RECORD_BYTES {
-        return Err(invalid("unexpected or oversized record"));
-    }
-    let mut bytes = String::new();
-    fs::File::open(path)?
-        .take(MAX_RECORD_BYTES + 1)
-        .read_to_string(&mut bytes)?;
-    if bytes.len() as u64 > MAX_RECORD_BYTES {
-        return Err(invalid("oversized record"));
-    }
-    Reservation::decode(&bytes)
 }
 
 /// Inspect a copied or quiescent trusted B5 journal after an observed interruption.
@@ -81,6 +62,12 @@ pub fn inspect_interrupted(root: &Path, expected: Reservation) -> io::Result<Obs
     }
     if records.len() > MAX_RECORDS {
         return Err(invalid("record limit"));
+    }
+    // The bounded writer cannot create a pending record at full capacity.
+    // A legacy or incomplete copy might contain one; preserve the evidence
+    // but do not describe it as a valid pending intent.
+    if records.len() == MAX_RECORDS && pending.is_some() {
+        return Err(invalid("pending record exceeds registry capacity"));
     }
     // A pending file must never coexist with a committed conflicting case or seat.
     if let Some(p) = pending {
@@ -133,7 +120,7 @@ pub(crate) fn test_checkpoint(stage: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{reserve, Decision};
+    use crate::{reserve, Decision, MAX_RECORD_BYTES};
     use std::{
         path::PathBuf,
         process::{Child, Command},
@@ -817,6 +804,176 @@ mod tests {
         fs::write(root.join("wrong-name.record"), intent().encode()).unwrap();
         assert!(inspect_interrupted(&root, intent()).is_err());
     }
+    #[test]
+    fn bounded_healthy_registry_remains_replayable_at_capacity() {
+        let f = Fixture::new();
+        let root = f.root();
+        fs::create_dir(&root).unwrap();
+        // Seed ordinary canonical records in distinct time slots; exercise the
+        // final append, replay and capacity rejection via the actual writer.
+        for n in 0..MAX_RECORDS - 1 {
+            let r = Reservation {
+                case: n as u64,
+                slot: n as u32,
+                seats: vec![1],
+            };
+            fs::write(root.join(format!("{:020}.record", r.case)), r.encode()).unwrap();
+        }
+        let final_intent = Reservation {
+            case: (MAX_RECORDS - 1) as u64,
+            slot: (MAX_RECORDS - 1) as u32,
+            seats: vec![1],
+        };
+        assert_eq!(
+            reserve(&root, final_intent.clone()).unwrap(),
+            Decision::Committed
+        );
+        let before = snapshot(&root);
+        assert_eq!(before.len(), MAX_RECORDS);
+        assert_eq!(
+            reserve(&root, final_intent.clone()).unwrap(),
+            Decision::AlreadyCommitted
+        );
+        assert_eq!(
+            reserve(
+                &root,
+                Reservation {
+                    case: MAX_RECORDS as u64,
+                    slot: MAX_RECORDS as u32,
+                    seats: vec![1],
+                }
+            )
+            .unwrap(),
+            Decision::CapacityReached
+        );
+        assert_eq!(
+            reserve(
+                &root,
+                Reservation {
+                    case: MAX_RECORDS as u64,
+                    slot: final_intent.slot,
+                    seats: vec![1],
+                }
+            )
+            .unwrap(),
+            Decision::Conflict
+        );
+        assert_eq!(snapshot(&root), before);
+        // Model a stopped writer at the full, healthy boundary. The inspector
+        // still reads the last valid committed record and leaves the lock.
+        fs::create_dir(root.join("writer.lock")).unwrap();
+        let before = snapshot(&root);
+        assert_eq!(
+            inspect_interrupted(&root, final_intent).unwrap(),
+            Observation::CommittedMatchingRecord
+        );
+        assert_eq!(snapshot(&root), before);
+    }
+
+    #[test]
+    fn pending_record_at_full_capacity_stops_even_if_otherwise_matching() {
+        let f = Fixture::new();
+        let root = f.locked();
+        for n in 0..MAX_RECORDS - 1 {
+            let r = Reservation {
+                case: n as u64,
+                slot: n as u32,
+                seats: vec![1],
+            };
+            fs::write(root.join(format!("{:020}.record", r.case)), r.encode()).unwrap();
+        }
+        let pending = root.join("pending.record");
+        let next = Reservation {
+            case: MAX_RECORDS as u64,
+            slot: MAX_RECORDS as u32,
+            seats: vec![1],
+        };
+        fs::write(&pending, next.encode()).unwrap();
+        let before = snapshot(&root);
+        assert_eq!(
+            inspect_interrupted(&root, next.clone()).unwrap(),
+            Observation::PendingMatchingIntent
+        );
+        assert_eq!(snapshot(&root), before);
+
+        let last = Reservation {
+            case: (MAX_RECORDS - 1) as u64,
+            slot: (MAX_RECORDS - 1) as u32,
+            seats: vec![1],
+        };
+        fs::write(
+            root.join(format!("{:020}.record", last.case)),
+            last.encode(),
+        )
+        .unwrap();
+        for impossible in [
+            next,
+            last.clone(),
+            Reservation {
+                case: (MAX_RECORDS + 1) as u64,
+                slot: last.slot,
+                seats: vec![1],
+            },
+        ] {
+            fs::write(&pending, impossible.encode()).unwrap();
+            let before = snapshot(&root);
+            assert_eq!(
+                inspect_interrupted(&root, impossible.clone())
+                    .unwrap_err()
+                    .to_string(),
+                "pending record exceeds registry capacity"
+            );
+            assert_eq!(reserve(&root, impossible).unwrap(), Decision::Busy);
+            assert_eq!(snapshot(&root), before);
+        }
+    }
+
+    #[test]
+    fn legacy_journal_beyond_capacity_stops_both_paths() {
+        let f = Fixture::new();
+        let root = f.root();
+        fs::create_dir(&root).unwrap();
+        // A legacy copy may have grown beyond the supported local envelope.
+        // Never truncate the journal or hide the excess records.
+        for n in 0..=MAX_RECORDS {
+            let r = Reservation {
+                case: n as u64,
+                slot: n as u32,
+                seats: vec![1],
+            };
+            fs::write(root.join(format!("{:020}.record", r.case)), r.encode()).unwrap();
+        }
+        let mut before = snapshot(&root);
+        assert!(reserve(&root, intent()).is_err());
+        before.insert("writer.lock".into(), None);
+        assert_eq!(snapshot(&root), before);
+        assert!(inspect_interrupted(&root, intent()).is_err());
+        assert_eq!(snapshot(&root), before);
+        assert_eq!(reserve(&root, intent()).unwrap(), Decision::Busy);
+    }
+
+    #[test]
+    fn damaged_records_stop_writer_and_inspector_without_changes() {
+        for bytes in [
+            vec![b'x'; MAX_RECORD_BYTES as usize + 1],
+            vec![0xff, 0x0a],
+            b"7;2;1,3,5\r\n".to_vec(),
+            b"7;2;1,3,5".to_vec(),
+        ] {
+            let f = Fixture::new();
+            let root = f.root();
+            fs::create_dir(&root).unwrap();
+            let record = root.join("00000000000000000007.record");
+            fs::write(&record, &bytes).unwrap();
+            assert!(reserve(&root, intent()).is_err());
+            assert!(root.join("writer.lock").is_dir());
+            assert!(inspect_interrupted(&root, intent()).is_err());
+            assert_eq!(reserve(&root, intent()).unwrap(), Decision::Busy);
+            assert_eq!(fs::read(&record).unwrap(), bytes);
+            assert_eq!(fs::read_dir(&root).unwrap().count(), 2);
+        }
+    }
+
     #[test]
     fn oversized_record_blocks() {
         let f = Fixture::new();

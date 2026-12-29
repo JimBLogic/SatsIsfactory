@@ -599,6 +599,151 @@ fn main() -> Res<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    // Build complete, properly signed *local synthetic* snapshots only. No
+    // changes to native runtime, transaction signing, or reward transport.
+    fn complete_vote_fixture(d: &Draft, choices: &[&str; SEATS]) -> Res<Value> {
+        let p = &d.prefunding;
+        let f = fixture_funding(p);
+        let dossier = event(&d.coordinator, DOSSIER_KIND, &dossier_body(p, &f))?;
+        let dossier_id = s(&dossier["id"])?;
+        let mut reviews = Vec::new();
+        let mut votes = Vec::new();
+        for (i, (juror, choice)) in d.jurors.iter().zip(choices).enumerate() {
+            let seat = i + 1;
+            let review = event(juror, REVIEW_KIND, &review_body(p, &f, dossier_id, seat))?;
+            votes.push(event(
+                juror,
+                VOTE_KIND,
+                &vote_body(p, &f, dossier_id, s(&review["id"])?, seat, choice),
+            )?);
+            reviews.push(review);
+        }
+        let reviews = json!(reviews);
+        let votes = json!(votes);
+        let closed = derive_close(p, &f, &dossier, &reviews, &votes)?;
+        let closure = event(&d.coordinator, CLOSE_KIND, &closed)?;
+        let intent = derive_intent(p, &f, &closed, s(&closure["id"])?)?;
+        let intent = if intent.is_null() {
+            Value::Null
+        } else {
+            event(&d.coordinator, INTENT_KIND, &intent)?
+        };
+        Ok(
+            json!({"schema":TAG,"prefunding":p,"funding":f,"dossier":dossier,"reviews":reviews,"votes":votes,"closure":closure,"intent":intent}),
+        )
+    }
+
+    #[test]
+    fn complete_panel_vote_counts_keep_credits_independent_of_verdict() -> Res<()> {
+        // Every multiset of seven votes across four permitted categories.
+        // Reverse the canonical ordering as a second seat layout for each.
+        // This is not exhaustive over all 4^7 possible ordered ballots.
+        let d = draft(None)?;
+        let mut cases = [0; 3];
+        for seller_count in 0..=SEATS {
+            for buyer_count in 0..=SEATS - seller_count {
+                for inconclusive_count in 0..=SEATS - seller_count - buyer_count {
+                    let mut choices = ["split"; SEATS];
+                    choices[..seller_count].fill("seller");
+                    choices[seller_count..seller_count + buyer_count].fill("buyer");
+                    choices[seller_count + buyer_count
+                        ..seller_count + buyer_count + inconclusive_count]
+                        .fill("inconclusive");
+                    let (expected, index) = if seller_count >= 5 {
+                        ("seller", 0)
+                    } else if buyer_count >= 5 {
+                        ("buyer", 1)
+                    } else {
+                        ("referral", 2)
+                    };
+                    for layout in 0..2 {
+                        if layout == 1 {
+                            choices.reverse();
+                        }
+                        let bundle = complete_vote_fixture(&d, &choices)?;
+                        let result = verify_bundle(&bundle)?;
+                        assert_eq!(result["outcome"], expected);
+                        assert_eq!(result["verified_reviews"], 7);
+                        assert_eq!(result["verified_ballots"], 7);
+                        assert_eq!(result["review_credit_sats"], 49_994);
+                        assert_eq!(result["unused_budget_sats"], 6);
+                        assert_eq!(
+                            result["directional_principal_proposed"],
+                            expected != "referral"
+                        );
+                        assert_eq!(bundle["intent"].is_null(), expected == "referral");
+                        let closed: Value =
+                            serde_json::from_str(s(&bundle["closure"]["content"])?)?;
+                        assert_eq!(closed["seller_votes"], seller_count);
+                        assert_eq!(closed["buyer_votes"], buyer_count);
+                        for (i, credit) in a(&closed["credits"], SEATS)?.iter().enumerate() {
+                            assert_eq!(credit["seat"], i + 1);
+                            assert_eq!(credit["review_event"], bundle["reviews"][i]["id"]);
+                            assert_eq!(credit["credit_sats"], 7_142);
+                        }
+                        if expected != "referral" {
+                            let proposal: Value =
+                                serde_json::from_str(s(&bundle["intent"]["content"])?)?;
+                            let output_role = if expected == "seller" {
+                                "seller_output"
+                            } else {
+                                "buyer_output"
+                            };
+                            assert_eq!(proposal["proposed_principal_sats"], 50_000_000);
+                            assert_eq!(
+                                proposal["proposed_output_script"],
+                                bundle["prefunding"]["terms"][output_role]
+                            );
+                            assert_eq!(proposal["payment_authorized"], false);
+                        }
+                        for flag in [
+                            "funding_observed",
+                            "actual_payment",
+                            "actual_bitcoin_signatures",
+                            "human_review_proven",
+                            "evidence_truth_proven",
+                            "payment_authorized",
+                        ] {
+                            assert_eq!(result[flag], false, "unexpected flag {flag}");
+                        }
+                        cases[index] += 1;
+                    }
+                }
+            }
+        }
+        assert_eq!(cases, [20, 20, 200]);
+        Ok(())
+    }
+
+    #[test]
+    fn interrupted_snapshots_do_not_become_terminal_referrals() -> Res<()> {
+        let d = draft(None)?;
+        let bundle = complete_vote_fixture(&d, &["inconclusive"; SEATS])?;
+        assert_eq!(verify_bundle(&bundle)?["outcome"], "referral");
+        // The current fixed schema requires all seven signed reviews and
+        // ballots. Missing observations cannot be reclassified as votes.
+        for completed in 0..SEATS {
+            let mut partial = bundle.clone();
+            for field in ["reviews", "votes"] {
+                partial[field]
+                    .as_array_mut()
+                    .ok_or("expected array")?
+                    .truncate(completed);
+            }
+            assert!(verify_bundle(&partial).is_err());
+        }
+        for field in ["dossier", "closure"] {
+            let mut partial = bundle.clone();
+            partial[field] = Value::Null;
+            assert!(verify_bundle(&partial).is_err());
+        }
+        // Readback can repeat; it cannot grant an operator any authority.
+        let first = verify_bundle(&bundle)?;
+        assert_eq!(first, verify_bundle(&bundle)?);
+        assert_eq!(first["payment_authorized"], false);
+        Ok(())
+    }
+
     #[test]
     fn nominal() -> Res<()> {
         let b = fixture(5)?;

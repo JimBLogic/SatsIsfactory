@@ -24,6 +24,8 @@ inconsistent evidence rather than treating a timeout as a failed payment.
 | Repeated/duplicate seat, attempt or invoice ID, wrong case | Reject batch, not a second payment |
 | Sum exceeds available budget or integer overflows | Refuse batch without changing any balance |
 
+The original raw batch helper summarizes only the supplied rows. [F1b](payment-observation-f1b.md) adds a complete-plan snapshot for missing readbacks; never treat omitted rows as newly available sats.
+
 The prior-confirmation input is a trusted **abstract fixture**, not proof of
 an authenticated LND receipt. The model cannot establish real network
 truth and cannot issue or repeat a payment. A failed observed attempt is
