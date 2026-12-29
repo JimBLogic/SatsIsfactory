@@ -3,13 +3,19 @@
 use std::{
     collections::{BTreeMap, BTreeSet},
     fs::{self, OpenOptions},
-    io::{self, Write},
+    io::{self, Read, Write},
     path::Path,
 };
+
+pub mod recovery;
 
 pub const SHIFTS: u32 = 6;
 pub const POPULATION: u32 = 500;
 pub const CREDIT: u64 = 250;
+// One shared storage envelope for the local writer and read-only inspector.
+// A full healthy registry remains readable and replayable, but cannot grow.
+const MAX_RECORDS: usize = 4096;
+const MAX_RECORD_BYTES: u64 = 8192;
 
 // Stable fixture generator; not suitable for real jury selection.
 pub fn mix(mut x: u64) -> u64 {
@@ -88,7 +94,10 @@ pub struct Reservation {
 
 impl Reservation {
     fn normalized(mut self) -> io::Result<Self> {
-        if self.seats.is_empty() || self.seats.iter().any(|&p| p >= POPULATION) {
+        if self.seats.is_empty()
+            || self.seats.len() > POPULATION as usize
+            || self.seats.iter().any(|&p| p >= POPULATION)
+        {
             return Err(invalid("invalid roster"));
         }
         self.seats.sort_unstable();
@@ -133,12 +142,31 @@ fn invalid(s: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, s)
 }
 
+// Both journal paths read the same bounded canonical record format. The file
+// size check avoids needless allocation for ordinary damaged/oversized files;
+// the read bound also covers a changed size between metadata and open.
+fn read_record(path: &Path) -> io::Result<Reservation> {
+    let metadata = fs::symlink_metadata(path)?;
+    if !metadata.file_type().is_file() || metadata.len() > MAX_RECORD_BYTES {
+        return Err(invalid("unexpected or oversized record"));
+    }
+    let mut bytes = String::new();
+    fs::File::open(path)?
+        .take(MAX_RECORD_BYTES + 1)
+        .read_to_string(&mut bytes)?;
+    if bytes.len() as u64 > MAX_RECORD_BYTES {
+        return Err(invalid("oversized record"));
+    }
+    Reservation::decode(&bytes)
+}
+
 #[derive(Debug, PartialEq, Eq)]
 pub enum Decision {
     Committed,
     AlreadyCommitted,
     Conflict,
     Busy,
+    CapacityReached,
 }
 
 // Local shared-directory registry. Atomic directory creation serializes writers.
@@ -153,6 +181,8 @@ pub fn reserve(root: &Path, request: Reservation) -> io::Result<Decision> {
         Err(e) if e.kind() == io::ErrorKind::AlreadyExists => return Ok(Decision::Busy),
         Err(e) => return Err(e),
     }
+    #[cfg(test)]
+    recovery::test_checkpoint("lock");
     let result = reserve_locked(root, request);
     // Any I/O or validation failure leaves the lock in place deliberately.
     if result.is_ok() {
@@ -170,10 +200,10 @@ fn reserve_locked(root: &Path, request: Reservation) -> io::Result<Decision> {
         if entry.file_name() == "writer.lock" {
             continue;
         }
-        if !entry.file_type()?.is_file() {
-            return Err(invalid("unexpected entry"));
+        if records.len() == MAX_RECORDS {
+            return Err(invalid("record limit"));
         }
-        let old = Reservation::decode(&fs::read_to_string(entry.path())?)?;
+        let old = read_record(&entry.path())?;
         if entry.file_name() != format!("{:020}.record", old.case).as_str() || !ids.insert(old.case)
         {
             return Err(invalid("journal identity mismatch"));
@@ -199,19 +229,28 @@ fn reserve_locked(root: &Path, request: Reservation) -> io::Result<Decision> {
     {
         return Ok(Decision::Conflict);
     }
+    if records.len() == MAX_RECORDS {
+        return Ok(Decision::CapacityReached);
+    }
     let pending = root.join("pending.record");
     let mut file = OpenOptions::new()
         .create_new(true)
         .write(true)
         .open(&pending)?;
+    #[cfg(test)]
+    recovery::test_checkpoint("empty-pending");
     file.write_all(request.encode().as_bytes())?;
     file.sync_all()?;
     drop(file);
+    #[cfg(test)]
+    recovery::test_checkpoint("synced-pending");
     fs::rename(&pending, root.join(format!("{:020}.record", request.case)))?;
     // Directory fsync is supported on Unix. Windows uses file sync + rename;
     // power-loss durability is not claimed on either platform by this experiment.
     #[cfg(unix)]
     fs::File::open(root)?.sync_all()?;
+    #[cfg(test)]
+    recovery::test_checkpoint("committed-before-unlock");
     Ok(Decision::Committed)
 }
 

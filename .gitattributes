@@ -7,3 +7,6 @@ docs/presentation/*.png binary
 
 Run-SatsIsquorum-AllOffline.cmd text eol=crlf
 Run-SatsIsquorum-AllOffline.sh text eol=lf
+
+Run-SatsIsquorum-RecoveryOffline.cmd text eol=crlf
+Run-SatsIsquorum-RecoveryOffline.sh text eol=lf

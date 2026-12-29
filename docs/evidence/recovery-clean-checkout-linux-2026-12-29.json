@@ -1,0 +1,33 @@
+{
+  "schema": "satsisfactory-clean-candidate-readback-v1",
+  "date": "2026-12-29",
+  "tested_commit": "256d179f3d30ebf3444b4d7f6f24ee32e331f770",
+  "tested_tree": "2d3cc347419c4e2fd55c71b5e1315da02a461881",
+  "platform": "native Linux x86_64",
+  "checkout": "fresh public draft-branch checkout, clean before and after the checks",
+  "rust": "1.100.1",
+  "recovery_runner_stages": 8,
+  "recovery_runner_stage_failures": 0,
+  "b6_top_level_tests_per_profile": 39,
+  "f1_top_level_tests_per_profile": 22,
+  "n02d_tests_per_profile": 10,
+  "n02d_intentionally_ignored_historical_private_test": 1,
+  "format_and_strict_clippy": "PASS",
+  "python_offline_report_reader_and_policy_tests": 76,
+  "linux_write_limit_release_sha256": "183c10cf09629d266050d7a63f4a1c500d8917053b314b50d7e9fd75cdafeb46",
+  "source_digest_comparisons_passed": 43,
+  "recorded_private_report_verifiers": {
+    "F2": "STOP exit 2",
+    "F2b": "STOP exit 2",
+    "F2b_strict": "STOP exit 2",
+    "F2c": "PASS recorded assertions only",
+    "F2d": "PASS recorded assertions only"
+  },
+  "relative_markdown_links_checked_at_tested_commit": 999,
+  "relative_markdown_link_failures": 0,
+  "main_commit_unchanged": "353ab96e5cc04fe3ca74312475973918f055937f",
+  "new_regtest_payment_execution": false,
+  "live_daemons_queried": false,
+  "windows": "NOT_TESTED",
+  "followup_docs_only": "The child documentation commit adds this receipt and a rendered SVG, without runtime source changes."
+}

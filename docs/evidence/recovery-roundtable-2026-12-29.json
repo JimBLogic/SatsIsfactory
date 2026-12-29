@@ -1,0 +1,71 @@
+{
+  "schema": "satsisfactory-interruption-roundtable-v1",
+  "date": "2026-12-29",
+  "initial_candidate_parent": "e64bbff85d89e7f58dc2cd1226d8e7a7edd9dd79",
+  "prior_intermediate_candidate": "e9df92a001e895f7237520798c67b6c26aae82e8",
+  "scope": "isolated synthetic local Regtest, ordinary local process and storage faults, offline policy models; no real funds or production",
+  "parallel_ai_review_tracks": 6,
+  "rust_per_build_profile": {
+    "b6d_top_level": 39,
+    "f1c": 22,
+    "n02d": 10,
+    "n02d_ignored_private_original": 1,
+    "runner_self_tests": 2,
+    "note": "profiles overlap, do not add nested output or previous historical tests"
+  },
+  "runner_stages_passed": 8,
+  "python_offline_report_reader_and_policy_tests": 76,
+  "os_write_refusal": {
+    "distinct_conditions": 2,
+    "executions_debug_release": 4,
+    "status": "PASS_EFBIG_NOT_ENOSPC"
+  },
+  "actual_regtest_cases": [
+    {
+      "case": "F2",
+      "requested_sats": 10000,
+      "result": "STOP_NO_RETRY",
+      "full_reconciliation": false
+    },
+    {
+      "case": "F2b",
+      "requested_sats": 1234,
+      "result": "STOP_F2B_NO_RETRY",
+      "matching_endpoint_history": true,
+      "full_reconciliation": false
+    },
+    {
+      "case": "F2c",
+      "requested_sats": 3210,
+      "result": "PASS_REGTEST_F2C_PLANNED_DRAIN",
+      "fee_msat": 1003,
+      "graceful_restarts": 4,
+      "confirmed_unspent_funding_outputs": 2
+    },
+    {
+      "case": "F2d",
+      "requested_sats": 4321,
+      "result": "PASS_REGTEST_F2D_QUIESCENT_PROCESS_CRASH",
+      "fee_msat": 1004,
+      "abrupt_owned_sender_restart_after_drain": 1,
+      "confirmed_unspent_funding_outputs": 2
+    }
+  ],
+  "application_payment_dispatches_each_case": 1,
+  "additional_payment_dispatches": 0,
+  "all_owned_daemons_stopped": true,
+  "independent_saved_report_readback": "F2/F2b STOP exit2; F2c/F2d recorded assertion PASS; no live query",
+  "source_receipt_digest_comparisons_passed": 43,
+  "private_original_report_digest_matches": 4,
+  "relative_markdown_links_checked_before_aggregate_link": 997,
+  "relative_markdown_link_failures": 0,
+  "all_evidence_json_parse": true,
+  "windows_native_new_tests": "NOT_TESTED",
+  "actual_inflight_crash": "NOT_TESTED",
+  "physical_power_loss": "NOT_TESTED",
+  "disk_enospc": "NOT_TESTED",
+  "backup_restore": "NOT_TESTED",
+  "authenticated_external_authority": "NOT_TESTED",
+  "mainnet": "NOT_TESTED",
+  "retry_authority": false
+}

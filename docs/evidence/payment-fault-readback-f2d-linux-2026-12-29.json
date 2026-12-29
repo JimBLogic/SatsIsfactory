@@ -1,0 +1,157 @@
+{
+  "actual_inflight_failure_tested": false,
+  "additional_payment_rpc_attempts": 0,
+  "all_owned_child_processes_stopped": true,
+  "application_response_discarded": true,
+  "baseline_commit": "e64bbff85d89e7f58dc2cd1226d8e7a7edd9dd79",
+  "channel_capacity_total_sat": 200000,
+  "complete_snapshot_sample_count_reported": 5,
+  "completed_payment_confirmation": true,
+  "confirmed_channel_count": 2,
+  "confirmed_unspent_funding_count": 2,
+  "core_version": "/Satoshi:32.1.0/",
+  "date": "2026-12-29",
+  "distinct_from_f2_f2b_f2c": true,
+  "distinct_lnd_nodes": 3,
+  "elapsed_seconds": 22.357,
+  "environment": {
+    "docker_tested": false,
+    "os": "Linux x86_64",
+    "python": "3.12.16",
+    "windows_tested": false
+  },
+  "limits": "Controlled owned local process termination after verified stable drain only; not abrupt in-flight failure, physical power loss, disk failure, external networks, or atomic escrow/Lightning settlement. Runtime compares consecutive complete read-only snapshots, while saved evidence stores first/last and sample counts, not all intermediate raw samples. Independent verifier checks recorded consistency, not live authenticity, and may conservatively reject a valid run with initially absent history. Polling deadline is not a hard wall-time maximum due to bounded RPC durations. No real funds or production readiness.",
+  "lnd_versions": [
+    "0.21.8-beta commit=v0.21.8-beta"
+  ],
+  "matching_dual_history": true,
+  "offline_policy_and_verifier_tests": {
+    "failed": 0,
+    "passed": 12,
+    "scope": "synthetic classification and typed crash-assertion checks"
+  },
+  "payment_outcome": "MATCHING_DUAL_HISTORY_AND_BALANCE_AFTER_QUIESCENT_PROCESS_CRASH",
+  "payment_reservation": "CONFIRMED_BY_DUAL_READBACK",
+  "payment_rpc_attempts_reserved": 1,
+  "physical_power_loss_tested": false,
+  "prior_f2_report_sha256": "262388a5aea1be1160807f12e7dc99da6719d7508dbab97470ff8bd1c00edfbe",
+  "prior_f2b_report_sha256": "20400cfa5fdb2bda54aaf9de2e6560584adb7e08dc65f67800a0be19ce8df9f6",
+  "prior_f2c_report_sha256": "b1b1e657e57272ede0a55402a4d1e2127ce0565eaea3cc91c38ee4ca942c97d7",
+  "recorded_readback": {
+    "exit_code": 0,
+    "live_daemons_queried": false,
+    "status": "PASS_RECORDED_F2D_ASSERTIONS_ONLY"
+  },
+  "reference_channels": {
+    "channel_gate_ready": true,
+    "confirmed_unspent_funding_count": 2,
+    "readings": [
+      {
+        "actor": "actor01",
+        "actor_active": true,
+        "actor_local_sat": 42207,
+        "actor_pending_htlcs": 0,
+        "actor_remote_sat": 54322,
+        "actor_unsettled_sat": 0,
+        "reciprocal_balances": true,
+        "router_active": true,
+        "router_local_sat": 54322,
+        "router_pending_htlcs": 0,
+        "router_remote_sat": 42207,
+        "router_unsettled_sat": 0
+      },
+      {
+        "actor": "actor02",
+        "actor_active": true,
+        "actor_local_sat": 50851,
+        "actor_pending_htlcs": 0,
+        "actor_remote_sat": 45679,
+        "actor_unsettled_sat": 0,
+        "reciprocal_balances": true,
+        "router_active": true,
+        "router_local_sat": 45679,
+        "router_pending_htlcs": 0,
+        "router_remote_sat": 50851,
+        "router_unsettled_sat": 0
+      }
+    ],
+    "receiver_credit_sat": 4321,
+    "same_chain_and_funding": true,
+    "sender_debit_sat": 4323
+  },
+  "reference_history": {
+    "matching_dual_history": true,
+    "other_complete_and_incomplete_record_count": 0,
+    "receiver_record_paid_sat": 4321,
+    "receiver_state": "SETTLED",
+    "retry_authority": false,
+    "sender_complete_and_incomplete_record_count": 1,
+    "sender_record_amount_sat": 4321,
+    "sender_record_fee_msat": 1004,
+    "sender_state": "SUCCEEDED"
+  },
+  "requested_payment_sat": 4321,
+  "resource_summary": {
+    "minimum_disk_available_bytes": 2795237376,
+    "minimum_memory_available_kib": 6080984,
+    "peak_aggregate_owned_rss_kib": 1044364,
+    "peak_system_used_fraction": 0.4042,
+    "sample_count": 651
+  },
+  "restart_cycles": [
+    {
+      "expected_signal_exit_observed": true,
+      "graceful_exit": false,
+      "node": "actor01",
+      "old_rpc_unreachable": true,
+      "reservation_unchanged": true,
+      "retry_authority": false,
+      "same_complete_snapshot_after_restart": true,
+      "termination_signal": "SIGKILL"
+    }
+  ],
+  "retry_authority": false,
+  "schema": "satsisfactory-native-f2d-sanitized-evidence-v1",
+  "scope": "Actual distinct fresh isolated Regtest effort, new wallets and journal; simulated application acknowledgement loss followed by verified drain, deliberate controlled termination of exact owned sender process, and same data restart. No packet loss injection and no real funds.",
+  "source_report_sha256": "8aeb8b16b347a1be04bf8818f46d70510a678cabb4aa104ecd44ef83c538d3e9",
+  "source_sha256": {
+    "experiments/satsisquorum-native/native2.py": "5bdf7ff935085c3f464a8734c189cd3e4645cc934e4feeb75e1d63ea57572e45",
+    "experiments/satsisquorum-native/native_fault_readback.py": "8ba4efe7f285ed26b5d7f090ac3b7b1e84ddf8b84ff040f97c7c536b62ae514c",
+    "experiments/satsisquorum-native/native_fault_readback_b.py": "527a71990bb7cdc35e8c19c49e8f671c6569ea4b4fea047646c20748b13e7266",
+    "experiments/satsisquorum-native/native_fault_readback_c.py": "644e4b021e583d146ac31d2632342f64d2c8f5219853320375982ccc3423acc6",
+    "experiments/satsisquorum-native/native_fault_readback_d.py": "020c01eea0665f0cb0bd3b4a6e6e5c333069867e426a03ddcdf3569a2e9fdfa0",
+    "experiments/satsisquorum-native/readback_fault_d.py": "ef7148162fb8de2d22773499426d47ac1dc33d9cebde84bc5affe9bcd21f8bf6",
+    "experiments/satsisquorum-native/test_fault_c_policy.py": "69f7a45e1754a91a6ceb0d258d84ad204345cb5a935e89eef1cc1e036abd3f2f",
+    "experiments/satsisquorum-native/test_fault_d_policy.py": "6b045510dfe3503053d2125225448c3437702f4d2baa1cca53367d1129c8d391"
+  },
+  "stable_gate_count": 2,
+  "stable_gates": [
+    {
+      "phase": "drain_before_owned_crash",
+      "samples": 2,
+      "stable_identical_snapshots": 2,
+      "status": "STABLE_COMPLETE"
+    },
+    {
+      "phase": "drain_after_owned_crash",
+      "samples": 3,
+      "stable_identical_snapshots": 2,
+      "status": "STABLE_COMPLETE"
+    }
+  ],
+  "stable_identical_snapshots_count_reported": 4,
+  "stage": "complete",
+  "status": "PASS_REGTEST_F2D_QUIESCENT_PROCESS_CRASH",
+  "target_poll_deadline_seconds_per_gate": 45,
+  "transport_ready": true,
+  "verified_upstream_pins": {
+    "core": "61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963",
+    "lnd": "4910a14801e10164ca2ea67f5935e2486874331d56bbd0638a68c6158a8e82c9",
+    "verified_binary_sha256": {
+      "bitcoin-cli": "83dad233fb62b1b2931efd446f7c66fe02585055143e0f0087c742732c75b52d",
+      "bitcoind": "580ac61190154da31aac3f82d13c4254ef453d70e1bf2c39d338dac5129c92ac",
+      "lncli": "5674a245ff3a3a0edca1483689222bdd3d013c09870c1cf08e875341808a7f2d",
+      "lnd": "daa1a6c0c1c83fd48cc6f283b39ce6882828ecb00205dd03ecd3c539545677e8"
+    }
+  }
+}

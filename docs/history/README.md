@@ -1,6 +1,6 @@
 # SatsIsfactory research history
 
-**Start here for chronological progress.** [25 December Windows reproduction](../windows-verification-2026-12-25.md). Research verification through 26 December 2026; see [26 December cross-platform follow-up](2026-12-26.md) and the exact linked evidence below. Earlier experiments retain their original scope.
+**Start here for chronological progress.** [25 December Windows reproduction](../windows-verification-2026-12-25.md). Research verification through 29 December 2026; see [26 December cross-platform follow-up](2026-12-26.md) and the exact linked evidence below. Earlier experiments retain their original scope.
 All monetary amounts are synthetic Regtest sats or offline modeled sats.
 No real funds, live commercial disputes, public account automation or
 production readiness. This index does not replace the original reports.
@@ -63,12 +63,26 @@ evidence and the exact code revision.
 | [B5 / M35](2026-12-24.md#b5--fair-queue-and-local-persistence) | Dec 24 | 244,800 rows, FIFO rebooking and same-host registry | Offline Linux repeat and local subprocess tests PASS |
 | [Windows reproduction](2026-12-25.md#windows-cross-platform-evidence) | Dec 25 | Offline, A/B series, local wire, independent jurors and Phase 5 | Windows 11 and eight Docker Regtest cases PASS; remaining gates listed separately |
 | [M40–M44](2026-12-26.md) | Dec 26 | N02-A/B, native WSL2 20/30, mining500/500 Nostr associations, Docker20 empty continuity | Local media/crypto, actual isolated Regtest, offline and empty infrastructure |
+| [B6](../fair-queue-b6.md) | Dec 29 | Read-only interruption evidence for actual local B5 writer | Linux offline PASS; Windows and explicit reconciliation pending |
+| [B6b](../fair-queue-b6b.md) | Dec 29 | Detached local copy after observed interruption, separate test process | Linux offline PASS; no authenticated handoff or payment authority |
+| [B6c](../fair-queue-b6c.md) | Dec 29 | Seven actual controlled copy-process interruptions and stale evidence guards | Linux offline PASS; no authenticated authority |
+| [F1](../payment-observation-f1.md) | Dec 29 | Abstract uncertain sender/receiver acknowledgement and exact budget accounting | Linux offline PASS; no actual transport |
+| [B6d](../fair-queue-b6d.md) | Dec 29 | Consistent bounded journal writer and inspector; capacity and damaged storage regressions | Linux offline PASS; Windows pending |
+| [B6e](../fair-queue-b6e.md) | Dec 29 | Actual Linux per-child file-size failure, EFBIG, state preserved | Linux PASS; no ENOSPC or power loss |
+| [F1b](../payment-observation-f1b.md) | Dec 29 | Immutable complete synthetic plan; delayed/omitted/conflicting readbacks, exhaustive bounded sequences | Linux offline PASS; no actual transport |
+| [N02-D](../satsisquorum-n02d-referral-gate.md) | Dec 29 | Complete signed synthetic panel and referral boundary; incomplete snapshots stop | Offline Linux PASS; native referral settlement pending |
+| [F2](../payment-fault-readback-f2.md) | Dec 29 | One planned native Regtest payment, lost app acknowledgement and sender restart | STOP_NO_RETRY; no dual readback, later restarts not attempted |
+| [F1c](../payment-observation-f1c.md) | Dec 29 | Bounded ordered replay of complete synthetic observation history | Linux offline PASS; no persistence or authenticated authority |
+| [F2b](../payment-fault-readback-f2b.md) | Dec 29 | Separate native Regtest payment; matching endpoint history after sender restart, transport pending | STOP_F2B_NO_RETRY; no second payment request |
+| [F2c](../payment-fault-readback-f2c.md) | Dec 29 | Native Regtest planned drain before four daemon restarts | PASS, matching endpoint/transport/funding; one case |
+| [F2b strict readback](../native-f2b-saved-report-schema.md) | Dec 29 | Saved-report schema and exact types, original STOP preserved | Offline Linux PASS; no authenticity claim |
+| [F2d](../payment-fault-readback-f2d.md) | Dec 29 | Native Regtest abrupt owned sender process exit after verified drain | PASS, matching complete state; no in-flight or power-loss claim |
 
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
 
-**N01 passed once in the isolated native Linux laboratory.** The next distinct checkpoints are B6 local crash reconciliation and safe handling of inconclusive evidence/referral/recovery, not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
+**N01 passed once in the isolated native Linux laboratory.** B6/B6b/B6c local interruption and detached-copy readiness evidence now pass on Linux. B6d aligns the writer and reader capacity; F1/F1b/F1c add synthetic acknowledgement uncertainty, complete-plan accounting and bounded replay checks. F2 and F2b stopped on pending channel state, while F2c planned drain and F2d deliberate quiescent process exit passed distinct native Regtest cases. The next distinct checkpoints are pending/in-flight observation, authenticated durable continuation and case-linked inconclusive referral/recovery, not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
 [Contract design](../satsisquorum-contract-design-next.md) · [Privacy roundtable](../satsisquorum-physical-evidence-privacy.md).
 
 | Next checkpoint | Required evidence | Status |
@@ -83,7 +97,7 @@ evidence and the exact code revision.
 | B3: causal enrollment | Real event order inside synthetic clock, variable admission/response windows | PASS offline; roster readiness bottleneck and human behavior unproven |
 | B4: scheduled availability | Pre-confirmation, exclusive logical time reservations, competing cases | PASS offline; fair queue tested separately in B5; distributed state unverified |
 | B5: fair queue and local persistence | Bounded FIFO, cancellation, actual local subprocess overlap and restart readback | PASS Linux and Windows, shared local registry only; independent operators pending |
-| B6: interrupted local reservation | Observe owned process interruption and durable reconciliation; fail closed on ambiguous state, never infer payout authority | PROPOSED; not implemented or distributed |
+| B6: interrupted local reservation | Observe owned process interruption and durable reconciliation; fail closed on ambiguous state, never infer payout authority | PASS: Linux read-only observation and controlled interruptions; Windows, explicit mutation and distributed recovery pending |
 | N03: integrated 7/10, independent substitutes | Same invariants with larger panel, standby eligibility and exact fees; no duplicate claims | Pending |
 | N04: Windows/Docker reproducibility | Follow the [chronological queue](../verification-queue.md); preserve original reports and avoid repeating uncertain payments | PARTIAL PASS: [25 December evidence](../windows-verification-2026-12-25.md); N01 native adapter, archived W4 checks, Docker30/mining500 runtime and funded continuity pending; N02-A/B, WSL2 20/30, mining500 and Docker20 empty continuity passed |
 | N05: resource scaling | 20/30 WSL2 separate rings verified; 50 actual concurrent and 500 simultaneous usable channels still independent [LDK research goal](../satsisquorum-ldk-scale-plan.md) | PARTIAL PASS: no Docker30 until a global memory guard; 500-channel target untested |

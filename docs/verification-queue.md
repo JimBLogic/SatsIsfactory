@@ -1,6 +1,8 @@
 # Cross-platform verification queue
 
-Last updated: 2026-12-26. Research only: isolated Regtest, synthetic identities
+Last updated: 2026-12-29.
+
+**Next session:** [run the cumulative new Windows checkpoints in order](windows-next-session-2026-12-29.md). B6 through B6d and F1/F1b/F1c share the new narrow eight-stage runner; N02-D is a separate offline checkpoint. Do not repeat earlier successful payouts. Research only: isolated Regtest, synthetic identities
 and sats, no production wallets, no public relays, no automatic retries.
 
 **Workflow:** Linux and Windows verification results are recorded per scope.
@@ -12,6 +14,24 @@ command, PASS / FAIL / NOT TESTED, summary and relevant log file. After a
 failure, stop at that checkpoint; read the original report before progressing.
 An uncertain payment is never a reason to run the same payout again.
 Existing results, volumes, shared replay journals and run locks must be kept.
+
+## 29 December recovery candidate
+
+All experiments below are separate synthetic scopes. The draft candidate is
+not merged into main, and past payments are not tasks to repeat.
+
+| New checkpoint | Linux status | Windows plan |
+|---|---|---|
+| B6–B6d + F1–F1c | 39 + 22 tests per profile, 8/8 recovery-only launcher stages | One [guided offline run](windows-next-session-2026-12-29.md) |
+| B6e actual OS write refusal | Four local EFBIG executions | Linux-only mechanism; separate Windows-specific failure is pending |
+| N02-D signed referral | 10/10 per profile; one historical private test intentionally ignored | Single crate offline |
+| F2 and F2b | Controlled stops, one original request each, no resend | Do not replay; preserve existing negative evidence |
+| F2b strict recorded schema and F2c/F2d policy | New Python standard-library regression suite | Single offline report-reader run |
+| F2c planned drain and sequential restarts | Actual Linux Regtest PASS, one distinct payment | Optional fresh WSL2-only case after offline checks |
+| F2d quiescent abrupt sender process exit | Actual Linux Regtest PASS, another distinct payment | Optional separate fresh WSL2 case, never reuse F2c data |
+
+[Roundtable findings](interruption-roundtable-2026-12-29.md) ·
+[Evidence map](evidence-map.md).
 
 ## Completed and pending Windows checkpoints (through 26 December)
 
@@ -41,7 +61,7 @@ Existing results, volumes, shared replay journals and run locks must be kept.
 
 ## Read-only checks and genuinely pending work
 
-For previously completed tests, inspect the existing report; do not run the payment entry point again. W4-03 archived report verification and W4-04 original idle lab read-only doctor remain separate. B6 local crash reconciliation is proposed, N01 Windows adapter and new N02/N03 integrated cases are pending, and Docker30 requires a global resource guard. [Current frontier](history/README.md#current-frontier).
+For previously completed tests, inspect the existing report; do not run the payment entry point again. W4-03 archived report verification and W4-04 original idle lab read-only doctor remain separate. B6 read-only crash observation passed on Linux; explicit reconciliation remains proposed, N01 Windows adapter and new N02/N03 integrated cases are pending, and Docker30 requires a global resource guard. [Current frontier](history/README.md#current-frontier).
 
 ## Evidence already achieved
 
@@ -223,3 +243,15 @@ No Docker or payment execution is involved.
 ### B5 offline Windows checkpoint (PASS 25 December)
 
 Follow the [standalone Rust runner](../experiments/satsisquorum-fair-queue/README.md); preserve CSV and subprocess test output. Compare the CSV SHA-256 to the [Linux receipt](evidence/fair-queue-b5-receipt.json). Race winners may differ but exactly one commit must hold. No Docker or funds.
+
+## B6 — Windows follow-up (new)
+
+[Read-only interruption tests](fair-queue-b6.md) passed Linux 25/25 debug and release, fmt and strict Clippy. Windows pending. Use a fresh checkout of the B6 candidate and its offline crate commands; no old journals, Docker or payments. Expected: four controlled interruption observations with lock and bytes preserved. Do not retry or remove locks.
+
+## B6b — detached copy (new)
+
+[Linux evidence](fair-queue-b6b.md): 30/30 debug and release, explicit test-only detached copy after stopped writer. Windows pending, included in the same newest crate run as B6. No authentic handoff or automatic unlock.
+
+## B6c and F1 — interruption and observation faults (new)
+
+[B6c](fair-queue-b6c.md): Linux 34/34 per profile including earlier B6/B6b. [F1](payment-observation-f1.md): separate standard-library crate, Linux 8/8 per profile. Both are in the [ordered next Windows session](windows-next-session-2026-12-29.md); actual Regtest fault injection and authenticated authority remain pending.

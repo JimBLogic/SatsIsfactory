@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Visual overview](visual-overview.md) · [Run safely](start-here.md) · [Chronological record](history/README.md)
 
-**Current through 26 December 2026.** Evidence classes:
+**Current through 29 December 2026 (draft research branch).** Evidence classes:
 
 - **ACTUAL REGTEST** = observed operation on private upstream Core/LND, synthetic funds.
 - **LOCAL WIRE / LOCAL CRYPTO** = actual local message, signature or media operations under fixtures, not a public relay or human validation.
@@ -59,6 +59,23 @@ B1–B5 sum **657,600 reported rows**; B2–B5 seven hashes match across Windows
 | **ACTUAL CORE + LOCAL CRYPTO** [500 allocations](satsisquorum-500.md) | 600 blocks, 500 mature coinbases in one wallet. Windows Rust: 500 Nostr associations, 1,000 verified events, 500 tampered rejected. [Receipt](evidence/mining500-wsl2-nostr-windows-2026-12-26.json) | 20/80 modeled allocation, no on-chain split, spend ownership or 500 actual funded channels. |
 | **OFFLINE VERIFIED** [500/1500 models](satsisquorum-500.md) | Separate 500-actor star and sparse peer model. | Not funded LND networks. |
 | **ACTUAL LOCAL INFRASTRUCTURE** [Docker20](../experiments/satsisquorum-docker/README.md) | 21/21 node keys unchanged, 22 volumes retained, same genesis tip, zero channels, all stopped. [Receipt](evidence/docker20-continuity-windows-2026-12-26.json) | Graceful empty-state continuity only. Docker30, mining500 Docker and funded-state restart remain pending. |
+
+## Interruption and acknowledgement research (29 December)
+
+| Evidence class | Verified result | Limit |
+|---|---|---|
+| **OFFLINE LOCAL PROCESS** [B6](fair-queue-b6.md) · [B6b](fair-queue-b6b.md) · [B6c](fair-queue-b6c.md) | Four controlled writer stops, detached-copy check and seven controlled copy stops (six refused, one complete readback). | Local trusted test directories only, no takeover or automatic unlock. |
+| **OFFLINE LOCAL STORAGE** [B6d](fair-queue-b6d.md) | Writer and inspector share the same 4,096-record and 8,192-byte bounds. New reservation at capacity refused; damaged state preserved. 39 tests per profile including earlier interruption tests. | No physical disk exhaustion or power loss; Windows pending. |
+| **ACTUAL LOCAL OS FAILURE** [B6e](fair-queue-b6e.md) | Two per-child file-size limits, four executions, kernel EFBIG; pending bytes and lock preserved. | Not ENOSPC, power loss or Windows. |
+| **ACTUAL REGTEST — NEGATIVE RESULT** [F2](payment-fault-readback-f2.md) | One 10,000-sat application request; response discarded; sender restarted; unsettled channel after bounded wait. STOP, no resend. | No independent confirmation, no receiver/Core restart, no automatic recovery. |
+| **ACTUAL REGTEST — PARTIAL OBSERVATION** [F2b](payment-fault-readback-f2b.md) | Distinct 1,234-sat request, two matching history readbacks after restart (sender SUCCEEDED, receiver SETTLED); 1,001 msat fee; channel remained nonreciprocal with one pending HTLC. STOP, no resend. | Matching endpoint history is not fully settled transport; no diagnosis of protocol defect or loss. |
+| **ACTUAL REGTEST — PLANNED MAINTENANCE PASS** [F2c](payment-fault-readback-f2c.md) | Distinct 3,210-sat request, 1,003-msat fee; stable pre/post-readback on sender, receiver, router and Core restarts. Two unspent funding outputs, zero pending/unsettled and exact reciprocal balances. | One drained local case, no surprise interruption or atomic principal settlement. |
+| **ACTUAL REGTEST — QUIESCENT PROCESS CRASH PASS** [F2d](payment-fault-readback-f2d.md) | Distinct 4,321-sat request, 1,004-msat fee; owned sender abruptly terminated after drain and restarted on same data. Matching complete state, two confirmed unspent outputs and no extra send. | Not a spontaneous in-flight crash, host/power loss, backup restore or production proof. |
+| **OFFLINE REPORT VALIDATION** [F2b strict schema](native-f2b-saved-report-schema.md) | 21 invented-fixture tests and original saved STOP readback, no live RPC. | Shape/consistency, not authenticity. |
+| **OFFLINE CASE BINDING** [N02-D](satsisquorum-n02d-referral-gate.md) | 240 signed fixture executions: 20 seller, 20 buyer, 200 referral; incomplete snapshots stop and no native referral payout authority. | Complete-panel synthetic schema, no actual chain or payment. |
+| **OFFLINE MODEL** [F1](payment-observation-f1.md) · [F1b](payment-observation-f1b.md) · [F1c](payment-observation-f1c.md) | 22 tests per profile, 8,000 sequences, 128 omission masks; bounded replay of a complete recorded synthetic log. | Complete plan supplied by caller, no authenticated/persistent journal or actual payment. |
+
+[Interruption decision tree and remaining risks](interruption-roundtable-2026-12-29.md) · [Recovery-only runner: Linux entrypoint and controlled interruption receipt](evidence/recovery-offline-runner-linux-2026-12-29.json) · [F1c integrated rerun](evidence/recovery-offline-runner-f1c-linux-2026-12-29.json).
 
 ## Next gates and archive
 

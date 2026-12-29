@@ -1,0 +1,132 @@
+{
+  "milestone": "B6/F1 recovery-only offline runner",
+  "tested_candidate_parent": "e64bbff85d89e7f58dc2cd1226d8e7a7edd9dd79",
+  "revision_scope": "Working-tree candidate, not clean committed parent. Exact tested source input SHA-256 values below; CMD bytes are recorded for completeness but Windows was not executed.",
+  "platform": "Linux x86_64",
+  "toolchain": {
+    "cargo": "1.100.1",
+    "rustc": "1.100.1",
+    "rustfmt": "1.11.0-stable",
+    "clippy": "0.1.100"
+  },
+  "linux_guided_entrypoint": {
+    "status": "PASS",
+    "terminal": "interactive PTY, launched from outside repository",
+    "stage_passes": 8,
+    "stage_failures": 0,
+    "exit_code": 0,
+    "b6_top_level_tests_per_profile": 39,
+    "b6_library": 32,
+    "b6_registry": 5,
+    "b6_cli": 2,
+    "f1_tests_per_profile": 16,
+    "profiles": [
+      "debug",
+      "release"
+    ],
+    "fmt": "PASS",
+    "clippy": "PASS",
+    "run_tsv_sha256": "71ef99139369146ccba5b69d67f75ed90518d4826ed99fef5ad41025ea2c9a07",
+    "toolchain_txt_sha256": "405945369f061081a5b0b8f80a39f7ec24d0dd44e78b4a72415571e94f4fefc3",
+    "execution_log_sha256": {
+      "satsisquorum-fair-queue-clippy.stderr.log": "b7956a7420962d206107a861ecba7d65ed021543c00c696e4c4103582396ace1",
+      "satsisquorum-fair-queue-clippy.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "satsisquorum-fair-queue-debug.stderr.log": "3d62bdae07482f359e9d26f180b9d75e8e3b1c2643c1a3ce1b645c550fc67efb",
+      "satsisquorum-fair-queue-debug.stdout.log": "888930df02a8a62a6d6551ec71ccfb28595280ededbd4137cf0b73104a1a7bd3",
+      "satsisquorum-fair-queue-fmt.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "satsisquorum-fair-queue-fmt.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "satsisquorum-fair-queue-release.stderr.log": "e3d54514f80237a299df37a1ed6433080d0401fcf13129e03c617fa9e0a41434",
+      "satsisquorum-fair-queue-release.stdout.log": "5e343c27abd5e7963b302adf6d22dab83113b0e621bdff3e676e949edee30559",
+      "satsisquorum-payment-observation-clippy.stderr.log": "3a37b5d15a5f20096599c335c5593f34f4fefd705f94d991d30c90b97f4581d0",
+      "satsisquorum-payment-observation-clippy.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "satsisquorum-payment-observation-debug.stderr.log": "e7facc07c093d1ffa0d0b39e1a7bfdf9a941969cf57bcd10e8d350c5db85b3df",
+      "satsisquorum-payment-observation-debug.stdout.log": "8a0f20e661c7c86419fb5ba0eb804c6b5bfa5744797e2a99f43f32846a9f89bc",
+      "satsisquorum-payment-observation-fmt.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "satsisquorum-payment-observation-fmt.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "satsisquorum-payment-observation-release.stderr.log": "7f3e705ebc1808482aaea5b821217befef35522e9fc2bec8b0742114c2da971c",
+      "satsisquorum-payment-observation-release.stdout.log": "08602ff4b03bd7afdfaeb4fbac1170c83abdc146de5d7c744957d53a67f87f18"
+    }
+  },
+  "runner_self_tests": {
+    "debug_passed": 2,
+    "release_passed": 2,
+    "test_failures": 0,
+    "fmt": "PASS",
+    "clippy": "PASS"
+  },
+  "launcher_preflight": {
+    "help_exit": 0,
+    "check_exit": 0,
+    "check_created_report": false,
+    "noninteractive_guided_exit": 2,
+    "unknown_option_exit": 2,
+    "invalid_modes_created_report": false
+  },
+  "baseline_smoke": {
+    "stage_passes": 8,
+    "b6_tests_per_profile": 34,
+    "f1_tests_per_profile": 8,
+    "run_tsv_sha256": "71ef99139369146ccba5b69d67f75ed90518d4826ed99fef5ad41025ea2c9a07"
+  },
+  "format_failure_fixture": {
+    "scope": "Deliberate harmless unformatted test-only source in separate disposable clone, restored afterwards",
+    "exit": 1,
+    "reached_stages": 1,
+    "later_stage_logs": 0,
+    "complete_marker": false,
+    "previous_journal_unchanged": true,
+    "run_tsv_sha256": "f5b838837ff753928a5ee79a233608579ee98da8ff0cfd2859638ab28ae27119"
+  },
+  "owned_interruption_fixture": {
+    "scope": "Deliberate SIGTERM of own disposable process group during debug stage after temporary sleeping test added; source restored",
+    "launcher_return_code": -15,
+    "first_fmt_stage_passed": true,
+    "debug_stage_started": true,
+    "debug_stage_pass_recorded": false,
+    "later_stage_logs": 0,
+    "complete_marker": false,
+    "previous_journals_unchanged": 3,
+    "run_tsv_sha256": "adcc6bca4e5833e4d0a8e02f7d4ea05f54860bc259743a365e3dc838195b6f32",
+    "limits": "This external process-group stop does not prove child cleanup after arbitrary interruption, durable power-loss recovery, or payment behavior.",
+    "second_owned_group_stop": {
+      "launcher_return_code": -15,
+      "group_member_count_before": 7,
+      "group_non_zombie_members_after": 0,
+      "group_zombie_members_after": 0,
+      "previous_journals_unchanged": 4,
+      "no_complete_marker": true,
+      "no_later_stages": true,
+      "run_tsv_sha256": "adcc6bca4e5833e4d0a8e02f7d4ea05f54860bc259743a365e3dc838195b6f32",
+      "limits": "Observed absence of members in the deliberately terminated owned process group; no claim that the launcher itself guarantees cleanup."
+    }
+  },
+  "tested_source_sha256": {
+    "Run-SatsIsquorum-RecoveryOffline.cmd": "c7fc4394a7ad2b05ff43e17e3639ef938b8d6482a9df0383ca5137171c58c249",
+    "Run-SatsIsquorum-RecoveryOffline.sh": "b92b4df6a09120920a94e860faec23a7caf060590bd1119dc3a58344d6d7707d",
+    "experiments/satsisquorum-fair-queue/Cargo.lock": "c1e1d32124a516048db79be9becec4413acf6df1356735c208fde7244d3501ad",
+    "experiments/satsisquorum-fair-queue/Cargo.toml": "32503cc183126cf81a69e0be78664665e8f1c8067fab5d6bd21b3928bba6c4aa",
+    "experiments/satsisquorum-fair-queue/rust-toolchain.toml": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9",
+    "experiments/satsisquorum-fair-queue/src/lib.rs": "b03371da835eafbfdf3f6e884692eb1010f678a4269a1c311f366f81d73f1f47",
+    "experiments/satsisquorum-fair-queue/src/main.rs": "78584192d7802fcbe39cf2ad665697538d46fc252c1c267be8509b2bb8c0bbe0",
+    "experiments/satsisquorum-fair-queue/src/recovery.rs": "f49e04291fc1bbd22dd403965abdac9f03ac85b6cd05abb416f6f961db18946c",
+    "experiments/satsisquorum-fair-queue/tests/local_registry.rs": "a8eb1dac7cce22bd23d8cf6a53236f2d4efac3aedfc1cf78a511a08d14efca09",
+    "experiments/satsisquorum-fair-queue/tests/recovery_cli.rs": "5c8bac8880bafff206d07383bf2dd89aee1d83804157134ac2138b2b9f3dcc70",
+    "experiments/satsisquorum-payment-observation/Cargo.lock": "b3342a30aa3deca71c4998ca6fe6c93b1600c195cd11c0799f987ae11a1d5e3c",
+    "experiments/satsisquorum-payment-observation/Cargo.toml": "703bff8b3d4589b0de9e4e54caf9e6491079c68aa9589187a92e71c741992de3",
+    "experiments/satsisquorum-payment-observation/rust-toolchain.toml": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9",
+    "experiments/satsisquorum-payment-observation/src/lib.rs": "fc3ef0d013589ad1c0efde91dcc5a5947bbfec06a31d5e6e5351a184fe00bc7a",
+    "experiments/satsisquorum-payment-observation/src/snapshot.rs": "a750a73d6adcf57ebe13da24dee1b90b74055b1b6d8bf885640ddc91b8587f7a",
+    "experiments/satsisquorum-recovery-runner/Cargo.lock": "b4dd8db0215b3ef2b8e6408dd20a743bb0fc4b22c6229d083e3da8d263d17e91",
+    "experiments/satsisquorum-recovery-runner/Cargo.toml": "8fdcd3d356de4012a5291db63018c425e880d00ad17296369bbedb2df36a741e",
+    "experiments/satsisquorum-recovery-runner/rust-toolchain.toml": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9",
+    "experiments/satsisquorum-recovery-runner/src/main.rs": "757c50cfa64f9ce709905514a859258b6ac31c669c530e8d1c47f0c5ee6e8862"
+  },
+  "windows_runtime": "NOT_TESTED",
+  "scope_limits": [
+    "Two dependency-free, offline synthetic Rust crates only",
+    "No historical suite rerun by launcher",
+    "No Bitcoin/LND or Docker process, payment, real funds or relay access from runner",
+    "Cargo offline controls; no operating-system network sandbox",
+    "Not an authenticated report, no production or security readiness evidence"
+  ]
+}

@@ -71,3 +71,17 @@ The three PNGs in [n02-synthetic-preview](n02-synthetic-preview/) contain only p
 ## 26 December visual overview
 
 The four `overview-*-2026-12-26.svg` files are compact mobile-readable educational supplements, not new runtime evidence. See [visual guide](../../docs/visual-overview.md) and [evidence map](../../docs/evidence-map.md). Sources: [N01](../../docs/satsisquorum-n01.md), [N02-A](../../docs/evidence/n02a-caption-compatibility-2026-12-26.json), [N02-B](../../docs/evidence/n02b-windows-2026-12-26.json), [WSL2 rings](../../docs/evidence/native-wsl2-rings-2026-12-26.json), [mining and Nostr](../../docs/evidence/mining500-wsl2-nostr-windows-2026-12-26.json), and [Docker20](../../docs/evidence/docker20-continuity-windows-2026-12-26.json). No proof is inferred from graphic design.
+
+
+## 29 December restart overview
+
+`overview-regtest-restart-2026-12-29.svg` is a mobile-readable visual summary
+of four distinct actual isolated Regtest fault experiments. Sources:
+[F2](../../docs/payment-fault-readback-f2.md),
+[F2b](../../docs/payment-fault-readback-f2b.md),
+[F2c](../../docs/payment-fault-readback-f2c.md),
+[F2d](../../docs/payment-fault-readback-f2d.md).
+The two stopped results remain stopped; the two passes only demonstrate
+same-data restart after a verified drain. The 1,235-sat unsettled channel
+state is not a second payment or an amount lost. All requests and funds
+are synthetic. This graphic adds no new execution or security proof.

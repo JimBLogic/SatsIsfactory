@@ -1,0 +1,44 @@
+{
+  "automatic_retry_or_unlock": false,
+  "cases": [
+    {
+      "errno_name": "EFBIG",
+      "interrupted_bytes_unchanged": true,
+      "limit_bytes": 0,
+      "lock_preserved": true,
+      "new_commit_created": false,
+      "observed_errno": 27,
+      "pending_bytes": 0,
+      "pending_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prior_committed_bytes_unchanged": true,
+      "readback_exit_code": 1,
+      "readback_stopped": true,
+      "subsequent_reservation": "Busy",
+      "writer_exit_code": 1,
+      "writer_stderr": "Error: Os { code: 27, kind: FileTooLarge, message: \"File too large\" }"
+    },
+    {
+      "errno_name": "EFBIG",
+      "interrupted_bytes_unchanged": true,
+      "limit_bytes": 4,
+      "lock_preserved": true,
+      "new_commit_created": false,
+      "observed_errno": 27,
+      "pending_bytes": 4,
+      "pending_sha256": "af0a0adf6423ea164823ebf0dd4d32ad6a738cbc4d6bc571eea670d97d51ab9e",
+      "prior_committed_bytes_unchanged": true,
+      "readback_exit_code": 1,
+      "readback_stopped": true,
+      "subsequent_reservation": "Busy",
+      "writer_exit_code": 1,
+      "writer_stderr": "Error: Os { code: 27, kind: FileTooLarge, message: \"File too large\" }"
+    }
+  ],
+  "failure_mode": "actual child process file-size limit; not ENOSPC or power loss",
+  "network_used": false,
+  "operating_system_test": true,
+  "platform": "linux",
+  "real_funds": false,
+  "schema": "satsisfactory-b6-linux-write-limit-v1",
+  "status": "PASS_OS_EFBIG"
+}

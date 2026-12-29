@@ -18,9 +18,11 @@ cargo +1.100.1 clippy --locked --offline --all-targets --manifest-path experimen
 ```
 
 Dependency preparation is explicitly online; test, lint and reproduction are
-locked offline. No real network or funds involved. The six default tests cover
-nominal/referral, case bundle consistency, private local observation assertion
-and fixed synthetic domain validation. The separate ignored test requires the
+locked offline. No real network or funds involved. The default tests cover
+nominal/referral, case bundle consistency, private local observation assertion,
+fixed synthetic domain validation, all four permitted vote labels, incomplete
+closure and file readback. See the [N02-D matrix and operational boundary](../../docs/satsisquorum-n02d-referral-gate.md).
+The separate ignored test requires the
 original private synthetic record (see below); the ordinary suite does not
 read it or attempt native nodes.
 

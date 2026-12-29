@@ -1,0 +1,74 @@
+{
+  "additional_payment_rpc_attempts": 0,
+  "all_owned_child_processes_stopped": true,
+  "application_response_discarded": true,
+  "baseline_commit": "e64bbff85d89e7f58dc2cd1226d8e7a7edd9dd79",
+  "channel_capacity_total_sat": 200000,
+  "channel_readiness_passed": false,
+  "confirmed_channel_count": 2,
+  "core_restart_attempted": false,
+  "core_version": "/Satoshi:32.1.0/",
+  "date": "2026-12-29",
+  "distinct_lnd_nodes": 3,
+  "dual_observation_count": 0,
+  "elapsed_seconds": 198.781,
+  "environment": {
+    "docker_tested": false,
+    "os": "Linux x86_64",
+    "python": "3.12.16",
+    "windows_tested": false
+  },
+  "graceful_sender_shutdown": true,
+  "last_readiness_failure": "actor01 channel active readiness expired; unsettled channel",
+  "limits": "No independent live readback after cleanup. No confirmed routing fee, amount received, sender debit, ledger outcome, seamless restart, receiver/Core restart, or atomic escrow/Lightning settlement. The raw report and private data remain local; hashes are integrity commitments, not authentication.",
+  "lnd_versions": [
+    "0.21.8-beta commit=v0.21.8-beta"
+  ],
+  "offline_report_validator_tests": {
+    "failed": 0,
+    "passed": 13,
+    "scope": "synthetic recorded assertions"
+  },
+  "payment_outcome": "UNCONFIRMED_REQUIRES_INDEPENDENT_RECONCILIATION",
+  "payment_reservation": "ATTEMPT_RESERVED",
+  "payment_rpc_attempts_reserved": 1,
+  "receiver_restart_attempted": false,
+  "recorded_stop_readback": {
+    "exit_code": 2,
+    "live_daemons_queried": false,
+    "status": "RECORDED_STOP_NO_RETRY"
+  },
+  "requested_payment_sat": 10000,
+  "resource_summary": {
+    "minimum_disk_available_bytes": 2838990848,
+    "minimum_memory_available_kib": 6434400,
+    "peak_aggregate_owned_rss_kib": 1044044,
+    "peak_system_used_fraction": 0.36957,
+    "sample_count": 2233
+  },
+  "retry_authority": false,
+  "schema": "satsisfactory-native-f2-sanitized-evidence-v1",
+  "scope": "Actual isolated Regtest attempt; simulated application acknowledgement loss followed by actual owned sender graceful stop and restart. No packet loss injection and no real funds.",
+  "sender_old_rpc_unreachable": true,
+  "sender_restart_attempted": true,
+  "sender_rpc_and_chain_readiness_passed_before_channel_gate": true,
+  "source_report_sha256": "262388a5aea1be1160807f12e7dc99da6719d7508dbab97470ff8bd1c00edfbe",
+  "source_sha256": {
+    "experiments/satsisquorum-native/native2.py": "5bdf7ff935085c3f464a8734c189cd3e4645cc934e4feeb75e1d63ea57572e45",
+    "experiments/satsisquorum-native/native_fault_readback.py": "8ba4efe7f285ed26b5d7f090ac3b7b1e84ddf8b84ff040f97c7c536b62ae514c",
+    "experiments/satsisquorum-native/readback_fault.py": "92e5c8d45a2a2ae062b2dffbceef56555c0085e92fd08d1c7a185c56a30e36b0",
+    "experiments/satsisquorum-native/test_readback_fault.py": "4ced5a6da4857490d1e03cfeba39f1bce9a8c18c5284edbb585252b801a3f6af"
+  },
+  "stage": "restart_actor01",
+  "status": "STOP_NO_RETRY",
+  "verified_upstream_pins": {
+    "core": "61545c17c3120fb7412f896d248b11993af04ec8817aad3649c55b2afb044963",
+    "lnd": "4910a14801e10164ca2ea67f5935e2486874331d56bbd0638a68c6158a8e82c9",
+    "verified_binary_sha256": {
+      "bitcoin-cli": "83dad233fb62b1b2931efd446f7c66fe02585055143e0f0087c742732c75b52d",
+      "bitcoind": "580ac61190154da31aac3f82d13c4254ef453d70e1bf2c39d338dac5129c92ac",
+      "lncli": "5674a245ff3a3a0edca1483689222bdd3d013c09870c1cf08e875341808a7f2d",
+      "lnd": "daa1a6c0c1c83fd48cc6f283b39ce6882828ecb00205dd03ecd3c539545677e8"
+    }
+  }
+}

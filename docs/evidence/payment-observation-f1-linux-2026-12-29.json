@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-29",
+  "scope": "abstract synthetic observation model; no payment operation",
+  "platform": "Linux x86_64",
+  "rust": "1.100.1",
+  "debug_tests": 8,
+  "release_tests": 8,
+  "fmt": "PASS",
+  "clippy_strict": "PASS",
+  "sender_receiver_combinations": 20,
+  "matching_dual_confirmation": 1,
+  "retry_authority_cases": 0,
+  "review_budget_sat": 50000,
+  "confirmed_sat": 28568,
+  "unresolved_sat": 21426,
+  "unallocated_sat": 6,
+  "observed_fee_msat": 4028,
+  "real_funds": false,
+  "principal_disposition": false,
+  "windows": "NOT TESTED",
+  "actual_network_fault_injection": "NOT TESTED",
+  "debug_log": [
+    "F1 20 combinations: exact dual readback=1, no retry authority=20",
+    "F1 seven seats: confirmed_sat=28568 unresolved_sat=21426 unallocated_sat=6, no movements"
+  ],
+  "release_log": [
+    "F1 20 combinations: exact dual readback=1, no retry authority=20",
+    "F1 seven seats: confirmed_sat=28568 unresolved_sat=21426 unallocated_sat=6, no movements"
+  ]
+}

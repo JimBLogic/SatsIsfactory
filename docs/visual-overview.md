@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Evidence map](evidence-map.md) · [Run safely](start-here.md) · [History](history/README.md)
 
-**Research overview — 26 December 2026.** All funds and roles are synthetic. This guide is responsive Markdown with zoomable SVG illustrations; the older [B1 presentation](presentation/B1-gallery.md) is a dated snapshot.
+**Research overview — updated 29 December 2026 (original SVGs dated 26 December).** All funds and roles are synthetic. This guide is responsive Markdown with zoomable SVG illustrations; the older [B1 presentation](presentation/B1-gallery.md) is a dated snapshot.
 
 ## 1. What are we investigating?
 
@@ -29,12 +29,12 @@ Alice buys from Bob. Both sign the terms and agree on a recovery path. Bitcoin p
 
 [![Evidence tree showing actual local Regtest, local signed fixtures, simulations and untested research targets.](../assets/diagrams/overview-evidence-tree-2026-12-26.svg)](../assets/diagrams/overview-evidence-tree-2026-12-26.svg)
 
-The four evidence branches have different meanings. Their counts cannot be combined into a security score.
+This dated evidence tree shows the earlier research branches. The live evidence map and the interruption section below record later findings. The branches have different meanings; their counts cannot be combined into a security score.
 
 - **Actual Regtest:** Core/LND operations on a private test chain. Not mainnet.
 - **Local wire/cryptographic fixtures:** actual loopback messages, synthetic signatures and media checks. Not independent humans or public relays.
 - **Offline models:** deterministic economic scenarios and same-host registry checks. Not market adoption or distributed consensus.
-- **Pending:** integrated inconclusive/new 7/10 cases, B6 local crash recovery, funded-state Docker recovery, 500 simultaneous actual channels and human/real-world validation.
+- **Pending:** integrated inconclusive/new 7/10 cases, authenticated coordinator recovery, funded-state Docker recovery, 500 simultaneous actual channels and human/real-world validation.
 
 [Detailed evidence map](evidence-map.md) · [Research frontier](history/README.md#current-frontier).
 
@@ -46,7 +46,47 @@ Two actual WSL2 Regtest runs used **21 and 31 distinct LND nodes respectively**,
 
 [Native transport](../experiments/satsisquorum-native/README.md#ubuntu-wsl2-reproduction--26-december-2026) · [Mining & identities](satsisquorum-500.md) · [Docker20 stop/resume](../experiments/satsisquorum-docker/README.md#windows-docker-desktop-20-actor-continuity--26-december). The Docker20 test started/resumed an **empty** separate network, with 21 matching identities and 22 retained volumes, zero channels.
 
-## 5. Where do I go next?
+## 5. What can go wrong during a payment restart?
+
+[![Four separate actual Regtest restart experiments: two stopped with retained reservations, two verified after drain.](../assets/diagrams/overview-regtest-restart-2026-12-29.svg)](interruption-roundtable-2026-12-29.md)
+
+**ACTUAL REGTEST — F2b, separate from N01.** The returned payment response
+was discarded by the test application, then the sender was stopped and
+restarted. Two later read-only observations agreed, but a channel was still
+not fully reconciled.
+
+```mermaid
+flowchart LR
+ S["Sender: SUCCEEDED<br/>1,234 sats"] --> R["Router: one pending HTLC<br/>1,235 sats unsettled"]
+ R --> T["Receiver: SETTLED<br/>1,234 sats"]
+ S --> H["Both payment histories match"]
+ T --> H
+ R --> P["Channel balances not reciprocal"]
+ H --> Z["STOP: preserve reservation;<br/>do not resend"]
+ P --> Z
+```
+
+The **1,235-sat unsettled balance is an observed state of one side of the
+channel**, not an extra payment or loss to add to the principal. The fee
+recorded in the payment history was 1,001 msat. This test proves why the
+software must distinguish endpoint records from fully reconciled transport.
+The earlier F2 result did not reach independent dual readback at all.
+
+A distinct [F2c planned-maintenance case](payment-fault-readback-f2c.md)
+waited for two matching, fully drained observations before stopping each
+owned process. After four sequential restarts, all eight pre/post-drain
+gates passed on the same complete reference. Its 3,210-sat test payment and
+1,003-msat fee were independently observed; both funded outputs remained
+unspent. This did not repair the earlier cases and does not prove that
+pre-drain is possible during an unexpected outage. A fourth, distinct
+[F2d case](payment-fault-readback-f2d.md) used 4,321 sats and abruptly stopped
+the owned sender after drain; the complete state matched on restart. That
+is process-crash continuity, not power-loss or in-flight recovery.
+
+[F2](payment-fault-readback-f2.md) · [F2b](payment-fault-readback-f2b.md) · [F2c](payment-fault-readback-f2c.md) ·
+[Recovery decisions and remaining risks](interruption-roundtable-2026-12-29.md).
+
+## 6. Where do I go next?
 
 - **Developer:** [Offline-first quickstart](start-here.md).
 - **Researcher:** [Evidence and reproduction map](evidence-map.md).

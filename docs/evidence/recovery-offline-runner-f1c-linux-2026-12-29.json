@@ -1,0 +1,37 @@
+{
+  "schema": "satsisfactory-recovery-runner-candidate-reproduction-v1",
+  "date": "2026-12-29",
+  "baseline_commit": "a50d56ac4b2b403f568f82b77b5111e0db61f556",
+  "scope": "Working-tree F1c integrated with existing B6d and recovery-only runner; exact input hashes recorded; no network or wallets.",
+  "platform": "Linux x86_64",
+  "rust": "1.100.1",
+  "entrypoint": "./Run-SatsIsquorum-RecoveryOffline.sh",
+  "preflight": "PASS",
+  "stage_passes": 8,
+  "stage_failures": 0,
+  "b6_top_level_tests_per_profile": 39,
+  "f1_top_level_tests_per_profile": 22,
+  "nested_child_output_not_counted": true,
+  "format_check": "PASS",
+  "strict_clippy": "PASS",
+  "run_tsv_sha256": "71ef99139369146ccba5b69d67f75ed90518d4826ed99fef5ad41025ea2c9a07",
+  "toolchain_txt_sha256": "405945369f061081a5b0b8f80a39f7ec24d0dd44e78b4a72415571e94f4fefc3",
+  "test_log_sha256": {
+    "satsisquorum-fair-queue-debug.stdout.log": "fd12f2808b0e346385785b6a0b1634e41acfa82af7f51e4522135658db137047",
+    "satsisquorum-fair-queue-release.stdout.log": "a59afaf882f57299b038935b96bcfad95e2f8cdc6ffc305feb4a5e25b2051af7",
+    "satsisquorum-payment-observation-debug.stdout.log": "3f088dd0d809713627fd5f5ed7e1d57283c3f584cc24632a5bb1c505034d3427",
+    "satsisquorum-payment-observation-release.stdout.log": "014761048e4ea04f44f67b3f9b78b11f349b81ec74b22199de0bb934b843a69c"
+  },
+  "source_sha256": {
+    "Run-SatsIsquorum-RecoveryOffline.sh": "b92b4df6a09120920a94e860faec23a7caf060590bd1119dc3a58344d6d7707d",
+    "experiments/satsisquorum-recovery-runner/src/main.rs": "757c50cfa64f9ce709905514a859258b6ac31c669c530e8d1c47f0c5ee6e8862",
+    "experiments/satsisquorum-fair-queue/src/lib.rs": "b03371da835eafbfdf3f6e884692eb1010f678a4269a1c311f366f81d73f1f47",
+    "experiments/satsisquorum-fair-queue/src/recovery.rs": "f49e04291fc1bbd22dd403965abdac9f03ac85b6cd05abb416f6f961db18946c",
+    "experiments/satsisquorum-payment-observation/src/lib.rs": "888636f81d84275238330bc1f2155a38aa6ba02a438520cdf43dc63bf5fbf7b7",
+    "experiments/satsisquorum-payment-observation/src/snapshot.rs": "a750a73d6adcf57ebe13da24dee1b90b74055b1b6d8bf885640ddc91b8587f7a",
+    "experiments/satsisquorum-payment-observation/src/replay.rs": "1e8cfcfe9e44f220a80f42534d7eb99411097c6c61852be10302a582bbfeff04"
+  },
+  "windows": "NOT_TESTED",
+  "real_funds": false,
+  "payment_authority": false
+}

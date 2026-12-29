@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-29",
+  "scope": "actual owned synthetic local processes and detached test-only copy",
+  "baseline_commit": "8dc4672e601ca9278430ca386cbc33c8930c24a5",
+  "platform": "Linux x86_64",
+  "rust": "1.100.1",
+  "debug_top_level_tests": 30,
+  "release_top_level_tests": 30,
+  "fmt": "PASS",
+  "clippy_strict": "PASS",
+  "prior_b6_top_level_tests_per_profile": 25,
+  "child_harness_entries_per_profile": 2,
+  "owned_process_interruptions_per_profile": 6,
+  "existing_local_overlap_races_per_profile": 32,
+  "detached_child_per_profile": 1,
+  "copied_original_records": 2,
+  "idempotent_requests": 2,
+  "overlap_refusals": 2,
+  "adjacent_slot_committed": 1,
+  "original_lock_preserved": true,
+  "original_bytes_unchanged": true,
+  "pending_copy_refused": true,
+  "automatic_unlock": false,
+  "payment_authority": false,
+  "actual_funds": false,
+  "windows": "NOT TESTED",
+  "network": "NOT USED",
+  "multi_host": "NOT TESTED",
+  "authenticated_handoff": "NOT IMPLEMENTED",
+  "debug_b6b_log": [
+    "B6B pending intent: refused destination absent original unchanged",
+    "B6B detached child: preserved=2 replay_idempotent=2 same_slot_rejected=2 adjacent_slot_committed=1",
+    "B6B original_unchanged=true original_lock_preserved=true detached_records=3 payment_authority=false"
+  ],
+  "release_b6b_log": [
+    "B6B detached child: preserved=2 replay_idempotent=2 same_slot_rejected=2 adjacent_slot_committed=1",
+    "B6B original_unchanged=true original_lock_preserved=true detached_records=3 payment_authority=false",
+    "B6B pending intent: refused destination absent original unchanged"
+  ],
+  "b5_rows": 244800,
+  "b5_csv_sha256": "e780dbb1bbfe82d46ea793df5d736847454dada09d0d6da5bf19dfb026561e9b",
+  "b5_csv_matches_prior": true
+}
