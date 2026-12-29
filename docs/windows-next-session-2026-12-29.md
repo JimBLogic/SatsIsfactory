@@ -5,12 +5,12 @@ run the newest compatible candidate once, check each result, and stop on a
 failure. Earlier successful Windows runs and Regtest payouts must never be
 replayed merely because documentation changed.
 
-## 1. B6 + B6b — same offline Rust crate (ready)
+## 1. B6 + B6b + B6c — same offline Rust crate (ready)
 
 Source: [PR #48 research branch](https://github.com/JimBLogic/SatsIsfactory/pull/48),
 branch `research/b6-interruption-20261229`. Use a **new short directory**;
 do not overwrite the old `sats-b5` folder. This branch is a research candidate,
-not the main release. [B6](fair-queue-b6.md) · [B6b](fair-queue-b6b.md).
+not the main release. [B6](fair-queue-b6.md) · [B6b](fair-queue-b6b.md) · [B6c](fair-queue-b6c.md).
 
 If Git is installed, open PowerShell:
 
@@ -41,20 +41,42 @@ extracted root. Record the branch snapshot/commit from the PR. If Rust
 and existing MSVC tools; rerun the prerequisites check first. No dependencies
 beyond the Rust standard library, no Docker, Python or payment access needed.
 
-Expected Linux reference: 30 top-level tests per build profile (24 library,
+Expected Linux reference: 34 top-level tests per build profile (28 library,
 4 existing local registry integration, 2 CLI; nested child output is not
-added again). Four B6 interruption lines plus B6b detached child credit-free
-reservation checks and a pending-copy refusal in each profile. Race winners
+added again). Four B6 interruption lines plus B6b detached child reservation checks, pending-copy refusal and seven B6c copy interruption lines (six refused and one complete readback) in each profile. Race winners
 may differ. Share the log files and commit, not old journals or private
 wallet material. All tests are in fresh temporary synthetic directories.
 
-## 2. B6c — independent authority / explicit reconciliation (not ready)
+## 2. F1 — uncertain payment observations (ready; offline)
+
+From the repository root, clone only once as above and run this second
+dependency-free crate. Use the same log directory created in step 1 (if a
+different shell, create a new output directory). No actual payment, Docker
+or channel state involved.
+
+```powershell
+Set-Location "$HOME\sats-b6"
+$m = 'experiments/satsisquorum-payment-observation/Cargo.toml'
+cargo +1.100.1 fmt --check --manifest-path $m 2>&1 | Tee-Object "$log\f1-fmt.log"
+if ($LASTEXITCODE -ne 0) { throw 'F1 format failed' }
+cargo +1.100.1 test --locked --offline --manifest-path $m -- --nocapture 2>&1 | Tee-Object "$log\f1-debug.log"
+if ($LASTEXITCODE -ne 0) { throw 'F1 debug failed' }
+cargo +1.100.1 clippy --locked --offline --all-targets --manifest-path $m -- -D warnings 2>&1 | Tee-Object "$log\f1-clippy.log"
+if ($LASTEXITCODE -ne 0) { throw 'F1 Clippy failed' }
+cargo +1.100.1 test --release --locked --offline --manifest-path $m -- --nocapture 2>&1 | Tee-Object "$log\f1-release.log"
+if ($LASTEXITCODE -ne 0) { throw 'F1 release failed' }
+```
+
+Expected 8/8 per profile. Twenty possible abstract acknowledgement pairs,
+one exact dual observation, none with retry authority. [F1 evidence](payment-observation-f1.md).
+
+## 3. Independent authority / explicit reconciliation (not ready)
 
 No command until an authenticated and versioned continuation policy is
 designed and tested in Linux. B6b is a detached local copy, not permission to
 move ownership or unlock the original.
 
-## 3. N02 / N03 — new integrated Regtest cases (not ready)
+## 4. N02 / N03 — new integrated Regtest cases (not ready)
 
 N02: inconclusive or no-quorum case, pre-agreed referral/recovery, no
 unsupported principal disposition and exact independently verified earned
@@ -62,7 +84,7 @@ review credits. N03: separate 7/10 case. Do not repeat historical Phase 5
 settlement or previous N01. Await an isolated runnable Linux-tested candidate
 and unique attempt/report location before Windows execution.
 
-## 4. Native Windows/Docker portability and funded-state continuity (pending)
+## 5. Native Windows/Docker portability and funded-state continuity (pending)
 
 N01 Windows/Docker adapter; original idle/archived reports read-only if
 available; a separate fresh funded-state continuity scenario. Docker30 and

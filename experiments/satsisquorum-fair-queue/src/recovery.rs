@@ -301,22 +301,21 @@ mod tests {
         }
     }
 
-    fn frozen_copy_for_fixture(f: &Fixture) -> io::Result<PathBuf> {
-        let root = f.root();
-        let dest = f.0.join("detached-copy");
-        // This is readback of an observed stopped test child, not liveness detection.
+    // B6c completion gate: trusted, synthetic, quiescent fixtures only.
+    // Separate staged directory, external exact-byte receipt, and a lock on the
+    // fresh copy until verification completes. The original is never unlocked.
+    type FrozenRecords = BTreeMap<String, Option<Vec<u8>>>;
+    fn frozen_records(parent: &Path) -> io::Result<FrozenRecords> {
+        let root = parent.join("journal");
         if inspect_interrupted(&root, intent())? != Observation::CommittedMatchingRecord {
             return Err(invalid("no exact committed observation"));
         }
         let before = snapshot(&root);
-        let mut contents = BTreeMap::new();
-        for (name, value) in &before {
-            if name == "writer.lock" {
-                if value.is_some() {
-                    return Err(invalid("unexpected writer lock"));
-                }
-                continue;
-            }
+        let mut contents = before.clone();
+        if contents.remove("writer.lock") != Some(None) {
+            return Err(invalid("missing original lock"));
+        }
+        for (name, value) in &contents {
             let bytes = value
                 .as_ref()
                 .ok_or_else(|| invalid("unexpected directory"))?;
@@ -326,24 +325,131 @@ mod tests {
             if name != &format!("{:020}.record", record.case) {
                 return Err(invalid("uncommitted or unknown entry"));
             }
-            contents.insert(name.clone(), bytes.clone());
         }
         if snapshot(&root) != before {
             return Err(invalid("source changed"));
         }
-        // Never reuse a destination and never remove the original lock.
-        fs::create_dir(&dest)?;
+        Ok(contents)
+    }
+    fn receipt(contents: &FrozenRecords) -> Vec<u8> {
+        use std::fmt::Write as _;
+        let mut s = String::from("B6C-SYNTHETIC-COPY-1\n");
         for (name, bytes) in contents {
-            let path = dest.join(name);
+            write!(&mut s, "{name}:").unwrap();
+            for byte in bytes.as_ref().expect("verified record") {
+                write!(&mut s, "{byte:02x}").unwrap();
+            }
+            s.push('\n');
+        }
+        s.into_bytes()
+    }
+    fn ensure_absent(path: &Path) -> io::Result<()> {
+        match fs::symlink_metadata(path) {
+            Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(()),
+            Err(e) => Err(e),
+            Ok(_) => Err(invalid("prepared or existing destination; do not retry")),
+        }
+    }
+    fn validate_ready_fixture(parent: &Path) -> io::Result<PathBuf> {
+        let dest = parent.join("detached-copy");
+        ensure_absent(&parent.join("detached-copy.preparing"))?;
+        ensure_absent(&parent.join("copy-ready.pending"))?;
+        let expected = frozen_records(parent)?;
+        if !fs::symlink_metadata(&dest)?.file_type().is_dir() {
+            return Err(invalid("unexpected copy directory"));
+        }
+        ensure_absent(&dest.join("writer.lock"))?;
+        let proof = parent.join("copy-ready.record");
+        if !fs::symlink_metadata(&proof)?.file_type().is_file() {
+            return Err(invalid("unexpected proof"));
+        }
+        let expected_receipt = receipt(&expected);
+        if fs::metadata(&proof)?.len() != expected_receipt.len() as u64
+            || fs::read(&proof)? != expected_receipt
+            || snapshot(&dest) != expected
+        {
+            return Err(invalid("copy or readiness receipt differs"));
+        }
+        // Inspection only, not payment or transferable authority.
+        Ok(dest)
+    }
+    fn prepare_copy_fixture(parent: &Path, inject_io_failure: bool) -> io::Result<PathBuf> {
+        let root = parent.join("journal");
+        let before = snapshot(&root);
+        let contents = frozen_records(parent)?;
+        let stage = parent.join("detached-copy.preparing");
+        let dest = parent.join("detached-copy");
+        let pending = parent.join("copy-ready.pending");
+        let ready = parent.join("copy-ready.record");
+        for p in [&stage, &dest, &pending, &ready] {
+            ensure_absent(p)?;
+        }
+        fs::create_dir(&stage)?;
+        test_checkpoint("copy-stage-created");
+        fs::create_dir(stage.join("writer.lock"))?;
+        test_checkpoint("copy-stage-locked");
+        for (index, (name, bytes)) in contents.iter().enumerate() {
             let mut file = fs::OpenOptions::new()
                 .create_new(true)
                 .write(true)
-                .open(path)?;
-            std::io::Write::write_all(&mut file, &bytes)?;
+                .open(stage.join(name))?;
+            std::io::Write::write_all(&mut file, bytes.as_ref().unwrap())?;
             file.sync_all()?;
+            if index == 0 {
+                test_checkpoint("copy-first-record-synced");
+                if inject_io_failure {
+                    return Err(io::Error::other("synthetic write failure"));
+                }
+            }
         }
-        // Parent will run a distinct test process only after full validation.
-        Ok(dest)
+        let mut staged = snapshot(&stage);
+        if staged.remove("writer.lock") != Some(None)
+            || staged != contents
+            || snapshot(&root) != before
+        {
+            return Err(invalid("staged records differ"));
+        }
+        #[cfg(unix)]
+        fs::File::open(&stage)?.sync_all()?;
+        // Trusted single-writer fixture. No concurrent network FS guarantee.
+        ensure_absent(&dest)?;
+        fs::rename(&stage, &dest)?;
+        test_checkpoint("copy-dir-promoted-locked");
+        let bytes = receipt(&contents);
+        let mut proof = fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(&pending)?;
+        let midpoint = bytes.len() / 2;
+        std::io::Write::write_all(&mut proof, &bytes[..midpoint])?;
+        proof.sync_all()?;
+        test_checkpoint("copy-receipt-partial");
+        std::io::Write::write_all(&mut proof, &bytes[midpoint..])?;
+        proof.sync_all()?;
+        drop(proof);
+        ensure_absent(&ready)?;
+        fs::rename(&pending, &ready)?;
+        #[cfg(unix)]
+        fs::File::open(parent)?.sync_all()?;
+        test_checkpoint("copy-receipt-published-locked");
+        let mut staged = snapshot(&dest);
+        if staged.remove("writer.lock") != Some(None)
+            || staged != contents
+            || fs::read(&ready)? != bytes
+            || snapshot(&root) != before
+        {
+            return Err(invalid("pre-ready evidence differs"));
+        }
+        // Remove ONLY the lock created above on our fresh disposable copy,
+        // never the original's lock. No public activation or retry API.
+        fs::remove_dir(dest.join("writer.lock"))?;
+        #[cfg(unix)]
+        fs::File::open(&dest)?.sync_all()?;
+        test_checkpoint("copy-ready-before-return");
+        validate_ready_fixture(parent)
+    }
+    fn frozen_copy_for_fixture(f: &Fixture) -> io::Result<PathBuf> {
+        prepare_copy_fixture(&f.0, false)
     }
 
     fn stop_owned_writer(f: &Fixture, stage: &str) {
@@ -393,6 +499,7 @@ mod tests {
             .unwrap()
             .to_string_lossy()
             .starts_with("satsisfactory-b6-"));
+        assert_eq!(validate_ready_fixture(parent).unwrap(), root);
         assert!(!root.join("writer.lock").exists());
         assert_eq!(
             fs::read(root.join("00000000000000000003.record")).unwrap(),
@@ -519,6 +626,142 @@ mod tests {
         fs::write(root.join("00000000000000000008.record"), "8;2;5,6\n").unwrap();
         assert!(frozen_copy_for_fixture(&f).is_err());
         assert!(!f.0.join("detached-copy").exists());
+    }
+    #[test]
+    fn copy_preparation_child_fixture() {
+        let Some(parent) = std::env::var_os("B6C_CHILD_PARENT") else {
+            return;
+        };
+        let parent = PathBuf::from(parent);
+        let stage = std::env::var("B6C_CHILD_STAGE").expect("stage");
+        assert_eq!(parent.parent(), Some(std::env::temp_dir().as_path()));
+        assert!(parent
+            .file_name()
+            .unwrap()
+            .to_string_lossy()
+            .starts_with("satsisfactory-b6-"));
+        assert!(stage.starts_with("copy-"));
+        let marker = parent.join("copy-child-ready");
+        assert!(!marker.exists());
+        OWNED_CHILD_HOOK.with(|hook| *hook.borrow_mut() = Some((stage, marker)));
+        prepare_copy_fixture(&parent, false).unwrap();
+        panic!("child should stop at the controlled copy checkpoint");
+    }
+
+    fn stop_copy_child(f: &Fixture, stage: &str) {
+        let marker = f.0.join("copy-child-ready");
+        let mut child = OwnedChild(
+            Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "--exact",
+                    "recovery::tests::copy_preparation_child_fixture",
+                    "--nocapture",
+                ])
+                .env("B6C_CHILD_PARENT", &f.0)
+                .env("B6C_CHILD_STAGE", stage)
+                .spawn()
+                .unwrap(),
+        );
+        let deadline = Instant::now() + Duration::from_secs(15);
+        loop {
+            if fs::read_to_string(&marker).ok().as_deref() == Some(stage) {
+                break;
+            }
+            assert!(
+                child.0.try_wait().unwrap().is_none(),
+                "copy child ended before checkpoint"
+            );
+            assert!(Instant::now() < deadline, "copy checkpoint timeout");
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        child.0.kill().unwrap();
+        assert!(!child.0.wait().unwrap().success());
+    }
+
+    #[test]
+    fn seven_copy_process_interruptions_fail_closed_until_ready() {
+        for (stage, ready) in [
+            ("copy-stage-created", false),
+            ("copy-stage-locked", false),
+            ("copy-first-record-synced", false),
+            ("copy-dir-promoted-locked", false),
+            ("copy-receipt-partial", false),
+            ("copy-receipt-published-locked", false),
+            ("copy-ready-before-return", true),
+        ] {
+            let f = Fixture::new();
+            stop_owned_writer(&f, "committed-before-unlock");
+            let before = snapshot(&f.root());
+            stop_copy_child(&f, stage);
+            let observed = validate_ready_fixture(&f.0);
+            assert_eq!(observed.is_ok(), ready, "{stage}");
+            assert!(
+                prepare_copy_fixture(&f.0, false).is_err(),
+                "no automatic retry"
+            );
+            assert_eq!(snapshot(&f.root()), before);
+            let dest = f.0.join("detached-copy");
+            if dest.exists() && !ready {
+                assert!(dest.join("writer.lock").is_dir());
+                assert_eq!(reserve(&dest, intent()).unwrap(), Decision::Busy);
+            }
+            if ready {
+                assert_eq!(snapshot(&dest), frozen_records(&f.0).unwrap());
+            }
+            println!("B6C stage={stage} ready={ready} retry_refused=true original_unchanged=true");
+        }
+    }
+
+    #[test]
+    fn injected_write_failure_leaves_partial_stage_and_blocks_retry() {
+        let f = Fixture::new();
+        stop_owned_writer(&f, "committed-before-unlock");
+        let before = snapshot(&f.root());
+        assert_eq!(
+            prepare_copy_fixture(&f.0, true).unwrap_err().to_string(),
+            "synthetic write failure"
+        );
+        let stage = f.0.join("detached-copy.preparing");
+        assert!(stage.join("writer.lock").is_dir());
+        assert!(!f.0.join("detached-copy").exists());
+        assert!(validate_ready_fixture(&f.0).is_err());
+        assert!(prepare_copy_fixture(&f.0, false).is_err());
+        assert_eq!(snapshot(&f.root()), before);
+        println!("B6C injected I/O failure: refused, incomplete stage preserved");
+    }
+
+    #[test]
+    fn ready_gate_rejects_missing_changed_extra_and_lost_receipt() {
+        let f = Fixture::new();
+        stop_owned_writer(&f, "committed-before-unlock");
+        let before = snapshot(&f.root());
+        let dest = frozen_copy_for_fixture(&f).unwrap();
+        let record = dest.join("00000000000000000007.record");
+        let bytes = fs::read(&record).unwrap();
+        fs::remove_file(&record).unwrap();
+        assert!(validate_ready_fixture(&f.0).is_err());
+        fs::write(&record, b"7;2;1,3,6\n").unwrap();
+        assert!(validate_ready_fixture(&f.0).is_err());
+        fs::write(&record, &bytes).unwrap();
+        let extra = dest.join("00000000000000000008.record");
+        fs::write(&extra, b"8;3;2\n").unwrap();
+        assert!(validate_ready_fixture(&f.0).is_err());
+        fs::remove_file(&extra).unwrap();
+        let proof = f.0.join("copy-ready.record");
+        let proof_bytes = fs::read(&proof).unwrap();
+        fs::write(&proof, &proof_bytes[..proof_bytes.len() / 2]).unwrap();
+        assert!(validate_ready_fixture(&f.0).is_err());
+        fs::remove_file(&proof).unwrap();
+        assert!(validate_ready_fixture(&f.0).is_err());
+        fs::write(&proof, &proof_bytes).unwrap();
+        assert_eq!(validate_ready_fixture(&f.0).unwrap(), dest);
+        // Add an unrelated record to a disposable original copy, representing
+        // a divergent source snapshot. It must not be accepted by stale proof.
+        fs::write(f.root().join("00000000000000000011.record"), b"11;5;4\n").unwrap();
+        assert!(validate_ready_fixture(&f.0).is_err());
+        fs::remove_file(f.root().join("00000000000000000011.record")).unwrap();
+        assert_eq!(snapshot(&f.root()), before);
+        println!("B6C six stale/incomplete evidence checks rejected");
     }
     #[test]
     fn absent_lock_is_not_authority() {

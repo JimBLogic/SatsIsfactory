@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-29.
 
-**Next session:** [run the cumulative new Windows checkpoints in order](windows-next-session-2026-12-29.md). B6 and B6b share one crate run; do not repeat earlier successful payouts. Research only: isolated Regtest, synthetic identities
+**Next session:** [run the cumulative new Windows checkpoints in order](windows-next-session-2026-12-29.md). B6, B6b and B6c share one crate run; F1 is the second offline crate; do not repeat earlier successful payouts. Research only: isolated Regtest, synthetic identities
 and sats, no production wallets, no public relays, no automatic retries.
 
 **Workflow:** Linux and Windows verification results are recorded per scope.
@@ -233,3 +233,7 @@ Follow the [standalone Rust runner](../experiments/satsisquorum-fair-queue/READM
 ## B6b — detached copy (new)
 
 [Linux evidence](fair-queue-b6b.md): 30/30 debug and release, explicit test-only detached copy after stopped writer. Windows pending, included in the same newest crate run as B6. No authentic handoff or automatic unlock.
+
+## B6c and F1 — interruption and observation faults (new)
+
+[B6c](fair-queue-b6c.md): Linux 34/34 per profile including earlier B6/B6b. [F1](payment-observation-f1.md): separate standard-library crate, Linux 8/8 per profile. Both are in the [ordered next Windows session](windows-next-session-2026-12-29.md); actual Regtest fault injection and authenticated authority remain pending.

@@ -38,7 +38,8 @@ SatsIsfactory is an open-source research laboratory exploring how buyers and sel
 
 ### What is next?
 
-- **B6 (Linux verified, Windows pending):** [read-only interruption evidence](docs/fair-queue-b6.md) at four real local writer checkpoints. B6b additionally preserves two records in a detached local test copy. [B6b](docs/fair-queue-b6b.md). No automatic reconciliation, unlock, payout or retry.
+- **B6 (Linux verified, Windows pending):** [read-only interruption evidence](docs/fair-queue-b6.md) at four real local writer checkpoints. B6b preserves two records in a detached local test copy. B6c tests its readiness gate under seven interruptions. [B6b](docs/fair-queue-b6b.md) · [B6c](docs/fair-queue-b6c.md). No automatic reconciliation, unlock, payout or retry.
+- **F1 (offline verified, Windows pending):** [uncertain payment acknowledgements](docs/payment-observation-f1.md); abstract accounting never authorizes reissue.
 - **N02/N03:** integrated inconclusive or 7/10 case, with pre-agreed recovery, independent substitutes and exact accounting.
 - **N04/N05:** N01 Windows/Docker adapter, funded-state recovery and staged scale with resource guards.
 - **N06:** consented human review, authentic evidence, privacy and market viability. No mainnet use.

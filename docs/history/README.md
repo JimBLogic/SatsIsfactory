@@ -65,12 +65,14 @@ evidence and the exact code revision.
 | [M40–M44](2026-12-26.md) | Dec 26 | N02-A/B, native WSL2 20/30, mining500/500 Nostr associations, Docker20 empty continuity | Local media/crypto, actual isolated Regtest, offline and empty infrastructure |
 | [B6](../fair-queue-b6.md) | Dec 29 | Read-only interruption evidence for actual local B5 writer | Linux offline PASS; Windows and explicit reconciliation pending |
 | [B6b](../fair-queue-b6b.md) | Dec 29 | Detached local copy after observed interruption, separate test process | Linux offline PASS; no authenticated handoff or payment authority |
+| [B6c](../fair-queue-b6c.md) | Dec 29 | Seven actual controlled copy-process interruptions and stale evidence guards | Linux offline PASS; no authenticated authority |
+| [F1](../payment-observation-f1.md) | Dec 29 | Abstract uncertain sender/receiver acknowledgement and exact budget accounting | Linux offline PASS; no actual transport |
 
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
 
-**N01 passed once in the isolated native Linux laboratory.** B6 read-only interruption and B6b detached-copy evidence now pass on Linux. The next distinct checkpoints are explicit reconciled continuation and safe handling of inconclusive evidence/referral/recovery, not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
+**N01 passed once in the isolated native Linux laboratory.** B6/B6b/B6c local interruption and detached-copy readiness evidence now pass on Linux. F1 adds synthetic acknowledgement uncertainty checks. The next distinct checkpoints are explicit reconciled continuation and safe handling of inconclusive evidence/referral/recovery, not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
 [Contract design](../satsisquorum-contract-design-next.md) · [Privacy roundtable](../satsisquorum-physical-evidence-privacy.md).
 
 | Next checkpoint | Required evidence | Status |

@@ -32,5 +32,5 @@ The registry is a same-host test, not a financial or distributed service.
 The [read-only reconciliation experiment](../../docs/fair-queue-b6.md)
 adds an inspector and controlled child-process interruption tests to B5.
 Linux 25/25 debug + release tests and prior exact B5 simulation hash passed;
-Windows pending. [B6b](../../docs/fair-queue-b6b.md) extends this with an isolated detached-copy test: 30/30 Linux debug and release for the combined suite. Use the [cumulative Windows instructions](../../docs/windows-next-session-2026-12-29.md) in a fresh checkout.
+Windows pending. [B6b](../../docs/fair-queue-b6b.md) extends this with an isolated detached-copy test: 30/30 Linux debug and release for the combined suite. [B6c](../../docs/fair-queue-b6c.md) adds seven copy-process interruptions: 34/34 per profile overall. Use the [cumulative Windows instructions](../../docs/windows-next-session-2026-12-29.md) in a fresh checkout.
 The inspector never removes the lock, retries a write or authorizes payment.
