@@ -38,7 +38,7 @@ SatsIsfactory is an open-source research laboratory exploring how buyers and sel
 
 ### What is next?
 
-- **B6 (Linux verified, Windows pending):** [read-only interruption evidence](docs/fair-queue-b6.md) at four real local writer checkpoints. No automatic reconciliation, unlock, payout or retry.
+- **B6 (Linux verified, Windows pending):** [read-only interruption evidence](docs/fair-queue-b6.md) at four real local writer checkpoints. B6b additionally preserves two records in a detached local test copy. [B6b](docs/fair-queue-b6b.md). No automatic reconciliation, unlock, payout or retry.
 - **N02/N03:** integrated inconclusive or 7/10 case, with pre-agreed recovery, independent substitutes and exact accounting.
 - **N04/N05:** N01 Windows/Docker adapter, funded-state recovery and staged scale with resource guards.
 - **N06:** consented human review, authentic evidence, privacy and market viability. No mainnet use.
@@ -57,7 +57,7 @@ Start with the **offline**, guided Rust suite. It neither starts Docker nor make
 | Windows CMD | `Run-SatsIsquorum-AllOffline.cmd --check` |
 | Linux / WSL2 Bash | `./Run-SatsIsquorum-AllOffline.sh --check` |
 
-Then follow the [guided offline procedure](docs/start-here.md). Windows and Linux passed the 42-step suite. The [verification queue](docs/verification-queue.md) distinguishes completed, read-only and pending checkpoints.
+Then follow the [guided offline procedure](docs/start-here.md). Windows and Linux passed the 42-step suite. The [next Windows session](docs/windows-next-session-2026-12-29.md) groups new tests. The [verification queue](docs/verification-queue.md) distinguishes completed, read-only and pending checkpoints.
 
 **Do not replay completed or uncertain Regtest payouts, delete volumes, or reuse real wallet data.** Actual tests have their own distinct projects and journals. Share sanitized reports only.
 

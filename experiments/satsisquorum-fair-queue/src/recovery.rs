@@ -226,6 +226,9 @@ mod tests {
             .starts_with("satsisfactory-b6-"));
         assert!(!marker.exists());
         fs::create_dir(&root).expect("fresh synthetic registry");
+        if std::env::var("B6B_SEED_PRIOR").as_deref() == Ok("yes") {
+            assert_eq!(reserve(&root, prior_intent()).unwrap(), Decision::Committed);
+        }
         OWNED_CHILD_HOOK.with(|hook| *hook.borrow_mut() = Some((stage, marker)));
         reserve(&root, intent()).unwrap();
         panic!("child should stop at the controlled checkpoint");
@@ -287,6 +290,235 @@ mod tests {
                 "B6 stage={stage} observed={expected:?} lock_preserved=true bytes_unchanged=true"
             );
         }
+    }
+    // B6b deliberately has no public API or CLI. These helpers act only on
+    // isolated, owned synthetic fixtures. A copy is NOT a live takeover.
+    fn prior_intent() -> Reservation {
+        Reservation {
+            case: 3,
+            slot: 2,
+            seats: vec![8, 9],
+        }
+    }
+
+    fn frozen_copy_for_fixture(f: &Fixture) -> io::Result<PathBuf> {
+        let root = f.root();
+        let dest = f.0.join("detached-copy");
+        // This is readback of an observed stopped test child, not liveness detection.
+        if inspect_interrupted(&root, intent())? != Observation::CommittedMatchingRecord {
+            return Err(invalid("no exact committed observation"));
+        }
+        let before = snapshot(&root);
+        let mut contents = BTreeMap::new();
+        for (name, value) in &before {
+            if name == "writer.lock" {
+                if value.is_some() {
+                    return Err(invalid("unexpected writer lock"));
+                }
+                continue;
+            }
+            let bytes = value
+                .as_ref()
+                .ok_or_else(|| invalid("unexpected directory"))?;
+            let record = Reservation::decode(
+                std::str::from_utf8(bytes).map_err(|_| invalid("invalid UTF-8"))?,
+            )?;
+            if name != &format!("{:020}.record", record.case) {
+                return Err(invalid("uncommitted or unknown entry"));
+            }
+            contents.insert(name.clone(), bytes.clone());
+        }
+        if snapshot(&root) != before {
+            return Err(invalid("source changed"));
+        }
+        // Never reuse a destination and never remove the original lock.
+        fs::create_dir(&dest)?;
+        for (name, bytes) in contents {
+            let path = dest.join(name);
+            let mut file = fs::OpenOptions::new()
+                .create_new(true)
+                .write(true)
+                .open(path)?;
+            std::io::Write::write_all(&mut file, &bytes)?;
+            file.sync_all()?;
+        }
+        // Parent will run a distinct test process only after full validation.
+        Ok(dest)
+    }
+
+    fn stop_owned_writer(f: &Fixture, stage: &str) {
+        let root = f.root();
+        let marker = f.0.join("ready");
+        let mut child = OwnedChild(
+            Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "--exact",
+                    "recovery::tests::child_writer_fixture",
+                    "--nocapture",
+                ])
+                .env("B6_OWNED_CHILD_ROOT", &root)
+                .env("B6_OWNED_CHILD_STAGE", stage)
+                .env("B6_OWNED_CHILD_MARKER", &marker)
+                .env("B6B_SEED_PRIOR", "yes")
+                .spawn()
+                .unwrap(),
+        );
+        let deadline = Instant::now() + Duration::from_secs(15);
+        loop {
+            if fs::read_to_string(&marker).ok().as_deref() == Some(stage) {
+                break;
+            }
+            assert!(
+                child.0.try_wait().unwrap().is_none(),
+                "writer ended before checkpoint"
+            );
+            assert!(Instant::now() < deadline, "writer timeout");
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        child.0.kill().unwrap();
+        assert!(!child.0.wait().unwrap().success());
+    }
+
+    #[test]
+    fn detached_coordinator_child_fixture() {
+        let Some(root) = std::env::var_os("B6B_DETACHED_CHILD_ROOT") else {
+            return;
+        };
+        let root = PathBuf::from(root);
+        assert_eq!(root.file_name().unwrap(), "detached-copy");
+        let parent = root.parent().unwrap();
+        assert_eq!(parent.parent(), Some(std::env::temp_dir().as_path()));
+        assert!(parent
+            .file_name()
+            .unwrap()
+            .to_string_lossy()
+            .starts_with("satsisfactory-b6-"));
+        assert!(!root.join("writer.lock").exists());
+        assert_eq!(
+            fs::read(root.join("00000000000000000003.record")).unwrap(),
+            prior_intent().encode().as_bytes()
+        );
+        assert_eq!(
+            fs::read(root.join("00000000000000000007.record")).unwrap(),
+            intent().encode().as_bytes()
+        );
+        assert_eq!(
+            reserve(&root, intent()).unwrap(),
+            Decision::AlreadyCommitted
+        );
+        assert_eq!(
+            reserve(&root, prior_intent()).unwrap(),
+            Decision::AlreadyCommitted
+        );
+        assert_eq!(
+            reserve(
+                &root,
+                Reservation {
+                    case: 8,
+                    slot: 2,
+                    seats: vec![5, 6]
+                }
+            )
+            .unwrap(),
+            Decision::Conflict
+        );
+        assert_eq!(
+            reserve(
+                &root,
+                Reservation {
+                    case: 9,
+                    slot: 2,
+                    seats: vec![9, 10]
+                }
+            )
+            .unwrap(),
+            Decision::Conflict
+        );
+        assert_eq!(
+            reserve(
+                &root,
+                Reservation {
+                    case: 10,
+                    slot: 3,
+                    seats: vec![3, 9]
+                }
+            )
+            .unwrap(),
+            Decision::Committed
+        );
+        println!("B6B detached child: preserved=2 replay_idempotent=2 same_slot_rejected=2 adjacent_slot_committed=1");
+    }
+
+    #[test]
+    fn actual_interruption_then_detached_local_continuation() {
+        let f = Fixture::new();
+        stop_owned_writer(&f, "committed-before-unlock");
+        let before = snapshot(&f.root());
+        let dest = frozen_copy_for_fixture(&f).unwrap();
+        let mut expected = before.clone();
+        assert!(expected.remove("writer.lock").is_some());
+        assert_eq!(snapshot(&dest), expected);
+        let out = Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "recovery::tests::detached_coordinator_child_fixture",
+                "--nocapture",
+            ])
+            .env("B6B_DETACHED_CHILD_ROOT", &dest)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{:?}", out);
+        let log = String::from_utf8(out.stdout).unwrap();
+        assert!(log.contains(
+            "preserved=2 replay_idempotent=2 same_slot_rejected=2 adjacent_slot_committed=1"
+        ));
+        print!("{log}");
+        assert_eq!(snapshot(&f.root()), before);
+        assert_eq!(reserve(&f.root(), intent()).unwrap(), Decision::Busy);
+        assert_eq!(snapshot(&f.root()), before);
+        assert_eq!(fs::read_dir(&dest).unwrap().count(), 3);
+        assert!(dest.join("00000000000000000010.record").is_file());
+        assert!(!dest.join("00000000000000000008.record").exists());
+        assert!(!dest.join("00000000000000000009.record").exists());
+        println!("B6B original_unchanged=true original_lock_preserved=true detached_records=3 payment_authority=false");
+    }
+
+    #[test]
+    fn pending_interruption_refuses_copy() {
+        let f = Fixture::new();
+        stop_owned_writer(&f, "synced-pending");
+        let before = snapshot(&f.root());
+        assert!(frozen_copy_for_fixture(&f).is_err());
+        assert!(!f.0.join("detached-copy").exists());
+        assert_eq!(snapshot(&f.root()), before);
+        println!("B6B pending intent: refused destination absent original unchanged");
+    }
+
+    #[test]
+    fn preexisting_destination_refuses_overwrite() {
+        let f = Fixture::new();
+        let root = f.locked();
+        fs::write(root.join("00000000000000000007.record"), intent().encode()).unwrap();
+        let dest = f.0.join("detached-copy");
+        fs::create_dir(&dest).unwrap();
+        fs::write(dest.join("keep"), "existing fixture").unwrap();
+        let before = snapshot(&dest);
+        assert!(frozen_copy_for_fixture(&f).is_err());
+        assert_eq!(snapshot(&dest), before);
+        assert!(root.join("writer.lock").is_dir());
+    }
+
+    #[test]
+    fn ambiguous_and_conflicting_fixtures_refuse_copy() {
+        let f = Fixture::new();
+        let root = f.locked();
+        assert!(frozen_copy_for_fixture(&f).is_err());
+        fs::write(root.join("00000000000000000007.record"), "7;2;1,3,6\n").unwrap();
+        assert!(frozen_copy_for_fixture(&f).is_err());
+        fs::write(root.join("00000000000000000007.record"), intent().encode()).unwrap();
+        fs::write(root.join("00000000000000000008.record"), "8;2;5,6\n").unwrap();
+        assert!(frozen_copy_for_fixture(&f).is_err());
+        assert!(!f.0.join("detached-copy").exists());
     }
     #[test]
     fn absent_lock_is_not_authority() {

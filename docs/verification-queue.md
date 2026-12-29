@@ -1,6 +1,8 @@
 # Cross-platform verification queue
 
-Last updated: 2026-12-29. Research only: isolated Regtest, synthetic identities
+Last updated: 2026-12-29.
+
+**Next session:** [run the cumulative new Windows checkpoints in order](windows-next-session-2026-12-29.md). B6 and B6b share one crate run; do not repeat earlier successful payouts. Research only: isolated Regtest, synthetic identities
 and sats, no production wallets, no public relays, no automatic retries.
 
 **Workflow:** Linux and Windows verification results are recorded per scope.
@@ -227,3 +229,7 @@ Follow the [standalone Rust runner](../experiments/satsisquorum-fair-queue/READM
 ## B6 — Windows follow-up (new)
 
 [Read-only interruption tests](fair-queue-b6.md) passed Linux 25/25 debug and release, fmt and strict Clippy. Windows pending. Use a fresh checkout of the B6 candidate and its offline crate commands; no old journals, Docker or payments. Expected: four controlled interruption observations with lock and bytes preserved. Do not retry or remove locks.
+
+## B6b — detached copy (new)
+
+[Linux evidence](fair-queue-b6b.md): 30/30 debug and release, explicit test-only detached copy after stopped writer. Windows pending, included in the same newest crate run as B6. No authentic handoff or automatic unlock.

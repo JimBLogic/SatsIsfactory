@@ -14,12 +14,12 @@ Choose a path by your goal rather than by historical phase number. Updated 29 De
     - [Signed case and settlement](satsisquorum-n01.md) · [Historical payments 50m/100m](visual-walkthrough.md) · [Historical stress tests](visual-walkthrough-legacy.md)
     - [Evidence redaction](satsisquorum-n02-redaction.md) · [Continuity and sealed envelopes](satsisquorum-n02b-continuity.md) · [Referral and journal](satsisquorum-n02c-handoff.md)
     - [Portable terms A1](portable-agreement-a.md) · [Handoff A2](portable-handoff-a2.md) · [Scoped grant A3](portable-evidence-a3.md)
-    - [Standby B1](standby-market-b1.md) · [Sensitivity B2](standby-market-b2.md) · [Enrollment B3](dynamic-standby-b3.md) · [Slots B4](availability-slots-b4.md) · [Queue B5](fair-queue-b5.md) · [Interruption B6](fair-queue-b6.md)
+    - [Standby B1](standby-market-b1.md) · [Sensitivity B2](standby-market-b2.md) · [Enrollment B3](dynamic-standby-b3.md) · [Slots B4](availability-slots-b4.md) · [Queue B5](fair-queue-b5.md) · [Interruption B6](fair-queue-b6.md) · [Detached copy B6b](fair-queue-b6b.md)
     - [Private coordination](satsisquorum-lab.md) · [500 allocations](satsisquorum-500.md) · [20/30 actors](../experiments/satsisquorum-native/README.md) · [Docker continuity](../experiments/satsisquorum-docker/README.md)
   - [Chronological milestones](history/README.md) · [Sanitized JSON reports](evidence/) · [25–26 December Windows evidence](windows-verification-2026-12-25.md)
 - **Reproduce safely**
   - [Start here: choose platform and scope](start-here.md)
-  - [Guided offline runner](../experiments/satsisquorum-offline-runner/README.md) · [Verification queue](verification-queue.md)
+  - [Guided offline runner](../experiments/satsisquorum-offline-runner/README.md) · [Verification queue](verification-queue.md) · [Next Windows session](windows-next-session-2026-12-29.md)
   - [Historical five-container lab](run-local.md) · [Independent jurors](independent-jurors.md)
 - **What remains to investigate**
   - [Current frontier](history/README.md#current-frontier) · [Next contract design](satsisquorum-contract-design-next.md) · [Physical evidence privacy](satsisquorum-physical-evidence-privacy.md)
