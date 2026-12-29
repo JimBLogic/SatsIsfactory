@@ -6,7 +6,7 @@ on failure. Do not replay old successful or uncertain Regtest payouts.
 
 ## 0. Obtain the exact candidate once
 
-Use [draft PR #48](https://github.com/JimBLogic/SatsIsfactory/pull/48),
+Use [reviewed candidate `246ba477`](https://github.com/JimBLogic/SatsIsfactory/tree/246ba4775232aaf4dd7de9402d3eeb85e0fe6f1b) ([ZIP](https://github.com/JimBLogic/SatsIsfactory/archive/246ba4775232aaf4dd7de9402d3eeb85e0fe6f1b.zip)) from [draft PR #48](https://github.com/JimBLogic/SatsIsfactory/pull/48),
 branch `research/b6-interruption-20261229`. Use the exact reviewed head SHA
 from the accompanying checkpoint update; the branch can change. Copy the full
 40-character commit SHA into the variable below before running. A mismatch
