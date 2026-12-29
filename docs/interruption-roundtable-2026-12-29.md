@@ -23,6 +23,10 @@ the original evidence, read independently observed state, and avoid a
 second effect. This work is restricted to synthetic fixtures and isolated
 Bitcoin Regtest; nothing is an operational recovery authorization.
 
+[![F2 through F2d: four actual isolated Regtest cases, two safe stops and two post-drain passes.](../assets/diagrams/overview-regtest-restart-2026-12-29.svg)](../assets/diagrams/overview-regtest-restart-2026-12-29.svg)
+
+The four cases each used a fresh chain and one distinct synthetic payment request. No extra payment was dispatched; the two stopped results were preserved.
+
 ## Operator decision tree
 
 The following is a conservative **design**, not an implemented distributed
@@ -90,7 +94,7 @@ raw wallet databases, macaroon credentials, private keys or real identities.
 | F2b strict reader | 21 synthetic tests and original recorded STOP independently verified, no node query. | [Strict reader](native-f2b-saved-report-schema.md) |
 | Recovery-only runner | Eight stages passed; one deliberate format failure and two owned group interruptions did not show complete or overwrite older reports | [Runner receipt](evidence/recovery-offline-runner-linux-2026-12-29.json) |
 
-[Consolidated sanitized receipt](evidence/recovery-roundtable-2026-12-29.json). Counts describe distinct test scopes, not a financial or security score.
+[Consolidated sanitized receipt](evidence/recovery-roundtable-2026-12-29.json) · [Independent clean-checkout reproduction](evidence/recovery-clean-checkout-linux-2026-12-29.json). Counts describe distinct test scopes, not a financial or security score.
 
 ## Limits that still matter
 

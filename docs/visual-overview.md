@@ -48,6 +48,8 @@ Two actual WSL2 Regtest runs used **21 and 31 distinct LND nodes respectively**,
 
 ## 5. What can go wrong during a payment restart?
 
+[![Four separate actual Regtest restart experiments: two stopped with retained reservations, two verified after drain.](../assets/diagrams/overview-regtest-restart-2026-12-29.svg)](interruption-roundtable-2026-12-29.md)
+
 **ACTUAL REGTEST — F2b, separate from N01.** The returned payment response
 was discarded by the test application, then the sender was stopped and
 restarted. Two later read-only observations agreed, but a channel was still

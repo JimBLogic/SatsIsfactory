@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="940" viewBox="0 0 720 940" role="img" aria-labelledby="title desc">
+  <title id="title">Four independent Regtest restart experiments</title>
+  <desc id="desc">F2 stopped unconfirmed after immediate sender restart. F2b had matching 1,234-sat payment histories but the router still showed one pending HTLC. F2c verified 3,210 test sats through four graceful restarts after drain. F2d verified 4,321 test sats after abrupt sender process termination after drain. Each case was isolated, with one application payment request and no resend. Unexpected in-flight failure and physical power loss remain untested.</desc>
+  <rect width="720" height="940" rx="18" fill="#121d29"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text x="30" y="40" fill="#ffb04e" font-size="18" font-weight="700">REGTEST  /  29 DEC 2026</text>
+    <text x="30" y="81" fill="#ffffff" font-size="34" font-weight="700">What survived a restart?</text>
+    <text x="30" y="112" fill="#d5e0eb" font-size="20">Four separate local tests, one payment request each</text>
+
+    <rect x="30" y="142" width="660" height="164" rx="15" fill="#1b2a3a" stroke="#ffb04e" stroke-width="2"/>
+    <text x="50" y="175" fill="#ffb04e" font-size="20" font-weight="700">F2  ·  10,000 sats  ·  STOP</text>
+    <text x="50" y="209" fill="#fff" font-size="24" font-weight="700">Immediate sender restart</text>
+    <text x="50" y="241" fill="#e8eef5" font-size="21">Channel not settled before deadline.</text>
+    <text x="50" y="270" fill="#e8eef5" font-size="21">No dual readback; payment unconfirmed.</text>
+    <text x="50" y="292" fill="#ffca82" font-size="17">Reservation retained · no resend</text>
+
+    <rect x="30" y="323" width="660" height="164" rx="15" fill="#1b2a3a" stroke="#ffb04e" stroke-width="2"/>
+    <text x="50" y="356" fill="#ffb04e" font-size="20" font-weight="700">F2b  ·  1,234 sats  ·  STOP</text>
+    <text x="50" y="390" fill="#fff" font-size="24" font-weight="700">Payment histories match</text>
+    <text x="50" y="422" fill="#e8eef5" font-size="21">Router still shows one pending HTLC.</text>
+    <text x="50" y="451" fill="#e8eef5" font-size="21">1,235 sats unsettled; transport not ready.</text>
+    <text x="50" y="473" fill="#ffca82" font-size="17">Reservation retained · no resend</text>
+
+    <rect x="30" y="504" width="660" height="164" rx="15" fill="#1b2a3a" stroke="#6de0aa" stroke-width="2"/>
+    <text x="50" y="537" fill="#6de0aa" font-size="20" font-weight="700">F2c  ·  3,210 sats  ·  PASS</text>
+    <text x="50" y="571" fill="#fff" font-size="24" font-weight="700">Wait for drain, then graceful restart</text>
+    <text x="50" y="603" fill="#e8eef5" font-size="21">Sender, receiver, router, Bitcoin Core.</text>
+    <text x="50" y="632" fill="#e8eef5" font-size="21">Complete state matches after all four.</text>
+    <text x="50" y="654" fill="#92eac0" font-size="17">Two funding outputs remain unspent · no resend</text>
+
+    <rect x="30" y="685" width="660" height="164" rx="15" fill="#1b2a3a" stroke="#6de0aa" stroke-width="2"/>
+    <text x="50" y="718" fill="#6de0aa" font-size="20" font-weight="700">F2d  ·  4,321 sats  ·  PASS</text>
+    <text x="50" y="752" fill="#fff" font-size="24" font-weight="700">Wait for drain, then abrupt process exit</text>
+    <text x="50" y="784" fill="#e8eef5" font-size="21">Owned sender restarted on same data.</text>
+    <text x="50" y="813" fill="#e8eef5" font-size="21">Complete state and balances match.</text>
+    <text x="50" y="835" fill="#92eac0" font-size="17">Two funding outputs remain unspent · no resend</text>
+
+    <text x="30" y="884" fill="#d5e0eb" font-size="18" font-weight="700">Zero real funds. No extra payment requests.</text>
+    <text x="30" y="911" fill="#b5c5d6" font-size="17">Not proof of in-flight crash, power loss or production recovery.</text>
+  </g>
+</svg>
