@@ -98,13 +98,36 @@ Expected 10 passed per profile and one intentionally ignored test requiring
 the original private N01 run. It is not a failure or a task to rerun.
 [N02-D scope](satsisquorum-n02d-referral-gate.md).
 
-## 3. Independent authority / explicit reconciliation (not ready)
+## 3. Native report reader regressions (ready, offline Python)
+
+This is a new bounded saved-report/policy test suite, not a payment run. It
+needs Python 3.12 and no other packages, Docker or prior reports.
+
+```powershell
+Set-Location $repo
+$log = Join-Path $repo ("results\native-report-readers-" + (Get-Date -Format yyyyMMdd-HHmmss))
+New-Item -ItemType Directory -Path $log -ErrorAction Stop | Out-Null
+Set-Location experiments\satsisquorum-native
+py -3.12 -m unittest -v test_readback_fault.py test_fault_b_policy.py test_readback_fault_b.py test_fault_c_policy.py test_fault_d_policy.py 2>&1 | Tee-Object "$log\tests.log"
+if ($LASTEXITCODE -ne 0) { throw 'Report-reader regression failed; stop' }
+Set-Location $repo
+```
+
+Expected 13 + 12 + 21 + 18 + 12 = **76** test functions, no network requests or
+payment execution. [F2b schema gate](native-f2b-saved-report-schema.md) ·
+[F2c](payment-fault-readback-f2c.md) · [F2d](payment-fault-readback-f2d.md). The command records a fresh log; do not attach previous private node data.
+
+## 4. F2c/F2d planned maintenance and quiescent crash — optional native WSL2 (Linux verified)
+
+After steps 1–3 pass, the distinct [F2c fresh planned-drain case](payment-fault-readback-f2c.md#reproduce-safely-linux-or-wsl2) may be reproduced in a new private WSL2 working directory, never in the old payment directories. Use the pinned binaries, preflight and exact readback in that guide. This is not a native Windows/Docker execution. Then, only as a **separate** new working directory and attempt, the [F2d quiescent-crash case](payment-fault-readback-f2d.md#reproduce-safely-linux-or-wsl2) can be reproduced. It terminates only its own disposable Regtest sender process after a confirmed drain. Never run this against the earlier F2c data or any real wallet.
+
+## 5. Independent authority / explicit reconciliation (not ready)
 
 No command until an authenticated and versioned continuation policy is
 designed and tested in Linux. B6b is a detached local copy, not permission to
 move ownership or unlock the original.
 
-## 4. N02 / N03 — new integrated Regtest cases (not ready)
+## 6. N02 / N03 — new integrated Regtest cases (not ready)
 
 N02: inconclusive or no-quorum case, pre-agreed referral/recovery, no
 unsupported principal disposition and exact independently verified earned
@@ -112,14 +135,13 @@ review credits. N03: separate 7/10 case. Do not repeat historical Phase 5
 settlement or previous N01. Await an isolated runnable Linux-tested candidate
 and unique attempt/report location before Windows execution.
 
-## 5. F2 / funded continuity and Windows adapters (pending)
+## 7. Other funded continuity and Windows adapters (pending)
 
 [F2](payment-fault-readback-f2.md) is a real negative Linux Regtest result.
 Do not repeat the stopped attempt or treat its reserved amount as available.
 [F2b](payment-fault-readback-f2b.md) separates matching endpoint histories
 from transport readiness and also stopped conservatively. Do not retry these
-existing cases. A separate verified fault candidate is required before
-Windows Regtest.
+existing cases. F2c/F2d are the verified narrow candidates above. Unexpected in-flight interruption, backup and native Windows/Docker recovery remain pending.
 
 N01 Windows/Docker adapter; original idle/archived reports read-only if
 available; a separate fresh funded-state continuity scenario. Docker30 and

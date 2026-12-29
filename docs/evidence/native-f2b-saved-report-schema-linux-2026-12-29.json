@@ -1,0 +1,47 @@
+{
+  "schema": "satsisfactory-native-f2b-saved-report-schema-regression-v1",
+  "date": "2026-12-29",
+  "scope": "invented offline saved report fixtures only; no native execution or change to historical F2b verifier",
+  "python": "3.12.16",
+  "platform": "linux",
+  "tests": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "cli_versions_checked": 2,
+    "cli_invented_complete_exit": 0,
+    "cli_invented_stop_exit": 2,
+    "cli_truncated_exit": 1,
+    "strict_extra_invalid_file_examples": 3
+  },
+  "source_sha256": {
+    "experiments/satsisquorum-native/native2.py": "5bdf7ff935085c3f464a8734c189cd3e4645cc934e4feeb75e1d63ea57572e45",
+    "experiments/satsisquorum-native/native_fault_readback.py": "8ba4efe7f285ed26b5d7f090ac3b7b1e84ddf8b84ff040f97c7c536b62ae514c",
+    "experiments/satsisquorum-native/native_fault_readback_b.py": "527a71990bb7cdc35e8c19c49e8f671c6569ea4b4fea047646c20748b13e7266",
+    "experiments/satsisquorum-native/readback_fault_b.py": "b237b02058ac9ab4263d172ac5126cc5170179c9109524572c7575f2ef2f2d9d",
+    "experiments/satsisquorum-native/readback_fault_b_strict.py": "e90a8b9ed7f0a9abcbbdc98e2e8f22f699b83445f067941f3e5cbdf6441f64c7",
+    "experiments/satsisquorum-native/test_readback_fault_b.py": "076ed18e759a0abcde84fa6f6d3c972a9d41b90d70c4e1b960b53480492f5a63"
+  },
+  "local_log_sha256": "90e320d071cf04378ef522dda489ea76ea5b9c26fcabe2596de7d0395ebea548",
+  "limits": {
+    "nodes_queried": false,
+    "actual_payment": false,
+    "real_funds": false,
+    "actual_report_checked_by_this_test_suite": false,
+    "external_authenticity_proven": false,
+    "retry_authority": false,
+    "native_windows_new_tests": "NOT_TESTED"
+  },
+  "independent_existing_f2b_readback": {
+    "performed": true,
+    "source_report_sha256": "20400cfa5fdb2bda54aaf9de2e6560584adb7e08dc65f67800a0be19ce8df9f6",
+    "status": "RECORDED_F2B_STOP_NO_RETRY",
+    "exit_code": 2,
+    "strict_recorded_schema_gate": true,
+    "matching_dual_history": true,
+    "transport_ready": false,
+    "live_daemons_queried": false,
+    "external_authenticity_proven": false,
+    "retry_authority": false
+  }
+}

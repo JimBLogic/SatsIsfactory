@@ -70,7 +70,18 @@ recorded in the payment history was 1,001 msat. This test proves why the
 software must distinguish endpoint records from fully reconciled transport.
 The earlier F2 result did not reach independent dual readback at all.
 
-[F2](payment-fault-readback-f2.md) · [F2b](payment-fault-readback-f2b.md) ·
+A distinct [F2c planned-maintenance case](payment-fault-readback-f2c.md)
+waited for two matching, fully drained observations before stopping each
+owned process. After four sequential restarts, all eight pre/post-drain
+gates passed on the same complete reference. Its 3,210-sat test payment and
+1,003-msat fee were independently observed; both funded outputs remained
+unspent. This did not repair the earlier cases and does not prove that
+pre-drain is possible during an unexpected outage. A fourth, distinct
+[F2d case](payment-fault-readback-f2d.md) used 4,321 sats and abruptly stopped
+the owned sender after drain; the complete state matched on restart. That
+is process-crash continuity, not power-loss or in-flight recovery.
+
+[F2](payment-fault-readback-f2.md) · [F2b](payment-fault-readback-f2b.md) · [F2c](payment-fault-readback-f2c.md) ·
 [Recovery decisions and remaining risks](interruption-roundtable-2026-12-29.md).
 
 ## 6. Where do I go next?

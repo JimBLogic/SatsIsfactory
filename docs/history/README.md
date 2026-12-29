@@ -74,12 +74,15 @@ evidence and the exact code revision.
 | [F2](../payment-fault-readback-f2.md) | Dec 29 | One planned native Regtest payment, lost app acknowledgement and sender restart | STOP_NO_RETRY; no dual readback, later restarts not attempted |
 | [F1c](../payment-observation-f1c.md) | Dec 29 | Bounded ordered replay of complete synthetic observation history | Linux offline PASS; no persistence or authenticated authority |
 | [F2b](../payment-fault-readback-f2b.md) | Dec 29 | Separate native Regtest payment; matching endpoint history after sender restart, transport pending | STOP_F2B_NO_RETRY; no second payment request |
+| [F2c](../payment-fault-readback-f2c.md) | Dec 29 | Native Regtest planned drain before four daemon restarts | PASS, matching endpoint/transport/funding; one case |
+| [F2b strict readback](../native-f2b-saved-report-schema.md) | Dec 29 | Saved-report schema and exact types, original STOP preserved | Offline Linux PASS; no authenticity claim |
+| [F2d](../payment-fault-readback-f2d.md) | Dec 29 | Native Regtest abrupt owned sender process exit after verified drain | PASS, matching complete state; no in-flight or power-loss claim |
 
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
 
-**N01 passed once in the isolated native Linux laboratory.** B6/B6b/B6c local interruption and detached-copy readiness evidence now pass on Linux. B6d aligns the writer and reader capacity; F1/F1b add synthetic acknowledgement uncertainty and complete-plan accounting checks. The next distinct checkpoints are explicit reconciled continuation and safe handling of inconclusive evidence/referral/recovery, not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
+**N01 passed once in the isolated native Linux laboratory.** B6/B6b/B6c local interruption and detached-copy readiness evidence now pass on Linux. B6d aligns the writer and reader capacity; F1/F1b/F1c add synthetic acknowledgement uncertainty, complete-plan accounting and bounded replay checks. F2 and F2b stopped on pending channel state, while F2c planned drain and F2d deliberate quiescent process exit passed distinct native Regtest cases. The next distinct checkpoints are pending/in-flight observation, authenticated durable continuation and case-linked inconclusive referral/recovery, not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
 [Contract design](../satsisquorum-contract-design-next.md) · [Privacy roundtable](../satsisquorum-physical-evidence-privacy.md).
 
 | Next checkpoint | Required evidence | Status |

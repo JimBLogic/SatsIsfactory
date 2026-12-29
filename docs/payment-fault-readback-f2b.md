@@ -43,7 +43,11 @@ The sender's channel returned to an active state, but after the 30-second pollin
 
 Final status: **`STOP_F2B_NO_RETRY`**, outcome `MATCHING_DUAL_HISTORY_TRANSPORT_PENDING`. The independent saved-report verifier returned `RECORDED_F2B_STOP_NO_RETRY` (exit 2, not PASS), and twelve offline policy tests passed. [Sanitized evidence and precise source hashes](evidence/payment-fault-readback-f2b-linux-2026-12-29.json).
 
-## Mitigation to test next
+The [optional strict schema reader](native-f2b-saved-report-schema.md) also independently classified the same original recorded report as STOP, exit 2.
+
+## Mitigation: separate planned-drain test
+
+[F2c](payment-fault-readback-f2c.md) now passes a distinct fresh planned-maintenance case; that does not change this stopped result.
 
 For planned maintenance, check that the channel is actually quiescent (no pending HTLCs or unsettled satoshis, matching reciprocal balances) before gracefully stopping a node. Keep the durable single-attempt reservation and query both histories after a restart. If a node stops unexpectedly or a channel is unsettled, classify transport separately, retain the attempt, and require controlled reconciliation without resubmitting. A pre-shutdown drain cannot protect against surprise interruption. A stopped report grants no payment, retry or release authority.
 

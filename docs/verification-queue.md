@@ -15,6 +15,24 @@ failure, stop at that checkpoint; read the original report before progressing.
 An uncertain payment is never a reason to run the same payout again.
 Existing results, volumes, shared replay journals and run locks must be kept.
 
+## 29 December recovery candidate
+
+All experiments below are separate synthetic scopes. The draft candidate is
+not merged into main, and past payments are not tasks to repeat.
+
+| New checkpoint | Linux status | Windows plan |
+|---|---|---|
+| B6–B6d + F1–F1c | 39 + 22 tests per profile, 8/8 recovery-only launcher stages | One [guided offline run](windows-next-session-2026-12-29.md) |
+| B6e actual OS write refusal | Four local EFBIG executions | Linux-only mechanism; separate Windows-specific failure is pending |
+| N02-D signed referral | 10/10 per profile; one historical private test intentionally ignored | Single crate offline |
+| F2 and F2b | Controlled stops, one original request each, no resend | Do not replay; preserve existing negative evidence |
+| F2b strict recorded schema and F2c/F2d policy | New Python standard-library regression suite | Single offline report-reader run |
+| F2c planned drain and sequential restarts | Actual Linux Regtest PASS, one distinct payment | Optional fresh WSL2-only case after offline checks |
+| F2d quiescent abrupt sender process exit | Actual Linux Regtest PASS, another distinct payment | Optional separate fresh WSL2 case, never reuse F2c data |
+
+[Roundtable findings](interruption-roundtable-2026-12-29.md) ·
+[Evidence map](evidence-map.md).
+
 ## Completed and pending Windows checkpoints (through 26 December)
 
 [Consolidated evidence](windows-verification-2026-12-25.md) · [sanitized receipt](evidence/windows-2026-12-25-aggregate.json).
