@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-29",
+  "scope": "local synthetic offline Rust writer and read-only inspector",
+  "baseline_commit": "353ab96e5cc04fe3ca74312475973918f055937f",
+  "platform": "Linux x86_64",
+  "rust": "1.100.1",
+  "toolchain_manifest_sha256_verified": true,
+  "component_sha256_verified": 5,
+  "fmt": "PASS",
+  "clippy_strict": "PASS",
+  "debug_tests": 25,
+  "release_tests": 25,
+  "including_child_harness_entries_per_profile": 1,
+  "b5_existing_tests_per_profile": 15,
+  "controlled_owned_process_interruptions_per_profile": 4,
+  "existing_local_overlap_races_per_profile": 32,
+  "cli_integration_tests_per_profile": 2,
+  "lock_and_bytes_preserved": true,
+  "stage_outcomes": {
+    "lock": "AmbiguousNoMatchingRecord",
+    "empty-pending": "error/stop",
+    "synced-pending": "PendingMatchingIntent",
+    "committed-before-unlock": "CommittedMatchingRecord"
+  },
+  "b5_case_rows": 244800,
+  "b5_csv_sha256": "e780dbb1bbfe82d46ea793df5d736847454dada09d0d6da5bf19dfb026561e9b",
+  "b5_csv_matches_historical_receipt": true,
+  "network_operations": 0,
+  "actual_funds": false,
+  "automatic_unlock": false,
+  "payment_authority": false,
+  "windows": "NOT TESTED",
+  "multi_host": "NOT TESTED",
+  "power_loss": "NOT TESTED",
+  "mutating_reconciliation": "NOT IMPLEMENTED",
+  "debug_stage_log": [
+    "B6 stage=lock observed=Some(AmbiguousNoMatchingRecord) lock_preserved=true bytes_unchanged=true",
+    "B6 stage=empty-pending observed=None lock_preserved=true bytes_unchanged=true",
+    "B6 stage=synced-pending observed=Some(PendingMatchingIntent) lock_preserved=true bytes_unchanged=true",
+    "B6 stage=committed-before-unlock observed=Some(CommittedMatchingRecord) lock_preserved=true bytes_unchanged=true"
+  ],
+  "release_stage_log": [
+    "B6 stage=lock observed=Some(AmbiguousNoMatchingRecord) lock_preserved=true bytes_unchanged=true",
+    "B6 stage=empty-pending observed=None lock_preserved=true bytes_unchanged=true",
+    "B6 stage=synced-pending observed=Some(PendingMatchingIntent) lock_preserved=true bytes_unchanged=true",
+    "B6 stage=committed-before-unlock observed=Some(CommittedMatchingRecord) lock_preserved=true bytes_unchanged=true"
+  ]
+}

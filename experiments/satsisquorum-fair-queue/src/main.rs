@@ -96,8 +96,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             };
             println!("{:?}", reserve(Path::new(&a[2]), r)?);
         }
+        Some("inspect-interrupted") if a.len() >= 6 => {
+            let r = Reservation {
+                case: a[3].parse()?,
+                slot: a[4].parse()?,
+                seats: a[5..].iter().map(|s| s.parse()).collect::<Result<_, _>>()?,
+            };
+            let observed = satsisquorum_fair_queue::recovery::inspect_interrupted(Path::new(&a[2]), r)?;
+            println!("RESEARCH_ONLY {:?}; no retry, unlock or payment authority", observed);
+        }
         _ => {
-            return Err("usage: simulate OUTPUT | reserve LOCAL_TEST_DIR CASE SLOT SEAT...".into())
+            return Err("usage: simulate OUTPUT | reserve LOCAL_TEST_DIR CASE SLOT SEAT... | inspect-interrupted QUIESCENT_TEST_DIR CASE SLOT SEAT...".into())
         }
     }
     Ok(())

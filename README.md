@@ -23,7 +23,7 @@ SatsIsfactory is an open-source research laboratory exploring how buyers and sel
 
 ## Current evidence and limitations
 
-**Updated 26 December 2026.** The rows below describe separate experiments, not one end-to-end commercial service.
+**Updated 29 December 2026.** The rows below describe separate experiments, not one end-to-end commercial service.
 
 | What has run | What this proves (and does not) |
 |---|---|
@@ -31,13 +31,14 @@ SatsIsfactory is an open-source research laboratory exploring how buyers and sel
 | **Local evidence and identities** | 48/48 synthetic media frames; 45/45 continuity/envelope assertions; 200 local wire participants. No physical delivery or human identity proof. [Evidence](docs/evidence-map.md#local-evidence-and-coordination) |
 | **Offline policy/economics** | 657,600 reported B1–B5 synthetic rows; 32 same-host registry races in B5. No real reviewer demand or distributed reservation guarantee. [Models](docs/evidence-map.md#portable-agreements-and-economic-models) |
 | **Actual local scaling** | Two separate WSL2 networks with 20 and 30 actors, 50 test payments in total; 500 mature coinbases in one wallet and 500 local Nostr associations. Not 500 actual funded channels. [Scale](docs/satsisquorum-500.md) |
+| **Local interruption** | Four controlled B5 writer stops, read-only inspection, lock and bytes preserved. No automatic recovery or payment. [B6](docs/fair-queue-b6.md) |
 | **Docker infrastructure** | 21/21 LND identities and 22 volumes retained after graceful stop/resume; chain at genesis, zero channels. No funded-state recovery. [Continuity](experiments/satsisquorum-docker/README.md#windows-docker-desktop-20-actor-continuity--26-december) |
 
 [Evidence tree, exact receipts and limitations](docs/evidence-map.md) · [Chronological history](docs/history/README.md).
 
 ### What is next?
 
-- **B6 (proposed):** safe reconciliation of a local reservation after interrupted coordinator write. No automatic payout or retry.
+- **B6 (Linux verified, Windows pending):** [read-only interruption evidence](docs/fair-queue-b6.md) at four real local writer checkpoints. No automatic reconciliation, unlock, payout or retry.
 - **N02/N03:** integrated inconclusive or 7/10 case, with pre-agreed recovery, independent substitutes and exact accounting.
 - **N04/N05:** N01 Windows/Docker adapter, funded-state recovery and staged scale with resource guards.
 - **N06:** consented human review, authentic evidence, privacy and market viability. No mainnet use.

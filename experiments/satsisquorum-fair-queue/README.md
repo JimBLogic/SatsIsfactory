@@ -26,3 +26,11 @@ The registry is a same-host test, not a financial or distributed service.
 [Results and interpretation](../../docs/fair-queue-b5.md).
 
 **Windows reproduction (25 December 2026): PASS** in the recorded scope. [Evidence and remaining limitations](../../docs/windows-verification-2026-12-25.md).
+
+## B6: interrupted local reservation
+
+The [read-only reconciliation experiment](../../docs/fair-queue-b6.md)
+adds an inspector and controlled child-process interruption tests to B5.
+Linux 25/25 debug + release tests and prior exact B5 simulation hash passed;
+Windows pending. Use the same offline test commands above in a fresh checkout.
+The inspector never removes the lock, retries a write or authorizes payment.

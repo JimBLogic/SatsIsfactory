@@ -7,6 +7,8 @@ use std::{
     path::Path,
 };
 
+pub mod recovery;
+
 pub const SHIFTS: u32 = 6;
 pub const POPULATION: u32 = 500;
 pub const CREDIT: u64 = 250;
@@ -153,6 +155,8 @@ pub fn reserve(root: &Path, request: Reservation) -> io::Result<Decision> {
         Err(e) if e.kind() == io::ErrorKind::AlreadyExists => return Ok(Decision::Busy),
         Err(e) => return Err(e),
     }
+    #[cfg(test)]
+    recovery::test_checkpoint("lock");
     let result = reserve_locked(root, request);
     // Any I/O or validation failure leaves the lock in place deliberately.
     if result.is_ok() {
@@ -204,14 +208,20 @@ fn reserve_locked(root: &Path, request: Reservation) -> io::Result<Decision> {
         .create_new(true)
         .write(true)
         .open(&pending)?;
+    #[cfg(test)]
+    recovery::test_checkpoint("empty-pending");
     file.write_all(request.encode().as_bytes())?;
     file.sync_all()?;
     drop(file);
+    #[cfg(test)]
+    recovery::test_checkpoint("synced-pending");
     fs::rename(&pending, root.join(format!("{:020}.record", request.case)))?;
     // Directory fsync is supported on Unix. Windows uses file sync + rename;
     // power-loss durability is not claimed on either platform by this experiment.
     #[cfg(unix)]
     fs::File::open(root)?.sync_all()?;
+    #[cfg(test)]
+    recovery::test_checkpoint("committed-before-unlock");
     Ok(Decision::Committed)
 }
 

@@ -1,6 +1,6 @@
 # Cross-platform verification queue
 
-Last updated: 2026-12-26. Research only: isolated Regtest, synthetic identities
+Last updated: 2026-12-29. Research only: isolated Regtest, synthetic identities
 and sats, no production wallets, no public relays, no automatic retries.
 
 **Workflow:** Linux and Windows verification results are recorded per scope.
@@ -41,7 +41,7 @@ Existing results, volumes, shared replay journals and run locks must be kept.
 
 ## Read-only checks and genuinely pending work
 
-For previously completed tests, inspect the existing report; do not run the payment entry point again. W4-03 archived report verification and W4-04 original idle lab read-only doctor remain separate. B6 local crash reconciliation is proposed, N01 Windows adapter and new N02/N03 integrated cases are pending, and Docker30 requires a global resource guard. [Current frontier](history/README.md#current-frontier).
+For previously completed tests, inspect the existing report; do not run the payment entry point again. W4-03 archived report verification and W4-04 original idle lab read-only doctor remain separate. B6 read-only crash observation passed on Linux; explicit reconciliation remains proposed, N01 Windows adapter and new N02/N03 integrated cases are pending, and Docker30 requires a global resource guard. [Current frontier](history/README.md#current-frontier).
 
 ## Evidence already achieved
 
@@ -223,3 +223,7 @@ No Docker or payment execution is involved.
 ### B5 offline Windows checkpoint (PASS 25 December)
 
 Follow the [standalone Rust runner](../experiments/satsisquorum-fair-queue/README.md); preserve CSV and subprocess test output. Compare the CSV SHA-256 to the [Linux receipt](evidence/fair-queue-b5-receipt.json). Race winners may differ but exactly one commit must hold. No Docker or funds.
+
+## B6 — Windows follow-up (new)
+
+[Read-only interruption tests](fair-queue-b6.md) passed Linux 25/25 debug and release, fmt and strict Clippy. Windows pending. Use a fresh checkout of the B6 candidate and its offline crate commands; no old journals, Docker or payments. Expected: four controlled interruption observations with lock and bytes preserved. Do not retry or remove locks.

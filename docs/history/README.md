@@ -1,6 +1,6 @@
 # SatsIsfactory research history
 
-**Start here for chronological progress.** [25 December Windows reproduction](../windows-verification-2026-12-25.md). Research verification through 26 December 2026; see [26 December cross-platform follow-up](2026-12-26.md) and the exact linked evidence below. Earlier experiments retain their original scope.
+**Start here for chronological progress.** [25 December Windows reproduction](../windows-verification-2026-12-25.md). Research verification through 29 December 2026; see [26 December cross-platform follow-up](2026-12-26.md) and the exact linked evidence below. Earlier experiments retain their original scope.
 All monetary amounts are synthetic Regtest sats or offline modeled sats.
 No real funds, live commercial disputes, public account automation or
 production readiness. This index does not replace the original reports.
@@ -63,12 +63,13 @@ evidence and the exact code revision.
 | [B5 / M35](2026-12-24.md#b5--fair-queue-and-local-persistence) | Dec 24 | 244,800 rows, FIFO rebooking and same-host registry | Offline Linux repeat and local subprocess tests PASS |
 | [Windows reproduction](2026-12-25.md#windows-cross-platform-evidence) | Dec 25 | Offline, A/B series, local wire, independent jurors and Phase 5 | Windows 11 and eight Docker Regtest cases PASS; remaining gates listed separately |
 | [M40–M44](2026-12-26.md) | Dec 26 | N02-A/B, native WSL2 20/30, mining500/500 Nostr associations, Docker20 empty continuity | Local media/crypto, actual isolated Regtest, offline and empty infrastructure |
+| [B6](../fair-queue-b6.md) | Dec 29 | Read-only interruption evidence for actual local B5 writer | Linux offline PASS; Windows and explicit reconciliation pending |
 
 ## Current frontier
 
 [Expert roundtable and prioritized next verification gates (24 December)](../satsisfactory-roundtable-2026-12-24.md).
 
-**N01 passed once in the isolated native Linux laboratory.** The next distinct checkpoints are B6 local crash reconciliation and safe handling of inconclusive evidence/referral/recovery, not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
+**N01 passed once in the isolated native Linux laboratory.** B6 read-only interruption evidence now passes on Linux. The next distinct checkpoints are explicit reconciled continuation and safe handling of inconclusive evidence/referral/recovery, not more nominal transfers. [N01 actual evidence](../satsisquorum-n01.md) ·
 [Contract design](../satsisquorum-contract-design-next.md) · [Privacy roundtable](../satsisquorum-physical-evidence-privacy.md).
 
 | Next checkpoint | Required evidence | Status |
@@ -83,7 +84,7 @@ evidence and the exact code revision.
 | B3: causal enrollment | Real event order inside synthetic clock, variable admission/response windows | PASS offline; roster readiness bottleneck and human behavior unproven |
 | B4: scheduled availability | Pre-confirmation, exclusive logical time reservations, competing cases | PASS offline; fair queue tested separately in B5; distributed state unverified |
 | B5: fair queue and local persistence | Bounded FIFO, cancellation, actual local subprocess overlap and restart readback | PASS Linux and Windows, shared local registry only; independent operators pending |
-| B6: interrupted local reservation | Observe owned process interruption and durable reconciliation; fail closed on ambiguous state, never infer payout authority | PROPOSED; not implemented or distributed |
+| B6: interrupted local reservation | Observe owned process interruption and durable reconciliation; fail closed on ambiguous state, never infer payout authority | PASS: Linux read-only observation and controlled interruptions; Windows, explicit mutation and distributed recovery pending |
 | N03: integrated 7/10, independent substitutes | Same invariants with larger panel, standby eligibility and exact fees; no duplicate claims | Pending |
 | N04: Windows/Docker reproducibility | Follow the [chronological queue](../verification-queue.md); preserve original reports and avoid repeating uncertain payments | PARTIAL PASS: [25 December evidence](../windows-verification-2026-12-25.md); N01 native adapter, archived W4 checks, Docker30/mining500 runtime and funded continuity pending; N02-A/B, WSL2 20/30, mining500 and Docker20 empty continuity passed |
 | N05: resource scaling | 20/30 WSL2 separate rings verified; 50 actual concurrent and 500 simultaneous usable channels still independent [LDK research goal](../satsisquorum-ldk-scale-plan.md) | PARTIAL PASS: no Docker30 until a global memory guard; 500-channel target untested |
