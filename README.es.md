@@ -89,6 +89,6 @@ Para los cambios en la investigación, registra revisión, entorno, resultados p
 
 [**Guía visual actual (26 de diciembre)**](docs/visual-overview.es.md) · [Presentación histórica B1 (24 de diciembre, EN)](docs/presentation/B1-gallery.md) · [PowerPoint editable (EN)](docs/presentation/SatsIsfactory-research-B1.pptx) · [Archivo de presentaciones (EN)](docs/presentation/README.md).
 
-[MIT (texto original)](LICENSE) · [Avisos de terceros (EN)](THIRD_PARTY_NOTICES.md).
+[MIT (texto original)](LICENSE) · [Avisos de terceros](THIRD_PARTY_NOTICES.es.md).
 
 CypherLab es el nombre histórico. Algunos identificadores locales del esquema, los comandos y Compose lo conservan deliberadamente para garantizar la reproducibilidad. Este proyecto utiliza las implementaciones existentes de Bitcoin y Lightning; no es una bifurcación de sus protocolos.
