@@ -1,5 +1,7 @@
 # SatsIsfactory
 
+**English (default)** · [Español](README.es.md)
+
 **Can strangers trade in bitcoin with a credible, inexpensive path for disputes?**
 
 SatsIsfactory is an open-source research laboratory exploring how buyers and sellers could sign agreed terms, protect the principal under Bitcoin spending conditions, and compensate reviewers in sats when evidence is disputed. No new token or mandatory platform is assumed as a design goal.
