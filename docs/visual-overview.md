@@ -1,5 +1,7 @@
 # SatsIsfactory: visual overview
 
+**English (default)** · [Español](visual-overview.es.md)
+
 [Home](../README.md) · [Evidence map](evidence-map.md) · [Run safely](start-here.md) · [History](history/README.md)
 
 **Research overview — 26 December 2026.** All funds and roles are synthetic. This guide is responsive Markdown with zoomable SVG illustrations; the older [B1 presentation](presentation/B1-gallery.md) is a dated snapshot.
